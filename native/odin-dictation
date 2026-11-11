@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Direct Voxtype control with a native-HUD readiness check on capture start."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+
+def run(*args):
+    return subprocess.check_output(args, text=True, timeout=4).strip()
+
+
+def main():
+    action = sys.argv[1] if len(sys.argv) == 2 else ''
+    if action not in {'toggle', 'start', 'stop', 'cancel'}:
+        raise SystemExit('Usage: odin-dictation toggle|start|stop|cancel')
+    # Prefer the published single observer after migration. Its queue preserves
+    # fast press/release, processing-toggle and frontend-loss cancellation rules.
+    try:
+        published = json.loads(run('omarchy-shell', 'luddite-voice-osd', 'status'))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        published = None
+    if isinstance(published, dict):
+        try:
+            accepted = run('omarchy-shell', 'luddite-voice-osd', action)
+        except (OSError, subprocess.SubprocessError):
+            accepted = 'unavailable'
+        if accepted == 'queued':
+            return
+        phase_path = Path(os.environ['XDG_RUNTIME_DIR']) / 'voxtype/state'
+        stopping = action in {'stop', 'cancel'} or (action == 'toggle' and phase_path.read_text().strip() == 'recording')
+        if not stopping:
+            raise RuntimeError('Dictation display unavailable')
+        # Stop/cancel still reach Voxtype if the observer itself has disappeared.
+    directory = Path(os.environ['XDG_RUNTIME_DIR'])
+    lock = directory / 'odin-dictation-toggle.lock'
+    with lock.open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        try:
+            phase = (directory / 'voxtype/state').read_text().strip()
+        except OSError:
+            phase = 'idle'
+        if action == 'toggle':
+            if phase in {'transcribing', 'loading', 'streaming'}:
+                return
+            action = 'stop' if phase == 'recording' else 'start'
+        if action == 'start':
+            if phase != 'idle':
+                return
+            ready = json.loads(run('omarchy-shell', 'odin-native', 'dictationStatus'))
+            if not ready.get('connected'):
+                raise RuntimeError('Dictation display unavailable; recording was not started')
+        # Stop/cancel remain available even if the frontend has disappeared.
+        subprocess.run(['voxtype', 'record', action], check=True, timeout=4)
+        if action == 'start':
+            deadline = time.monotonic() + 1
+            while time.monotonic() < deadline:
+                if (directory / 'voxtype/state').read_text().strip() != 'idle':
+                    break
+                time.sleep(.02)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        # Never include transcript content in a notification or a process log.
+        message = 'Dictation unavailable — check Voxtype and its display'
+        subprocess.run(['notify-send', '-a', 'Dictation', message], check=False)
+        raise SystemExit(message)

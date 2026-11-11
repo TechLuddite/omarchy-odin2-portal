@@ -1,0 +1,11 @@
+# Repository master keys the image build trusts, one "keyring fingerprint" pair
+# per line. Each keyring package's <name>-trusted file must list exactly these
+# fingerprints, or the build stops before any package is installed. A keyring
+# that adds or rotates a master key needs a reviewed change here.
+#
+# Recorded from archlinuxarm-keyring 20240419-2, omarchy-keyring 20251027-1
+# and moarchy-keyring 20260906-1. The trusted files and keyring files matched
+# the copies installed on a working Portal byte for byte.
+archlinuxarm 68B3537F39A313B3E574D06777193F152BDBE6A6
+omarchy 40DFB630FF42BCFFB047046CF0134EE680CAC571
+moarchy 3CA83612E7F3108F442006B418305B893569BAD3

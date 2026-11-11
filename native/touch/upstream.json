@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/SimonSchubert/moarchy",
+  "revision": "edb4bd8e664064d2b43330e90bbdbb9b4328f9f5",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Simon Schubert",
+  "sources": {
+    "default/omarchy/plugins/moarchy.gestures/Service.qml": "fc7fca2d6ab90476c0ada60de879298c13ad55d6d9ecb4c951d0b3e8af929946",
+    "default/omarchy/plugins/moarchy.common/DragTracker.qml": "cab7a83999f35b2beec27b82ad747f3d0df3d69cee1c34d9cd6052a6eb818610",
+    "LICENSE": "6d07f013d33fa360ad8e803015c0f62a43bb2cda97849f7a3307ff54bb4b9729"
+  },
+  "adaptation": [
+    "Service.qml: retain edge surfaces, implicit touch grab and dominant-axis release rule; replace mobile actions with stock existing-workspace/menu commands.",
+    "DragTracker.qml: retain press/move/release/cancel and watchdog; remove sheet progress, velocity, latching and unused signals.",
+    "Bottom strip reduced from 20 to 8 theme pixels, transparent and non-reserving; hidden while keyboard visible or observer unavailable.",
+    "KeyboardDismiss.qml migrated from the earlier Portal desktop adapter; observer readiness exposed to gate bottom strip.",
+    "Local plugin identity; dedicated kept panel; no mobile sibling/private host dependencies."
+  ]
+}

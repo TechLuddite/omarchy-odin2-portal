@@ -1,0 +1,5 @@
+#!/bin/sh
+# Suppress the upstream diagnostic categories that include individual key text.
+# Other keyboard startup, layout, panel and D-Bus diagnostics remain available.
+export QT_LOGGING_RULES="${QT_LOGGING_RULES:+$QT_LOGGING_RULES; }moarchy.router=false;moarchy.input=false;moarchy.keys=false"
+exec /usr/bin/moarchy-keyboard "$@"

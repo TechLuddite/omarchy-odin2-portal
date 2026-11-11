@@ -1,0 +1,891 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-04T21:26:43.431807+00:00",
+  "status": "catalog",
+  "scope": "Portal migration repositories, historical candidates, early application integration and SeeFix prior art. Not a complete account-wide PR inventory.",
+  "policy": "Refresh upstream state and overlap before preparing any contribution. Local success, a card or a patch filename is not a submitted PR.",
+  "repositories": [
+    {
+      "code": "W1",
+      "repository": "TechLuddite/omarchy",
+      "purpose": "Core contribution owner",
+      "local_head": "9b525a93513978a535289210621765d87bfe94a7",
+      "branch": "portal-integration",
+      "upstream_head": "50bb5db319933569c9d5c3abc3a4485af943004b",
+      "public_fork_mirror_head": "9b525a93513978a535289210621765d87bfe94a7",
+      "fork_mirror_ahead": 0,
+      "fork_mirror_behind": 10
+    },
+    {
+      "code": "W2",
+      "repository": "TechLuddite/omarchy-pkgs",
+      "purpose": "Package contribution owner",
+      "local_head": "2f82c5c8843aac0a5fc61ee574b9167118939fba",
+      "branch": "portal-integration",
+      "upstream_head": "6d366008b4260f7c3a7a7b486d2c034f776a1181",
+      "public_fork_mirror_head": "0302751673d43c7adda3b09917118dd2319bb7ed",
+      "fork_mirror_ahead": 0,
+      "fork_mirror_behind": 59
+    },
+    {
+      "code": "W3-CONTROLLER",
+      "repository": "TechLuddite/omarchy-gamepad-mapping",
+      "purpose": "Portal submodule pin. 12 authored controller PRs are merged",
+      "local_head": "c6420547fd149de12057e4613c2e6abd273ffa47",
+      "branch": "detached"
+    },
+    {
+      "code": "W3-MOBILE",
+      "repository": "TechLuddite/omarchy-mobile",
+      "purpose": "Bluetooth contribution. PR 1 is open",
+      "local_head": "93a14a9e4858c6f09a1e5a4fcd442914549bf7bd",
+      "branch": "fix/bluetooth-pairing-state"
+    },
+    {
+      "code": "W3-VOICE",
+      "repository": "TechLuddite/luddite-voice-osd",
+      "purpose": "Published Voice OSD source, separate from the older Voice Windows record",
+      "local_head": "c662faf64b9ca7cf597dcf65a1b46a5453c6b08d",
+      "branch": "main"
+    },
+    {
+      "code": "X-SEEFIX",
+      "repository": "TechLuddite/SeeFix",
+      "purpose": "Visual verification method and independent Stream Deck/OBS fixes",
+      "local_head": "ac32400569d51d34c453589de98becabbd0d5c11",
+      "branch": "main"
+    },
+    {
+      "code": "W3-ROCKNIX",
+      "repository": "TechLuddite/distribution",
+      "default_branch": "next",
+      "upstream": "ROCKNIX/distribution",
+      "purpose": "Portal microphone contribution fork. Upstream PR 3514 is merged."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C001",
+      "title": "Distinguish Bluetooth trust, pairing and saved bonds",
+      "target": "SimonSchubert/omarchy-mobile",
+      "record": "docs/upstream-prs/001-bluetooth-bond-state.md",
+      "recorded_historical_status": "submitted",
+      "catalog_status": "submitted_open",
+      "public_prs": [
+        {
+          "repository": "SimonSchubert/omarchy-mobile",
+          "number": 1,
+          "title": "Distinguish Bluetooth trust, pairing and saved bonds",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false
+        }
+      ],
+      "patch_exports": [
+        "docs/upstream-prs/patches/001-bluetooth-bond-state.patch"
+      ],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C002",
+      "title": "Keep dedicated Back input distinct from Select",
+      "target": "perminder-klair/omarchy-controller-control",
+      "record": "docs/upstream-prs/002-controller-back.md",
+      "recorded_historical_status": "submitted",
+      "catalog_status": "merged",
+      "public_prs": [
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 2,
+          "title": "Keep dedicated BTN_BACK input distinct from Select",
+          "state": "MERGED",
+          "draft": false,
+          "merged": true
+        }
+      ],
+      "patch_exports": [
+        "docs/upstream-prs/patches/002-controller-back-button.patch"
+      ],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "None. Merged upstream."
+    },
+    {
+      "id": "C003",
+      "title": "Offer an ordinary-window mapper with searchable live shortcuts",
+      "target": "perminder-klair/omarchy-controller-control",
+      "record": "docs/upstream-prs/003-controller-touch-editor.md",
+      "recorded_historical_status": "submitted",
+      "catalog_status": "merged",
+      "public_prs": [
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 5,
+          "title": "Add an optional window for editing controller mappings",
+          "state": "MERGED",
+          "draft": false,
+          "merged": true
+        },
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 6,
+          "title": "Pick mappings from current Hyprland keyboard shortcuts",
+          "state": "MERGED",
+          "draft": true,
+          "merged": true
+        },
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 7,
+          "title": "Add a searchable standard-key picker",
+          "state": "MERGED",
+          "draft": true,
+          "merged": true
+        },
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 8,
+          "title": "Show potential compositor mapping overlaps",
+          "state": "MERGED",
+          "draft": true,
+          "merged": true
+        },
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 13,
+          "title": "Keep binding shortcuts on the visible Bindings tab",
+          "state": "MERGED",
+          "draft": false,
+          "merged": true
+        },
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 14,
+          "title": "Keep the profile name field usable in narrow windows",
+          "state": "MERGED",
+          "draft": false,
+          "merged": true
+        }
+      ],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "None. Merged upstream."
+    },
+    {
+      "id": "C004",
+      "title": "Resolve Chromium native-message helper paths from installed executables",
+      "target": "SimonSchubert/omarchy-mobile",
+      "record": "docs/upstream-prs/004-chromium-host-paths.md",
+      "recorded_historical_status": "research_only",
+      "catalog_status": "research_only",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C005",
+      "title": "Avoid a full desktop theme switch during Emacs setup",
+      "target": "scottjones/omarchy-emacs",
+      "record": "docs/upstream-prs/005-emacs-scoped-setup.md",
+      "recorded_historical_status": "coordinate_existing_pr",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C006",
+      "title": "Pin the LazyVim starter and preserve the build user home",
+      "target": "omacom/omarchy-pkgs",
+      "record": "docs/upstream-prs/006-nvim-build-pin.md",
+      "recorded_historical_status": "prepare_patch",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [
+        "docs/upstream-prs/patches/006-nvim-build-isolation.patch",
+        "docs/upstream-prs/patches/006-nvim-license-metadata.patch"
+      ],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work.",
+      "atomic_scopes": [
+        {
+          "id": "C006-HOME",
+          "scope": "Preserve build caller HOME",
+          "status": "local isolation patch, not submitted"
+        },
+        {
+          "id": "C006-PIN",
+          "scope": "Pin LazyVim starter immutably",
+          "status": "local recipe implementation, no independent current branch"
+        },
+        {
+          "id": "C006-META",
+          "scope": "Describe actual bundled Neovim license notices",
+          "status": "local metadata patch, not submitted"
+        }
+      ],
+      "related_extraction": "C026 covers only package-only XDG source selection. Do not count that submitted scope twice."
+    },
+    {
+      "id": "C007",
+      "title": "Keep desktop file/render dialogs within handheld display bounds",
+      "target": "SimonSchubert/omarchy-mobile",
+      "record": "docs/upstream-prs/007-mobile-dialog-size.md",
+      "recorded_historical_status": "needs_generalization",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C008",
+      "title": "Enable the Portal onboard microphone through DMIC3/SWR_MIC7",
+      "target": "ROCKNIX/distribution",
+      "record": "docs/upstream-prs/008-portal-microphone.md",
+      "recorded_historical_status": "submitted",
+      "catalog_status": "submitted_merged",
+      "public_prs": [
+        {
+          "repository": "ROCKNIX/distribution",
+          "number": 3514,
+          "title": "SM8550: enable the Odin 2 Portal internal microphone",
+          "state": "MERGED",
+          "draft": false,
+          "merged": true,
+          "merged_at": "2026-11-09T21:56:15Z"
+        }
+      ],
+      "patch_exports": [
+        "docs/upstream-prs/patches/008-portal-microphone.patch"
+      ],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C009",
+      "title": "Existing ARM recipes: avoid duplicate upstream PRs",
+      "target": "omacom/omarchy-pkgs",
+      "record": "docs/upstream-prs/009-arm-recipes-overlap.md",
+      "recorded_historical_status": "already_upstream",
+      "catalog_status": "already_upstream_no_duplicate",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C010",
+      "title": "Resolve Docker firewall kernel prerequisites before recommending a patch",
+      "target": "ROCKNIX/distribution",
+      "record": "docs/upstream-prs/010-docker-kernel.md",
+      "recorded_historical_status": "research_only",
+      "catalog_status": "research_only",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C011",
+      "title": "Investigate fullscreen black capture before proposing recorder changes",
+      "target": "ammen99/wf-recorder",
+      "record": "docs/upstream-prs/011-fullscreen-capture.md",
+      "recorded_historical_status": "research_only",
+      "catalog_status": "research_only",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C012",
+      "title": "Clarify license notices for cached theme plugins",
+      "target": "omacom/omarchy-pkgs",
+      "record": "docs/upstream-prs/012-theme-license-notices.md",
+      "recorded_historical_status": "research_only",
+      "catalog_status": "research_only",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C013",
+      "title": "Allow the mobile shell to dismiss a selected alternative keyboard",
+      "target": "SimonSchubert/omarchy-mobile",
+      "record": "docs/upstream-prs/013-selectable-keyboard-hooks.md",
+      "recorded_historical_status": "needs_generalization",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C014",
+      "title": "Gate desktop gamepad actions while games own controller input",
+      "target": "perminder-klair/omarchy-controller-control",
+      "record": "docs/upstream-prs/014-gamepad-mode-isolation.md",
+      "recorded_historical_status": "submitted",
+      "catalog_status": "merged",
+      "public_prs": [
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 9,
+          "title": "Add opt-in Game/OS controller modes",
+          "state": "MERGED",
+          "draft": true,
+          "merged": true
+        },
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 10,
+          "title": "Add optional pointer and scrolling in OS mode",
+          "state": "MERGED",
+          "draft": true,
+          "merged": true
+        },
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 11,
+          "title": "Add named OS profiles with confirmed deletion",
+          "state": "MERGED",
+          "draft": true,
+          "merged": true
+        }
+      ],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "None. Merged upstream."
+    },
+    {
+      "id": "C015",
+      "title": "Derive app-drawer columns from usable width",
+      "target": "SimonSchubert/omarchy-mobile",
+      "record": "docs/upstream-prs/015-responsive-app-drawer.md",
+      "recorded_historical_status": "needs_generalization",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C016",
+      "title": "Offer bounded per-window previews in the overview",
+      "target": "SimonSchubert/omarchy-mobile",
+      "record": "docs/upstream-prs/016-overview-window-previews.md",
+      "recorded_historical_status": "needs_generalization",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C017",
+      "title": "Keep entered text out of keyboard diagnostics",
+      "target": "SimonSchubert/moarchy-keyboard",
+      "record": "docs/upstream-prs/017-keyboard-log-redaction.md",
+      "recorded_historical_status": "submitted 2026-11-06",
+      "catalog_status": "submitted_open",
+      "public_prs": [
+        {
+          "repository": "SimonSchubert/moarchy-keyboard",
+          "number": 1,
+          "title": "Keep what was typed out of the log",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false
+        }
+      ],
+      "patch_exports": [
+        "docs/upstream-prs/patches/017-keyboard-log-redaction.patch"
+      ],
+      "evidence": "Upstream scripts/check.sh passes on x86-64 with the patch, including a new log-redaction QtTest that fails all five cases on the original source. No aarch64 or on-device run.",
+      "freshness": "PR head e782bcd on upstream main 1a4585d, nine files, mergeable at 2026-11-06 readback, no CI registered.",
+      "next_action": "Upstream review of PR #1."
+    },
+    {
+      "id": "C018",
+      "title": "Accept additional Hyprland/XKB key names in mapper actions",
+      "target": "perminder-klair/omarchy-controller-control",
+      "record": "docs/upstream-prs/018-controller-key-aliases.md",
+      "recorded_historical_status": "submitted",
+      "catalog_status": "merged",
+      "public_prs": [
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 4,
+          "title": "Accept additional XKB and media key aliases",
+          "state": "MERGED",
+          "draft": false,
+          "merged": true
+        },
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 12,
+          "title": "Pin key alias ABI expectations and clarify compatibility",
+          "state": "MERGED",
+          "draft": false,
+          "merged": true
+        }
+      ],
+      "patch_exports": [
+        "docs/upstream-prs/patches/018-controller-key-aliases.patch"
+      ],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "None. Merged upstream."
+    },
+    {
+      "id": "C019",
+      "title": "Make auxiliary media-key input selection an explicit option",
+      "target": "perminder-klair/omarchy-controller-control",
+      "record": "docs/upstream-prs/019-controller-auxiliary-inputs.md",
+      "recorded_historical_status": "needs_generalization",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C020",
+      "title": "Keep application icons visible when themed fallback lookup is empty",
+      "target": "omacom/omarchy",
+      "record": "docs/upstream-prs/020-app-icon-fallback.md",
+      "recorded_historical_status": "needs_generalization",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C021",
+      "title": "Coordinate Qt 6.12 palette compatibility instead of duplicating the fix",
+      "target": "omacom/omarchy",
+      "record": "docs/upstream-prs/021-qt-color-overlap.md",
+      "recorded_historical_status": "coordinate_existing_pr",
+      "catalog_status": "coordinate_existing_work",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C022",
+      "title": "Expose the Portal's verified rear paddles in its board device tree",
+      "target": "ROCKNIX/distribution",
+      "record": "docs/upstream-prs/022-portal-rear-paddles.md",
+      "recorded_historical_status": "needs_acceptance",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work."
+    },
+    {
+      "id": "C023",
+      "title": "Install the existing MIT notices in Try and Omazed packages",
+      "target": "omacom/omarchy-pkgs",
+      "record": "docs/upstream-prs/023-package-license-files.md",
+      "recorded_historical_status": "prepare_patch",
+      "catalog_status": "catalogued_requires_upstream_refresh",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
+      "next_action": "Refresh upstream state before further work.",
+      "atomic_scopes": [
+        {
+          "id": "C023-TRY",
+          "scope": "Install existing Try notice",
+          "status": "historical local recipe, current upstream still lacks LICENSE reference"
+        },
+        {
+          "id": "C023-OMAZED",
+          "scope": "Install existing Omazed notice",
+          "status": "historical local recipe, current upstream still lacks LICENSE install"
+        }
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Neovim package-only source isolation",
+      "target": "omacom/omarchy-pkgs",
+      "record": "docs/upstream-prs/026-nvim-repackage-build-tree.md",
+      "recorded_historical_status": "submitted 2026-11-04",
+      "catalog_status": "submitted_open",
+      "public_prs": [
+        {
+          "repository": "omacom/omarchy-pkgs",
+          "number": 2116,
+          "title": "Fix Neovim repackaging to use its saved build tree",
+          "state": "OPEN",
+          "draft": true,
+          "merged": false
+        }
+      ],
+      "patch_exports": [
+        "docs/upstream-prs/patches/026-nvim-repackage-build-tree.patch"
+      ],
+      "evidence": "See the linked card. This catalog does not rerun tests.",
+      "freshness": "Confirmed: all three reviewed files are unchanged between upstream base 03027516 and fetched master 6d366008. Published branch preserved at 2f82c5c8.",
+      "next_action": "Existing draft PR remains open and mergeable. Upstream workflow approval remains separate from local validation."
+    },
+    {
+      "id": "C027",
+      "title": "Document that OS mode's exclusive grab hides the pad from other evdev readers",
+      "target": "perminder-klair/omarchy-controller-control",
+      "record": "docs/upstream-prs/027-controller-os-mode-grab-note.md",
+      "recorded_historical_status": "submitted 2026-11-06",
+      "catalog_status": "submitted_open",
+      "public_prs": [
+        {
+          "repository": "perminder-klair/omarchy-controller-control",
+          "number": 15,
+          "title": "Document that OS mode hides the controller from other evdev readers",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false
+        }
+      ],
+      "patch_exports": [],
+      "evidence": "Confirmed on the Portal 2026-11-06: omakade-guide-button logs BTN_MODE in Game mode and nothing in OS mode. Documentation-only change, no code or test change.",
+      "freshness": "Confirmed: PR head 3eabf88 on upstream master 8e22bcb, README.md only, mergeable at 2026-11-06 readback.",
+      "next_action": "Upstream review."
+    },
+    {
+      "id": "C028",
+      "title": "Orb desktop right-click skips the stock dock's transparent band",
+      "target": "tcballard/omarchy-plugin-orb",
+      "record": "docs/upstream-prs/028-orb-dock-right-click.md",
+      "recorded_historical_status": "issue drafted 2026-11-06",
+      "catalog_status": "issue_drafted",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "Confirmed on the Portal 2026-11-06 with hyprctl layers: omarchy-dock is a mapped 1280x245 band that moves to y 275-520 with the OSK shown, and Orb's desktop-click.lua passes any click inside it. The dead area is confirmed on the device.",
+      "freshness": "Orb main d3d20152 (v0.3.0) has the same desktop-click.lua as installed 0.2.0 14b6c348; no matching issue or PR on 2026-11-06.",
+      "next_action": "Confirm the bottom band without the on-screen keyboard, then file the issue."
+    },
+    {
+      "id": "C029",
+      "title": "Omarchy treats every Snapdragon device as a Snapdragon laptop",
+      "target": "omacom/omarchy",
+      "record": "docs/upstream-prs/029-qualcomm-platform-needs-uefi.md",
+      "recorded_historical_status": "PR submitted 2026-11-06",
+      "catalog_status": "submitted_open",
+      "public_prs": [
+        "https://github.com/omacom/omarchy/pull/17977"
+      ],
+      "patch_exports": [],
+      "evidence": "First native Portal image build queued the Snapdragon laptop hardware steps. omarchy-hw-platform prints aarch64-qualcomm on the live Portal (ayn,odin2portal qcom,qcs8550 qcom,sm8550), which has no /sys/firmware/efi. Patched detector prints aarch64 there. hw-platform test fails on quattro and passes with the change.",
+      "freshness": "Upstream quattro 14abc0762 on 2026-11-06. No matching issue or PR found by search.",
+      "next_action": "Upstream review. Keep the Portal update guard until a fix lands."
+    },
+    {
+      "id": "C030",
+      "title": "HTR3212 joystick ring LEDs in the mainline IS31FL32xx driver",
+      "target": "Linux LED subsystem",
+      "record": "docs/upstream-prs/030-kernel-htr3212-leds.md",
+      "recorded_historical_status": "draft",
+      "catalog_status": "draft_not_submitted",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "Seven-patch series on TechLuddite/linux upstream/htr3212-v2 and -v3. RAM-boot test on the Portal 2026-11-07: all 24 channels register, colour correct, LEDs off across s2idle with patch 7.",
+      "freshness": "Drafted on Linux v7.4-rc1 base.",
+      "next_action": "Rebase on the LED tree before submission (next-20261105 probe changes)."
+    },
+    {
+      "id": "C031",
+      "title": "AYN Odin 2 gamepad driver with rear grips",
+      "target": "Linux input subsystem",
+      "record": "docs/upstream-prs/031-kernel-ayn-odin2-gamepad.md",
+      "recorded_historical_status": "draft",
+      "catalog_status": "draft_not_submitted",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "New driver on TechLuddite/linux upstream/ayn-odin2-gamepad-v5. RAM-boot test on the Portal 2026-11-07: all 16 buttons, 6 axes and both grips work.",
+      "freshness": "Drafted on Linux v7.4-rc1 base.",
+      "next_action": "Settle the Back button code, grip placement and input IDs before submission."
+    },
+    {
+      "id": "C032",
+      "title": "Mainline Portal DT pre-rotates touch against the panel's native orientation",
+      "target": "Linux Qualcomm device trees",
+      "record": "docs/upstream-prs/032-kernel-portal-touch-orientation.md",
+      "recorded_historical_status": "draft",
+      "catalog_status": "draft_not_submitted",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07.",
+      "freshness": "Drafted on Linux v7.4-rc1 base.",
+      "next_action": "Confirm transform 0 on unpatched 7.4 and the intended userspace of the pre-rotation."
+    },
+    {
+      "id": "C033",
+      "title": "SDL gamepad mapping for the AYN Odin 2 gamepad",
+      "target": "SDL gamepad database",
+      "record": "docs/upstream-prs/033-sdl-ayn-odin2-mapping.md",
+      "recorded_historical_status": "local fix only",
+      "catalog_status": "not_submitted",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "Kernel reports BTN_NORTH/BTN_WEST correctly. The X/Y swap was in Steam's stored SDL mapping, fixed locally.",
+      "freshness": "SDL 3.4.18 and sdl2-compat 2.32.74 checked on the Portal.",
+      "next_action": "Settle the C031 input IDs, then propose a mapping."
+    },
+    {
+      "id": "C034",
+      "title": "q6apm-dai playback DSP wedge after a stream stop",
+      "target": "Linux ASoC Qualcomm",
+      "record": "docs/upstream-prs/034-kernel-q6apm-dai-ack.md",
+      "recorded_historical_status": "draft",
+      "catalog_status": "draft_not_submitted",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "Direct ioctl reproducer wedges the unpatched module and not the patched one. Patched module on the Portal 2026-11-09 kept sound working through repeated pauses and restarts.",
+      "freshness": "Drafted on Linux v7.4-rc1 base.",
+      "next_action": "Search the mailing list archives for an existing fix before submission."
+    }
+  ],
+  "additional_app_and_seefix_records": [
+    {
+      "id": "APP01",
+      "title": "Preserve editor desktop fields and terminal choice",
+      "target": "Owning desktop provisioning path unresolved",
+      "status": "local_integration_requires_generic_reproducer",
+      "evidence": [
+        "docs/primary-apps.md",
+        "native/install-primary-apps.sh"
+      ],
+      "confirmation": "Compare clean stock desktop provisioning with the partial Portal builder before proposing a core fix."
+    },
+    {
+      "id": "APP02",
+      "title": "Pinta launcher icon with missing Flatpak export directory",
+      "target": "Owning desktop session/provisioning path unresolved",
+      "status": "local_integration_requires_generic_reproducer",
+      "evidence": [],
+      "confirmation": "Reproduce on a supported clean session. An explicit local icon path alone is not a generic upstream fix."
+    },
+    {
+      "id": "APP03",
+      "title": "Preserve existing editor and shell configuration",
+      "target": "Owning core/setup/package path requires comparison",
+      "status": "catalogued_requires_upstream_refresh",
+      "evidence": [],
+      "confirmation": "Separate any demonstrable defect from user-owned Portal seeding and integration policy."
+    },
+    {
+      "id": "APP04",
+      "title": "Preserve user Install menu rows and comments",
+      "target": "Owning menu extension contract requires comparison",
+      "status": "local_integration_requires_generic_reproducer",
+      "evidence": [],
+      "confirmation": "Verify current core JSONC extension behavior before proposing an installer or menu change."
+    },
+    {
+      "id": "APP05",
+      "title": "OmaCalc and OmaWrite bundled font license metadata",
+      "target": "omacom/omarchy-pkgs",
+      "status": "already_upstream_no_duplicate",
+      "evidence": [
+        "native/packages/omacalc/PKGBUILD",
+        "native/packages/omawrite/PKGBUILD"
+      ],
+      "confirmation": "Confirmed at fetched master 6d366008: both recipes declare MIT and OFL-1.1 and install fonts/OFL.txt."
+    },
+    {
+      "id": "SEEFIX01",
+      "title": "OBS cached meter frame redraw",
+      "target": "oparada1988/OBSPlugin",
+      "status": "historical_local_patch_requires_upstream_refresh",
+      "evidence": [],
+      "confirmation": "Compare the pinned plugin implementation and current owning upstream before any contribution. This is separate from Omarchy core and packages."
+    },
+    {
+      "id": "SEEFIX02",
+      "title": "StreamController scene icons and shortcut layout",
+      "target": "Local SeeFix layout",
+      "status": "reusable_local_configuration_no_pr_selected",
+      "evidence": [],
+      "confirmation": "A device layout and icon set do not by themselves establish an upstream code defect."
+    }
+  ],
+  "published_prs_in_scoped_repositories": [
+    {
+      "repository": "omacom/omarchy",
+      "number": 11626,
+      "title": "Add ASCII collection selection and image-folder import",
+      "state": "CLOSED",
+      "draft": false,
+      "merged": false
+    },
+    {
+      "repository": "omacom/omarchy-pkgs",
+      "number": 2116,
+      "title": "Fix Neovim repackaging to use its saved build tree",
+      "state": "OPEN",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "repository": "SimonSchubert/omarchy-mobile",
+      "number": 1,
+      "title": "Distinguish Bluetooth trust, pairing and saved bonds",
+      "state": "OPEN",
+      "draft": false,
+      "merged": false
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 14,
+      "title": "Keep the profile name field usable in narrow windows",
+      "state": "MERGED",
+      "draft": false,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 13,
+      "title": "Keep binding shortcuts on the visible Bindings tab",
+      "state": "MERGED",
+      "draft": false,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 12,
+      "title": "Pin key alias ABI expectations and clarify compatibility",
+      "state": "MERGED",
+      "draft": false,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 11,
+      "title": "Add named OS profiles with confirmed deletion",
+      "state": "MERGED",
+      "draft": true,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 10,
+      "title": "Add optional pointer and scrolling in OS mode",
+      "state": "MERGED",
+      "draft": true,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 9,
+      "title": "Add opt-in Game/OS controller modes",
+      "state": "MERGED",
+      "draft": true,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 8,
+      "title": "Show potential compositor mapping overlaps",
+      "state": "MERGED",
+      "draft": true,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 7,
+      "title": "Add a searchable standard-key picker",
+      "state": "MERGED",
+      "draft": true,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 6,
+      "title": "Pick mappings from current Hyprland keyboard shortcuts",
+      "state": "MERGED",
+      "draft": true,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 5,
+      "title": "Add an optional window for editing controller mappings",
+      "state": "MERGED",
+      "draft": false,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 4,
+      "title": "Accept additional XKB and media key aliases",
+      "state": "MERGED",
+      "draft": false,
+      "merged": true
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 2,
+      "title": "Keep dedicated BTN_BACK input distinct from Select",
+      "state": "MERGED",
+      "draft": false,
+      "merged": true
+    },
+    {
+      "repository": "ROCKNIX/distribution",
+      "number": 3514,
+      "title": "SM8550: enable the Odin 2 Portal internal microphone",
+      "state": "OPEN",
+      "draft": false,
+      "merged": false
+    },
+    {
+      "repository": "perminder-klair/omarchy-controller-control",
+      "number": 15,
+      "title": "Document that OS mode hides the controller from other evdev readers",
+      "state": "OPEN",
+      "draft": false,
+      "merged": false
+    },
+    {
+      "repository": "SimonSchubert/moarchy-keyboard",
+      "number": 1,
+      "title": "Keep what was typed out of the log",
+      "state": "OPEN",
+      "draft": false,
+      "merged": false
+    }
+  ],
+  "limits": [
+    "This catalog does not rerun application, hardware, live input, recording or device tests.",
+    "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
+  ]
+}

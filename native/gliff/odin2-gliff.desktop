@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Odin Portal Gliff private screen
+Comment=Adaptive private Portal display over existing SSH. Set portal_host in ~/.config/odin2-portal/gliff.toml first.
+Exec=odin-gliff-client --portal
+Icon=gliff
+Terminal=false
+Categories=Network;RemoteAccess;

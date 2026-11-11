@@ -1,0 +1,12 @@
+#!/bin/bash
+# Portal adoption uses explicit reviewed transactions, not historical bulk replay.
+set -euo pipefail
+name=${0##*/}
+case "$name:${1:-}" in
+  omarchy:update|omarchy:up|omarchy:migrate|omarchy-update:*|omarchy-migrate:*)
+    echo 'Portal updates and historical migrations require a reviewed Portal transaction.' >&2
+    echo 'See /usr/local/share/odin-portal-update/audit.json; no bulk migration was performed.' >&2
+    exit 1 ;;
+  omarchy:*) exec /usr/bin/omarchy "$@" ;;
+  *) exit 2 ;;
+esac

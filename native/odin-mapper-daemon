@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Portal input transport for the existing Controller Control daemon."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.home() / '.local/share/odin-controls'))
+from mapper_feed import mapper_main
+args = sys.argv[1:]
+if not args or args.pop(0) != 'engine' or args != ['daemon']:
+    raise SystemExit('Usage: odin-mapper-daemon engine daemon')
+raise SystemExit(mapper_main(args, Path.home() / '.config/omarchy/plugins/co.klair.controller-control'))

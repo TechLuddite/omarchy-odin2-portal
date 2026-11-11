@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Publish stock OSK visibility/geometry to the Desktop dismiss surface."""
+import json
+import subprocess
+
+
+def geometry(layers):
+    for output, data in layers.items():
+        for level in data.get('levels', {}).values():
+            for layer in level:
+                if layer.get('namespace') == 'moarchy-keyboard':
+                    return dict(visible=True, output=output, x=layer['x'], y=layer['y'])
+    return dict(visible=False)
+
+
+def main():
+    from gi.repository import Gio, GLib
+    proxy = Gio.DBusProxy.new_for_bus_sync(Gio.BusType.SESSION,
+        Gio.DBusProxyFlags.DO_NOT_AUTO_START, None, 'sm.puri.OSK0', '/sm/puri/OSK0',
+        'sm.puri.OSK0', None)
+    last = None
+
+    def publish(*_):
+        nonlocal last
+        value = proxy.get_cached_property('Visible')
+        state = dict(visible=False)
+        if proxy.get_name_owner() and value and value.unpack():
+            try:
+                state = geometry(json.loads(subprocess.check_output(
+                    ['hyprctl', '-j', 'layers'], text=True, timeout=2)))
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                pass
+        if state != last:
+            print(json.dumps(state), flush=True)
+            last = state
+        return True
+
+    def changed(*_):
+        publish()
+        GLib.timeout_add(150, lambda: (publish(), False)[1])
+
+    proxy.connect('g-properties-changed', changed)
+    proxy.connect('notify::g-name-owner', changed)
+    publish()
+    # Refresh geometry while visible, including monitor/scale/rotation changes.
+    GLib.timeout_add(2000, publish)
+    GLib.MainLoop().run()
+
+
+if __name__ == '__main__': main()

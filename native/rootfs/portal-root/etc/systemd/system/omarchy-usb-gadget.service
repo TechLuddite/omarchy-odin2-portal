@@ -1,0 +1,12 @@
+[Unit]
+Description=Odin 2 Portal USB Ethernet maintenance link
+After=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/omarchy-usb-gadget
+RemainAfterExit=yes
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target

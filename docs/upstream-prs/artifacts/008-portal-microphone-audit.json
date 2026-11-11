@@ -1,0 +1,76 @@
+{
+  "origin": "Fresh GitHub runner; public ROCKNIX sources/cache and Portal source patch only",
+  "account_database_check": "Same public accounts; documented root default verified cryptographically; entry order and generated salt may differ",
+  "artifacts": [
+    {
+      "name": "ROCKNIX-SM8550.aarch64-20261016.tar",
+      "sha256": "35307e754550bfd0416745fec3b98745237e9e9700ee9fa798ee4efbf21e4433",
+      "files_scanned": 8952
+    },
+    {
+      "name": "ROCKNIX-SM8550.aarch64-20261016.img.gz",
+      "sha256": "b634a390a9c1c36cf39c3b3b8b5923d21728392653fe48504c3039ea3b5c6f9c",
+      "fat_files_scanned": 8,
+      "storage_files_scanned": 1,
+      "system_kernel_match_update": true
+    }
+  ],
+  "public_baseline": {
+    "run": 38842718916,
+    "name": "ROCKNIX-SM8550.aarch64-20261016.img.gz",
+    "sha256": "5f4298869c334ab88b65048b365542b74a20b47e7322cfe8a6643def80b08ba4"
+  },
+  "reviewed_public_matches": [
+    {
+      "file": "usr/bin/rclone",
+      "rule": "credential URL",
+      "sha256": "fbddae166ead16d1dd67736b19403ab1ac0095e344f663573848af911a7ce273"
+    },
+    {
+      "file": "usr/lib/libgnutls.so.30.42.0",
+      "rule": "private key",
+      "sha256": "0200ea14848fe59717c21a32ba6d7f8000a688b0e57b06b3bd515528f97f6d07"
+    },
+    {
+      "file": "usr/lib/libgnutls.so.30.42.0",
+      "rule": "private key",
+      "sha256": "1e4ef7695765f411b0b2c282757d8ba6dfe3379538d03b2a092b37537b726c9c"
+    },
+    {
+      "file": "usr/lib/libgnutls.so.30.42.0",
+      "rule": "private key",
+      "sha256": "3958e47096f51922d5b298fa6eeb1f016c39432337ee62f0cc7a0757ee543ba5"
+    },
+    {
+      "file": "usr/lib/libgnutls.so.30.42.0",
+      "rule": "private key",
+      "sha256": "5ddf905c9d54ece0fe06ae61c74ca76af2a9a800f57637978eb6e37f9d3f2ce5"
+    },
+    {
+      "file": "usr/lib/libgnutls.so.30.42.0",
+      "rule": "private key",
+      "sha256": "6b5f7abf3daad2dee80976d65b8576f38b64d2a1618589f27a2877a26aac2714"
+    },
+    {
+      "file": "usr/lib/libgnutls.so.30.42.0",
+      "rule": "private key",
+      "sha256": "8f7e981b1bf5ea40670d1215da5c92c7bcce577ea8296720cc0ea183f47d6503"
+    },
+    {
+      "file": "usr/lib/libgnutls.so.30.42.0",
+      "rule": "private key",
+      "sha256": "d34730e61db9f0788eb86bfd04f5c69d11713b16d834d28ca95782ec361a408c"
+    },
+    {
+      "file": "usr/lib/libgnutls.so.30.42.0",
+      "rule": "private key",
+      "sha256": "effa052b9d20c73aa9aca90486f5d1cb32662e909d841d4049afe9a00b46d8da"
+    }
+  ],
+  "source_commit": "09336831c5dc375b0062f2982e307bddfbb13b22",
+  "build_run": "https://github.com/TechLuddite/distribution/actions/runs/38880728576",
+  "build_commit": "c27ba2b6ee39648c4b86e81f70b45bd324699dcc",
+  "auditor_commit": "3084386d156ad557bccc2724f3009eb1e97d8024",
+  "audit_location": "Local file-only audit after decrypting CI recovery output; no image boot or audio/input test",
+  "installed_microphone_fragment_matches_source": true
+}

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Odin 2 Portal: reconnect the most recently used Wi-Fi network right after
+# resume. ath12k reloads its firmware on resume and starts in the WORLD
+# regulatory domain. It returns to the country domain about 7 s later, which
+# 6 GHz needs, but NetworkManager does not rescan then and waits for its next
+# scheduled scan (16 to 26 s measured). Rescan until the network is visible,
+# then connect. NetworkManager has already taken Wi-Fi down by the "pre" hook,
+# so the target comes from its last-active timestamps. Local hook.
+[ "$1" = post ] || exit 0
+uuid=$(nmcli -t -f UUID,TYPE,TIMESTAMP,AUTOCONNECT connection show 2>/dev/null \
+    | awk -F: '$2 == "802-11-wireless" && $4 == "yes" { print $3, $1 }' \
+    | sort -n | tail -n 1 | cut -d" " -f2)
+[ -n "$uuid" ] || exit 0
+# systemd stops leftover processes of the suspend service, so run the wait
+# and reconnect as its own short-lived unit.
+systemd-run --no-block --quiet --collect --unit=odin-wifi-resume -- /bin/sh -c '
+    uuid=$1
+    ssid=$(nmcli -g 802-11-wireless.ssid connection show uuid "$uuid")
+    dev=$(nmcli -t -f DEVICE,TYPE device 2>/dev/null | awk -F: '"'"'$2 == "wifi" { print $1; exit }'"'"')
+    [ -n "$dev" ] || exit 0
+    for i in $(seq 1 50); do
+        nmcli -t -f STATE general 2>/dev/null | grep -q asleep || break
+        sleep 0.1
+    done
+    for i in $(seq 1 30); do
+        nmcli -t -f GENERAL.STATE device show "$dev" 2>/dev/null | grep -q "(connected)" && exit 0
+        nmcli device wifi rescan ifname "$dev" >/dev/null 2>&1
+        sleep 1
+        if nmcli -t -f SSID device wifi list ifname "$dev" --rescan no 2>/dev/null | grep -Fxq "$ssid"; then
+            exec nmcli --wait 15 connection up uuid "$uuid" ifname "$dev"
+        fi
+    done' odin-wifi-resume "$uuid" || true
+exit 0

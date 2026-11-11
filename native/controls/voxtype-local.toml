@@ -1,0 +1,9 @@
+# Dedicated Portal controls profile. The ordinary Voxtype config is preserved.
+engine = "whisper"
+
+[whisper]
+mode = "local"
+model = "base.en"
+language = "en"
+translate = false
+on_demand_loading = false

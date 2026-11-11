@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "techluddite.odin-ui",
+  "name": "Odin Interfaces",
+  "version": "1.0.0",
+  "author": "TechLuddite",
+  "license": "MIT",
+  "description": "Portal controls, diagnostics and work status using Omarchy's shared UI kit.",
+  "kinds": ["service"],
+  "keepLoaded": true,
+  "entryPoints": {"service": "Service.qml"}
+}

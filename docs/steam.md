@@ -1,0 +1,195 @@
+# Native ARM64 Steam
+
+Valve's native AArch64 Steam client runs on the AYN Odin 2 Portal in the
+Hyprland/Omarchy session through XWayland (installed 2026-10-13). x86 games run
+through the Steam-provided FEX compatibility tool, with Proton Experimental for
+Windows titles. A native client does not establish x86 game compatibility, so
+each game needs its own test.
+
+## Game compatibility
+
+Several Linux and Windows x86-64 games were tested through FEX, Steam Linux
+Runtime and Proton Experimental. Some launch and run with low frame rates,
+others crash during play. No shared crash cause is established and frame rates
+are unmeasured. Results depend on the individual game, so test each one.
+
+## Sources and credit
+
+- **Valve and Steam Runtime contributors** supply the native client and runtime
+  directly from Valve's servers. The inspected
+  [ARM64 client manifest](https://client-update.steamstatic.com/steam_client_steamdeck_publicbeta_linuxarm64)
+  has version `1791856936`, channel `steamdeck_publicbeta`. The downloaded seed
+  was checked against the manifest's SHA256 before installation.
+- **Shuuri Labs and Pocknix contributors** supply the working home-directory
+  layout, channel choice, libibus link and desktop wrapper contract. Adapted
+  from `shuuri-labs/pocknix-os` at
+  `ba1de097fb0e0df07bcb32f05dc8e957d62090bc`, particularly
+  [pocknix-steam-install](https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/pocknix-steam-install)
+  and its adjacent `steam`, `steam.desktop`, `PKGBUILD` and icon. Recipe and
+  icon hashes are in `sources.json`. Adapted glue retains GPL-2.0-or-later. The
+  original license is in `licenses/pocknix-GPL-2.0.txt` and is installed at
+  `/usr/local/share/licenses/odin-steam-arm64/LICENSE`.
+- The [Valve ARM64 steamrt3c runtime](https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/)
+  is pinned to `3c.0.20260824.257593`, checked against its published
+  [SHA256SUMS](https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/SHA256SUMS).
+  This repository does not redistribute the client or runtime binaries.
+
+| Download | SHA256 |
+|---|---|
+| `bins_linuxarm64_linuxarm64.zip.1aa8d441995b889cdf503b9162d4d459c3c4f553` | `9a83661b1d254596d680d64bb36f777d523cb59495c224307b5313276b586129` |
+| `steam-runtime-steamrt-arm64.tar.xz` | `2f2be461b6a4360828e200e1644e18cd957eedc36a38e5a1e13a39276320b6e2` |
+
+## Installation and desktop integration
+
+The active Arch Linux ARM repositories provide no native Steam package.
+`native/install-steam-arm64.py` verifies the two pinned archives, checks board
+and architecture, refuses existing Steam state and extracts as the desktop
+user. The seed has Windows-style separators in some paths and three relative
+library symlinks. Extraction normalizes separators and accepts only those
+reviewed symlinks. Its ZIP records binaries without execute permissions, so
+ELFs and shebang scripts receive executable permissions.
+
+Installed host dependencies: `openal 1.25.2-2`, `libibus 1.5.34-2`,
+`lsof 4.99.7-1`, `xorg-xauth 1.1.5-1`, `xorg-server-xvfb 21.1.25-1` and
+`libxmu 1.3.1-1`. libcups was already installed. Packages came from signed ARM
+repositories. On the ROCKNIX 7.2 kernel, pacman needed the per-command
+`--disable-sandbox-filesystem` workaround for missing Landlock support. The
+mainline kernel has Landlock (see [mainline-kernel.md](mainline-kernel.md)).
+
+On-device layout:
+
+- `~/.local/share/Steam/steamrtarm64/`: native client and bundled libraries.
+- `~/.local/share/Steam/steam-runtime-steamrt-arm64/`: verified Valve runtime.
+- `~/.local/share/Steam/lib/aarch64-linux-gnu/`: relative links to runtime
+  libibus, GTK2 and GDK2. Host glibc and Mesa remain in use.
+- `~/.steam/`: relative root, steam and SDK links following the upstream recipe.
+- `/usr/local/bin/steam`: `native/steam-arm64`, with client directory first on
+  `LD_LIBRARY_PATH`, pressure-vessel tools on `PATH`, correct working directory
+  and the pinned beta channel. It uses the live session's XWayland display.
+- `/usr/local/share/applications/steam.desktop`: application launcher and
+  `steam://` handler. The default MIME association reads `steam.desktop`.
+- `~/.config/hypr/steam-arm64.lua`: `native/steam-arm64-window.lua`, loaded after
+  Omarchy defaults. Only the sign-in window receives a centered 900×560 logical
+  size so both password and QR controls fit at Portal display scaling.
+
+To reproduce, download the exact artifacts listed above into a staging
+directory and run as the desktop user:
+
+```bash
+python3 native/install-steam-arm64.py CLIENT_ZIP RUNTIME_TAR
+```
+
+Install the wrapper, desktop entry, icon and original license at the paths
+above. Copy the Lua fragment into the user's Hyprland directory and add
+`require("hypr.steam-arm64")` once to `hyprland.lua`. Validate with
+`hyprctl reload` and `hyprctl configerrors` in the desktop session. Launch
+Steam from the app drawer to let Valve finish downloading its payload. Valve's
+updater manages the installed client afterwards, so these hashes pin the
+initial seed and runtime, not every later self-update.
+
+To remove it, undo the wrapper, desktop entry, icon and the single Lua require,
+then archive the Steam tree and links. Preserve account and game state before
+touching them.
+
+## Client findings
+
+- The first launch downloaded the remaining 666,784 KB client update.
+  `steam`, `steamui.so` and the web helper are AArch64 ELFs.
+- The updated client failed to load `libgtk-x11-2.0.so.0`. Current ALARM has
+  no `gtk2`, and `gtk2-compat` only attempts GTK3 substitution. Valve's
+  verified runtime contains ARM64 GTK2/GDK2, and relative links to just those
+  libraries resolved the failure without putting the full runtime library
+  directory ahead of host libraries.
+- `steam-runtime-launcher-service` was not on `PATH`. The wrapper now includes
+  the ARM64 pressure-vessel tools directory (launcher version `0.20260824.0`).
+- The default 466×294 sign-in window clipped the QR area. The user-owned
+  window rule sizes it to 900×560.
+- Steam GPU enumeration reports Turnip Adreno 740, Mesa 26.2.4.
+- The client logs missing optional ARM32 GPU-query binaries and an XRandR
+  output-info warning. Neither prevents the client from working.
+
+## FEX guest runtime
+
+Steam downloads FEX app `3127680` (build `24136555`, version
+`FEX-2607-76-g37265b1`, `37265b109a4bba9e10241972dfcb3d1fdb8f3f9a`). Its
+`fex-compat-tool` expects an x86 guest tree at `/usr/share/guestos/fex-mesa`,
+which is absent, and its own `rootfs/` directory is empty. FEX logs report the
+missing `graphics_provider.json`. The fix follows Pocknix at the existing pin:
+
+- Official FEX Arch guest image, `ArchLinux/2026-01-08/ArchLinux.sqsh`, SHA256
+  `cb059973b7953ad9165845529655189b96f9a174b14a6a149c87ec884b0c5e90`.
+- Pocknix's `packages/shared/fex-rootfs/PKGBUILD` pins that image and overlays
+  x86 Turnip **26.2.4-1**, libdisplay-info **0.3.0-1** and xcb-util-keysyms
+  **0.4.1-5**, avoiding the older image's Vulkan feature limitations. Only those
+  libraries and their original license files are extracted from the verified
+  Arch packages. Hashes and download URLs are recorded in `sources.json`.
+- `native/install-steam-guest.sh` checks board, architecture and all four hashes
+  before creating `/usr/local/share/odin-steam/guest/`. It refuses existing guest
+  state. The base image remains intact. The small overlay carries the updated
+  libraries and the two-architecture graphics-provider manifest.
+- `native/odin-steam-guest-mount` and `native/odin-steam-guest.service` present
+  the image plus overlay as a **read-only** library filesystem at the exact
+  path Valve's tool expects, using squashfs, loop devices and overlayfs.
+- This uses the Steam-provided FEX engine and thunks. No system-wide binfmt
+  translator, alternate host OS or VM is required. The mount layout and
+  graphics-provider contract are adapted from Pocknix with its GPL notice
+  retained. FEX, RootFS, Mesa and dependency authors are credited in the README
+  and in [CREDITS.md](../CREDITS.md).
+
+With the guest mounted, Valve's FEX runs the guest `/usr/bin/uname -m` and
+prints `x86_64`. Boot persistence of the guest service is configured but has
+not had a separate reboot test.
+
+To roll back, stop and remove the guest service only after translated games
+exit, then unmount the guest tree before removing its files. Do not force an
+unmount of a busy runtime.
+
+## Per-game launcher fix
+
+Some Linux x86 game launcher scripts set `LD_LIBRARY_PATH=.` before starting
+the game. That drops the container's library paths, and the ARM FEX executable
+can no longer load `libstdc++.so.6`. Changing only the launcher's path
+assignments to prepend the local directory while
+keeping the inherited container paths fixes the launch. The original launcher
+is not redistributed. Steam file verification or a game update may restore it,
+so inspect any changed launcher before reapplying. Roll back by restoring the
+saved original launcher.
+
+## Performance leads
+
+None of these is applied or measured. Measure a short scene with the current
+route and settings first, recording frame times and resolution.
+
+1. Lower 3D render scale, shadows and antialiasing one change at a time. Godot
+   documents [resolution scaling](https://docs.godotengine.org/en/4.6/tutorials/rendering/multiple_resolutions.html)
+   for GPU-bound cases. A resolution change also separates GPU load from
+   translation or CPU limits.
+2. Compare a native ARM64 Proton build against the x86 Proton and FEX route,
+   with an isolated prefix and the working saves preserved. Valve documents
+   [ARM64 builds](https://github.com/ValveSoftware/Proton#arm64-builds). A
+   candidate, CachyOS Proton `cachyos-11.0-20261005-slr-arm64` (version
+   `1791145021`, archive SHA256
+   `e59b646e73de4af21ff2f6c795b28e7b6c889214b3c6daf8e65a56634cd06c37`, SHA512
+   matching the pinned Pocknix recipe), is extracted under
+   `Steam/compatibilitytools.d/` but not selected or launch-tested. Its
+   runtime-manifest requirements must be resolved first. Credit
+   [CachyOS Proton contributors](https://github.com/CachyOS/proton-cachyos/releases/tag/cachyos-11.0-20261005-slr),
+   Valve, Wine and component authors and
+   [Pocknix's packaging recipe](https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/proton-cachyos/PKGBUILD).
+3. For Godot games, test the Mobile rendering method only after the simple
+   settings comparisons. Its
+   [renderer documentation](https://docs.godotengine.org/en/4.6/tutorials/rendering/renderers.html)
+   describes lower rendering cost and fewer features.
+
+Startup notes from one Unity 6 game: Unity initialization appears at about 53 s
+and the main menu at about 82 s, with roughly 45 to 48 s spent in Steam before
+the game process starts. Loading a saved map took 29.9 s and 35.1 s, dominated
+by scene loading and terrain chunk creation. A locale comparison (7.00 s for
+`en_US.UTF-8`, 6.33 s for `C`) did not justify a change. CPU governors were
+already at performance. The high-capacity cores are CPUs 3 to 7, so an
+affinity test must not assume they start at CPU4. FEX's MonoHacks and
+multiblock settings were already enabled.
+
+When backing up a Proton prefix, preserve Wine symlinks without following
+them, especially `z:` pointing at `/`. OBS shows fullscreen games as black
+(backlog G1), so use native screenshots for visual checks.

@@ -1,0 +1,76 @@
+# Portal integration backlog
+
+Open engineering work for native Omarchy on the AYN Odin 2 Portal. Each item
+gives its current state and the remaining work in one line. Hardware acceptance
+status is in [hardware.md](hardware.md). Physical control checks are in
+[controls-acceptance.md](controls-acceptance.md).
+
+## Release preparation
+
+| Code | Item | State and remaining work |
+|---|---|---|
+| R1 | Root filesystem builder | `native/rootfs/build.sh` replaces the Docker builder and its first native build passed on the Portal on 2026-11-06. `native/configure-rootfs.sh` still configures the retired mobile shell. Omarchy treats the Portal as a Snapdragon laptop (upstream PR 17977, [C029](upstream-prs/029-qualcomm-platform-needs-uefi.md)). Hardware install pending. [Plan](rootfs-builder.md) |
+| R2 | Backup release safeguards | `scripts/backup-base.py` has no typed confirmation of a factory reset and of the image contents. Inclusion of post-reset `userdata` is undecided. [Backup](backup.md) |
+| R3 | Restore from a captured image | The stock restore and the restore, reset and recapture cycle are untested. |
+| R4 | Bluetooth pairing agent | Stock `bt-agent` is absent on the ARM install. Blueman's applet supplies prompts today. [Bluetooth](bluetooth.md) |
+| R5 | Repository workflow | Contribution forks and the integration branch are proposed. [Workflow](repository-workflow.md) |
+| R6 | Leftover installers and device files | `install-odin-controls.py` still writes `mode_gate`. `native/install-portal-helpers.py` has not performed a real write. `odin-mapper-daemon` has no installer. Unused `omarchy-mobile-toggle-keyboard`, `opencode` and `pi` launchers remain on the device. |
+| R7 | Mainline kernel in the image | The builder still assumes the ROCKNIX kernel and masks suspend. The image needs the `portal/v7.4-rc1-clean` kernel at `529a84ea8` or later (Landlock enabled, q6apm ack fix), the `qcom/sm8550/ayntec -> ayn` firmware link, the mainline udev rules, the paddle relay, `native/sleep/` helpers and unmasked suspend. Rebuild against 7.4 final. [Mainline kernel](mainline-kernel.md) |
+
+## Desktop and controls
+
+| Code | Item | State and remaining work |
+|---|---|---|
+| D1 | odin-ui status overlay | Shows "Desktop disconnected" 90 s after the last bridge heartbeat. Bugs replaced the overlay on 2026-11-10, and odin-ui is installed without it. |
+| D2 | Orb right-click over the dock band | With the keyboard shown, right-click over the 1280x245 dock band opens the background switcher. Issue drafted. [C028](upstream-prs/028-orb-dock-right-click.md) |
+| D3 | Keyboard at authentication prompts | The on-screen keyboard could not be opened at a root password prompt once. Cause unconfirmed, no reproduction. [Checklist](controls-acceptance.md#authentication-dialogs) |
+| D4 | Stock keyboard logs key text | `moarchy-keyboard-safe` suppresses it locally. Upstream fix submitted as moarchy-keyboard PR #1. Keep the wrapper until a fixed release is installed. [C017](upstream-prs/017-keyboard-log-redaction.md) |
+| D5 | Physical acceptance of controls | Right-paddle dictation, T7 game and resume, OS-mode Select and sustained use. [Checklist](controls-acceptance.md) |
+| D6 | Bottom-edge touch gestures | Installed 2026-10-19. Physical and resume acceptance open. |
+| D7 | Portrait app fit | Nautilus layout fails after rotation. 144 entries untested. |
+| D8 | Firefox HTTPS warning at startup | Isolated launches pass. Capture the exact error on a cold start. No TLS downgrade. |
+| D9 | Local Infomarchy and TekScan edits | Local deltas exist on the device. Integrate them before any plugin replacement. |
+| D10 | Direct-dictation installer re-enables the retired display | `native/install-direct-dictation.py` sets Voxtype `osd.enabled = true` and installs the old `Dictation.qml`. [Direct dictation](direct-dictation.md) |
+| D11 | Broker tests on the Portal | Mode gestures on the mainline gamepad driver are fixed and confirmed on the device. 15 `test_controls` broker tests still fail on the Portal, independent of that fix. [Mainline kernel](mainline-kernel.md) |
+
+## Hardware and audio
+
+| Code | Item | State and remaining work |
+|---|---|---|
+| H1 | Slot-B recovery | Internal boot, warm reboot, shutdown and cold power-on are accepted on 7.4-rc1. Slot-B recovery is untested. [Recovery](boot-recovery.md) |
+| H2 | Intermittent microphone noise and cutoff | Onboard use accepted. Earlier static and cutoff remain unexplained. Reproduce in attended tests only. [Dictation](dictation.md) |
+| H3 | 3.5 mm headset microphone | Untested. |
+| H4 | Bluetooth reconnect reliability | A keyboard once showed Connected without input until restarted. Initial connection and cold-boot reconnect checks open. [Bluetooth](bluetooth.md) |
+| H5 | Hardware plugin physical acceptance | LED brightness repeat, manual and theme touch, startup and suspend and resume open. Plugin source updates need an idle-only replacement path. |
+| H6 | GPU fault episode | Repeated Adreno faults in one boot before 2026-10-14, cause unconfirmed. Attribute before changing graphics or boot configuration. |
+| H7 | Wider hardware | Charging, docks and sensors. [Hardware](hardware.md) |
+| H8 | Manual fan control on mainline | The mainline DT binds the fan to `cpu7-bottom-thermal`, so the kernel owns it. Candidate: disable that zone while Manual or Max is selected and drive `pwm1` from the helper, restoring it on release, suspend, helper exit and above the hot limit. [Mainline kernel](mainline-kernel.md) |
+| H9 | Sleep on mainline | s2idle is accepted. Wi-Fi returns 16 to 26 s after resume, limited by ath12k regulatory domain recovery. Once `systemd-logind` was killed by its watchdog across suspend and NetworkManager stayed asleep. Cause open. [Sleep helpers](../native/sleep/README.md) |
+| H10 | Audio DSP wedge in q6apm | Fixed by `529a84ea8` on `portal/v7.4-rc1-q6apm-ack`: `q6apm_dai_ack()` queued one GPR write per period after a stream stop. Confirmed on the device with the reproducer and Proton audio. The image builder (R7) still ships the unpatched module. Upstream: [C034](upstream-prs/034-kernel-q6apm-dai-ack.md) |
+
+## Apps, games and capture
+
+| Code | Item | State and remaining work |
+|---|---|---|
+| G1 | OBS fullscreen game capture | A fullscreen game is black in the OBS feed while screenshots show it. `--no-dmabuf` did not fix it. |
+| G2 | Game performance | Some Proton titles run at low frame rates. No optimization accepted. [Steam](steam.md) |
+| G3 | Kernel netfilter for Docker and ufw | The earlier V3 kernel lacks NFT_COMPAT, NFT_CT and the comment and limit matches, so ufw cannot load its rules. Mainline 7.4-rc1 with this project's config loads all 12 rule types in a test namespace. Docker and br_netfilter untested. [Mainline kernel](mainline-kernel.md) |
+| G4 | App follow-ups | Chromium keyring, Lazydocker controls, Signal linking, printing and hardware decode. [Primary apps](primary-apps.md) |
+| G5 | Coding CLIs | Grok, Codex and Claude Code are installed. A functional session is untested. |
+| G6 | Home Sync physical acceptance | Touch, timed activation, offline and interrupted-transfer checks open. |
+| G7 | Gliff | ARM package installed. Connection, resize and quality acceptance open. |
+| G8 | PXE Dust ARM payload | A missing ARM payload blocks installation. [Owning-repo issue 1](https://github.com/TechLuddite/luddite-pxe-dust/issues/1) |
+| G9 | Android apps | Paused. Android Binder is disabled in the Portal kernel. |
+| G10 | LM Studio | A tuned model runs at 12.81 tokens/s. Sustained thermals open. |
+| G11 | Omarchy updates | The ordinary updater is guarded. Each update needs a reviewed plan. |
+
+## Upstream contributions
+
+| Code | Item | State and remaining work |
+|---|---|---|
+| U1 | Neovim package-only source selection | Committed `2f82c5c8` on `fix/nvim-repackage-build-tree`, open as draft PR 2116. [C026](upstream-prs/026-nvim-repackage-build-tree.md) |
+| U2 | Remaining candidates | Refresh overlap before any submission. [Catalog](upstream-prs/README.md) |
+| U3 | Attribution CI standard | Proposed: one attribution record per repository and an offline checker. Answer Q1 to Q3 before implementation. [Proposal](attribution-ci.md) |
+
+Commit rules (staged-tree audit, private artifacts) are in
+[CONTRIBUTING.md](../CONTRIBUTING.md) and [AGENTS.md](../AGENTS.md).

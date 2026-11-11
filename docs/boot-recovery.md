@@ -1,0 +1,266 @@
+# Boot recovery investigation, 2026-10-12
+
+Current result: normal internal boot is restored and slot A is marked successful.
+The [repaired checkpoint](#repaired-installed-boot-checkpoint) records the
+verified outcome. Earlier sections below are the chronological investigation.
+Their pending checks were resolved where described later on this page.
+
+After the first native internal boot, both ABL slots and raw boot slots were
+changed to native files. That later redundant boot-chain state had not received
+a fresh reboot acceptance test. The microphone test reboot exposed an error.
+
+The microphone candidate used exactly the proven kernel, ramdisk and command
+line. A decompiled DTB comparison shows only WCD DMIC2/3 board route additions.
+Candidate SHA256:
+`b48f0d1beb49cb9c2ee8970c43de98d603c9e48f0fe27ce46a9c62ff5562bc57`.
+It was installed in the ESP's `KERNEL`. `KERNEL.bak`, both raw boot slots and the
+read-only recovery copy retained the proven image. The UCM probe was backed up
+as `/root/odin-hifi-before-wcd-test.conf`. The reboot reported “error booting.”
+
+This does not establish that the DTB route change caused the error. Fastboot
+also rejected the unchanged previously booted native image and RAM bootstrap
+with `Failed to load/authenticate boot image: Load Error`. Both slots initially
+reported unbootable, and A reported unsuccessful. Resetting A, then both slots,
+and restarting the loader removed the unbootable flags but did not resolve
+image rejection. Reflashing the same proven `boot_a` also did not resolve it.
+
+[Linaro's SM8550 guidance](https://devboardsforandroid.linaro.org/en/latest/devices/sm8x50.html)
+describes loader recovery and stale Android boot metadata. The original slot-A
+vendor-boot v4 image was extracted from verified `lun4.img` before erasing
+`vendor_boot_a`. Its 96 MiB SHA256 is
+`222dd72553b325b28fc9229cd42a1f5d4043e807d5fbc2ce965793b5943b9828`.
+That diagnostic alone did not resolve rejection. B's vendor boot was unchanged.
+
+`scripts/build-esp-recovery.py` creates a 512 MiB FAT32 recovery image with the
+proven `KERNEL`, identical `KERNEL.bak`, and saved RAM `RECOVERY.img`. It verifies
+source digests and reads all three files back through mtools. Fastboot recognizes
+`OMARCHY_BOOT` with the expected 512 MiB size. The ESP image flashed successfully,
+removing the microphone candidate without replacing the installed root or GPT.
+Its SHA256 is `71774e7c4cc365cf68431252b9722356969611cce2a54c2d1013744cf41f1bb5`.
+Fastboot `continue` still reported a partition load error afterward.
+
+Stock AVB metadata still describes the removed Android system. An empty
+unsigned 64 KiB native vbmeta image with flags 3 and no descriptors was made
+with upstream AOSP avbtool 1.3.0 and installed in `vbmeta_a` for the unlocked
+Linux boot. Original `vbmeta_a` was extracted before the write, SHA256
+`bd0540e9becf4108f15de490999b353fbb521e44144a7cd9af59aaeedfc727ca`.
+After the vbmeta change and loader restart, fastboot accepted the unchanged
+proven native image (`Booting OKAY`). USB ECM/SSH has not yet reappeared, so this
+is loader acceptance, not a successful running-system acceptance. Bootloader
+mode/source/model and the physical screen still need confirmation. Slot B's
+verification metadata is unchanged. `scripts/build-native-vbmeta.py` records
+the exact AOSP source and verifies it before reproducing this host artifact.
+
+Qualcomm boot-success handling needs a permanent fix before repeated reboot
+tests. [linux-msm/qbootctl](https://github.com/linux-msm/qbootctl), pin
+`39a6e6daaf029fb0a083777679a15ea2c18f72de`, implements GPT-based slot attributes.
+It is a research checkout, not yet installed or tested on this Portal. This
+layout differs from generic Android `misc` metadata. Do not write an assumed
+`misc` boot-control structure as a fix.
+
+`scripts/build-qbootctl.sh` successfully compiled the unchanged pinned source
+against the staged ARM userspace. The output is an AArch64 ELF, SHA256
+`c8781410e4514d3f86c385944e28e3ee72396f85f4e688a46677ef41a3437b27`.
+The exact original sources and notices are packaged beside it. Compilation is
+not a hardware test. Neither this binary nor a boot-success service has been
+deployed. Inspect read-only slot information first after Linux access returns.
+
+When access returns, restore the pre-WCD UCM probe from
+`/root/odin-hifi-before-wcd-test.conf` before ordinary capture tests. The ESP
+rollback restored the kernel files, not the root's experimental UCM file.
+Do not claim that all microphone configuration was reverted. Test normal
+internal reboot after the boot metadata fix before trying another candidate.
+
+Evidence and images were kept outside the repository. The verified base backup and GPT recovery evidence were retained throughout. Boot stability
+and cold-start acceptance remain open until recovery is complete.
+
+## Fresh physical check
+
+A photograph of the screen confirmed Linux mode, Auto source and
+AYN Odin 2 Portal selected in ROCKNIX 1.1.8. Fastboot reported active slot A
+and unbootable=no. A normal `fastboot reboot` was issued with the restored ESP
+and slot-A native vbmeta in place. Later camera frames show the Linux penguins
+and a text console, establishing progress beyond the loader. USB ECM has not
+yet appeared. Do not infer a desktop boot pass from the console alone.
+
+Later captures included the whole console, but the failure text was too soft
+to transcribe reliably. There are visible Linux console messages and no USB
+ECM device. The next step is the verified RAM bootstrap (header v0, digest
+`129125049bba685380ced3c186c2f75eb8942954c7f09c9b18646f1875d1a259`),
+which starts USB diagnostics without depending on the installed system's
+mounts or desktop services. Read the installed boot logs there before choosing
+a repair. Do not report an inferred mount error as a confirmed diagnosis.
+
+## Confirmed mount failure and 4 KiB ESP repair
+
+The verified header-v0 RAM bootstrap booted successfully and exposed USB ECM
+and SSH. The installed root was first mounted read-only with `noload`. Its saved
+system journal was copied to the host for reading. The latest normal
+boot confirms `FAT-fs (sda17): logical sector size too small for device (logical
+sector size = 512)`, followed by `Failed to mount /boot` and a failed Local File
+Systems dependency. This is the confirmed console stop, separate from the
+earlier stock AVB loader rejection.
+
+The host-file recovery image builder had used mkfs.fat's 512-byte sector default.
+The Portal's UFS logical sector size is 4096. This recovery-builder error was
+introduced during the ESP rollback. The original device-formatted boot volume
+used the device geometry. `scripts/build-esp-recovery.py` now specifies
+`-S 4096` and checks the FAT BPB sector-size field before copying files.
+
+The corrected 512 MiB image passed host fsck.fat and mtools file readbacks.
+Observed SHA256: `0da2325bab3c0677030de1f1b0417d659cb4d21f5dccf5b778c99c254720ece4`.
+`native/repair-esp.py` checked the Portal model, expected partition label,
+unmounted target, physical size/sector geometry and image digest before writing
+only sda17 from RAM recovery. It flushed and invalidated the block cache, then
+verified the full physical-device readback against that digest. The corrected
+volume mounts successfully on the Odin. KERNEL, KERNEL.bak and RECOVERY.img
+match their previously verified digests, and the fstab verification passes.
+
+The experimental WCD UCM was preserved as `/root/odin-hifi-wcd-experiment.conf`.
+The pre-WCD probe was restored from `/root/odin-hifi-before-wcd-test.conf`, with
+digest `7f1e20c3ef62b3351c301138da87cbe441ccc19a9b4cb1433057944816f84777`.
+This restores the previous microphone configuration. Actual speech capture
+remained unverified at that point. All recovery mounts were cleanly unmounted before restarting
+into the installed system. The resulting acceptance is below.
+
+## Repaired installed boot checkpoint
+
+The minimal RAM image lacks a reboot applet. After confirming that the ESP and
+all installed-root/bind mounts were unmounted and syncing, its supported SysRq
+restart was used. The following normal internal boot reached the installed
+system: `/boot` mounts sda17 as vfat, `/` is the native root, USB SSH is available,
+Hyprland and Quickshell run, and systemd reports zero failed services. A
+photograph and a direct Wayland screenshot confirm the landscape desktop.
+Firefox `157.0.1-1` remains installed. This is a normal reboot pass, not a cold
+power-off/on or alternate-slot pass.
+
+The previously prepared, unchanged upstream qbootctl binary was installed and
+its digest verified. Read-only inspection confirmed A active/bootable but not
+successful. Both GPT headers/tables on all six UFS LUNs were CRC-checked and
+backed up on the device before
+`qbootctl -m a` marked the now-validated installed boot successful. Readback
+reports slot A successful and bootable. The exact source archive and notices
+are installed alongside the tool under `/usr/local/share/odin2-omarchy/`.
+After marking success, both GPT header/table CRCs and matching primary/secondary
+tables passed on all six LUNs. Comparison with the pre-write snapshots confirms
+only slot-A boot-success bits and their GPT checksums changed. Partition geometry,
+names, GUIDs and other attributes are unchanged.
+There is no automatic boot-success service yet. B's AVB metadata remains stock
+and still needs a separate tested native recovery plan.
+
+## Microphone V3 warm-boot checkpoint, 2026-10-13
+
+After a further unchanged-baseline warm reboot passed, the microphone
+investigation found actual speech on codec DMIC3/SWR_MIC7. V2 booted but failed
+speech acceptance. A revised **V3** image adds only two audio route pairs to the
+proven DTB. The decompressed kernel, ramdisk, boot fields and command line
+match the proven image. [Dictation notes](dictation.md) record the failed probes,
+working channel, credit and measured controlled-speech acceptance.
+
+V3 `/boot/KERNEL` SHA256:
+`3c6b2569a964ec8c04b5bc96950df3921d58b016b77d40fd72fa597c10986763`.
+The guarded ESP installer checked Portal identity, mounted sda17 vfat,
+4096-byte sectors, slot-A success and exact image/config digests before the
+write. Normal internal reboot returned Wi-Fi SSH, desktop/audio services and
+zero failed units. Slot A remains active, bootable and successful. The normal
+PipeWire touch app then captured and transcribed the controlled external video
+source. This is a warm reboot and acoustic speech pass, not cold-boot or
+slot-B acceptance.
+
+KERNEL.bak remains the proven image
+`e8b2e3cb289c7db5ef6a430bcb598c78a0b3ea685566138e6fbc7af641409f07`.
+RECOVERY.img and raw boot slots were not changed. The ESP still uses its repaired
+4096-byte FAT geometry. No AVB/GPT/slot writes were needed for these audio tests.
+Earlier candidate build directories are kept outside the repository.
+
+The pre-V3 UCM is `/root/odin-hifi-before-wcd-v3-test.conf`. It is the temporary
+slot7 diagnostic probe, **not** the pre-WCD baseline. For a complete baseline
+rollback, verify and restore KERNEL.bak plus
+`/root/odin-hifi-before-wcd-v2-test.conf` (SHA256
+`7f1e20c3ef62b3351c301138da87cbe441ccc19a9b4cb1433057944816f84777`),
+then sync and reboot. Do not use the old recovery-builder image with 512-byte
+FAT sectors. The installed V3 full HiFi digest is
+`501d382a7d91853ff421dc6111792e63d2ed7b78dbb31c3e5238ee424b5125f8`.
+
+## Mainline 7.4-rc1 installed (2026-11-07)
+
+Candidate B from the [mainline kernel record](mainline-kernel.md) is the
+installed kernel:
+`/boot/KERNEL` = `7.4.0-rc1-portal-clean+`, SHA256
+`48514723b2fe2b1e487bc96cdfe218c6ed315f14ceca2982581734d429abc394`
+(fork branch `portal/v7.4-rc1-clean`, header v0, same ramdisk and command
+line as V3). It was written as `KERNEL.new`, verified after dropping caches,
+then renamed over `KERNEL`. A normal reboot reached Wi-Fi SSH in about 30 s
+with no failed units.
+
+| ESP file | Contents | SHA256 |
+|---|---|---|
+| `KERNEL` | Mainline 7.4-rc1, candidate B | `48514723…c394` |
+| `KERNEL.v3` | Previous V3 (ROCKNIX 7.2.0, microphone route) | `3c6b2569…6763` |
+| `KERNEL.bak` | Earlier proven baseline | `e8b2e3cb…9f07` |
+| `RECOVERY.img` | Verified RAM bootstrap | `12912504…a259` |
+
+Desktop copies of the V3 and B images are kept outside the repository. Rootfs
+additions for the mainline kernel (modules, `ayntec` firmware link, udev rule,
+paddle bridge drop-in, paddle relay) are listed in the
+[mainline kernel record](mainline-kernel.md) and are inert on 7.2.
+
+Rollback to V3:
+
+- From a running system: `cp /boot/KERNEL.v3 /boot/KERNEL.new && sync`,
+  verify `3c6b2569…`, then `mv /boot/KERNEL.new /boot/KERNEL` and reboot.
+- If the system does not come up: connect USB, enter the bootloader and
+  `fastboot boot` the desktop copy `KERNEL.v3-3c6b2569.img` (nothing is
+  flashed), then restore the file as above.
+
+Under 7.2 the Controller Control X/Y binds on this device are reversed (they
+were swapped for the fixed mainline driver).
+
+### LED suspend fix installed (2026-11-07)
+
+`/boot/KERNEL` is now build #4 of `portal/v7.4-rc1-clean` with C030 patch 7
+(ring LEDs off during sleep), SHA256
+`4dd70a33878b1196a540242d182c9a6607cf3788c9bebf06d99026a05a96f22c`. Written
+as `KERNEL.new`, verified after dropping caches, renamed over `KERNEL`. A
+normal reboot reached Wi-Fi SSH in about 30 s with no failed units. The ESP
+has no room for a second mainline copy, so the previous mainline kernel
+(`48514723…`) is kept only as a desktop copy outside the repository.
+`KERNEL.v3`, `KERNEL.bak` and `RECOVERY.img` are unchanged.
+
+### Landlock kernel installed (2026-11-08)
+
+pacman 7.1 runs its downloads as `alpm` inside a Landlock sandbox. The
+mainline config had `# CONFIG_SECURITY_LANDLOCK is not set`, so every
+database sync failed with "Landlock is not supported by the kernel".
+`/boot/KERNEL` is now the same source
+(`portal/v7.4-rc1-clean`, tree `a1af997`) rebuilt with
+`CONFIG_SECURITY_LANDLOCK=y`, SHA256
+`d0878fee6f5e40aa6a238aceefdd0a746182913364c4ee8f2a8a65d1f8d35bce`, release
+`7.4.0-rc1-ll-portal-clean+`. Its modules are in their own tree
+`/usr/lib/modules/7.4.0-rc1-ll-portal-clean+` (327, `depmod` run), because
+the kernel has no `MODVERSIONS` and the config change selects
+`SECURITY_PATH` and `SECURITY_NETWORK`. The previous tree
+`7.4.0-rc1-portal-clean+` is kept for rollback. Written as `KERNEL.new`,
+verified after dropping caches, renamed over `KERNEL`. A normal reboot
+reached SSH in about 36 s with no failed units, and
+`/sys/kernel/security/lsm` reads `capability,landlock`.
+
+The image was packed with the same method as build #4, which was first
+proven by rebuilding `4dd70a33…` byte for byte from its saved parts:
+`gzip -n -9` of `Image`, the unchanged DTB appended, the unchanged ramdisk
+(`b37bddca…`, 7.2.0 modules only) and command line, header v0, os_version
+13.0.0, patch level 2026-10. The desktop copies
+`KERNEL.7.4-rc1-ll-clean-d0878fee.img` and `portal-7.4-rc1-ll-clean.config`
+are kept outside the repository.
+
+| ESP file | Contents | SHA256 |
+|---|---|---|
+| `KERNEL` | Mainline 7.4-rc1 with Landlock | `d0878fee…5bce` |
+| `KERNEL.v3` | Previous V3 (ROCKNIX 7.2.0, microphone route) | `3c6b2569…6763` |
+| `KERNEL.bak` | Earlier proven baseline | `e8b2e3cb…9f07` |
+| `RECOVERY.img` | Verified RAM bootstrap | `12912504…a259` |
+
+Rollback to the previous mainline build: `fastboot boot` the desktop copy
+`KERNEL.7.4-rc1-clean-led-4dd70a33.img` over USB (its module tree is still
+installed), then write it as `KERNEL.new`, verify `4dd70a33…` and rename it
+over `KERNEL`. Rollback to V3 is unchanged from the steps above.

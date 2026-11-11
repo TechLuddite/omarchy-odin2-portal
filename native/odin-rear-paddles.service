@@ -1,0 +1,19 @@
+[Unit]
+Description=AYN Odin 2 Portal rear paddles as distinct input buttons
+After=systemd-udev-settle.service
+
+[Service]
+ExecStart=/usr/local/libexec/odin-rear-paddles
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

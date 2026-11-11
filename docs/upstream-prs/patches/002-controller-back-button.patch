@@ -1,0 +1,230 @@
+diff --git a/README.md b/README.md
+index 6076bb7..07e9577 100644
+--- a/README.md
++++ b/README.md
+@@ -182,6 +182,13 @@ available: `L`, `R`, `L2`, `R2`, `SELECT`, `START`, `MODE`, `THUMBL`,
+ `THUMBR`, `DPAD_UP/DOWN/LEFT/RIGHT`, and stick directions such as
+ `LSTICK_LEFT`.
+
++Controllers that report a dedicated Linux `BTN_BACK` use `BACK_BUTTON`.
++This is independent of gamepad `SELECT` (`BTN_SELECT`). The existing `BACK`
++configuration alias still means `SELECT`, so saved bindings keep their meaning;
++use `BACK_BUTTON` to bind or remap the dedicated input. This names events on
++devices the plugin already selects; it does not enable mouse or media-only
++input devices.
++
+ Nintendo-layout pads (8BitDo, Switch Pro) put A on the right and B on the
+ bottom — the opposite of where evdev expects them. Whether that matters
+ depends on the firmware: an 8BitDo Zero 2 in D-input is **label-faithful**, so
+@@ -339,14 +346,25 @@ only genuinely new nodes are opened.
+
+ ## Tests
+
++The end-to-end tests create real virtual controllers visible to other
++applications. Run them in an environment whose input devices cannot reach
++your desktop applications. The daemon's `--dry-run` suppresses mapped output
++actions only; it does not isolate the synthetic controller's input.
++
+ ```bash
+ python3 -m unittest discover -s tests -v
+ ```
+
+-44 tests, no dependencies. The end-to-end suite fabricates a synthetic gamepad
++54 tests, no dependencies. The end-to-end suite fabricates a synthetic gamepad
+ over uinput and drives the real daemon process against it, so chord
+ resolution, hotplug, disconnect, repeat, and hold are all covered without
+ touching real hardware.
++Dedicated Back coverage includes legacy binding save/reload, independent
++actions and chords, and a second evdev reader on a nonexclusive device.
++The tests need write access to `/dev/uinput` and read access to the generated
++`/dev/input/event*` nodes (for example, membership in the `input` group).
++The dedicated Back fixture can be classified as a mouse, so access granted
++only to joystick devices is insufficient.
+
+ ## License
+
+diff --git a/engine/buttons.py b/engine/buttons.py
+index ff1d7a2..093be88 100644
+--- a/engine/buttons.py
++++ b/engine/buttons.py
+@@ -33,6 +33,8 @@ GAMEPAD_BUTTONS: dict[str, int] = {
+     "SELECT": BTN_CODES["SELECT"],
+     "START": BTN_CODES["START"],
+     "MODE": BTN_CODES["MODE"],
++    # A dedicated Back input is independent of the legacy Select/Back alias.
++    "BACK_BUTTON": BTN_CODES["BACK"],
+     "THUMBL": BTN_CODES["THUMBL"],
+     "THUMBR": BTN_CODES["THUMBR"],
+     # Some drivers report the d-pad as real buttons instead of a hat axis.
+diff --git a/tests/test_e2e.py b/tests/test_e2e.py
+index 5a94c4f..6b3d2e6 100644
+--- a/tests/test_e2e.py
++++ b/tests/test_e2e.py
+@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
+ sys.path.insert(0, str(ROOT / "tests"))
+
+ from virtual_pad import NAME, VirtualPad  # noqa: E402
++from engine.devices import DeviceScanner, Gamepad  # noqa: E402
+
+ # The daemon runs under whatever interpreter is running the tests -- the engine
+ # is pure stdlib, so there is no separate environment to reach for.
+@@ -507,3 +508,60 @@ class TestAliases(unittest.TestCase):
+             pad.close()
+         finally:
+             harness.stop()
++
++
++class TestDedicatedBack(unittest.TestCase):
++    """Real evdev events must keep dedicated Back apart from legacy Select."""
++
++    def setUp(self):
++        config = {
++            **CONFIG,
++            "bindings": [
++                {"combo": "BACK", "exec": "true", "description": "Select"},
++                {"combo": "BACK_BUTTON", "exec": "true", "description": "Back"},
++                {"combo": "BACK_BUTTON+START", "exec": "true", "description": "Back chord"},
++            ],
++        }
++        self.harness = DaemonHarness(config)
++        self.addCleanup(self.harness.stop)
++        self.harness.wait_for("started")
++        self.pad = VirtualPad(back_button=True)
++        self.addCleanup(self.pad.close)
++        self.harness.wait_for("connected", timeout=8.0)
++
++    def test_dedicated_back_fires_without_select(self):
++        # Wait out the chord window because BACK_BUTTON+START is also bound.
++        self.pad.tap("BACK_BUTTON", hold=0.1)
++        fire = self.harness.wait_for("fire", description="Back")
++        self.assertEqual(fire["combo"], ["BACK_BUTTON"])
++        release = self.harness.wait_for("button", button="BACK_BUTTON", pressed=False)
++        self.assertEqual(release["held"], [])
++        self.assertEqual([f["description"] for f in self.harness.fires()], ["Back"])
++
++    def test_select_still_activates_legacy_back_binding(self):
++        self.pad.tap("SELECT")
++        fire = self.harness.wait_for("fire", description="Select")
++        self.assertEqual(fire["combo"], ["SELECT"])
++        self.harness.wait_for("button", button="SELECT", pressed=False)
++        self.assertEqual([f["description"] for f in self.harness.fires()], ["Select"])
++
++    def test_dedicated_back_chord_does_not_fire_single_binding(self):
++        self.pad.chord("BACK_BUTTON", "START")
++        fire = self.harness.wait_for("fire", description="Back chord")
++        self.assertEqual(fire["combo"], ["BACK_BUTTON", "START"])
++        self.harness.wait_for("button", button="BACK_BUTTON", pressed=False)
++        self.assertEqual([f["description"] for f in self.harness.fires()], ["Back chord"])
++
++    def test_nonexclusive_input_remains_readable_by_another_client(self):
++        info = next(info for info in DeviceScanner().find_pads([NAME.lower()])
++                    if info.name == NAME)
++        observer = Gamepad(info, CONFIG["settings"])
++        self.addCleanup(observer.close)
++        self.pad.tap("BACK_BUTTON", hold=0.1)
++        self.harness.wait_for("fire", description="Back")
++        self.pad.tap("SELECT")
++        self.harness.wait_for("fire", description="Select")
++        self.assertEqual(observer.read(), [
++            ("BACK_BUTTON", True), ("BACK_BUTTON", False),
++            ("SELECT", True), ("SELECT", False),
++        ])
+diff --git a/tests/virtual_pad.py b/tests/virtual_pad.py
+index ff1f7ea..04831c7 100644
+--- a/tests/virtual_pad.py
++++ b/tests/virtual_pad.py
+@@ -59,16 +59,20 @@ class VirtualPad:
+         name: str = NAME,
+         settle: float = 0.45,
+         dpad_on_stick: bool = False,
++        back_button: bool = False,
+     ):
+         # When True the d-pad is sent on ABS_X/ABS_Y with a 0..255 range,
+         # exactly as an 8BitDo does, instead of on the hat.
+         self.dpad_on_stick = dpad_on_stick
++        self.buttons = dict(BUTTONS)
++        if back_button:
++            self.buttons["BACK_BUTTON"] = BTN_CODES["BACK"]
+         self.fd = os.open("/dev/uinput", os.O_WRONLY | os.O_NONBLOCK)
+         try:
+             fcntl.ioctl(self.fd, li.UI_SET_EVBIT, li.EV_KEY)
+             fcntl.ioctl(self.fd, li.UI_SET_EVBIT, li.EV_ABS)
+             fcntl.ioctl(self.fd, li.UI_SET_EVBIT, li.EV_SYN)
+-            for code in BUTTONS.values():
++            for code in self.buttons.values():
+                 fcntl.ioctl(self.fd, li.UI_SET_KEYBIT, code)
+             for axis in (ABS_CODES["HAT0X"], ABS_CODES["HAT0Y"]):
+                 fcntl.ioctl(self.fd, li.UI_SET_ABSBIT, axis)
+@@ -98,8 +102,8 @@ class VirtualPad:
+         os.write(self.fd, li.pack_event(ev_type, code, value))
+
+     def _set(self, button: str, pressed: bool) -> None:
+-        if button in BUTTONS:
+-            self._emit(li.EV_KEY, BUTTONS[button], 1 if pressed else 0)
++        if button in self.buttons:
++            self._emit(li.EV_KEY, self.buttons[button], 1 if pressed else 0)
+         elif self.dpad_on_stick and button in STICK:
+             axis, value = STICK[button]
+             self._emit(li.EV_ABS, axis, value if pressed else 128)
+diff --git a/tests/test_back_button.py b/tests/test_back_button.py
+new file mode 100644
+index 0000000..969d681
+--- /dev/null
++++ b/tests/test_back_button.py
+@@ -0,0 +1,56 @@
++"""Dedicated evdev Back must coexist with legacy Select/Back configurations."""
++import unittest
++import tempfile
++from pathlib import Path
++from types import SimpleNamespace
++from engine.buttons import button_for_key_code, parse_combo
++from engine.combos import ComboEngine
++from engine.config import Config, load
++from engine._codes import BTN_CODES
++
++
++class DedicatedBackButton(unittest.TestCase):
++    def test_evdev_back_and_select_are_distinct(self):
++        self.assertEqual(button_for_key_code(BTN_CODES["BACK"]), "BACK_BUTTON")
++        self.assertEqual(button_for_key_code(BTN_CODES["SELECT"]), "SELECT")
++
++    def test_legacy_back_alias_still_means_select(self):
++        self.assertEqual(parse_combo("BACK"), ("SELECT",))
++        self.assertEqual(parse_combo("BACK_BUTTON"), ("BACK_BUTTON",))
++
++    def test_chord_keeps_both_buttons(self):
++        self.assertEqual(parse_combo("BACK_BUTTON+SELECT"), ("BACK_BUTTON", "SELECT"))
++
++    def test_separate_bindings_activate_independently(self):
++        bindings = [SimpleNamespace(combo=parse_combo(token), repeat=False, hold=False)
++                    for token in ["BACK_BUTTON", "SELECT"]]
++        engine = ComboEngine(bindings, dict(combo_window_ms=50, hold_ms=400,
++                            repeat_delay_ms=300, repeat_interval_ms=100))
++        back = button_for_key_code(BTN_CODES["BACK"])
++        select = button_for_key_code(BTN_CODES["SELECT"])
++        self.assertEqual([a.binding.combo for a in engine.press(back, 0)], [("BACK_BUTTON",)])
++        engine.release(back, .1)
++        self.assertEqual([a.binding.combo for a in engine.press(select, .2)], [("SELECT",)])
++
++    def test_legacy_and_dedicated_bindings_survive_save_and_reload(self):
++        config = Config({"bindings": [
++            {"combo": "BACK", "exec": "true"},
++            {"combo": "BACK_BUTTON", "exec": "true"},
++        ]})
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "config.json"
++            config.save(path)
++            restored = load(path)
++        self.assertEqual([b.combo for b in restored.bindings],
++                         [("SELECT",), ("BACK_BUTTON",)])
++
++    def test_device_aliases_keep_dedicated_and_legacy_names_distinct(self):
++        config = Config({"device": {"aliases": {
++            "back-button": "BACK", "A": "back_button",
++        }}, "bindings": []})
++        self.assertEqual(config.aliases,
++                         {"BACK_BUTTON": "SELECT", "A": "BACK_BUTTON"})
++
++
++if __name__ == "__main__":
++    unittest.main()

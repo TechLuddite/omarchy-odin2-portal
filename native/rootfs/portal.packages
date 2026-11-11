@@ -1,0 +1,41 @@
+# Portal additions to Omarchy's aarch64 default package set.
+# Composed after `omarchy-pkg-defaults aarch64` by compose-packages.sh.
+# One name per line. Keep a reason beside each entry.
+
+# The image carries no pacman keyring of its own (each device makes one at
+# first boot), so the keyring packages must be present for that step.
+archlinuxarm-keyring
+omarchy-keyring
+moarchy-keyring
+
+# Simon Schubert's on-screen keyboard, the Portal's only keyboard.
+moarchy-keyboard
+
+# Bluetooth pairing prompts: stock bt-agent is absent on aarch64, and the
+# Blueman applet supplies the agent (docs/bluetooth.md, release requirement).
+blueman
+
+# Adreno 740 Vulkan (Turnip). Omarchy lists it only for Qualcomm laptops,
+# whose platform list also extracts Windows firmware and builds a UKI, which
+# do not apply to the Portal's ABL boot.
+vulkan-freedreno
+
+# ALSA clients through PipeWire, part of the accepted Portal audio setup.
+pipewire-alsa
+
+# Controls broker (native/controls) reads the gamepad and paddles with evdev.
+python-evdev
+
+# Maintenance access, configured later by native/install-maintenance-ssh.sh.
+openssh
+
+# Upstream image set: archinstall's PipeWire selection, which omarchy-iso
+# builder/image.packages bakes into every Omarchy image.
+pipewire-jack
+gst-plugin-pipewire
+
+# btrfs root with snapper snapshots, as on every Omarchy install. Omarchy lists
+# both in install/omarchy-other.packages for its installer to add, not in the
+# aarch64 defaults.
+snapper
+btrfs-progs

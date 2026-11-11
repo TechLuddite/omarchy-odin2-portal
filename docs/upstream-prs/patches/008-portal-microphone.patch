@@ -1,0 +1,126 @@
+From 09336831c5dc375b0062f2982e307bddfbb13b22 Mon Sep 17 00:00:00 2001
+From: TechLuddite <techluddite@outlook.com>
+Date: Fri, 16 Oct 2026 00:45:36 -0700
+Subject: [PATCH] SM8550: enable the Odin 2 Portal internal microphone
+
+Add the Portal DMIC3/SWR_MIC7 board routes and select its capture
+sequence by device-tree model in the shared Odin2 UCM profile.
+
+Keep the sound-card identity, playback devices and other boards intact.
+The sequence matches the working V3 Portal configuration.
+
+Thanks to Luke Johnson/Pocknix for the Thor route lead, Teguh Sobirin
+and AYN for the base UCM profile, and ROCKNIX for the existing WCD DMIC
+support from PR #2675.
+---
+ .../dts/qcom/qcs8550-ayn-odin2portal.dts      | 10 +++++
+ ...AYN-Odin2-Portal-internal-microphone.patch | 29 ++++++++++++
+ .../sources/ucm2/AYN/Odin2/PortalMic.conf     | 45 +++++++++++++++++++
+ 3 files changed, 84 insertions(+)
+ create mode 100644 projects/ROCKNIX/packages/audio/alsa-ucm-conf/patches/SM8550/0006_AYN-Odin2-Portal-internal-microphone.patch
+ create mode 100644 projects/ROCKNIX/packages/audio/alsa-ucm-conf/sources/ucm2/AYN/Odin2/PortalMic.conf
+
+diff --git a/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2portal.dts b/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2portal.dts
+index 70e7e64..8b82387 100644
+--- a/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2portal.dts
++++ b/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2portal.dts
+@@ -292,3 +292,13 @@
+ 	firmware-name = "qcom/sm8550/ayn/odin2portal/aw883xx_acf.bin";
+ };
+ 
++&{/sound} {
++	audio-routing =
++			"IN1_HPHL", "HPHL_OUT",
++			"IN2_HPHR", "HPHR_OUT",
++			"AMIC2", "MIC BIAS2",
++			"TX SWR_INPUT1", "ADC2_OUTPUT",
++			"DMIC3", "MIC BIAS3",
++			"TX SWR_INPUT7", "DMIC3_OUTPUT";
++};
++
+diff --git a/projects/ROCKNIX/packages/audio/alsa-ucm-conf/patches/SM8550/0006_AYN-Odin2-Portal-internal-microphone.patch b/projects/ROCKNIX/packages/audio/alsa-ucm-conf/patches/SM8550/0006_AYN-Odin2-Portal-internal-microphone.patch
+new file mode 100644
+index 0000000..fd62105
+--- /dev/null
++++ b/projects/ROCKNIX/packages/audio/alsa-ucm-conf/patches/SM8550/0006_AYN-Odin2-Portal-internal-microphone.patch
+@@ -0,0 +1,29 @@
++From: TechLuddite <techluddite@outlook.com>
++Subject: [PATCH] AYN: enable the internal microphone on Odin 2 Portal
++
++The Portal uses DMIC3 through SWR_MIC7. Keep the capture profile specific
++to this board, which shares its sound-card name with the other Odin 2s.
++
++The route was informed by Luke Johnson's Pocknix Thor microphone work.
++---
++ ucm2/AYN/Odin2/HiFi.conf | 11 +++++++++++
++ 1 file changed, 11 insertions(+)
++
++diff --git a/ucm2/AYN/Odin2/HiFi.conf b/ucm2/AYN/Odin2/HiFi.conf
++--- a/ucm2/AYN/Odin2/HiFi.conf
+++++ b/ucm2/AYN/Odin2/HiFi.conf
++@@ -89,3 +89,14 @@ SectionDevice."DisplayPort" {
++ 		JackHWMute "Speaker"
++ 	}
++ }
+++
+++If.portal {
+++	Condition {
+++		Type String
+++		String1 "${sys:firmware/devicetree/base/model}"
+++		String2 "AYN Odin 2 Portal"
+++	}
+++	True {
+++		Include.mic.File "/AYN/Odin2/PortalMic.conf"
+++	}
+++}
+diff --git a/projects/ROCKNIX/packages/audio/alsa-ucm-conf/sources/ucm2/AYN/Odin2/PortalMic.conf b/projects/ROCKNIX/packages/audio/alsa-ucm-conf/sources/ucm2/AYN/Odin2/PortalMic.conf
+new file mode 100644
+index 0000000..dc86488
+--- /dev/null
++++ b/projects/ROCKNIX/packages/audio/alsa-ucm-conf/sources/ucm2/AYN/Odin2/PortalMic.conf
+@@ -0,0 +1,45 @@
++# SPDX-License-Identifier: BSD-3-Clause
++# Copyright (c) 2026 TechLuddite
++# Route informed by Luke Johnson's Pocknix Thor microphone bring-up.
++
++SectionDevice."Mic" {
++	Comment "Internal microphone"
++
++	EnableSequence [
++		cset "name='ADC1 Switch' 0"
++		cset "name='ADC2 Switch' 0"
++		cset "name='ADC2_MIXER Switch' 0"
++		cset "name='TX_AIF1_CAP Mixer DEC2' 0"
++		cset "name='DMIC1 Switch' 0"
++		cset "name='DMIC2 Switch' 0"
++		cset "name='DMIC3 Switch' 1"
++		cset "name='DMIC2_MIXER Switch' 0"
++		cset "name='DMIC3_MIXER Switch' 1"
++		cset "name='TX DEC0 MUX' SWR_MIC"
++		cset "name='TX DEC1 MUX' SWR_MIC"
++		cset "name='TX SMIC MUX0' SWR_MIC7"
++		cset "name='TX SMIC MUX1' ZERO"
++		cset "name='TX_AIF1_CAP Mixer DEC0' 1"
++		cset "name='TX_AIF1_CAP Mixer DEC1' 0"
++		cset "name='TX_DEC0 Volume' 100"
++		cset "name='TX_DEC1 Volume' 100"
++	]
++
++	DisableSequence [
++		cset "name='TX_AIF1_CAP Mixer DEC0' 0"
++		cset "name='TX_AIF1_CAP Mixer DEC1' 0"
++		cset "name='TX SMIC MUX0' ZERO"
++		cset "name='TX SMIC MUX1' ZERO"
++		cset "name='DMIC2_MIXER Switch' 0"
++		cset "name='DMIC3_MIXER Switch' 0"
++		cset "name='DMIC1 Switch' 0"
++		cset "name='DMIC2 Switch' 0"
++		cset "name='DMIC3 Switch' 0"
++	]
++
++	Value {
++		CapturePriority 100
++		CapturePCM "hw:${CardId},2"
++		CaptureChannels 2
++	}
++}

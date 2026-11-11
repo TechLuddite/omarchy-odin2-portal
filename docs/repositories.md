@@ -1,0 +1,82 @@
+# Repository map
+
+This page lists the repositories related to the AYN Odin 2 Portal port: what
+each owns and how it relates to this repository. Commit hashes are dated
+observations. Refresh them before relying on them.
+
+Related pages:
+
+- [repository-workflow.md](repository-workflow.md): fetch, refresh and
+  integration rules for contribution branches.
+- [repository-ownership.json](repository-ownership.json): owner of every
+  tracked source path.
+- [upstream-prs/README.md](upstream-prs/README.md): the contribution catalog.
+- [sources.json](../sources.json) and [CREDITS.md](../CREDITS.md): pinned
+  sources and credits.
+
+## Portal project
+
+| Repository | Role |
+| --- | --- |
+| `TechLuddite/omarchy-odin2-portal` (this repository) | Project home: Portal adapters, installation, recovery, deployment, source pins, acceptance records and credits. |
+| `TechLuddite/Bugs` | AI-human status overlay and relay. Replaced the odin-ui status overlay on the Portal on 2026-11-10. |
+| `TechLuddite/omarchy-mobile-odin2` | The earlier project repository. It is not public. |
+
+## Omarchy core and packages
+
+| Upstream | Fork | State |
+| --- | --- | --- |
+| `omacom/omarchy` | `TechLuddite/omarchy` | Local integration branch `portal-integration` at upstream `cbd0029fd` (2026-11-08). |
+| `omacom/omarchy-pkgs` | `TechLuddite/omarchy-pkgs` | Branch `portal-integration`: upstream `4ec454cb` merged with the Neovim contribution as `4e3aef82` (2026-11-08). Contribution branch `fix/nvim-repackage-build-tree` at `2f82c5c8`, upstream draft PR 2116 ([C026](upstream-prs/026-nvim-repackage-build-tree.md)). |
+
+## Plugins and upstream forks
+
+| Repository | Upstream | State |
+| --- | --- | --- |
+| `TechLuddite/omarchy-gamepad-mapping` (Controller Control fork) | `perminder-klair/omarchy-controller-control` | Submodule `plugins/controller-control`, pinned at `67c2aa53` on branch `portal/upstream-8e22bcb-adapter` (2026-11-08): upstream `master` `8e22bcb` plus the Portal adapter. It matches the plugin installed on the Portal since 2026-10-20. Controller PRs #2 to #11 are merged upstream, and the OS-mode documentation PR #15 is open ([C027](upstream-prs/027-controller-os-mode-grab-note.md)). |
+| `TechLuddite/omarchy-mobile` | `SimonSchubert/omarchy-mobile` | Branch `fix/bluetooth-pairing-state` at `93a14a9`, Bluetooth PR #1 open ([C001](upstream-prs/001-bluetooth-bond-state.md)). |
+| `TechLuddite/moarchy-keyboard` | `SimonSchubert/moarchy-keyboard` | Branch `fix/keep-input-out-of-logs` at `e782bcd`, PR #1 open against upstream `main` `1a4585d` ([C017](upstream-prs/017-keyboard-log-redaction.md)). |
+| `TechLuddite/distribution` | `ROCKNIX/distribution` | Branch `fix/portal-internal-microphone` at `0933683`, microphone PR 3514 merged 2026-11-09 ([C008](upstream-prs/008-portal-microphone.md)). |
+| `TechLuddite/odin2-portal-hardware` | none | Hardware plugin, published 2026-11-07 at `f4b92e9` (0.4.2) and deployed on the Portal. |
+| `TechLuddite/luddite-voice-osd` | none | Voice OSD 0.1.1 at `c662faf`, deployed on the Portal. See [direct-dictation.md](direct-dictation.md). |
+
+## Linux kernel fork
+
+`TechLuddite/linux` tracks Linux mainline (v7.4-rc1, `6628e7d4c6b2`).
+
+| Branch | Content |
+| --- | --- |
+| `portal/v7.4-rc1-clean` | Installed Portal kernel. Mainline plus the draft drivers and fixes. Head `529a84ea8` includes the q6apm ack fix. |
+| `portal/v7.4-rc1-q6apm-ack` | The q6apm ack fix alone, for upstream ([C034](upstream-prs/034-kernel-q6apm-dai-ack.md)). |
+| `portal/v7.4-rc1` | Mainline plus the carried ROCKNIX drivers, kept for comparison. |
+| `upstream/htr3212-v3` | LED driver draft, 7 patches ([C030](upstream-prs/030-kernel-htr3212-leds.md)). |
+| `upstream/ayn-odin2-gamepad-v5` | Gamepad driver draft ([C031](upstream-prs/031-kernel-ayn-odin2-gamepad.md)). |
+
+Earlier `-v1` and `-v2` draft branches are superseded. They stay because the
+fork does not accept force pushes. Test results are in
+[mainline-kernel.md](mainline-kernel.md).
+
+## Related projects
+
+| Repository | Relation |
+| --- | --- |
+| `TechLuddite/SeeFix` | Stream Deck and OBS prior art. See [prior-art.md](prior-art.md). |
+| `TechLuddite/omarchy-fleet-pkgs` | Independent of this project. |
+
+Upstream projects this port builds on (Omarchy, omarchy-mobile, ROCKNIX,
+Pocknix, Armbian and others) are credited in [CREDITS.md](../CREDITS.md) and
+compared in [prior-art.md](prior-art.md).
+
+## Private data
+
+Device images, backups, raw captures, account data and keys are kept outside
+every Git repository. `scripts/audit-public-tree.py` runs as the pre-commit hook
+and rejects them. A fresh clone must install that hook itself.
+
+## Adding a repository
+
+For each new fork or owning repository, record its upstream, fork, branch,
+purpose, license, provenance and tested revision here, in
+[sources.json](../sources.json) and in [CREDITS.md](../CREDITS.md).
+Follow [repository-workflow.md](repository-workflow.md) for branch bases and
+refreshes.

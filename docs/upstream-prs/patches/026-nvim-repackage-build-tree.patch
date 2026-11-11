@@ -1,0 +1,100 @@
+From 2f82c5c8843aac0a5fc61ee574b9167118939fba Mon Sep 17 00:00:00 2001
+From: TechLuddite <techluddite@outlook.com>
+Date: Tue, 3 Nov 2026 23:57:28 -0800
+Subject: [PATCH] Package Neovim from its staged build tree when repackaging
+
+Read saved Neovim config and data independently of the XDG exports in build(). A fresh makepkg --repackage shell otherwise copies its caller configuration or fails when those variables are unset.
+
+Add a focused packaging regression to the existing self-test workflow and bump pkgrel to 6. Both caller-XDG and unset-XDG cases pass with real package functions and makepkg repackaging fixtures.
+
+Co-Authored-By: GPT-6.1 Sol (high effort, Codex) on behalf of TechLuddite
+---
+ .github/workflows/test.yml      |  1 +
+ pkgbuilds/omarchy-nvim/PKGBUILD |  8 +++++---
+ tests/neovim-repackage.sh       | 36 +++++++++++++++++++++++++++++++++
+ 3 files changed, 42 insertions(+), 3 deletions(-)
+ create mode 100755 tests/neovim-repackage.sh
+
+diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+index 59fc26e5..d62773d7 100644
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -118,6 +118,7 @@ jobs:
+               ./bin/omarchy-pkgs self-test
+               ./bin/omarchy-release self-test
+               ./tests/neovim-remote-clipboard.sh
++              ./tests/neovim-repackage.sh
+               python tests/neovim-clipboard-tmux.py
+               ./tests/published-build-plan.sh
+               ./tests/settings-boot-config.sh
+diff --git a/pkgbuilds/omarchy-nvim/PKGBUILD b/pkgbuilds/omarchy-nvim/PKGBUILD
+index 02f1ab1f..2166d68d 100644
+--- a/pkgbuilds/omarchy-nvim/PKGBUILD
++++ b/pkgbuilds/omarchy-nvim/PKGBUILD
+@@ -1,7 +1,7 @@
+ # Maintainer: Ryan Hughes <ryan@omarchy.org>
+ pkgname=omarchy-nvim
+ pkgver=2026.9.21
+-pkgrel=5
++pkgrel=6
+ pkgdesc="Pre-built LazyVim configuration with cached plugins"
+ arch=('any')
+ url="https://github.com/LazyVim/LazyVim"
+@@ -105,11 +105,13 @@ restore_lazy_worktrees() {
+
+ package() {
+   cd "$srcdir"
++  # Repackaging skips build(), so read its staged files directly.
++  local build_home="$srcdir/build-home"
+
+   install -dm755 "$pkgdir/usr/share/$pkgname"
+
+-  cp -a "$XDG_CONFIG_HOME/nvim" "$pkgdir/usr/share/$pkgname/config"
+-  cp -a "$XDG_DATA_HOME/nvim" "$pkgdir/usr/share/$pkgname/data"
++  cp -a "$build_home/.config/nvim" "$pkgdir/usr/share/$pkgname/config"
++  cp -a "$build_home/.local/share/nvim" "$pkgdir/usr/share/$pkgname/data"
+
+   # Remove everything from site/ directory but keep the directory to prevent error
+   rm -rf "$pkgdir/usr/share/$pkgname/data/site"/*
+diff --git a/tests/neovim-repackage.sh b/tests/neovim-repackage.sh
+new file mode 100755
+index 00000000..ca3dce05
+--- /dev/null
++++ b/tests/neovim-repackage.sh
+@@ -0,0 +1,36 @@
++#!/bin/bash
++set -eo pipefail
++
++root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
++task_dir=$(mktemp -d)
++trap 'rm -rf -- "$task_dir"' EXIT
++
++build_tree="$task_dir/src/build-home"
++mkdir -p "$build_tree/.config/nvim/lua/plugins" "$build_tree/.local/share/nvim/site"
++printf 'build config\n' >"$build_tree/.config/nvim/origin"
++printf 'build data\n' >"$build_tree/.local/share/nvim/origin"
++
++mkdir -p "$task_dir/caller/config/nvim/lua/plugins" "$task_dir/caller/data/nvim/site"
++printf 'caller config\n' >"$task_dir/caller/config/nvim/origin"
++printf 'caller data\n' >"$task_dir/caller/data/nvim/origin"
++
++for xdg_mode in caller unset; do
++  (
++    source "$root/pkgbuilds/omarchy-nvim/PKGBUILD"
++    srcdir="$task_dir/src"
++    startdir="$root/pkgbuilds/omarchy-nvim"
++    pkgdir="$task_dir/pkg-$xdg_mode"
++    export XDG_CONFIG_HOME="$task_dir/caller/config"
++    export XDG_DATA_HOME="$task_dir/caller/data"
++    if [[ $xdg_mode == unset ]]; then
++      unset XDG_CONFIG_HOME XDG_DATA_HOME
++    fi
++
++    # A fresh package-only shell has no exports from build().
++    package
++
++    cmp "$build_tree/.config/nvim/origin" "$pkgdir/etc/skel/.config/nvim/origin"
++    cmp "$build_tree/.local/share/nvim/origin" "$pkgdir/etc/skel/.local/share/nvim/origin"
++    printf 'PASS: package() uses staged Neovim files with %s XDG paths\n' "$xdg_mode"
++  )
++done

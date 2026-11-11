@@ -1,0 +1,31 @@
+# Native Portal recipe for omacom/omawrite, MIT; upstream notices retained.
+# Qt packaging follows the upstream pkgbuild layout without its x86-only arch
+# or install scriptlet. The source is pinned to an immutable commit.
+pkgname=omawrite
+pkgver=0.6.0
+pkgrel=2
+pkgdesc='Omarchy native Qt Markdown writer'
+arch=('aarch64')
+url='https://github.com/omacom/omawrite'
+license=('MIT' 'OFL-1.1')
+depends=('qt6-base' 'qt6-declarative' 'xdg-desktop-portal')
+makedepends=('gcc' 'make')
+source=('omawrite-0.6.0.tar.gz::https://codeload.github.com/omacom/omawrite/tar.gz/feecad7254096fb89344b37e3fab75691471db75')
+sha256sums=('fcc9854f9c1e0d110bcb3f4c2cc1c139762ffb72e5b50d19d32f302edc8f6deb')
+
+build() {
+  cd "$srcdir/omawrite-feecad7254096fb89344b37e3fab75691471db75"
+  mkdir -p build
+  cd build
+  qmake6 ../omawrite.pro
+  make -j4
+}
+
+package() {
+  cd "$srcdir/omawrite-feecad7254096fb89344b37e3fab75691471db75"
+  install -Dm755 build/omawrite "$pkgdir/usr/bin/omawrite"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 fonts/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+  install -Dm644 pkgbuild/omawrite.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/omawrite.svg"
+  install -Dm644 pkgbuild/omawrite.desktop "$pkgdir/usr/share/applications/omawrite.desktop"
+}

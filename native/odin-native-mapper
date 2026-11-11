@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Run the original engine, publishing read-only Portal status alongside stdout."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import struct
+import sys
+import time
+
+sys.path.insert(0, str(Path.home() / '.local/share/odin-controls'))
+from native_mapper import process_identity
+
+
+class StatusStream:
+    def __init__(self, stream, path):
+        self.stream, self.path = stream, path
+        self.identity = process_identity(os.getpid())
+
+    def write(self, text):
+        try:
+            state = json.loads(text)
+            if state.get('event') in {'state', 'stopped'}:
+                state.update(pid=os.getpid(), identity=self.identity)
+                self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                temporary = self.path.with_suffix('.new')
+                temporary.write_text(json.dumps(state) + '\n')
+                temporary.chmod(0o600)
+                temporary.replace(self.path)
+        except (ValueError, TypeError):
+            pass
+        return self.stream.write(text)
+
+    def flush(self):
+        self.stream.flush()
+
+
+# Mainline ayn-odin2-gamepad reports the rear paddles on the gamepad itself.
+# The controls daemon owns them through the dedicated "Odin Rear Paddles"
+# device (BTN_TRIGGER_HAPPY1/2), which the userspace GPIO bridge creates on
+# the ROCKNIX kernel. Re-create that device here so the gesture, dictation
+# and its exclusive grab work unchanged on both kernels.
+PADDLE_NAME = 'Odin Rear Paddles'
+GRIP_CODES = {'GRIPL': 548, 'GRIPR': 549}
+PADDLE_CODES = {'GRIPL': 704, 'GRIPR': 705}
+EV_KEY = 1
+
+
+def has_grips(path, sysfs=Path('/sys/class/input')):
+    """True when an evdev node advertises both rear grip buttons."""
+    try:
+        words = (sysfs / Path(path).name / 'device/capabilities/key').read_text().split()
+    except OSError:
+        return False
+    bits = struct.calcsize('l') * 8
+    value = 0
+    for word in words:
+        value = (value << bits) | int(word, 16)
+    return all(value >> code & 1 for code in GRIP_CODES.values())
+
+
+KEY_BYTES = 0x300 // 8
+EVIOCGKEY = (2 << 30) | (KEY_BYTES << 16) | (ord('E') << 8) | 0x18
+
+
+def held_grips(fd):
+    """Grip buttons the kernel reports as held right now, from any open fd."""
+    state = bytearray(KEY_BYTES)
+    fcntl.ioctl(fd, EVIOCGKEY, state, True)
+    return {token for token, code in GRIP_CODES.items() if state[code // 8] >> (code % 8) & 1}
+
+
+class RelayLog:
+    """Bounded diagnostic trail of relayed paddle edges, in the runtime dir."""
+    LIMIT = 64 * 1024
+
+    def __init__(self, path=None):
+        runtime = os.environ.get('XDG_RUNTIME_DIR')
+        self.path = path or (Path(runtime) / 'odin-controls/paddle-relay.log' if runtime else None)
+
+    def __call__(self, token, pressed, source):
+        if self.path is None:
+            return
+        try:
+            self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            if self.path.exists() and self.path.stat().st_size > self.LIMIT:
+                self.path.write_text('')
+            with self.path.open('a') as out:
+                out.write(f'{time.monotonic():.3f} {token} {int(pressed)} {source}\n')
+        except OSError:
+            pass
+
+
+def open_paddle_device():
+    from evdev import UInput
+    return UInput({EV_KEY: sorted(PADDLE_CODES.values())}, name=PADDLE_NAME)
+
+
+class PaddleRelay:
+    def __init__(self, factory=open_paddle_device, log=None):
+        self.factory = factory
+        self.log = log or RelayLog()
+        self.device = None
+        self.held = set()
+
+    def sync(self, wanted):
+        if wanted and self.device is None:
+            self.device = self.factory()
+        elif not wanted and self.device is not None:
+            self.close()
+
+    def send(self, token, pressed, source='event'):
+        if self.device is None:
+            return False
+        self.log(token, pressed, source)
+        if pressed:
+            self.held.add(token)
+        else:
+            self.held.discard(token)
+        self.device.write(EV_KEY, PADDLE_CODES[token], int(pressed))
+        self.device.syn()
+        return True
+
+    def reconcile(self, physical):
+        """Correct edges lost while the pad was reopened or regrabbed."""
+        if self.device is None:
+            return
+        for token in sorted(GRIP_CODES):
+            if (token in physical) != (token in self.held):
+                self.send(token, token in physical, 'reconciled')
+
+    def close(self):
+        if self.device is None:
+            return
+        for token in sorted(self.held):
+            self.device.write(EV_KEY, PADDLE_CODES[token], 0)
+        if self.held:
+            self.device.syn()
+        self.held.clear()
+        self.device.close()
+        self.device = None
+
+
+def portal_daemon_class(base, relay_factory=PaddleRelay):
+    class PortalDaemon(base):
+        @property
+        def paddle_relay(self):
+            relay = getattr(self, '_paddle_relay', None)
+            if relay is None:
+                relay = self._paddle_relay = relay_factory()
+            return relay
+
+        def _feed(self, path, token, pressed, now, *, activate=True):
+            # Paddles were never part of the chord engine. Keep them out, so a
+            # held paddle cannot block or extend desktop chords.
+            if token in GRIP_CODES and self.paddle_relay.send(token, pressed):
+                return None
+            return super()._feed(path, token, pressed, now, activate=activate)
+
+        def _reconcile_paddles(self):
+            physical = set()
+            for pad in list(self.pads.values()):
+                try:
+                    physical |= held_grips(pad.fd)
+                except (OSError, AttributeError, TypeError):
+                    continue
+            self.paddle_relay.reconcile(physical)
+
+        def _pump_native(self, pad, events, now, old_generation, *, force_blocked=False):
+            super()._pump_native(pad, events, now, old_generation, force_blocked=force_blocked)
+            self._reconcile_paddles()
+
+        # The generic legacy mode is useful upstream. The Portal has explicitly
+        # handed off ownership, so disabling modes must mute rather than fall
+        # back to nonexclusive desktop actions alongside games.
+        @property
+        def firing(self):
+            return self.config.modes_enabled and super().firing
+
+        def rescan(self):
+            if not self.config.modes_enabled:
+                self._last_scan = time.monotonic()
+                self._reset_outputs()
+                for path in list(self.pads):
+                    self._drop_pad(path, 'native modes required on Portal')
+                self.paddle_relay.sync(False)
+                return
+            super().rescan()
+            self.paddle_relay.sync(any(has_grips(path) for path in self.pads))
+            self._reconcile_paddles()
+    return PortalDaemon
+
+
+def os_boot_default(config, runtime, boot_id):
+    """Keep the Portal's OS-on-boot policy without resetting shell reloads."""
+    marker = runtime / 'odin-controls/native-startup-boot-id'
+    if marker.exists() and marker.read_text().strip() == boot_id:
+        return False
+    config.set_mode('os')
+    config.save()
+    marker.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    temporary = marker.with_suffix('.new')
+    temporary.write_text(boot_id + '\n')
+    temporary.chmod(0o600)
+    temporary.replace(marker)
+    return True
+
+
+def main():
+    if sys.argv[1:] not in (['engine', 'daemon'], ['engine', 'daemon', '--exit-with-stdin']):
+        raise SystemExit('Usage: odin-native-mapper engine daemon [--exit-with-stdin]')
+    plugin = Path.home() / '.config/omarchy/plugins/co.klair.controller-control'
+    sys.path.insert(0, str(plugin))
+    from engine import cli
+    from engine.daemon import Daemon
+    cli.Daemon = portal_daemon_class(Daemon)
+    runtime = Path(os.environ['XDG_RUNTIME_DIR'])
+    os_boot_default(cli.load(), runtime, Path('/proc/sys/kernel/random/boot_id').read_text().strip())
+    state = runtime / 'odin-controls/native-mapper-state.json'
+    sys.stdout = StatusStream(sys.stdout, state)
+    return cli.main(sys.argv[2:])
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

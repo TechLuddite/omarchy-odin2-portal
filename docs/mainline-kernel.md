@@ -1,0 +1,147 @@
+# Mainline 7.4-rc1 kernel
+
+This page records the mainline Linux 7.4-rc1 candidates for the Portal, their
+RAM boot tests on 2026-11-07 and the follow-up changes. Installation and
+rollback are in [boot-recovery.md](boot-recovery.md).
+
+## RAM boot tests (2026-11-07)
+
+Both candidates were RAM-booted with `fastboot boot` from ROCKNIX-ABL, slot A.
+Nothing was flashed. `/boot/KERNEL` stayed V3 (`3c6b2569…`). A normal reboot
+returned to 7.2.0. Results marked "on the device" were observed physically on
+the Portal. The others come from logs and enumeration.
+
+### Candidates
+
+| | A | B |
+|---|---|---|
+| Kernel | `7.4.0-rc1-portal+` | `7.4.0-rc1-portal-clean+` |
+| Source | Fork `portal/v7.4-rc1` `c62f07ba9`: mainline plus carried ROCKNIX drivers | Fork `portal/v7.4-rc1-clean` `9690f7af4`: mainline plus draft drivers (C030, C031), touch fix (C032), X/Y fix |
+| Image sha256 | `6fdea5a1…ffc3d2` | `48514723…c394` |
+| Modules | `/usr/lib/modules/7.4.0-rc1-portal+` (327) | `/usr/lib/modules/7.4.0-rc1-portal-clean+` (327) |
+| Boot | Accepted first try, SSH in about 15 s | Same |
+
+Rootfs additions, all additive and inert on 7.2: firmware link
+`/usr/lib/firmware/qcom/sm8550/ayntec -> ayn`, the two module trees,
+`/etc/udev/rules.d/61-odin2-gamepad-mainline.rules` (joystick tag for bus
+0x19) and `/etc/systemd/system/odin-rear-paddles.service.d/10-skip-mainline-clean.conf`
+(skips the userspace paddle bridge on `*-portal-clean+`).
+
+### Results
+
+| Area | A | B |
+|---|---|---|
+| Display, GPU, Hyprland | Works (on the device) | Works |
+| Touch | Mirrored with the standard Hyprland transform 1. Transform 0 correct (on the device) | Correct with the unchanged config (on the device) |
+| Speakers | Browser audio works (on the device). aw88166 logs PLL lock failures at boot only | Same boot log |
+| Microphone | Not tested | 10 s of counting aloud heard clearly on playback (on the device). Recording deleted |
+| Wi-Fi, USB network, battery, fan, DSPs | Works | Works |
+| Netfilter for ufw/Docker | 12 of 12 rules load in a throwaway namespace (comment, limit, LOG, conntrack, state, multiport, recent, addrtype, REJECT, MASQUERADE, IPv6). `br_netfilter` not loaded or tested. ufw is not installed on this rootfs | Not repeated (same config) |
+| Gamepad buttons and axes | All 16 buttons, 6 axes (ROCKNIX driver) | All 16 buttons, 6 axes (draft driver) |
+| X/Y | Swapped in SDL and Steam: top Y sends BTN_NORTH (0x133), which SDL reads as X | Fixed: top Y sends BTN_Y 0x134, left X sends BTN_X 0x133 |
+| Rear paddles | Userspace bridge, mode gesture works | BTN_GRIPL/BTN_GRIPR on the gamepad device, IRQs and events confirmed. Mode gesture does not work: the controls daemon still expects the old paddle device |
+| Ring LEDs | Dim red at 30, per side correct (on the device) | Brightness 15 looks like A's 30 (on the device): full Imax versus the carried driver's Imax/2 |
+| Rumble | Device present | A 400 ms rumble felt on the device (carried qcom-hv-haptics). Driver logs "poll HPWR_DISABLED failed after stopped play" |
+
+### Findings
+
+- Touch pre-rotation in the mainline Portal DT, fix confirmed on B. C032.
+- X/Y swap since 7.2 came from positional face-button codes. Fixed in the
+  draft driver (v4). Steam's stored mapping is SDL's guess and was rewritten
+  by Steam after a manual edit. C033 is now only needed if C031 keeps
+  positional codes.
+- Draft driver used the deprecated `system_wq` (7.4 warns). Fixed in v5.
+- Ring LED current doubles under the mainline driver. LED rating unknown.
+- The Controller Control bindings on the test device follow labels (`X`=0x133,
+  `Y`=0x134). Today "Y: close window" fires on the physical X button. Under
+  the fixed driver the bindings follow the printed labels. Swap the two
+  `combo` names when moving to the fixed kernel to keep current behaviour.
+- The controls daemon must read BTN_GRIPL/BTN_GRIPR from the gamepad for the
+  mode gesture on the mainline driver.
+
+## Mode gesture follow-up (2026-11-07, backlog D11)
+
+The mode gesture needed the paddles from the gamepad device. The wrapper
+`native/odin-native-mapper` now relays them to a virtual "Odin Rear Paddles"
+device. First deploy: switching worked but was inconsistent (needed a second
+right press, or switched without the left held). The relay log showed lost
+releases around mode switches. After adding reconciliation against the
+kernel key state (EVIOCGKEY after every batch and rescan), consistent, fast
+switching with no misfires and working dictation were confirmed on the device.
+16 of 72 relayed edges in that run were reconciled releases.
+
+The device's Controller Control binds were swapped through the plugin CLI
+(X: Close window, Y: Universal paste) to keep the same physical buttons under
+the fixed driver, with a backup of the previous configuration. Under 7.2 these
+binds are now reversed.
+
+## Hardware plugin follow-up (2026-11-07)
+
+A Proton game stuttered on the installed 7.4 kernel at the saved Saver level
+(CPU ceilings 1.23/1.79/1.84 GHz, GPU 401 MHz). At Full it ran normally again
+(on the device). The plugin also needed two presses per power
+level: startup kept retrying the fan, which the mainline kernel owns.
+Odin2-Portal-Hardware 0.4.1 (`31f387b`) reports `fan_owner`, restores power
+alone when the kernel owns the fan, explains kernel fan control on the Fan
+tab, and replaces the power explanation and preview buttons with a ceilings
+table. 91 unit tests and the hardware, startup and lighting QML suites pass
+on the Portal. Deployed with the root helper reinstalled, the plugin in
+`io.github.techluddite.odin2-portal-hardware.local-0.4.1`, 0.4.0 banked under
+`~/.local/state/odin2-portal-hardware/deployments/` and the same right-bar
+position. After deployment: Full applied in one pass, GPU ceiling
+680 MHz, `fan_owner` kernel, no error. Manual fan control is backlog H8.
+
+0.4.1 still left power buttons unresponsive and the refresh indicator
+flashing (on the device): `Service.qml` also required a fan mode, so startup
+reran on every refresh. 0.4.2 (`c2e1424`) fixes that check, removes the
+refresh button and the panel note (now in the README), and adds the live UFS
+ceiling to the table. The startup QML test now requires stable readiness and
+fails against 0.4.1's `Service.qml`. Deployed in
+`io.github.techluddite.odin2-portal-hardware.local-0.4.2`, with 0.4.1 banked
+the same way. No startup process ran in an 8 s sample
+afterwards, Full applied, `fan_owner` kernel.
+
+## Installation
+
+Candidate B was installed to `/boot/KERNEL` on 2026-11-07. See
+[boot-recovery.md](boot-recovery.md) for the installed images and rollback.
+
+## Landlock follow-up (2026-11-08)
+
+`checkupdates` and every `pacman -Sy` on the Portal failed: "restricting
+filesystem access failed because Landlock is not supported by the kernel".
+pacman 7.1.0 downloads as `DownloadUser = alpm` (`/etc/pacman.conf:38`)
+inside a Landlock sandbox. The running config had
+`# CONFIG_SECURITY_LANDLOCK is not set` while `CONFIG_LSM` already listed
+landlock, and `/sys/kernel/security/lsm` read `capability`.
+
+Config change in the native build tree on the Portal (previous config saved),
+after `olddefconfig`:
+
+```text
+CONFIG_LOCALVERSION="-ll-portal-clean"   (was "-portal-clean")
+CONFIG_SECURITY_NETWORK=y                (selected by Landlock)
+CONFIG_SECURITY_PATH=y                   (selected by Landlock)
+CONFIG_SECURITY_LANDLOCK=y
+CONFIG_SECURITY_LANDLOCK_LOG=y
+```
+
+The source tree on the Portal (`c93b84b9c`) has the
+same tree as fork commit `eb68a2e5c` (`a1af997`), so no source changed. The
+new release name keeps a separate module tree, because without
+`MODVERSIONS` a module built for the other config would load unchecked. It
+still matches the `*-portal-clean+` condition in the paddle bridge drop-in.
+Built natively with `make -j8 Image modules dtbs` (exit 0). Installation,
+image packing and rollback are in [boot-recovery.md](boot-recovery.md).
+
+Results after a normal reboot:
+
+| Check | Result |
+|---|---|
+| `uname -r` | `7.4.0-rc1-ll-portal-clean+` |
+| `/sys/kernel/security/lsm` | `capability,landlock` |
+| Failed system and user units | None |
+| Kernel errors | The known aw88166 PLL lock messages at boot only |
+| Root `pacman -Sy` into a temporary database | `omarchy`, `moarchy` and `btsouth` synced through the `alpm` sandbox. `core`, `extra`, `alarm` and `aur` timed out because `ca.us.mirror.archlinuxarm.org` was unreachable from the desktop as well |
+| Non-root `checkupdates` | Still fails. Under fakeroot the sandbox reports a Landlock `EPERM`. Not yet compared with a healthy mirror |
+| Physical acceptance on this kernel | Display, touch, speakers, microphone, gamepad, LEDs, rumble and sleep confirmed on the device as one combined check (2026-11-08). Per-item results were not recorded separately |

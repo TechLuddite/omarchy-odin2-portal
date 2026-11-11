@@ -1,0 +1,22 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = omarchy*
+Target = hyprland
+Target = quickshell
+Target = qt6-*
+Target = systemd*
+Target = linux*
+Target = mkinitcpio*
+Target = snapper
+Target = limine*
+Target = plymouth
+Target = sddm
+
+[Action]
+Description = Checking the reviewed Portal transaction...
+When = PreTransaction
+Exec = /usr/local/lib/odin-portal-update/transaction-guard.py
+AbortOnFail

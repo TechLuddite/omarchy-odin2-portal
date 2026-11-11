@@ -1,0 +1,5 @@
+#!/bin/sh
+# Odin 2 Portal: record each resume (boot clock, includes sleep) so the power
+# menu can ignore the key press that woke the device. Local, not packaged.
+[ "$1" = post ] || exit 0
+cut -d" " -f1 /proc/uptime > /run/odin-resume-stamp.new && mv /run/odin-resume-stamp.new /run/odin-resume-stamp

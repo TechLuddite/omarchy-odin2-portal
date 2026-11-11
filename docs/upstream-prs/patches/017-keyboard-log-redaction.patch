@@ -1,0 +1,327 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 09ae527..2890779 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -123,5 +123,28 @@ qt_add_resources(moarchy-keyboard "layouts"
+     layouts/terminal.json
+ )
+ 
++# Offline regression checks, run by scripts/check.sh. Off by default so a
++# package build needs nothing beyond what it already does.
++option(MOARCHY_BUILD_TESTS "Build the offline regression tests" OFF)
++if(MOARCHY_BUILD_TESTS)
++  find_package(Qt6 REQUIRED COMPONENTS Test)
++  # What was typed must never reach the log; see the test for why.
++  qt_add_executable(log-redaction-test
++    tests/log_redaction_test.cpp
++    src/keyrouter.cpp
++    src/inputmethod.cpp
++    src/virtualkeyboard.cpp
++    src/waylandconnection.cpp
++    ${PROTOCOL_SOURCES}
++  )
++  target_include_directories(log-redaction-test PRIVATE
++    "${GENERATED_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/src")
++  target_link_libraries(log-redaction-test PRIVATE
++    Qt6::Core Qt6::Gui Qt6::Qml Qt6::Test
++    PkgConfig::WaylandClient
++    PkgConfig::XkbCommon
++  )
++endif()
++
+ install(TARGETS moarchy-keyboard RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+ install(DIRECTORY layouts/ DESTINATION ${CMAKE_INSTALL_DATADIR}/moarchy-keyboard/layouts)
+diff --git a/README.md b/README.md
+index faa7e3d..98d4a96 100644
+--- a/README.md
++++ b/README.md
+@@ -102,6 +102,12 @@ Prints the generated xkb keymap and compile-checks it. No compositor needed. A
+ keymap that fails to compile costs every non-ASCII character silently, so this
+ is worth having.
+ 
++`scripts/check.sh` runs these and `build/log-redaction-test`, which turns on
++every `moarchy.*` logging category, sends a sentinel through each path that
++drops input, and fails if the sentinel or any line outside the known templates
++reaches the log. Diagnostics report timing, route and failure kind, never the
++text, character or key.
++
+ ## Testing on the phone
+ 
+ The scripts in `tests/` run on the device. They exist because two things about
+diff --git a/scripts/build.sh b/scripts/build.sh
+index d31c6f8..ca57b7b 100755
+--- a/scripts/build.sh
++++ b/scripts/build.sh
+@@ -8,7 +8,8 @@ BUILD_TYPE="${BUILD_TYPE:-RelWithDebInfo}"
+ 
+ cmake -S . -B "$BUILD_DIR" -G Ninja \
+   -DCMAKE_BUILD_TYPE="$BUILD_TYPE" \
+-  -DCMAKE_INSTALL_PREFIX=/usr
++  -DCMAKE_INSTALL_PREFIX=/usr \
++  -DMOARCHY_BUILD_TESTS=ON
+ 
+ cmake --build "$BUILD_DIR" --parallel
+ 
+diff --git a/scripts/check.sh b/scripts/check.sh
+index 894540e..87eba9f 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -25,6 +25,8 @@ step "build (includes qmllint, which fails on any warning)" ./scripts/build.sh
+ 
+ step "layouts are internally consistent" "$BIN" --check-layouts
+ 
++step "nothing typed reaches the log" "$BUILD_DIR/log-redaction-test"
++
+ step "the generated keymap compiles" bash -c "'$BIN' --dump-keymap >/dev/null"
+ 
+ step "ui.toml reads as moarchy's Ui.js reads it (AC 59)" ./scripts/check-ui.sh "$BIN"
+diff --git a/src/inputmethod.cpp b/src/inputmethod.cpp
+index 867b1af..809d062 100644
+--- a/src/inputmethod.cpp
++++ b/src/inputmethod.cpp
+@@ -117,7 +117,7 @@ bool InputMethod::isSensitive() const
+ void InputMethod::commitString(const QString &text)
+ {
+     if (!m_inputMethod || !m_current.active) {
+-        qCWarning(lcInput) << "commitString with no active text input; dropping" << text;
++        qCWarning(lcInput) << "commitString with no active text input; dropping it";
+         return;
+     }
+ 
+diff --git a/src/keyrouter.cpp b/src/keyrouter.cpp
+index 50d4b27..6260042 100644
+--- a/src/keyrouter.cpp
++++ b/src/keyrouter.cpp
+@@ -38,14 +38,17 @@ void KeyRouter::noteFrame()
+                      << m_sincePress.elapsed() << "ms";
+ }
+ 
+-void KeyRouter::reportLatency(const char *what, const QString &detail)
++// Diagnostics never carry what was typed: the text, the character or the
++// key. The field may be a password or a terminal running sudo, and its purpose
++// is not always declared, so isSensitive() cannot be the guard. Timing, route
++// and failure kind are what these lines are for.
++void KeyRouter::reportLatency(const char *what)
+ {
+     if (!m_sinceRelease.isValid())
+         return;
+-    qCInfo(lcRouter).noquote() << QStringLiteral("latency: release to %1 %2 ms  (%3)")
++    qCInfo(lcRouter).noquote() << QStringLiteral("latency: release to %1 %2 ms")
+                                      .arg(QLatin1String(what))
+-                                     .arg(m_sinceRelease.elapsed())
+-                                     .arg(detail);
++                                     .arg(m_sinceRelease.elapsed());
+ }
+ 
+ bool KeyRouter::isActive() const
+@@ -80,7 +83,7 @@ void KeyRouter::sendText(const QString &text)
+ 
+     if (m_inputMethod->isActive()) {
+         m_inputMethod->commitString(text);
+-        reportLatency("commit_string on the wire", text);
++        reportLatency("commit_string on the wire");
+         return;
+     }
+ 
+@@ -92,7 +95,7 @@ void KeyRouter::sendText(const QString &text)
+         // cover: a multi-code-unit string (an emoji), or a character that
+         // arrived after the keymap was built. Everything the layouts declare at
+         // startup has a keycode -- see VirtualKeyboard::buildKeymap.
+-        qCWarning(lcRouter) << "no keycode for" << text
++        qCWarning(lcRouter) << "no keycode for the typed text"
+                             << "and no active text input; dropped";
+         return;
+     }
+@@ -100,7 +103,7 @@ void KeyRouter::sendText(const QString &text)
+     m_virtualKeyboard->tap(keycode,
+                            needsShift ? VirtualKeyboard::Modifiers(VirtualKeyboard::Shift)
+                                       : VirtualKeyboard::Modifiers(VirtualKeyboard::NoModifiers));
+-    reportLatency("keycode on the wire", text);
++    reportLatency("keycode on the wire");
+ }
+ 
+ void KeyRouter::sendKey(const QString &name, int modifiers)
+@@ -111,7 +114,7 @@ void KeyRouter::sendKey(const QString &name, int modifiers)
+         return;
+     }
+     m_virtualKeyboard->tap(keycode, VirtualKeyboard::Modifiers(modifiers));
+-    reportLatency("keycode on the wire", name);
++    reportLatency("keycode on the wire");
+ }
+ 
+ void KeyRouter::sendChord(const QString &character, int modifiers)
+@@ -119,7 +122,7 @@ void KeyRouter::sendChord(const QString &character, int modifiers)
+     bool needsShift = false;
+     const uint32_t keycode = m_virtualKeyboard->keycodeForCharacter(character.toLower(), &needsShift);
+     if (keycode == 0) {
+-        qCWarning(lcRouter) << "no keycode for chord" << character;
++        qCWarning(lcRouter) << "no keycode for the chord character; dropped";
+         return;
+     }
+     m_virtualKeyboard->tap(keycode, VirtualKeyboard::Modifiers(modifiers));
+diff --git a/src/keyrouter.h b/src/keyrouter.h
+index 21d420a..3139b00 100644
+--- a/src/keyrouter.h
++++ b/src/keyrouter.h
+@@ -100,7 +100,7 @@ private:
+     // worse than dead: the setter pushed them onto the SEAT as held modifiers,
+     // where they would have applied to a plugged-in USB keyboard too, and
+     // stayed applied until something cleared them.
+-    void reportLatency(const char *what, const QString &detail);
++    void reportLatency(const char *what);
+ 
+     QElapsedTimer m_sincePress;
+     QElapsedTimer m_sinceRelease;
+diff --git a/src/virtualkeyboard.cpp b/src/virtualkeyboard.cpp
+index 58dbf9e..c0df854 100644
+--- a/src/virtualkeyboard.cpp
++++ b/src/virtualkeyboard.cpp
+@@ -293,7 +293,7 @@ void VirtualKeyboard::sendModifiers(Modifiers modifiers)
+ void VirtualKeyboard::tap(uint32_t linuxKeycode, Modifiers modifiers)
+ {
+     if (!m_keyboard) {
+-        qCWarning(lcKeys) << "no virtual keyboard; dropping keycode" << linuxKeycode;
++        qCWarning(lcKeys) << "no virtual keyboard; dropping a key";
+         return;
+     }
+ 
+diff --git a/tests/log_redaction_test.cpp b/tests/log_redaction_test.cpp
+new file mode 100644
+index 0000000..d64eb1d
+--- /dev/null
++++ b/tests/log_redaction_test.cpp
+@@ -0,0 +1,134 @@
++// What was typed must never reach the log, even with every moarchy category
++// switched on. The keyboard types passwords and sudo prompts, often into a
++// terminal that declares no purpose, so the logging call sites carry the
++// guarantee rather than isSensitive().
++//
++// No compositor is needed: unbound, InputMethod is inactive and
++// VirtualKeyboard has no device, which are exactly the drop paths that used to
++// print the input. Each line must also match a known template, so a new call
++// site that appends the input fails here even if it is not the sentinel.
++
++#include "inputmethod.h"
++#include "keyrouter.h"
++#include "virtualkeyboard.h"
++
++#include <QLoggingCategory>
++#include <QRegularExpression>
++#include <QStringList>
++#include <QtTest>
++
++// main.cpp owns this category. waylandconnection.cpp only declares it.
++Q_LOGGING_CATEGORY(lcStartup, "moarchy.startup")
++
++namespace {
++
++QStringList captured;
++
++void capture(QtMsgType, const QMessageLogContext &, const QString &message)
++{
++    captured << message;
++}
++
++const QString kSentinel = QStringLiteral("hunter2-s3ntinel");
++
++}
++
++class LogRedaction : public QObject
++{
++    Q_OBJECT
++
++private Q_SLOTS:
++    void initTestCase()
++    {
++        QLoggingCategory::setFilterRules(QStringLiteral("moarchy.*=true"));
++        qInstallMessageHandler(capture);
++    }
++
++    void cleanupTestCase() { qInstallMessageHandler(nullptr); }
++
++    void init() { captured.clear(); }
++
++    void textAsKeycode()
++    {
++        InputMethod inputMethod;
++        VirtualKeyboard keyboard;
++        KeyRouter router(&inputMethod, &keyboard);
++        router.markRelease();
++        // Single characters on the base keymap take the keycode route.
++        for (const QChar ch : kSentinel)
++            router.sendText(QString(ch));
++        verify(QStringLiteral("no virtual keyboard; dropping a key"));
++    }
++
++    void textWithoutKeycode()
++    {
++        InputMethod inputMethod;
++        VirtualKeyboard keyboard;
++        KeyRouter router(&inputMethod, &keyboard);
++        router.markRelease();
++        router.sendText(kSentinel);
++        router.sendText(QStringLiteral("\U0001F511"));
++        verify(QStringLiteral("no keycode for the typed text"));
++    }
++
++    void chord()
++    {
++        InputMethod inputMethod;
++        VirtualKeyboard keyboard;
++        KeyRouter router(&inputMethod, &keyboard);
++        router.sendChord(QStringLiteral("\U0001F511"), VirtualKeyboard::Control);
++        router.sendChord(QStringLiteral("s"), VirtualKeyboard::Control);
++        verify(QStringLiteral("no keycode for the chord character"));
++    }
++
++    void namedKey()
++    {
++        InputMethod inputMethod;
++        VirtualKeyboard keyboard;
++        KeyRouter router(&inputMethod, &keyboard);
++        router.markRelease();
++        router.sendKey(QStringLiteral("Return"), VirtualKeyboard::NoModifiers);
++        QVERIFY2(!captured.join(QLatin1Char('\n')).contains(QStringLiteral("Return")),
++                 qPrintable(captured.join(QLatin1Char('\n'))));
++        verify(QStringLiteral("latency: release to keycode on the wire"));
++    }
++
++    void commitWithoutTextInput()
++    {
++        InputMethod inputMethod;
++        inputMethod.commitString(kSentinel);
++        verify(QStringLiteral("commitString with no active text input"));
++    }
++
++private:
++    // Every captured line matches a template, contains no sentinel, and the
++    // expected failure was actually logged.
++    void verify(const QString &expected)
++    {
++        static const QList<QRegularExpression> templates = {
++            QRegularExpression(QStringLiteral(
++                "^latency: release to (commit_string|keycode) on the wire \\d+ ms$")),
++            QRegularExpression(QStringLiteral("^no virtual keyboard; dropping a key$")),
++            QRegularExpression(QStringLiteral(
++                "^no keycode for the typed text and no active text input; dropped$")),
++            QRegularExpression(QStringLiteral(
++                "^no keycode for the chord character; dropped$")),
++            QRegularExpression(QStringLiteral(
++                "^commitString with no active text input; dropping it$")),
++        };
++        const QString all = captured.join(QLatin1Char('\n'));
++        QVERIFY2(!captured.isEmpty(), "nothing was logged; the drop paths were not reached");
++        QVERIFY2(all.contains(expected), qPrintable(all));
++        for (const QString &line : std::as_const(captured)) {
++            QVERIFY2(!line.contains(kSentinel), qPrintable(line));
++            const bool known = std::any_of(templates.cbegin(), templates.cend(),
++                                           [&](const QRegularExpression &re) {
++                                               return re.match(line).hasMatch();
++                                           });
++            QVERIFY2(known, qPrintable(QStringLiteral("unexpected log line: ") + line));
++        }
++    }
++};
++
++QTEST_GUILESS_MAIN(LogRedaction)
++#include "log_redaction_test.moc"

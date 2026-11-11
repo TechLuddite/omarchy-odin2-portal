@@ -1,0 +1,506 @@
+{
+  "checked_on": "2026-10-15",
+  "repositories": {
+    "AYNTechnologies/alsa-ucm-conf": {
+      "default_branch": "ayn/v1.2.15.3",
+      "ref": "52b6ae98b7cd01e35ab6d193f953394dcefe5c0e",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "AYNTechnologies/alsa-ucm-conf",
+      "method": "Read-only GitHub REST default-branch metadata/ref. Selected source files and focused PR searches where noted; no full issue/PR history enumeration."
+    },
+    "ROCKNIX/distribution": {
+      "default_branch": "next",
+      "ref": "68bff3f07a3bdc1f04c7bec327986fcc841ea712",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "ROCKNIX/distribution",
+      "method": "Read-only GitHub REST default-branch metadata/ref. Selected source files and focused PR searches where noted; no full issue/PR history enumeration."
+    },
+    "SimonSchubert/moarchy-keyboard": {
+      "default_branch": "main",
+      "ref": "1a4585d986b350b3fad533abfb1750f6873681fd",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "SimonSchubert/moarchy-keyboard",
+      "open_prs_seen": 0,
+      "open_issues_seen": 0,
+      "open_queue_enumeration_complete": true,
+      "closed_prs_seen": 0,
+      "closed_pr_enumeration_complete": true,
+      "pr_queue": "https://github.com/SimonSchubert/moarchy-keyboard/pulls",
+      "issue_queue": "https://github.com/SimonSchubert/moarchy-keyboard/issues",
+      "method": "Read-only GitHub REST metadata/ref and paginated open PR/issues (100/page, at most 10 pages; issue count excludes PRs). Latest 100 updated closed PRs; full closed-issue history not enumerated. Relevant bodies and selected diffs reviewed, not every diff."
+    },
+    "SimonSchubert/omarchy-mobile": {
+      "default_branch": "main",
+      "ref": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "SimonSchubert/omarchy-mobile",
+      "open_prs_seen": 0,
+      "open_issues_seen": 0,
+      "open_queue_enumeration_complete": true,
+      "closed_prs_seen": 0,
+      "closed_pr_enumeration_complete": true,
+      "pr_queue": "https://github.com/SimonSchubert/omarchy-mobile/pulls",
+      "issue_queue": "https://github.com/SimonSchubert/omarchy-mobile/issues",
+      "method": "Read-only GitHub REST metadata/ref and paginated open PR/issues (100/page, at most 10 pages; issue count excludes PRs). Latest 100 updated closed PRs; full closed-issue history not enumerated. Relevant bodies and selected diffs reviewed, not every diff.",
+      "candidate_001_followup": {
+        "checked_on": "2026-10-15",
+        "ref": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+        "all_state_prs_seen": 0,
+        "all_state_issues_seen": 0,
+        "method": "Read-only GitHub REST default commit and first 100 all-state PR/issues; both empty, therefore no further pages. Only the default branch, not every development branch.",
+        "local_branch": "fix/bluetooth-pairing-state",
+        "source_documentation": [
+          "https://github.com/bluez/bluez/blob/master/doc/org.bluez.Device.rst",
+          "https://quickshell.org/docs/v0.2.0/types/Quickshell.Bluetooth/BluetoothDevice/"
+        ],
+        "submission": {
+          "url": "https://github.com/SimonSchubert/omarchy-mobile/pull/1",
+          "number": 1,
+          "repository": "SimonSchubert/omarchy-mobile",
+          "state": "open",
+          "draft": false,
+          "submitted_on": "2026-10-15",
+          "head_repository": "TechLuddite/omarchy-mobile",
+          "head_branch": "fix/bluetooth-pairing-state",
+          "head_commit": "93a14a9e4858c6f09a1e5a4fcd442914549bf7bd",
+          "base_branch": "main"
+        }
+      }
+    },
+    "ammen99/wf-recorder": {
+      "default_branch": "master",
+      "ref": "c5de47440e8e81c92befb696cb69819cdb3bfe8a",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "ammen99/wf-recorder",
+      "method": "Read-only GitHub REST default-branch metadata/ref. Selected source files and focused PR searches where noted; no full issue/PR history enumeration."
+    },
+    "bjarneo/ethereal.nvim": {
+      "default_branch": "main",
+      "ref": "a0ec73332e537228981b6a4f465cef82bb3e1d36",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "bjarneo/ethereal.nvim",
+      "method": "Read-only GitHub REST metadata/ref, complete recursive path tree and root README license-line inspection; not a legal conclusion or review of every source header.",
+      "license_paths": [],
+      "tree_truncated": false,
+      "readme_license_lines": []
+    },
+    "bjarneo/hackerman.nvim": {
+      "default_branch": "main",
+      "ref": "d7699ce7639686b8f3a5ae108b496a32ee5c076d",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "bjarneo/hackerman.nvim",
+      "method": "Read-only GitHub REST metadata/ref, complete recursive path tree and root README license-line inspection; not a legal conclusion or review of every source header.",
+      "license_paths": [],
+      "tree_truncated": false,
+      "readme_license_lines": []
+    },
+    "bjarneo/vantablack.nvim": {
+      "default_branch": "main",
+      "ref": "8a05ea96343914f1001e937b4fa7d9d44b51d221",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "bjarneo/vantablack.nvim",
+      "method": "Read-only GitHub REST metadata/ref, complete recursive path tree and root README license-line inspection; not a legal conclusion or review of every source header.",
+      "license_paths": [],
+      "tree_truncated": false,
+      "readme_license_lines": [
+        "## License",
+        "MIT"
+      ]
+    },
+    "bjarneo/white.nvim": {
+      "default_branch": "main",
+      "ref": "e3c3c3cc4b943b521032299e4f9b0d84a02e06d1",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "bjarneo/white.nvim",
+      "method": "Read-only GitHub REST metadata/ref, complete recursive path tree and root README license-line inspection; not a legal conclusion or review of every source header.",
+      "license_paths": [],
+      "tree_truncated": false,
+      "readme_license_lines": [
+        "## License",
+        "MIT"
+      ]
+    },
+    "linux-msm/qbootctl": {
+      "default_branch": "main",
+      "ref": "39a6e6daaf029fb0a083777679a15ea2c18f72de",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "linux-msm/qbootctl",
+      "open_prs_seen": 2,
+      "open_issues_seen": 2,
+      "open_queue_enumeration_complete": true,
+      "closed_prs_seen": 2,
+      "closed_pr_enumeration_complete": true,
+      "pr_queue": "https://github.com/linux-msm/qbootctl/pulls",
+      "issue_queue": "https://github.com/linux-msm/qbootctl/issues",
+      "method": "Read-only GitHub REST metadata/ref and paginated open PR/issues (100/page, at most 10 pages; issue count excludes PRs). Latest 100 updated closed PRs; full closed-issue history not enumerated. Relevant bodies and selected diffs reviewed, not every diff."
+    },
+    "omacom/omarchy-pkgs": {
+      "default_branch": "master",
+      "ref": "ccdf1bde657c5840506ee9bb259bde339b80dfd4",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "omacom/omarchy-pkgs",
+      "open_prs_seen": 268,
+      "open_issues_seen": 54,
+      "open_queue_enumeration_complete": true,
+      "closed_prs_seen": 100,
+      "closed_pr_enumeration_complete": false,
+      "pr_queue": "https://github.com/omacom/omarchy-pkgs/pulls",
+      "issue_queue": "https://github.com/omacom/omarchy-pkgs/issues",
+      "method": "Read-only GitHub REST metadata/ref and paginated open PR/issues (100/page, at most 10 pages; issue count excludes PRs). Latest 100 updated closed PRs; full closed-issue history not enumerated. Relevant bodies and selected diffs reviewed, not every diff."
+    },
+    "omacom/omarchy": {
+      "default_branch": "quattro",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "omacom/omarchy",
+      "method": "Read-only GitHub REST default-branch metadata/ref. Selected source files and focused PR searches where noted; no full issue/PR history enumeration."
+    },
+    "omacom-io/lumon.nvim": {
+      "default_branch": "master",
+      "ref": "f8ce95213e57b379089da23abc36a1fc39936b63",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "omacom/lumon.nvim",
+      "method": "Read-only GitHub REST metadata/ref, complete recursive path tree and root README license-line inspection; not a legal conclusion or review of every source header.",
+      "license_paths": [],
+      "tree_truncated": false,
+      "readme_license_lines": []
+    },
+    "perminder-klair/omarchy-controller-control": {
+      "default_branch": "master",
+      "ref": "d5ac4cb41926fc93d2516a4f54bc5ec300d7838e",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "perminder-klair/omarchy-controller-control",
+      "open_prs_seen": 0,
+      "open_issues_seen": 1,
+      "open_queue_enumeration_complete": true,
+      "closed_prs_seen": 0,
+      "closed_pr_enumeration_complete": true,
+      "pr_queue": "https://github.com/perminder-klair/omarchy-controller-control/pulls",
+      "issue_queue": "https://github.com/perminder-klair/omarchy-controller-control/issues",
+      "method": "Read-only GitHub REST metadata/ref and paginated open PR/issues (100/page, at most 10 pages; issue count excludes PRs). Latest 100 updated closed PRs; full closed-issue history not enumerated. Relevant bodies and selected diffs reviewed, not every diff.",
+      "candidate_002_followup": {
+        "checked_on": "2026-10-15",
+        "ref": "d5ac4cb41926fc93d2516a4f54bc5ec300d7838e",
+        "all_state_prs_seen": 0,
+        "all_state_issues_seen": 1,
+        "method": "Read-only GitHub REST all-state issues endpoint (including PRs), first 100 entries, one marketplace issue returned; default revision from fresh upstream clone. Not a review of every development branch.",
+        "local_branch": "fix/dedicated-back-button",
+        "submission": {
+          "url": "https://github.com/perminder-klair/omarchy-controller-control/pull/2",
+          "number": 2,
+          "repository": "perminder-klair/omarchy-controller-control",
+          "state": "open",
+          "draft": false,
+          "submitted_on": "2026-10-15",
+          "head_repository": "TechLuddite/omarchy-gamepad-mapping",
+          "head_branch": "fix/dedicated-back-button",
+          "head_commit": "02c3485a5b86af073879e95ef8e4646899023e5d",
+          "base_branch": "master",
+          "base_ref": "d5ac4cb41926fc93d2516a4f54bc5ec300d7838e",
+          "commits": 1,
+          "changed_files": 5,
+          "mergeable_state": "clean",
+          "ci_check_runs_seen": 0
+        }
+      }
+    },
+    "scottjones/omarchy-emacs": {
+      "default_branch": "main",
+      "ref": "83227d75fb6233a11544af319277ba68f9b4ed49",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "scottjones/omarchy-emacs",
+      "open_prs_seen": 2,
+      "open_issues_seen": 5,
+      "open_queue_enumeration_complete": true,
+      "closed_prs_seen": 7,
+      "closed_pr_enumeration_complete": true,
+      "pr_queue": "https://github.com/scottjones/omarchy-emacs/pulls",
+      "issue_queue": "https://github.com/scottjones/omarchy-emacs/issues",
+      "method": "Read-only GitHub REST metadata/ref and paginated open PR/issues (100/page, at most 10 pages; issue count excludes PRs). Latest 100 updated closed PRs; full closed-issue history not enumerated. Relevant bodies and selected diffs reviewed, not every diff."
+    },
+    "shuuri-labs/pocknix-os": {
+      "default_branch": "main",
+      "ref": "82df0d0e46cde4ee6106003d920d97f82666416d",
+      "checked_on": "2026-10-15",
+      "canonical_repository": "shuuri-labs/pocknix-os",
+      "method": "Read-only GitHub REST default-branch metadata/ref. Selected source files and focused PR searches where noted; no full issue/PR history enumeration."
+    }
+  },
+  "selected_prs": [
+    {
+      "html_url": "https://github.com/ROCKNIX/distribution/pull/3050",
+      "number": 3050,
+      "title": "SM8550: AYN Odin 2 - expose the two back buttons as gpio-keys",
+      "state": "closed",
+      "merged_at": "2026-07-30T22:31:41Z",
+      "base_branch": "next",
+      "head_ref": "d63fb9dc52393780706e5db7962f1fff0be8de56"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy/pull/10480",
+      "number": 10480,
+      "title": "Prefer active icon theme in menu icon index",
+      "state": "closed",
+      "merged_at": null,
+      "base_branch": "quattro",
+      "head_ref": "51324ab120858f76af768c7c514e40206ced5931"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy/pull/14553",
+      "number": 14553,
+      "title": "Fix shell palette collision with Qt 6.12",
+      "state": "closed",
+      "merged_at": "2026-10-08T08:27:09Z",
+      "base_branch": "quattro",
+      "head_ref": "40b69efa222dd5c5bb6d9f09d359e8e88a8c346a"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy/pull/14597",
+      "number": 14597,
+      "title": "Fix Qt 6.12 palette references in cloned built-in plugins",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "quattro",
+      "head_ref": "0966729109ed6375c87ec93b922c80fe38e0674a"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy/pull/14845",
+      "number": 14845,
+      "title": "Patch all QtQuick imports to 6.11 to work around plugin Color bug",
+      "state": "closed",
+      "merged_at": "2026-10-10T10:33:00Z",
+      "base_branch": "quattro",
+      "head_ref": "51717f10bad8b703ba75af3bade2dd909f3ccc71"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy/pull/14879",
+      "number": 14879,
+      "title": "Use valid Yaru icon themes and fall back when icons are missing (#14851)",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "quattro",
+      "head_ref": "79d94595f667c7fd61c3cdcf7c3785705877bfc8"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy/pull/15265",
+      "number": 15265,
+      "title": "[4.0.4 backport] Fix shell palette collision with Qt 6.12 (#14553)",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "v4-0-4",
+      "head_ref": "b2b59d0d259cd67d85104e823afb270e02d8e790"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy/pull/6507",
+      "number": 6507,
+      "title": "fix(notifications): check file icon existence via Quickshell.iconPath before setting Image source",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "quattro",
+      "head_ref": "bb2c868d9bc3faa0bf6ce2932e0d9ea991b21801"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy/pull/9985",
+      "number": 9985,
+      "title": "Resolve notification image-path through iconSource",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "quattro",
+      "head_ref": "f97ac50626cd7f457b0735d11645a7ae3c848016"
+    },
+    {
+      "html_url": "https://github.com/scottjones/omarchy-emacs/pull/9",
+      "number": 9,
+      "title": "fix: support Emacs configs outside ~/.config/emacs",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "main",
+      "head_ref": "dbfb41fb06d46dcc41572f8df609475ea7166610"
+    },
+    {
+      "html_url": "https://github.com/scottjones/omarchy-emacs/pull/11",
+      "number": 11,
+      "title": "Keep the user's wallpaper when setup regenerates theme colors",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "main",
+      "head_ref": "cef496f6ba40c218a2a31ed33ee08c205deeb65b"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy-pkgs/pull/1146",
+      "number": 1146,
+      "title": "Clone lazy.nvim before the omarchy-nvim build starts Neovim",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "master",
+      "head_ref": "892efe8ca1ae27b7180266c5c6a581283b842fb4"
+    },
+    {
+      "html_url": "https://github.com/omacom/omarchy-pkgs/pull/874",
+      "number": 874,
+      "title": "Publish to every slot a package ships to",
+      "state": "open",
+      "merged_at": null,
+      "base_branch": "master",
+      "head_ref": "851ba815d803ef9e52d9c8fdf19b1d2dff9471f2"
+    }
+  ],
+  "source_files": [
+    {
+      "repository": "ROCKNIX/distribution",
+      "ref": "68bff3f07a3bdc1f04c7bec327986fcc841ea712",
+      "path": "projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-common.dtsi",
+      "sha256": "3adf018b50f1d5e9b97d02fe5269e423926d330b4eac718c72f83bad4311f9ce",
+      "url": "https://github.com/ROCKNIX/distribution/blob/68bff3f07a3bdc1f04c7bec327986fcc841ea712/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-common.dtsi"
+    },
+    {
+      "repository": "ROCKNIX/distribution",
+      "ref": "68bff3f07a3bdc1f04c7bec327986fcc841ea712",
+      "path": "projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2.dts",
+      "sha256": "f9f1e9449a67127e5842302666b7b16b2828d7ca0acf8950ea641a10214a1667",
+      "url": "https://github.com/ROCKNIX/distribution/blob/68bff3f07a3bdc1f04c7bec327986fcc841ea712/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2.dts"
+    },
+    {
+      "repository": "ROCKNIX/distribution",
+      "ref": "68bff3f07a3bdc1f04c7bec327986fcc841ea712",
+      "path": "projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2portal.dts",
+      "sha256": "d1f8a23aef67cedfb4cde301d75b6ee9fc4b0f02e7963e646e91debd9927fe23",
+      "url": "https://github.com/ROCKNIX/distribution/blob/68bff3f07a3bdc1f04c7bec327986fcc841ea712/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2portal.dts"
+    },
+    {
+      "repository": "SimonSchubert/moarchy-keyboard",
+      "ref": "1a4585d986b350b3fad533abfb1750f6873681fd",
+      "path": "README.md",
+      "sha256": "6172ed1ba551c029993b2ef42e9dc81825a513acd8f652c41f21ce362dd2a936",
+      "url": "https://github.com/SimonSchubert/moarchy-keyboard/blob/1a4585d986b350b3fad533abfb1750f6873681fd/README.md"
+    },
+    {
+      "repository": "SimonSchubert/moarchy-keyboard",
+      "ref": "1a4585d986b350b3fad533abfb1750f6873681fd",
+      "path": "src/inputmethod.cpp",
+      "sha256": "71f2db939f3fe6f636ab9801263a12c7e9fbc9ab0d9aab7dcf5a3807f0380b25",
+      "url": "https://github.com/SimonSchubert/moarchy-keyboard/blob/1a4585d986b350b3fad533abfb1750f6873681fd/src/inputmethod.cpp"
+    },
+    {
+      "repository": "SimonSchubert/moarchy-keyboard",
+      "ref": "1a4585d986b350b3fad533abfb1750f6873681fd",
+      "path": "src/keyrouter.cpp",
+      "sha256": "70e22f9ea8d3577c8e400e46ca9be90edfdcc66843cd50b7eba8225379e91715",
+      "url": "https://github.com/SimonSchubert/moarchy-keyboard/blob/1a4585d986b350b3fad533abfb1750f6873681fd/src/keyrouter.cpp"
+    },
+    {
+      "repository": "SimonSchubert/moarchy-keyboard",
+      "ref": "1a4585d986b350b3fad533abfb1750f6873681fd",
+      "path": "src/virtualkeyboard.cpp",
+      "sha256": "d69a6fe4b98da54d0ff0b778c614e960eb1afe5d2ee4a27ae0e9bfa67ed41ce6",
+      "url": "https://github.com/SimonSchubert/moarchy-keyboard/blob/1a4585d986b350b3fad533abfb1750f6873681fd/src/virtualkeyboard.cpp"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "bin/omarchy-theme-set-browser",
+      "sha256": "af8ac9a68694f04d6b3eea583f517010a6dc314a85996d0b4138972e8af89d6c",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/bin/omarchy-theme-set-browser"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "bin/omarchy-theme-set-browser-policy",
+      "sha256": "644aefa2176223e606c36552dd4c047be6ca8ded6635de90f298a3a086b89180",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/bin/omarchy-theme-set-browser-policy"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "default/chromium/native-messaging-hosts/com.omarchy.copy_url.json",
+      "sha256": "9c380727521e10468142ad9e3e333ae81bd6e369037b9c02cbad7c09e89ac5d5",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/default/chromium/native-messaging-hosts/com.omarchy.copy_url.json"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "default/chromium/native-messaging-hosts/com.omarchy.ytdlp.json",
+      "sha256": "7860677c50b1a9fa4dc15222051bf60a01999ace7a81fc4a999672f31aa9c731",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/default/chromium/native-messaging-hosts/com.omarchy.ytdlp.json"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "etc/sudoers.d/omarchy-theme-browser",
+      "sha256": "b2981edf2d79674071fe747c7de23233a0c82afae24054aa37efa72065544d41",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/etc/sudoers.d/omarchy-theme-browser"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "shell/Commons/Color.qml",
+      "sha256": "08af401286831759b63279cf6d6732d666256c751864a03bd5594ea29a29f0e5",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/shell/Commons/Color.qml"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "shell/Ui/Button.qml",
+      "sha256": "cecce7dc01a79be8ebcf52817914233daab8d9b87a4a7b6dc1ec780fcb716e09",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/shell/Ui/Button.qml"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "shell/Ui/Panel.qml",
+      "sha256": "aa268bb8597d1fe2acc775bab8e10e79f66dcfb71a3f051a6facd79c76ecd060",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/shell/Ui/Panel.qml"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "shell/services/AppLibrary.qml",
+      "sha256": "97bc3d6c7271f6026248fafe8e81d2e12fc345a3ba76538fa3ea501d52d3048d",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/shell/services/AppLibrary.qml"
+    },
+    {
+      "repository": "omacom/omarchy",
+      "ref": "8a787b6a8bec830b04543bf14c760ee0a10591f6",
+      "path": "shell/shell.qml",
+      "sha256": "2720486b7488e9235eb3c581afa10c9e767d66cb0d6d44ed8fe04e49ee4f2ed2",
+      "url": "https://github.com/omacom/omarchy/blob/8a787b6a8bec830b04543bf14c760ee0a10591f6/shell/shell.qml"
+    },
+    {
+      "repository": "omacom/omarchy-pkgs",
+      "ref": "ccdf1bde657c5840506ee9bb259bde339b80dfd4",
+      "path": "pkgbuilds/ghostty/PKGBUILD",
+      "sha256": "77b36b497614c6a4b5e02d08fe977448d207c35b62e39b5a897061230912bf1b",
+      "url": "https://github.com/omacom/omarchy-pkgs/blob/ccdf1bde657c5840506ee9bb259bde339b80dfd4/pkgbuilds/ghostty/PKGBUILD"
+    },
+    {
+      "repository": "omacom/omarchy-pkgs",
+      "ref": "ccdf1bde657c5840506ee9bb259bde339b80dfd4",
+      "path": "pkgbuilds/omarchy-nvim/PKGBUILD",
+      "sha256": "04f941abd0def9962d8bd9b6949aae30013765d7aab371b9adb02f2742e1b287",
+      "url": "https://github.com/omacom/omarchy-pkgs/blob/ccdf1bde657c5840506ee9bb259bde339b80dfd4/pkgbuilds/omarchy-nvim/PKGBUILD"
+    },
+    {
+      "repository": "omacom/omarchy-pkgs",
+      "ref": "ccdf1bde657c5840506ee9bb259bde339b80dfd4",
+      "path": "pkgbuilds/omarchy-nvim/lua/plugins/all-themes.lua",
+      "sha256": "5747b94480c3688ac5bdde70b9aa3e3a04491acf1b1f38ea756ee64cb9995ad0",
+      "url": "https://github.com/omacom/omarchy-pkgs/blob/ccdf1bde657c5840506ee9bb259bde339b80dfd4/pkgbuilds/omarchy-nvim/lua/plugins/all-themes.lua"
+    },
+    {
+      "repository": "omacom/omarchy-pkgs",
+      "ref": "ccdf1bde657c5840506ee9bb259bde339b80dfd4",
+      "path": "pkgbuilds/tobi-try/PKGBUILD",
+      "sha256": "ba67fd3554e2f156c296716b80f253ba354a3bc8a86db209fd05539a4b1d14d1",
+      "url": "https://github.com/omacom/omarchy-pkgs/blob/ccdf1bde657c5840506ee9bb259bde339b80dfd4/pkgbuilds/tobi-try/PKGBUILD"
+    },
+    {
+      "repository": "omacom/omarchy-pkgs",
+      "ref": "ccdf1bde657c5840506ee9bb259bde339b80dfd4",
+      "path": "pkgbuilds/omazed/PKGBUILD",
+      "sha256": "f31e6173395d1591b2a439091be0f8c65ece2f77f1622dd6cf9028814c80f931",
+      "url": "https://github.com/omacom/omarchy-pkgs/blob/ccdf1bde657c5840506ee9bb259bde339b80dfd4/pkgbuilds/omazed/PKGBUILD"
+    }
+  ],
+  "method_limits": "Small-repository open queues and available closed PRs were enumerated; omarchy-pkgs open queues were fully paginated and the latest 100 updated closed PRs inspected. Core Omarchy/ROCKNIX use focused searches and selected source/diffs, not exhaustive histories. Search indexing can lag. Unimplemented fixes and device acceptance remain separate.",
+  "note": "Read-only public review. No push, issue, comment, PR, device operation or runtime configuration change. Raw API responses stay private; original adopted pins and draft bases are unchanged."
+}

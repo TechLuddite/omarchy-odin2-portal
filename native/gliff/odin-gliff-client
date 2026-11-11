@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Use the Portal's adaptive private display from the desktop Gliff launcher.
+
+Gliff 0.4 remembers hosts but not per-host display options. This wrapper adds
+the Portal display profile only for the Portal's SSH host, which is never
+assumed. Name it in one of two ways:
+
+  odin-gliff-client --portal HOST    connect to HOST with the Portal profile
+  odin-gliff-client --portal         connect to the configured Portal host
+
+The configured host is the `portal_host` value in
+$XDG_CONFIG_HOME/odin2-portal/gliff.toml (default ~/.config). When it is set,
+an explicit connection to that host, or a bare launch when it is the sole
+host Gliff remembers, also gets the profile. Every other invocation passes to
+Gliff unchanged.
+"""
+import os
+from pathlib import Path
+import sys
+import tomllib
+
+PROFILE = ['--headless', '--server-bin', '/usr/bin/gliff-server --video cpu --capture shm']
+
+
+def load(path):
+    try:
+        return tomllib.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+root = Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config'))
+portal = load(root / 'odin2-portal/gliff.toml').get('portal_host')
+if not isinstance(portal, str) or not portal:
+    portal = None
+args = sys.argv[1:]
+if args[:1] == ['--portal']:
+    host = args[1] if len(args) == 2 else portal
+    if len(args) > 2 or not host:
+        raise SystemExit('Usage: odin-gliff-client --portal HOST, or set portal_host in '
+                         + str(root / 'odin2-portal/gliff.toml'))
+    args = [*PROFILE, host]
+elif portal and (args == [portal] or (not args and load(root / 'gliff/config.toml').get('machines') == [portal])):
+    args = [*PROFILE, *args]
+os.execv('/usr/bin/gliff', ['gliff', *args])

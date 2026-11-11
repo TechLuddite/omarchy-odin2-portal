@@ -1,0 +1,9 @@
+#!/bin/sh
+# Odin 2 Portal power key: ignore the press that woke the device from sleep,
+# otherwise open the Omarchy system menu like the stock binding.
+stamp=/run/odin-resume-stamp
+if [ -r "$stamp" ] && awk -v now="$(cut -d" " -f1 /proc/uptime)" -v then="$(cat "$stamp")" \
+    "BEGIN { exit !(now - then < 2) }"; then
+  exit 0
+fi
+exec omarchy-menu toggle system

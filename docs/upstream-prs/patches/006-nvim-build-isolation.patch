@@ -1,0 +1,35 @@
+--- a/pkgbuilds/omarchy-nvim/PKGBUILD
++++ b/pkgbuilds/omarchy-nvim/PKGBUILD
+@@ -17,11 +17,11 @@
+   cd "$srcdir"
+
+   # Create isolated environment for building
+-  export HOME="$srcdir/build-home"
+-  export XDG_CONFIG_HOME="$HOME/.config"
+-  export XDG_DATA_HOME="$HOME/.local/share"
+-  export XDG_STATE_HOME="$HOME/.local/state"
+-  export XDG_CACHE_HOME="$HOME/.cache"
++  local build_home="$srcdir/build-home"
++  export XDG_CONFIG_HOME="$build_home/.config"
++  export XDG_DATA_HOME="$build_home/.local/share"
++  export XDG_STATE_HOME="$build_home/.local/state"
++  export XDG_CACHE_HOME="$build_home/.cache"
+
+   mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"
+
+@@ -105,11 +105,13 @@
+
+ package() {
+   cd "$srcdir"
++  # Repackaging skips build(), so do not depend on its XDG exports.
++  local build_home="$srcdir/build-home"
+
+   install -dm755 "$pkgdir/usr/share/$pkgname"
+
+-  cp -a "$XDG_CONFIG_HOME/nvim" "$pkgdir/usr/share/$pkgname/config"
+-  cp -a "$XDG_DATA_HOME/nvim" "$pkgdir/usr/share/$pkgname/data"
++  cp -a "$build_home/.config/nvim" "$pkgdir/usr/share/$pkgname/config"
++  cp -a "$build_home/.local/share/nvim" "$pkgdir/usr/share/$pkgname/data"
+
+   # Remove everything from site/ directory but keep the directory to prevent error
+   rm -rf "$pkgdir/usr/share/$pkgname/data/site"/*

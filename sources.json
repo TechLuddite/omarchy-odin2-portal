@@ -1,0 +1,867 @@
+{
+  "schema_version": 1,
+  "purpose": "Upstream sources this project builds on, adapts or credits, with the revisions and files inspected. Inspection dates are per entry.",
+  "sources": [
+    {
+      "repo": "armbian/build",
+      "url": "https://github.com/armbian/build",
+      "ref": "4053bb3dfa203a4ba4d7b4683f80f621bbc2db31",
+      "branch_at_inspection": "main",
+      "files": [
+        {
+          "path": "config/boards/ayn-odin2.csc",
+          "sha256": "c66bdd0ad08e8b3bc93a843f6a232311db08b454b5132f6a63e7cf89f2df0a5f",
+          "url": "https://github.com/armbian/build/blob/4053bb3dfa203a4ba4d7b4683f80f621bbc2db31/config/boards/ayn-odin2.csc"
+        },
+        {
+          "path": "config/sources/families/sm8550.conf",
+          "sha256": "28be07088f85b86efb78ef01e14981500b403425eb83755eb608ce0cd7e16863",
+          "url": "https://github.com/armbian/build/blob/4053bb3dfa203a4ba4d7b4683f80f621bbc2db31/config/sources/families/sm8550.conf"
+        },
+        {
+          "path": "packages/bsp/ayn-odin2/zz-update-abl-kernel",
+          "sha256": "51434e221aa4f4ce636b655f4e4b6fe7d4537347c2061918fdd5e29f222d3f0a",
+          "url": "https://github.com/armbian/build/blob/4053bb3dfa203a4ba4d7b4683f80f621bbc2db31/packages/bsp/ayn-odin2/zz-update-abl-kernel"
+        },
+        {
+          "path": "packages/bsp/ayn-odin2/LinuxLoader.cfg",
+          "sha256": "f0117b1970fffb2fc052ddaf3e3f306357b587aebb2abaa36ad82cefca4da1a0",
+          "url": "https://github.com/armbian/build/blob/4053bb3dfa203a4ba4d7b4683f80f621bbc2db31/packages/bsp/ayn-odin2/LinuxLoader.cfg"
+        },
+        {
+          "path": "extensions/image-output-abl.sh",
+          "sha256": "3a19672e971b6bc410fb9c4616f0f3ab7f9ca1ad9b22a6fb16d1728494a552c8",
+          "url": "https://github.com/armbian/build/blob/4053bb3dfa203a4ba4d7b4683f80f621bbc2db31/extensions/image-output-abl.sh"
+        }
+      ]
+    },
+    {
+      "repo": "ROCKNIX/distribution",
+      "url": "https://github.com/ROCKNIX/distribution",
+      "ref": "d59bdaa28908f7266e40172e088ec40813fd3f46",
+      "branch_at_inspection": "next",
+      "files": [
+        {
+          "path": "projects/ROCKNIX/devices/SM8550/options",
+          "sha256": "d6dcce1369bb5414a10ad565b53e81d1738d7c6e3583f3c4d94c30df01deec22",
+          "url": "https://github.com/ROCKNIX/distribution/blob/d59bdaa28908f7266e40172e088ec40813fd3f46/projects/ROCKNIX/devices/SM8550/options"
+        },
+        {
+          "path": "projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2.dts",
+          "sha256": "f9f1e9449a67127e5842302666b7b16b2828d7ca0acf8950ea641a10214a1667",
+          "url": "https://github.com/ROCKNIX/distribution/blob/d59bdaa28908f7266e40172e088ec40813fd3f46/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2.dts"
+        },
+        {
+          "path": "projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-common.dtsi",
+          "sha256": "3adf018b50f1d5e9b97d02fe5269e423926d330b4eac718c72f83bad4311f9ce",
+          "url": "https://github.com/ROCKNIX/distribution/blob/d59bdaa28908f7266e40172e088ec40813fd3f46/projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-common.dtsi"
+        },
+        {
+          "path": "projects/ROCKNIX/devices/SM8550/linux/linux.aarch64.conf",
+          "sha256": "6ec3c847e0d92f8903a2fd5d5c3041f124bfb7decec1e827a410f0a725159910",
+          "url": "https://github.com/ROCKNIX/distribution/blob/d59bdaa28908f7266e40172e088ec40813fd3f46/projects/ROCKNIX/devices/SM8550/linux/linux.aarch64.conf"
+        },
+        {
+          "path": "projects/ROCKNIX/packages/rocknix/sources/scripts/installtointernal",
+          "sha256": "ac455f2d7738b291ad3773327c02063510b316e075335fa1156e232b1af516ae",
+          "url": "https://github.com/ROCKNIX/distribution/blob/d59bdaa28908f7266e40172e088ec40813fd3f46/projects/ROCKNIX/packages/rocknix/sources/scripts/installtointernal"
+        }
+      ]
+    },
+    {
+      "repo": "armada-os/armada",
+      "url": "https://github.com/armada-os/armada",
+      "ref": "897807c77616bfb1bbb8393bafdf2c7190f8a15f",
+      "branch_at_inspection": "main",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "caf8917151dd462c7933f0b41abee7f5d9a01243608b1ff631f73266fb70007b",
+          "url": "https://github.com/armada-os/armada/blob/897807c77616bfb1bbb8393bafdf2c7190f8a15f/README.md"
+        }
+      ]
+    },
+    {
+      "name": "omarchy-mobile",
+      "url": "https://github.com/SimonSchubert/omarchy-mobile.git",
+      "ref": "08baab5c38573d0e65f74c362cdfd2a5a25e8399"
+    },
+    {
+      "name": "rocknix-abl",
+      "url": "https://github.com/ROCKNIX/abl.git",
+      "ref": "0e755e154874f7e874919ab7e080935c1444df68"
+    },
+    {
+      "name": "pocknix-os",
+      "url": "https://github.com/shuuri-labs/pocknix-os.git",
+      "ref": "ba1de097fb0e0df07bcb32f05dc8e957d62090bc",
+      "files": [
+        {
+          "path": "kernel/sm8550/dts/qcom/qcs8550-ayn-thor.dts",
+          "sha256": "ff97024cd4650f917c1e9a28a5dfa3d610fc5559b52ce5c55b04548c65591add",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/kernel/sm8550/dts/qcom/qcs8550-ayn-thor.dts"
+        },
+        {
+          "path": "devices/sm8550/packages/pocknix-bsp-sm8550/HiFi-Thor.conf",
+          "sha256": "198e7bcc6c67e41bf988b76961c33a2167a9912b232b023f27d844545c23ba0f",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/devices/sm8550/packages/pocknix-bsp-sm8550/HiFi-Thor.conf"
+        },
+        {
+          "path": "packages/shared/pocknix-bsp-common/pocknix-fancontrol",
+          "sha256": "ff7334099436e25661b8c7d56233803aa487e4119d6bc195df7ed59d353ea35d",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-bsp-common/pocknix-fancontrol"
+        },
+        {
+          "path": "docs/pocknix-control.md",
+          "sha256": "d07372a3c551defa4ddd287cf375da919d758c44f8063973cdf8b4021c8f45d8",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/docs/pocknix-control.md"
+        },
+        {
+          "path": "packages/shared/pocknix-steam/PKGBUILD",
+          "sha256": "07224a7c95c11e7dae05a30367af24ca27a61976c148a5a067061ba4a3ddf15f",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/PKGBUILD"
+        },
+        {
+          "path": "packages/shared/pocknix-steam/pocknix-steam-install",
+          "sha256": "2c882d6b263bacafba40552838f71f643d380cdab7c10ff1dab80722374e4fca",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/pocknix-steam-install"
+        },
+        {
+          "path": "packages/shared/pocknix-steam/steam",
+          "sha256": "04aa5a7a108c7abb54f484e1bb55c71a09091b1cb1accf32e07b7d127c4c85e5",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/steam"
+        },
+        {
+          "path": "packages/shared/pocknix-steam/steam.desktop",
+          "sha256": "542392ff7424b85dd863b13bdb47d8dc996ec11e5fc5edf8e43c293ca7b811ff",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/steam.desktop"
+        },
+        {
+          "path": "packages/shared/pocknix-steam/steam-256.png",
+          "sha256": "4b2bce7864d7c90b8e13e7c33083a294593c4c8cf9add0f03cc20db571072f63",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/steam-256.png"
+        },
+        {
+          "path": "LICENSE.md",
+          "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/LICENSE.md"
+        },
+        {
+          "path": "packages/shared/fex-rootfs/PKGBUILD",
+          "sha256": "65b954377efc73ff27e8a55b63f3f2aae06fced400bed79ccd632e6c81113b90",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/fex-rootfs/PKGBUILD"
+        },
+        {
+          "path": "packages/shared/pocknix-steam/pocknix-guestos-mount",
+          "sha256": "11f154b7cb073608f3bc3e92f109959e385b3dc1fc6f0f745d0056c94c4b83ad",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/pocknix-guestos-mount"
+        },
+        {
+          "path": "packages/shared/pocknix-steam/pocknix-guestos.service",
+          "sha256": "49edaea47c8ab40545fa2fb8c6360875ef90c9e3de86bdf49e0dd89fdf71fa46",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/pocknix-guestos.service"
+        },
+        {
+          "path": "packages/shared/pocknix-steam/graphics_provider.json",
+          "sha256": "f4edc5ee943377e00983fe145019022d0a64b561cde5a62c5442947d1a0f4d19",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/packages/shared/pocknix-steam/graphics_provider.json"
+        },
+        {
+          "path": "kernel/sm8550/dts/qcom/qcs8550-ayn-odin2.dts",
+          "sha256": "a9ba3dc9763f32da871574117ab919ed62001a0d76e0c2d80935168d259d0b98",
+          "url": "https://github.com/shuuri-labs/pocknix-os/blob/ba1de097fb0e0df07bcb32f05dc8e957d62090bc/kernel/sm8550/dts/qcom/qcs8550-ayn-odin2.dts",
+          "scope": "Original Odin 2 rear-GPIO research lead only; Portal GPIO57/58 separately correlated with user presses on October 14. No DTS code copied."
+        }
+      ],
+      "purpose": "Existing board/build research plus Luke Johnson's Thor DMIC3/SWR_MIC7 route used as a Portal microphone lead; fan/UI sources remain research-only; native ARM64 Steam layout/bootstrap and desktop wrapper adapted, with upstream icon installed; read-only FEX guest rootfs and Turnip overlay integration adapted for game launch",
+      "license": "GPL-2.0-or-later for adapted Steam glue; retained LICENSE.md"
+    },
+    {
+      "name": "SeeFix",
+      "url": "https://github.com/TechLuddite/SeeFix.git",
+      "ref": "ac32400569d51d34c453589de98becabbd0d5c11",
+      "scope": "method and hardware verification, desktop controls"
+    },
+    {
+      "name": "edl",
+      "url": "https://github.com/bkerler/edl",
+      "ref": "1cda1a616748d608667b2d13b73a28d3197ceb45",
+      "scope": "EDL read-only UFS image capture"
+    },
+    {
+      "name": "controller-control",
+      "url": "https://github.com/perminder-klair/omarchy-controller-control",
+      "ref": "d5ac4cb41926fc93d2516a4f54bc5ec300d7838e"
+    },
+    {
+      "name": "omakade",
+      "url": "https://github.com/btsouth/omakade",
+      "ref": "ae4e243604cb2b2d090080409fb30c1b7054dc1b"
+    },
+    {
+      "name": "voxtype",
+      "url": "https://github.com/peteonrails/voxtype",
+      "ref": "6d2fc6ddbf791ac00d6a54dc002664010c16b100"
+    },
+    {
+      "name": "ayn-ucm",
+      "url": "https://github.com/AYNTechnologies/alsa-ucm-conf",
+      "ref": "52b6ae98b7cd01e35ab6d193f953394dcefe5c0e"
+    },
+    {
+      "name": "omarchy-gamepad-mapping",
+      "url": "https://github.com/TechLuddite/omarchy-gamepad-mapping",
+      "upstream": "perminder-klair/omarchy-controller-control",
+      "ref": "67c2aa53dec2aa14577d4e3776f553fa97f44ada",
+      "branch": "portal/upstream-8e22bcb-adapter",
+      "scope": "Upstream master 8e22bcb plus the Portal adapter (shared Commons/Ui, hidden Off mode, stdin lifecycle). Matches the plugin installed on the Portal since 2026-10-20 (build portal-controller-upstream-20261020), compared file by file on 2026-11-08.",
+      "previous_pin": {
+        "ref": "c6420547fd149de12057e4613c2e6abd273ffa47",
+        "scope": "Pinned historical touch mapper: shared Omarchy controls, full-window shortcut/119-key pickers, external Game/OS/Pointer state and optional mode gate. Earlier 59-test host and Portal acceptance evidence remains recorded in the parent.",
+        "local_checkpoint": {
+          "base_ref": "ba34545fd2732b188ff6fcc19dcc1c4d7da2d7d1",
+          "scope": "119-key picker, full-window touch catalogs, read-only external OS/native Back warnings, optional Portal runtime mode lease; committed locally, not pushed",
+          "files": [
+            {
+              "path": "Panel.qml",
+              "sha256": "e8d503f7952ccc54cfdb2baf29b37e2d8d8a8d71ec9471f3ffe3f30991ca50f1"
+            },
+            {
+              "path": "Service.qml",
+              "sha256": "9c2ae73377a03dddf5a880670bd3a3985ec22cd44c8b13f02adac47167794e30"
+            },
+            {
+              "path": "engine/daemon.py",
+              "sha256": "c7071aea67a2e4187155b4419c145ab3e89deb33d75a786df31f650b3b41583a"
+            },
+            {
+              "path": "engine/mode_gate.py",
+              "sha256": "1b70614955c32fde76b1de1b86be0e54257a8eb74b125cc3cbef0759922d4763"
+            },
+            {
+              "path": "engine/keyboard_catalog.py",
+              "sha256": "b98e5b6aa0309c59f53be4590278f44f2584f21e720f3d0a62ab6a910ee9cba3"
+            },
+            {
+              "path": "engine/conflicts.py",
+              "sha256": "7e9a6c646899af604da0b96badae20090d8354390490b8b16d359a8821358353"
+            },
+            {
+              "path": "bin/keyboard-keys",
+              "sha256": "0987b2e9c62070fb4bb754a13cfbc57032bc57b1c31dcdd35771ca39b0951871"
+            },
+            {
+              "path": "bin/existing-mappings",
+              "sha256": "ce3e2ed815f66bb69e982f2cc9b5e6597212046bae8fd26e2dda8a56715ac568"
+            },
+            {
+              "path": "tests/test_mode_catalog.py",
+              "sha256": "f5d27941ac53198f85b720e064e997eecda032358fd727a0632e33e5bd1b4445"
+            },
+            {
+              "path": "ShortcutDropdown.qml",
+              "sha256": "855a7b6d101b495c92908b58647015dd78afde07842984cf3b0f609ba2cb5cd4"
+            }
+          ],
+          "validation": "58 mapper tests on ARM and host, QML parsing, real broker/dry-run mapper synthetic mode/lease fixture; user-accepted full-window pickers; physical game/Back/hold acceptance remains open",
+          "ref": "1a55b6d824db4c2ce388d8953481d17829adfcda",
+          "publication": "local_only"
+        },
+        "prepared_changes": {
+          "base_ref": "1a55b6d824db4c2ce388d8953481d17829adfcda",
+          "state": "committed_local",
+          "publication": "local_only",
+          "scope": "Report Game/OS/Pointer modes, remove obsolete A+R1 warning, use shared Omarchy controls and popup palette for editor/pickers.",
+          "files": [
+            {
+              "path": "Panel.qml",
+              "sha256": "0602896b6fa437326e383625c640bfb847ec331e8ee4125d35d8f1bacd5b6d4c"
+            },
+            {
+              "path": "Service.qml",
+              "sha256": "f4885fbe660975207c7d5d6da522b0434e2f1e206a8b219f678d6f0ef252f9c5"
+            },
+            {
+              "path": "ShortcutDropdown.qml",
+              "sha256": "f277560684570b8954e1b2cecac34d4771b6145553820b9af2fa4bbd1eb758c1"
+            },
+            {
+              "path": "engine/daemon.py",
+              "sha256": "0daa7244bbfd20809c06b95395265d81abe8ee53d4be563dd76d1c591f28777a"
+            },
+            {
+              "path": "tests/test_mode_catalog.py",
+              "sha256": "179cbd4756e0c7ae93b65cdaf67012d9110665724a248f8c9eefc3aa5cec9bd2"
+            }
+          ],
+          "validation": "59 full host mapper tests; installed Qt QML parsing; live full-window keyboard picker and shared Back button. Device-wide controls/UI acceptance belongs to the parent.",
+          "commit_order": "Child committed first on October 15; parent gitlink and source ref updated to this actual revision before parent audit/commit. No push.",
+          "ref": "c6420547fd149de12057e4613c2e6abd273ffa47"
+        },
+        "archive_publication": {
+          "status": "published",
+          "authorized_on": "2026-11-03",
+          "branch": "archive/portal-c6420547",
+          "commit": "c6420547fd149de12057e4613c2e6abd273ffa47",
+          "public_main_unchanged": "ba34545fd2732b188ff6fcc19dcc1c4d7da2d7d1",
+          "purpose": "Fork that keeps the historical submodule pin cloneable."
+        },
+        "superseded": "2026-11-08: the Portal had run upstream 8e22bcb plus the adapter since 2026-10-20. This pin remains on archive/portal-c6420547."
+      }
+    },
+    {
+      "name": "qbootctl",
+      "url": "https://github.com/linux-msm/qbootctl",
+      "ref": "39a6e6daaf029fb0a083777679a15ea2c18f72de",
+      "scope": "Unchanged ARM binary deployed; validated native slot A marked successful; both GPT copies CRC-checked and allowed changes verified on all six LUNs",
+      "artifact_sha256": "c8781410e4514d3f86c385944e28e3ee72396f85f4e688a46677ef41a3437b27"
+    },
+    {
+      "name": "aosp-avbtool",
+      "url": "https://android.googlesource.com/platform/external/avb/",
+      "ref": "761178607206f4cb2af79ed9eec52d8cbd814adb",
+      "sha256": "e5a664a38db623da00f080219bc0ee60a640a9dc4a872803616fae4938ac749b",
+      "scope": "upstream avbtool 1.3.0; empty native slot-A verification metadata recovery"
+    },
+    {
+      "name": "omarchy",
+      "url": "https://github.com/basecamp/omarchy",
+      "ref": "0534987009061cbe2dacdde4ad564092ab698d12",
+      "version": "v4.0.3",
+      "scope": "Historical v4.0.3 bootstrap desktop source and retained application/reference pins; current managed ARM deployment is recorded in portal_arm_development_adoption."
+    },
+    {
+      "name": "bluez",
+      "url": "https://github.com/bluez/bluez",
+      "version": "5.87-2",
+      "architecture": "aarch64",
+      "scope": "Installed signed Arch Linux ARM Bluetooth stack; pairing-agent API and input policy inspected"
+    },
+    {
+      "name": "blueman",
+      "url": "https://github.com/blueman-project/blueman",
+      "version": "2.4.6-2",
+      "architecture": "aarch64",
+      "scope": "Installed signed Arch Linux ARM package; default graphical KeyboardDisplay agent attached to desktop session"
+    },
+    {
+      "repo": "MaSieS4Fun/SteamOS-ARM-SM8550",
+      "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550",
+      "ref": "3548c401e6d2193a8a9ba7ef08add7074ea53f9e",
+      "purpose": "Research only: current handheld audio, kernel fixes and on-screen power/fan/RGB controls; no code deployed from this tree",
+      "license": "Original glue GPL-2.0; vendor components retain their notices; Decky plugins GPL-3.0-or-later",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "9f9d92346ad4373d45209824e90d7a982223ce78172a255dcf23b149d2370e27",
+          "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550/blob/3548c401e6d2193a8a9ba7ef08add7074ea53f9e/README.md"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "f55150533ce20913ef1b615cc368a4774ae539e3e2db2c713b649df109b76601",
+          "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550/blob/3548c401e6d2193a8a9ba7ef08add7074ea53f9e/CREDITS.md"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d47972ba283fe325f5c2647f95bf8393a6fc9cb54ff87033dda6aee78fc7c1b9",
+          "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550/blob/3548c401e6d2193a8a9ba7ef08add7074ea53f9e/LICENSE"
+        },
+        {
+          "path": "odin-overlay/usr/share/alsa/ucm2/AYN/Odin2/HiFi.conf",
+          "sha256": "590ca4477947cada1ec192efc636e017aeebcb118facf6df7582d7d6c67c4a2e",
+          "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550/blob/3548c401e6d2193a8a9ba7ef08add7074ea53f9e/odin-overlay/usr/share/alsa/ucm2/AYN/Odin2/HiFi.conf"
+        },
+        {
+          "path": "odin-overlay/usr/lib/steamos/sm8550-audio-setup",
+          "sha256": "ee20a4d600cdd61e9f1a1830b13414f2f7766f1a47d5350b7d0fbb6dd7ad9349",
+          "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550/blob/3548c401e6d2193a8a9ba7ef08add7074ea53f9e/odin-overlay/usr/lib/steamos/sm8550-audio-setup"
+        },
+        {
+          "path": "external-and-mods/Decky/sm8550/power-managment/py_modules/sm8550_power/hardware.py",
+          "sha256": "07253a63e850d3987ca8649e5f76db7f874b40cd67854ad7fc0901d798f80db2",
+          "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550/blob/3548c401e6d2193a8a9ba7ef08add7074ea53f9e/external-and-mods/Decky/sm8550/power-managment/py_modules/sm8550_power/hardware.py"
+        },
+        {
+          "path": "external-and-mods/Decky/sm8550/power-managment/py_modules/sm8550_power/fans.py",
+          "sha256": "5de2b46eb894e6430eac85ff59d82e453ef82c273043ffefd3c6da2e85dc4ec1",
+          "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550/blob/3548c401e6d2193a8a9ba7ef08add7074ea53f9e/external-and-mods/Decky/sm8550/power-managment/py_modules/sm8550_power/fans.py"
+        },
+        {
+          "path": "external-and-mods/Decky/sm8550/color-leds/py_modules/sm8550_led/controller.py",
+          "sha256": "2af1cfa4981ade0d66a4cee340944fff89167223092655ad42b9e4fa53a4e274",
+          "url": "https://github.com/MaSieS4Fun/SteamOS-ARM-SM8550/blob/3548c401e6d2193a8a9ba7ef08add7074ea53f9e/external-and-mods/Decky/sm8550/color-leds/py_modules/sm8550_led/controller.py"
+        }
+      ]
+    },
+    {
+      "repo": "hashtagbasit/SteamOS-ARM-Port",
+      "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port",
+      "ref": "4673fa6bfc8b6a598ef799ed0e88f98a9b045285",
+      "purpose": "Research only: current handheld audio, kernel fixes and on-screen power/fan/RGB controls; no code deployed from this tree",
+      "license": "Original glue GPL-2.0; vendor components retain their notices; Decky plugins GPL-3.0-or-later",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "2994c6bbc2c2f0ffbf9d2ffac2aef840f12f83f5388fbe59a5875b1175655d18",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/README.md"
+        },
+        {
+          "path": "CREDITS.md",
+          "sha256": "1447a4f37350b9b841299f954ffa5ffc5ac51a63bdf76f67351ef7861bbcd01b",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/CREDITS.md"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "da95ed6186770a6e61d0f7efc8752f50113d859ae6615e9f8eb05d5a62dcb910",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/LICENSE"
+        },
+        {
+          "path": "sm8550-overlay/usr/share/alsa/ucm2/AYN/Odin2/HiFi.conf",
+          "sha256": "471055329672367711047eccff15f114a1bd212761a129d8e5a60d77ee0c1a53",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/sm8550-overlay/usr/share/alsa/ucm2/AYN/Odin2/HiFi.conf"
+        },
+        {
+          "path": "external-and-mods/Decky/sm8550/power-managment/py_modules/sm8550_power/hardware.py",
+          "sha256": "3f127b177d6e5d25b386c5eb17f05575b2ce0566aedd23dac242c4f855f30fde",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/external-and-mods/Decky/sm8550/power-managment/py_modules/sm8550_power/hardware.py"
+        },
+        {
+          "path": "external-and-mods/Decky/dualscreen/lower-deck/main.py",
+          "sha256": "b50a0406392abbdf29d36d7c89a5b46ba45d6ac18d2600c40331bda15cf8d822",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/external-and-mods/Decky/dualscreen/lower-deck/main.py"
+        },
+        {
+          "path": "external-and-mods/kernel-sm8550/patches/0026-ASoC-qdsp6-q6apm-fail-the-graph-open-when-the-DSP-rejects-it.patch",
+          "sha256": "f981b50ca24eb92dc1caa6807d8e9ddceadd2aed5c156757759a55b6d059a854",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/external-and-mods/kernel-sm8550/patches/0026-ASoC-qdsp6-q6apm-fail-the-graph-open-when-the-DSP-rejects-it.patch"
+        },
+        {
+          "path": "external-and-mods/kernel-sm8550/patches/0027-ASoC-qdsp6-release-AudioReach-graphs-across-system-suspend.patch",
+          "sha256": "5dabe7f70a80830e70a3a9778884146f2e258fd5d1b4cfec2a2faa69fdbe7ad4",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/external-and-mods/kernel-sm8550/patches/0027-ASoC-qdsp6-release-AudioReach-graphs-across-system-suspend.patch"
+        },
+        {
+          "path": "sm8550-overlay/usr/share/alsa/ucm2/AYN/Thor/HiFi.conf",
+          "sha256": "272c7c08f634a2e0868e901840724288597431b7f322308369ddbcde7b2c5b1d",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/sm8550-overlay/usr/share/alsa/ucm2/AYN/Thor/HiFi.conf"
+        },
+        {
+          "path": "external-and-mods/kernel-sm8550/patches/0044-ASoC-wcd93xx-failed-zdet-ramp-is-a-floating-reading.patch",
+          "sha256": "e71953d894817fcd4260ccacd6e26bdac3e8d7cad4925b357a5d5d1576c031c1",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/external-and-mods/kernel-sm8550/patches/0044-ASoC-wcd93xx-failed-zdet-ramp-is-a-floating-reading.patch"
+        },
+        {
+          "path": "external-and-mods/kernel-sm8550/patches/0046-ASoC-wcd-mbhc-clear-stale-jack-report-on-mechanical-removal.patch",
+          "sha256": "14d34fe40a3ee3649b95fb83a5aacc8ce585439d078c2c3abe6c496d62f3db45",
+          "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/blob/4673fa6bfc8b6a598ef799ed0e88f98a9b045285/external-and-mods/kernel-sm8550/patches/0046-ASoC-wcd-mbhc-clear-stale-jack-report-on-mechanical-removal.patch"
+        }
+      ],
+      "release_inspected": {
+        "tag": "v1.3-beta10",
+        "published_at": "2026-10-02T06:34:56Z",
+        "url": "https://github.com/hashtagbasit/SteamOS-ARM-Port/releases/tag/v1.3-beta10",
+        "scope": "release claims, separate from October 9 source pin"
+      }
+    },
+    {
+      "repo": "torvalds/linux",
+      "url": "https://github.com/torvalds/linux",
+      "ref": "24a19b953e2a3d0ea5a8c4951a0ab8f32720c907",
+      "purpose": "Read-only WCD938x channel numbering and diagnostic register research; does not replace the running ROCKNIX kernel",
+      "license": "GPL-2.0; see file SPDX notices",
+      "files": [
+        {
+          "path": "sound/soc/codecs/wcd938x.h",
+          "sha256": "e11e4aec14484f00d2733d57addec6b45164b7c0e00f31d50675f8bf6dd53594",
+          "url": "https://github.com/torvalds/linux/blob/24a19b953e2a3d0ea5a8c4951a0ab8f32720c907/sound/soc/codecs/wcd938x.h"
+        },
+        {
+          "path": "sound/soc/codecs/wcd938x-sdw.c",
+          "sha256": "0c3b35a67fe57f7e1536919bee79fcd58ad5129b74b568179cc878a917aaf548",
+          "url": "https://github.com/torvalds/linux/blob/24a19b953e2a3d0ea5a8c4951a0ab8f32720c907/sound/soc/codecs/wcd938x-sdw.c"
+        }
+      ]
+    },
+    {
+      "repo": "wwmm/easyeffects",
+      "url": "https://github.com/wwmm/easyeffects",
+      "ref": "8.3.0",
+      "purpose": "Installed signed Arch Linux ARM package easyeffects 8.3.0-1; audio processing, not microphone acceptance",
+      "license": "GPL-3.0-only"
+    },
+    {
+      "repo": "lsp-plugins/lsp-plugins",
+      "url": "https://github.com/lsp-plugins/lsp-plugins",
+      "ref": "1.2.35",
+      "purpose": "Installed signed Arch Linux ARM package lsp-plugins-lv2 1.2.35-1 for EasyEffects modules",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "name": "Valve native ARM64 Steam client",
+      "url": "https://client-update.steamstatic.com/steam_client_steamdeck_publicbeta_linuxarm64",
+      "ref": "1791856936",
+      "channel": "steamdeck_publicbeta",
+      "inspected_on": "2026-10-13",
+      "architecture": "AArch64 ELF client and steamui.so",
+      "license": "Valve proprietary Steam client; distributed separately by Valve, not in this repository",
+      "files": [
+        {
+          "name": "bins_linuxarm64_linuxarm64.zip",
+          "url": "https://client-update.steamstatic.com/bins_linuxarm64_linuxarm64.zip.1aa8d441995b889cdf503b9162d4d459c3c4f553",
+          "sha256": "9a83661b1d254596d680d64bb36f777d523cb59495c224307b5313276b586129",
+          "size": 110391868
+        }
+      ],
+      "purpose": "Hash-verified native ARM64 client seed. Valve's updater downloads the remaining client payload."
+    },
+    {
+      "name": "Valve ARM64 Steam Runtime steamrt3c",
+      "url": "https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/",
+      "ref": "3c.0.20260824.257593",
+      "inspected_on": "2026-10-13",
+      "license": "Mixed component licenses; preserve Valve runtime notices in the extracted tree",
+      "files": [
+        {
+          "name": "steam-runtime-steamrt-arm64.tar.xz",
+          "url": "https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/steam-runtime-steamrt-arm64.tar.xz",
+          "sha256": "2f2be461b6a4360828e200e1644e18cd957eedc36a38e5a1e13a39276320b6e2",
+          "hash_source": "https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/SHA256SUMS"
+        }
+      ],
+      "purpose": "Hash-verified native ARM64 Steam runtime installed beside the client; libibus link follows Pocknix, legacy GTK2/GDK2 links resolve missing ALARM libraries, pressure-vessel launcher service supplies native runtime tools"
+    },
+    {
+      "name": "FEX-Emu RootFS",
+      "url": "https://github.com/FEX-Emu/RootFS",
+      "ref": "ArchLinux/2026-01-08",
+      "license": "Mixed Arch Linux x86 userspace licenses retained inside the image",
+      "purpose": "Required x86 userspace for the Valve-downloaded FEX compatibility tool; read-only guest library filesystem, not a VM or alternate host OS",
+      "files": [
+        {
+          "url": "https://rootfs.fex-emu.gg/ArchLinux/2026-01-08/ArchLinux.sqsh",
+          "sha256": "cb059973b7953ad9165845529655189b96f9a174b14a6a149c87ec884b0c5e90"
+        }
+      ]
+    },
+    {
+      "name": "Valve Steam FEX compatibility tool",
+      "url": "https://github.com/FEX-Emu/FEX",
+      "ref": "37265b109a4bba9e10241972dfcb3d1fdb8f3f9a",
+      "version": "FEX-2607-76-g37265b1",
+      "steam_app_id": 3127680,
+      "buildid": "24136555",
+      "license": "FEX MIT; preserve installed component notices",
+      "purpose": "Downloaded automatically by Steam; native AArch64 translation engine and graphics thunks used for Linux x86 game launches"
+    },
+    {
+      "name": "FEX guest Turnip overlay",
+      "url": "https://archive.archlinux.org/",
+      "ref": "vulkan-freedreno 26.2.4-1",
+      "purpose": "Only x86 guest Turnip library and two missing dependency libraries overlaid following pinned Pocknix recipe; original package licenses extracted beside the libraries",
+      "license": "Original package licenses retained; Mesa, libdisplay-info and xcb-util-keysyms authors retain copyright",
+      "files": [
+        {
+          "name": "vulkan-freedreno-26.2.4-1-x86_64.pkg.tar.zst",
+          "url": "https://archive.archlinux.org/packages/v/vulkan-freedreno/vulkan-freedreno-1%3A26.2.4-1-x86_64.pkg.tar.zst",
+          "sha256": "da30385afabfee1fba0456ff03e1a4f9d8168dc12679323f90bd496e5259e435"
+        },
+        {
+          "name": "libdisplay-info-0.3.0-1-x86_64.pkg.tar.zst",
+          "url": "https://archive.archlinux.org/packages/l/libdisplay-info/libdisplay-info-0.3.0-1-x86_64.pkg.tar.zst",
+          "sha256": "07ab1479ec5e70aea174e2d0e340bd9364b507ed74f2df3bfd51b3c6f40e5787"
+        },
+        {
+          "name": "xcb-util-keysyms-0.4.1-5-x86_64.pkg.tar.zst",
+          "url": "https://archive.archlinux.org/packages/x/xcb-util-keysyms/xcb-util-keysyms-0.4.1-5-x86_64.pkg.tar.zst",
+          "sha256": "312213911881c0742e2a825432feac761e863945b74bb3a6daca97a99778d35e"
+        }
+      ]
+    },
+    {
+      "repo": "jdx/mise",
+      "url": "https://github.com/jdx/mise",
+      "ref": "ac91d06fa6100935b7a07b08bebf03dd6dd9a0dd",
+      "version": "2026.10.9",
+      "artifact": "mise-v2026.10.9-linux-arm64",
+      "download_url": "https://github.com/jdx/mise/releases/download/v2026.10.9/mise-v2026.10.9-linux-arm64",
+      "sha256": "e5cf4820b0d3fd47776acf7811c855a52277262d35dcda1a9e8754e6d5442a39",
+      "license": "MIT",
+      "license_url": "https://raw.githubusercontent.com/jdx/mise/ac91d06fa6100935b7a07b08bebf03dd6dd9a0dd/LICENSE",
+      "license_sha256": "4d22d6f9222adef0a45ef895bfdd6f71d6394b1784b1001a4bebb4298b8ddc69",
+      "purpose": "Verified upstream native ARM64 bootstrap with its original license. Not pacman-managed."
+    },
+    {
+      "repo": "Jguer/yay",
+      "url": "https://github.com/Jguer/yay",
+      "ref": "02fb6ba948720d2d7eae6e5989168a297710a3e4",
+      "version": "13.0.1",
+      "artifact": "yay_13.0.1_aarch64.tar.gz",
+      "download_url": "https://github.com/Jguer/yay/releases/download/v13.0.1/yay_13.0.1_aarch64.tar.gz",
+      "sha256": "75bc500c8677d6760f51117ae0a61689e9cf165bea3c4800825a5c879d030726",
+      "license": "GPL-3.0",
+      "license_url": "https://raw.githubusercontent.com/Jguer/yay/02fb6ba948720d2d7eae6e5989168a297710a3e4/LICENSE",
+      "license_sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "purpose": "Verified upstream native ARM64 bootstrap with its original license. Not pacman-managed."
+    },
+    {
+      "repo": "mgba-emu/mgba",
+      "url": "https://github.com/mgba-emu/mgba",
+      "ref": "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
+      "source_url": "https://raw.githubusercontent.com/mgba-emu/mgba/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6/src/gb/gb.c",
+      "sha256": "dc8e4c9d664ae29016978a84e79250af7fb46b22ecb1445ac43db1ad0f2c18ae",
+      "purpose": "GBX footer format and ROM detection for the original silent fixture; no emulator code copied.",
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "omarchy-pkgs-level2-batch2",
+      "url": "https://github.com/omacom/omarchy-pkgs.git",
+      "ref": "aa66710369169d7b7c0eb885dd6f592dd5c5a3bd",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "717ba1949502290f8e47688ae2e323acd06c8ca47aec9f7596b15f678c1af4a2"
+        }
+      ]
+    },
+    {
+      "name": "omacalc-level2-batch2",
+      "url": "https://github.com/omacom/omacalc.git",
+      "ref": "dba63819810d0a3b1a0581f3bcafc9651dbfb85d",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "e80932638f58384c6dff5545fe223dc8469d6cf5872a6353419037410a7d8331"
+        }
+      ]
+    },
+    {
+      "name": "omacut-level2-batch2",
+      "url": "https://github.com/omacom/omacut.git",
+      "ref": "1fe278b18e543017e987515db80e09ebb5851fc6",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "e80932638f58384c6dff5545fe223dc8469d6cf5872a6353419037410a7d8331"
+        }
+      ]
+    },
+    {
+      "name": "omawrite-level2-batch2",
+      "url": "https://github.com/omacom/omawrite.git",
+      "ref": "feecad7254096fb89344b37e3fab75691471db75",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "e80932638f58384c6dff5545fe223dc8469d6cf5872a6353419037410a7d8331"
+        }
+      ]
+    },
+    {
+      "name": "omarchy-emacs-level2-batch2",
+      "url": "https://github.com/scottjones/omarchy-emacs.git",
+      "ref": "83227d75fb6233a11544af319277ba68f9b4ed49",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "50432c9602d1862eec62d0c8c0c634223129a6254482a80c21db2e96061d6f44"
+        }
+      ]
+    },
+    {
+      "name": "omazed-level2-batch2",
+      "url": "https://github.com/aps6/omazed.git",
+      "ref": "92af225c772c0f3bef9bc5bee0f09f49386cdc7b",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "9b34d9bb17aa5ae9786224a6b4d88de57990b9db2285540e10386f9871b5d0e8"
+        }
+      ]
+    },
+    {
+      "name": "cliamp-level2-batch2",
+      "url": "https://github.com/bjarneo/cliamp.git",
+      "ref": "ce8c65f1bfa207384cf7be6b1b39bcd7a457f9d5",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "57764ebae827c1c96dc5c1b74e2579ff34d3abcaabb54f5e5498fb2f612330cc"
+        }
+      ]
+    },
+    {
+      "name": "aether-level2-batch2",
+      "url": "https://github.com/omacom/aether.git",
+      "ref": "29d07b1a8f474c77bf02aece948373f40abed105",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": []
+    },
+    {
+      "name": "localsend-level2-batch2",
+      "url": "https://github.com/localsend/localsend.git",
+      "ref": "14f3a87426eedffaa9d87d011132eca5501abeb8",
+      "purpose": "Inspected source and notice reference; deployed release archive/version is recorded separately.",
+      "license_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "38514afa30358fc21ef37551f3119b27d820427ece3c6f0ae014c7e47338c087"
+        }
+      ]
+    },
+    {
+      "name": "better-handheld-keyboard",
+      "url": "https://github.com/AdamLovattDevOps/better-handheld-keyboard",
+      "ref": "21230bab098a5a195dbcda2d6f4352dd4e927684",
+      "scope": "Inspected MIT Steam/Decky split-keyboard alternative; no code copied or application installed",
+      "license": "MIT",
+      "license_sha256": "699df59c35aac547999804e9631c2de3fd4d159612446ad5dc06d049b2bbf966"
+    },
+    {
+      "name": "gamepad-osk",
+      "url": "https://github.com/0x90shell/gamepad-osk",
+      "ref": "67beaf67dc1c7b9a21d903b2b2fd29d577ff668b",
+      "scope": "Inspected MIT Go/SDL controller keyboard alternative; no code copied or application installed",
+      "license": "MIT",
+      "license_sha256": "8678ddb9dbebeff5f3d9de4dc1c76585ee564c227c38205efc1de472ba9a424f"
+    },
+    {
+      "repo": "TechLuddite/luddite-gestures",
+      "url": "https://github.com/TechLuddite/luddite-gestures",
+      "ref": "28f4822b42cd423e2ac4c1041ec1f2b25293f863",
+      "scope": "Inspected MIT read-before-write/external mapping conflict design; original evdev/compositor conflict reader implemented without copying gesture code",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "eb4cf44056a5e774843149af2341d51b5d4a2ed1ded3099b921aa6de9125516f"
+        },
+        {
+          "path": "README.md",
+          "sha256": "fb5da4f33e1d98e0c224d3d2858b4f6b505d1ee2a6b1c2abac37daf93747bcfc"
+        },
+        {
+          "path": "LuaGestures.js",
+          "sha256": "a29fe39c8781f8231a53532da23e1708a19d21b4c333fae5fa6a973013fb7de4"
+        },
+        {
+          "path": "Schema.js",
+          "sha256": "62378071d464d1136d2f5cf3c04f2db12518a480dd227ef5b0b850ea067ea185"
+        }
+      ]
+    },
+    {
+      "repo": "SimonSchubert/omarchy-widgets",
+      "url": "https://github.com/SimonSchubert/omarchy-widgets",
+      "ref": "1a342ad2008ad98b6432caf38b19fcde1b74f58b",
+      "branch_at_inspection": "main",
+      "inspected_on": "2026-10-16",
+      "purpose": "Portal native OWL widget runtime and initial home widgets",
+      "license": "MIT; Copyright (c) 2026 Simon Schubert and contributors",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "a580274a4ee4c412391fe8bf50d32644a4d3b09c8fedf5469324c6e37b898a76",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/LICENSE"
+        },
+        {
+          "path": "runtimes/quickshell/Owl.js",
+          "sha256": "cdafaa5458888200034a6b3093bc67d48df0bd4bc53cd234a84f113dfb02fc25",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/Owl.js"
+        },
+        {
+          "path": "runtimes/quickshell/OwlCanvas.qml",
+          "sha256": "e2f05af133ec6eab6c5cb643780516496ee2dc3530a955470665222e2b5f6e5c",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/OwlCanvas.qml"
+        },
+        {
+          "path": "runtimes/quickshell/OwlHost.qml",
+          "sha256": "7daad6f937f8bd4d17c9628b11054447fa7cff213ee8d7a8b73cc99b08cd742f",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/OwlHost.qml"
+        },
+        {
+          "path": "runtimes/quickshell/OwlLayout.js",
+          "sha256": "2ea034075e4e551687a93e6bad6784caf2ab45a8f764fc2d5794201d7dd1b682",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/OwlLayout.js"
+        },
+        {
+          "path": "runtimes/quickshell/OwlNode.qml",
+          "sha256": "0685df9af79b5fb0d8669da518352b3c2195bc7d53fa2b66fdf10afb86db6741",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/OwlNode.qml"
+        },
+        {
+          "path": "runtimes/quickshell/OwlSource.qml",
+          "sha256": "ee1926caf9500ce83b85fa30bba0d3984d3a9cee959f3280e2c3c6668cc3f29f",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/OwlSource.qml"
+        },
+        {
+          "path": "runtimes/quickshell/OwlTerminal.qml",
+          "sha256": "0811fea1b1fd28230549e6c112d12d90bfe6f9f669175b1c685a73ac63789c16",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/OwlTerminal.qml"
+        },
+        {
+          "path": "runtimes/quickshell/OwlWidget.qml",
+          "sha256": "0856709e50420b72b628e8d9fc5c852fc6459405b7cf9e3ecc4b5ca4900f9044",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/OwlWidget.qml"
+        },
+        {
+          "path": "runtimes/quickshell/README.md",
+          "sha256": "e4c4965f9edb7f11aee4559afcb09d64d69ce6ef7e1251eabe424ff802b02b8e",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/README.md"
+        },
+        {
+          "path": "runtimes/quickshell/owl-source",
+          "sha256": "44b17be541370d7128b17cfe124bee84c12e2158c81b2bb018435216bde7aa17",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/owl-source"
+        },
+        {
+          "path": "runtimes/quickshell/shell.qml",
+          "sha256": "5cf062392ef15b3bc8d19e49d9a0e471f917c93358e051374209fb9a5b05576f",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/runtimes/quickshell/shell.qml"
+        },
+        {
+          "path": "widgets/simonschubert/analog-clock/widget.owl",
+          "sha256": "0e4f5e78dd1140923d6b24913b32cec0b8afcb5a32751bbb742ec117555d3e0f",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/widgets/simonschubert/analog-clock/widget.owl"
+        },
+        {
+          "path": "widgets/simonschubert/calendar/widget.owl",
+          "sha256": "44e251be0b3d26a519f4277303fef8a22322384c9933ac880ee62377f7008488",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/widgets/simonschubert/calendar/widget.owl"
+        },
+        {
+          "path": "widgets/simonschubert/focus/widget.owl",
+          "sha256": "4b967e57007b8276fc0b0198d37eaf242ab4dab909e510ae47e549fe2c0feb05",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/widgets/simonschubert/focus/widget.owl"
+        },
+        {
+          "path": "widgets/simonschubert/year-progress/widget.owl",
+          "sha256": "b7eaa3262913be42fe2cded45b121cb0f75228a6ff6afc0151cb9e9b64f450b3",
+          "url": "https://raw.githubusercontent.com/SimonSchubert/omarchy-widgets/1a342ad2008ad98b6432caf38b19fcde1b74f58b/widgets/simonschubert/year-progress/widget.owl"
+        }
+      ],
+      "catalog": {
+        "url": "https://simonschubert.github.io/omarchy-widgets/index.json",
+        "sha256": "70688fd11cdd8119cefaec263cc8405eb755cfddef3c7894a6ba5253204cd64d",
+        "count": 159,
+        "generated": "2026-10-16T10:15:04.835797040Z",
+        "note": "Public catalog snapshot serialized locally, omitting unused per-theme preview maps; generic previews and per-widget reviewed SHA-256 retained. No popularity ranking inferred."
+      }
+    },
+    {
+      "repo": "SimonSchubert/omalauncher",
+      "url": "https://github.com/SimonSchubert/omalauncher",
+      "ref": "2209bec88623fcdba09ce6d3e4a31defd0384d1a",
+      "branch_at_inspection": "main",
+      "inspected_on": "2026-10-16",
+      "purpose": "Portal touch-home visual and interaction reference",
+      "reuse": "Design reference only; Android/Compose/proot/compositor implementation not copied or installed. OWL runtime is separately attributed to omarchy-widgets."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+# C026: Neovim package-only source isolation
+
+Target: [omacom/omarchy-pkgs](https://github.com/omacom/omarchy-pkgs).
+Status: `submitted` as upstream draft PR 2116 on November 4, 2026. This is the
+package-only part of [C006](006-nvim-build-pin.md).
+
+## Problem and source
+
+`omacom/omarchy-pkgs` master `0302751673d43c7adda3b09917118dd2319bb7ed` reads
+`$XDG_CONFIG_HOME/nvim` and `$XDG_DATA_HOME/nvim` in `package()`. Its `build()`
+exports those variables, but `makepkg --repackage` skips `build()`. A fresh
+package-only shell can copy its caller's Neovim files or fail when the XDG
+variables are unset.
+
+The Portal's `native/packages/omarchy-nvim/PKGBUILD` and C006 already use
+explicit paths under `$srcdir/build-home`. This contribution ports only the
+package-only source selection to current upstream. Build-time HOME preservation,
+source pinning, license metadata and plugin bootstrap are separate work.
+
+## Branch and export
+
+| Field | Value |
+| --- | --- |
+| Fork | `TechLuddite/omarchy-pkgs` |
+| Branch | `fix/nvim-repackage-build-tree` |
+| Base | `0302751673d43c7adda3b09917118dd2319bb7ed` |
+| Commit | `2f82c5c8843aac0a5fc61ee574b9167118939fba` |
+| Tree | `426c0f84cf941abfb71836c36bbf2a9c5f4a0932` |
+
+The [export](patches/026-nvim-repackage-build-tree.patch) reconstructs the exact
+tested tree when applied to the recorded base. Its SHA-256 is
+`8e2ef2640ccb6d47d3e4a9ceef39dd4749fd82e8c8b6831959f9d402d336a352`.
+
+The recipe derives its package sources from `$srcdir/build-home`, and `pkgrel`
+increases from 5 to 6. `tests/neovim-repackage.sh` checks the real `package()`
+function with synthetic staged files and caller or unset XDG variables. One line
+adds it to the existing Arch self-test job. These are the only three changed
+files: 42 insertions and three deletions.
+
+## Verification
+
+| Case | Unchanged upstream | Fixed contribution |
+| --- | --- | --- |
+| Caller XDG paths, real `makepkg --repackage` | Exit 0, packages caller fixture config and data | Exit 0, packages build fixture config and data |
+| Unset XDG paths, real `makepkg --repackage` | Exit 4, `cp: cannot stat '/nvim'` | Exit 0, packages build fixture config and data |
+| Focused regression | Exit 1 on wrong packaged config | Both cases pass |
+
+Real makepkg runs used `--repackage --nodeps --nosign --noarchive` and synthetic
+saved build outputs. They did not download plugins or install packages. The
+regression exercises actual filesystem copies and the recipe's real `package()`
+function. Bash syntax and whitespace checks pass. The patch export was applied
+to a detached upstream checkout and its complete Git tree matched the tested
+commit.
+
+The branch was first reviewed at commit `1795114e`. Upstream then advanced by
+six commits that changed four unrelated package and inventory files. The branch
+was rebased to `2f82c5c8` on `03027516`, and all three changed files kept
+identical Git modes and blob IDs. Both regression cases pass after the rebase.
+Two separate shell reviews of the branch found no source defect.
+
+Luddite Scout 0.4.0 (`949c34b1d7afc485166708702b16f3da3d0aab05`) scanned the
+package repository at `96cd7d58` before any of its code ran. Its findings
+concerned existing workflows, vendor text and unrelated build files. The chosen
+recipe and package-only execution were reviewed directly.
+
+## Upstream overlap and limits
+
+PR searches for `nvim XDG` and `nvim repackage` returned no matches. Open PR
+1146 changes plugin bootstrap, open PR 1618 changes command metadata and open PR
+2102 preserves formatter executable modes. None of them fixes package-only
+source selection. PRs 1618 and 2102 also propose `pkgrel=6`, so the release
+number needs a refresh if either merges first. The review did not enumerate
+every upstream issue or PR diff.
+
+Full LazyVim download and build and upstream CI remain untested. GitHub reports
+`action_required` for both the Tests run `41807839114` and the Build changed
+packages run `41807839097`, with no jobs executed. This is most likely the
+upstream workflow approval gate rather than a test failure. Upstream review is
+pending.

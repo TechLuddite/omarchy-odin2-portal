@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OmaCalc
+GenericName=Calculator
+Exec=omacalc
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;Calculator;
+StartupNotify=true

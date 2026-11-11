@@ -1,0 +1,801 @@
+{
+  "status": "implementation-inventory",
+  "source_checkpoint": "7cb0aeddcc0bb3a36412a389c1272843b5233f51",
+  "source_scope": [
+    "bootstrap",
+    "native",
+    "plugins",
+    "scripts",
+    "tests"
+  ],
+  "core_upstream_base": "cc99764098af5a2ed5cf2245d9059f4d559650f5",
+  "package_upstream_base": "96cd7d5831cd007e3faa4cd9b788de09c1213034",
+  "policy": "Current ownership is recorded separately from extraction candidates. Compare each candidate with current upstream before selecting or moving a fix. No runtime acceptance is inferred.",
+  "entries": [
+    {
+      "path": "bootstrap/init",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "bootstrap/status.cgi",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/60-odin2-gamepad-joystick.rules",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/90-omarchy-uinput.rules",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/configure-dictation.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controller-control.json",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/cli.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/daemon.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/dictation.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/focus.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/injector.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/layout.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/mapper_feed.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/mode_fixture.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/mode_toast.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/modes.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/native_mapper.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/odin_controls.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/panel.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_controls.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_dictation.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_focus.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_mapper_feed.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_modes.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_native_mapper.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_osk_geometry.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_ui_bridge.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/test_voice.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/ui_bridge.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/voice.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/controls/voxtype-local.toml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/fix-qt-color.py",
+      "current_owner": "W4",
+      "disposition": "review-upstream-patcher",
+      "extraction_owner": "W1",
+      "candidate_upstream_path": "shell/**/*.qml",
+      "note": "Qt import compatibility requires comparison with current upstream."
+    },
+    {
+      "path": "native/gamepad-input.lua",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/gamepad-mapping.desktop",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/gliff/odin-gliff-client",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/gliff/odin2-gliff.desktop",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/init",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-controller-test.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-dictation.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-direct-dictation.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-gamepad.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-maintenance-ssh.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-odin-controls.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-primary-apps.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-rear-paddles.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-steam-arm64.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-steam-guest.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/install-theme-passwordless.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/maintenance-ssh-client.conf",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/maintenance-ssh.conf",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/microphone-check.desktop",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/moarchy-keyboard-safe",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-capture.conf",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-controls.service",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-dictation",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-mapper-daemon",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-microphone-check",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-native-mapper",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-osk-state",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-rear-paddles.c",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-rear-paddles.service",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-steam-guest-mount",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-steam-guest.service",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/odin-stock-keyboard",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/omarchy-gamepad-mapping",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/one-time/partition-internal.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/one-time/retire-android.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/packages/ghostty/PKGBUILD",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/ghostty/PKGBUILD",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/ghostty/build-data-llvm.patch",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/ghostty/build-data-llvm.patch",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omacalc/PKGBUILD",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omacalc/PKGBUILD",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omacalc/omacalc.desktop",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omacalc/omacalc.desktop",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omacut/PKGBUILD",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omacut/PKGBUILD",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-emacs/PKGBUILD",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-emacs/PKGBUILD",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/.omarchy/package.json",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/.omarchy/package.json",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/PKGBUILD",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/PKGBUILD",
+      "upstream_package_directory_exists": true,
+      "prepared_extraction": {
+        "owner": "W2",
+        "scope": "package-only staged source selection",
+        "branch": "fix/nvim-repackage-build-tree",
+        "commit": "2f82c5c8843aac0a5fc61ee574b9167118939fba",
+        "record": "docs/upstream-prs/026-nvim-repackage-build-tree.md",
+        "native_export": "historical, no device adoption",
+        "reviewed_commit": "1795114e889eb7806aa22c39742a919df23da5fb"
+      }
+    },
+    {
+      "path": "native/packages/omarchy-nvim/lazyvim.json",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/lazyvim.json",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/lua/config/options.lua",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/lua/config/options.lua",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/lua/config/remote_clipboard.lua",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/lua/config/remote_clipboard.lua",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/lua/plugins/all-themes.lua",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/lua/plugins/all-themes.lua",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/lua/plugins/disable-news-alert.lua",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/lua/plugins/disable-news-alert.lua",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/lua/plugins/lualine-transparent.lua",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/lua/plugins/lualine-transparent.lua",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/lua/plugins/omarchy-theme-hotreload.lua",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/lua/plugins/omarchy-theme-hotreload.lua",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/lua/plugins/snacks-animated-scrolling-off.lua",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/lua/plugins/snacks-animated-scrolling-off.lua",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/omarchy-nvim-setup",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/omarchy-nvim-setup",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omarchy-nvim/plugin/after/transparency.lua",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omarchy-nvim/plugin/after/transparency.lua",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omawrite/PKGBUILD",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omawrite/PKGBUILD",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/omazed/PKGBUILD",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/omazed/PKGBUILD",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/packages/tobi-try/PKGBUILD",
+      "current_owner": "W4",
+      "disposition": "review-package-export",
+      "extraction_owner": "W2",
+      "candidate_upstream_path": "pkgbuilds/tobi-try/PKGBUILD",
+      "upstream_package_directory_exists": true
+    },
+    {
+      "path": "native/portal-update/00-odin-portal-transaction.hook",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/00-odin-runtime-directory.conf",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/README.md",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/adopt-system.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/adopt-user-config.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/bt-agent-availability.conf",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/fcitx5-availability.conf",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/omarchy-portal-command",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/transaction-guard.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/portal-update/zz-odin-portal-qdisc.conf",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/primary-apps-window-rules.lua",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/primary-apps.md",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/repair-esp.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/restore-system-offline.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/steam-arm64",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/steam-arm64-window.lua",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/steam-arm64.desktop",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/test_update_controller_test.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/tests/check-offline-recovery.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/tests/check-ui-socket.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/touch/DragTracker.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/touch/KeyboardDismiss.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/touch/LICENSE",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/touch/README.md",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/touch/Service.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/touch/manifest.json",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/touch/upstream.json",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/Backend.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/Controls.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/Diagnostic.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/Dictation.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/LICENSE",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/Label.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/Service.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/Surface.qml",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/ui/manifest.json",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/update-controller-test.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/usb-gadget.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/usb-maintenance-ssh.conf",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "plugins/controller-control",
+      "current_owner": "W3",
+      "disposition": "retain-pinned-submodule",
+      "source_revision": "67c2aa53dec2aa14577d4e3776f553fa97f44ada"
+    },
+    {
+      "path": "scripts/audit-public-tree.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/backup-base.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/build-bootstrap.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/build-esp-recovery.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/build-native-boot.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/build-native-vbmeta.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/build-qbootctl.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/inspect-device.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/make-app-fixtures.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/portal-panel.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/stage-install-tools.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "scripts/verify-base.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "tests/test_portal_panel_bridge.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    }
+  ],
+  "owner_codes": {
+    "W4": "TechLuddite/omarchy-odin2-portal (this repository)",
+    "W3": "An owning upstream project or its TechLuddite fork (see docs/repositories.md)"
+  }
+}

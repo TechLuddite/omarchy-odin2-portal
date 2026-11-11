@@ -1,0 +1,9 @@
+# Odin 2 Portal partitions (docs/bring-up.md). The root is btrfs with the
+# subvolume layout of a stock Omarchy install: @, @home, @log and @pkg at the
+# top level, and .snapshots nested in @ for snapper.
+PARTLABEL=OMARCHY_ROOT / btrfs rw,relatime,compress=zstd:3,ssd,space_cache=v2,subvol=/@ 0 0
+PARTLABEL=OMARCHY_ROOT /home btrfs rw,relatime,compress=zstd:3,ssd,space_cache=v2,subvol=/@home 0 0
+PARTLABEL=OMARCHY_ROOT /var/cache/pacman/pkg btrfs rw,relatime,compress=zstd:3,ssd,space_cache=v2,subvol=/@pkg 0 0
+PARTLABEL=OMARCHY_ROOT /var/log btrfs rw,relatime,compress=zstd:3,ssd,space_cache=v2,subvol=/@log 0 0
+PARTLABEL=OMARCHY_BOOT /boot vfat rw,noatime,fmask=0137,dmask=0027 0 2
+LABEL=OMARCHY_RECOV /recovery ext4 ro,nofail,nodev,nosuid,noexec 0 2

@@ -1,0 +1,30 @@
+# Native Portal recipe for omacom/omacalc, MIT; upstream notices retained.
+# Qt packaging follows the upstream pkgbuild layout without its x86-only arch
+# or install scriptlet. The source is pinned to an immutable commit.
+pkgname=omacalc
+pkgver=0.2.2
+pkgrel=2
+pkgdesc='Omarchy native Qt calculator'
+arch=('aarch64')
+url='https://github.com/omacom/omacalc'
+license=('MIT' 'OFL-1.1')
+depends=('qt6-base' 'qt6-declarative' 'xdg-desktop-portal')
+makedepends=('gcc' 'make')
+source=('omacalc-0.2.2.tar.gz::https://codeload.github.com/omacom/omacalc/tar.gz/dba63819810d0a3b1a0581f3bcafc9651dbfb85d')
+sha256sums=('64afe449a4f8567838eaa49221c7b667e4acd9e1d1699f9032756ec0607e53ee')
+
+build() {
+  cd "$srcdir/omacalc-dba63819810d0a3b1a0581f3bcafc9651dbfb85d"
+  mkdir -p build
+  cd build
+  qmake6 ../omacalc.pro
+  make -j4
+}
+
+package() {
+  cd "$srcdir/omacalc-dba63819810d0a3b1a0581f3bcafc9651dbfb85d"
+  install -Dm755 build/omacalc "$pkgdir/usr/bin/omacalc"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 fonts/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+  install -Dm644 "$startdir/omacalc.desktop" "$pkgdir/usr/share/applications/omacalc.desktop"
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "techluddite.touch-gestures",
+  "name": "Desktop touch gestures",
+  "version": "1.0.0",
+  "author": "TechLuddite; adapted from Simon Schubert's moarchy.gestures",
+  "license": "MIT",
+  "description": "Touchscreen edge swipes for stock workspaces, the Omarchy menu and keyboard dismissal.",
+  "kinds": ["panel"],
+  "keepLoaded": true,
+  "entryPoints": {"panel": "Service.qml"}
+}

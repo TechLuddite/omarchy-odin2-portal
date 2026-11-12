@@ -48,6 +48,18 @@ plus new handheld and phone cases) and `docs/file-layout.md`.
 - Luddite Scout on `omacom/omarchy` found only right-to-left marks and joiners in
   Arabic, Persian and Hebrew translations, and no build-path findings.
 
+## Upstream check, 2026-11-12
+
+Confirmed: PR 17977 remains open at `210fe19ca`, with no submitted reviews.
+Upstream `quattro` is `ac6cb9c71`. The detector and its focused test are
+unchanged from the PR base, while `docs/file-layout.md` has changed.
+`git merge-tree --write-tree` reports a clean merge with tree
+`347aafbfc9fd9efa9d36098780fdf57aab509a16`.
+
+GitHub reports successful `test`, `i18n-check` and `Greptile Review` checks on
+the contribution head. No local tests or device checks were rerun. Await
+upstream review and preserve the Portal update guard until the fix lands.
+
 ## If the PR does not land
 
 The Portal image still needs the laptop steps kept off. A builder-only fallback

@@ -9,37 +9,64 @@
       "code": "W1",
       "repository": "TechLuddite/omarchy",
       "purpose": "Core contribution owner",
-      "local_head": "9b525a93513978a535289210621765d87bfe94a7",
+      "local_head": "cbd0029fddcfcae0b73cf1c01a1c6031eae98f99",
       "branch": "portal-integration",
-      "upstream_head": "50bb5db319933569c9d5c3abc3a4485af943004b",
-      "public_fork_mirror_head": "9b525a93513978a535289210621765d87bfe94a7",
+      "upstream_head": "ac6cb9c712848741f994d7ecbaccdbab90b526e8",
+      "public_fork_mirror_head": "ac6cb9c712848741f994d7ecbaccdbab90b526e8",
       "fork_mirror_ahead": 0,
-      "fork_mirror_behind": 10
+      "fork_mirror_behind": 0,
+      "checked_on": "2026-11-12",
+      "default_branch": "quattro",
+      "fork_mirror_branch": "quattro",
+      "local_branch_ahead": 0,
+      "local_branch_behind": 206
     },
     {
       "code": "W2",
       "repository": "TechLuddite/omarchy-pkgs",
       "purpose": "Package contribution owner",
-      "local_head": "2f82c5c8843aac0a5fc61ee574b9167118939fba",
+      "local_head": "4e3aef82e50ce6d35631e727ea868096ba5ba1a4",
       "branch": "portal-integration",
-      "upstream_head": "6d366008b4260f7c3a7a7b486d2c034f776a1181",
-      "public_fork_mirror_head": "0302751673d43c7adda3b09917118dd2319bb7ed",
+      "upstream_head": "4641589d5bedfa67ae2f577e9dd81e1470dd1973",
+      "public_fork_mirror_head": "4641589d5bedfa67ae2f577e9dd81e1470dd1973",
       "fork_mirror_ahead": 0,
-      "fork_mirror_behind": 59
+      "fork_mirror_behind": 0,
+      "checked_on": "2026-11-12",
+      "default_branch": "master",
+      "fork_mirror_branch": "master",
+      "local_branch_ahead": 2,
+      "local_branch_behind": 452
     },
     {
       "code": "W3-CONTROLLER",
       "repository": "TechLuddite/omarchy-gamepad-mapping",
       "purpose": "Portal submodule pin. 12 authored controller PRs are merged",
-      "local_head": "c6420547fd149de12057e4613c2e6abd273ffa47",
-      "branch": "detached"
+      "local_head": "67c2aa53dec2aa14577d4e3776f553fa97f44ada",
+      "branch": "detached",
+      "upstream_head": "8e22bcba96f5554a141e6e8a1c9f688504ecd25a",
+      "checked_on": "2026-11-12",
+      "default_branch": "master",
+      "public_fork_mirror_head": "8e22bcba96f5554a141e6e8a1c9f688504ecd25a",
+      "fork_mirror_branch": "master",
+      "fork_mirror_ahead": 0,
+      "fork_mirror_behind": 0,
+      "preserved_main_head": "ba34545fd2732b188ff6fcc19dcc1c4d7da2d7d1",
+      "preserved_main_ahead": 1,
+      "preserved_main_behind": 42
     },
     {
       "code": "W3-MOBILE",
       "repository": "TechLuddite/omarchy-mobile",
       "purpose": "Bluetooth contribution. PR 1 is open",
       "local_head": "93a14a9e4858c6f09a1e5a4fcd442914549bf7bd",
-      "branch": "fix/bluetooth-pairing-state"
+      "branch": "fix/bluetooth-pairing-state",
+      "upstream_head": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+      "checked_on": "2026-11-12",
+      "default_branch": "main",
+      "public_fork_mirror_head": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+      "fork_mirror_branch": "main",
+      "fork_mirror_ahead": 0,
+      "fork_mirror_behind": 0
     },
     {
       "code": "W3-VOICE",
@@ -60,7 +87,13 @@
       "repository": "TechLuddite/distribution",
       "default_branch": "next",
       "upstream": "ROCKNIX/distribution",
-      "purpose": "Portal microphone contribution fork. Upstream PR 3514 is merged."
+      "purpose": "Portal microphone contribution fork. Upstream PR 3514 is merged.",
+      "upstream_head": "bb80e85f983296aab3d3b714c25487c860f60a68",
+      "checked_on": "2026-11-12",
+      "public_fork_mirror_head": "bb80e85f983296aab3d3b714c25487c860f60a68",
+      "fork_mirror_branch": "next",
+      "fork_mirror_ahead": 0,
+      "fork_mirror_behind": 0
     }
   ],
   "candidates": [
@@ -78,15 +111,18 @@
           "title": "Distinguish Bluetooth trust, pairing and saved bonds",
           "state": "OPEN",
           "draft": false,
-          "merged": false
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-11-12"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/001-bluetooth-bond-state.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
+      "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
+      "last_checked_on": "2026-11-12"
     },
     {
       "id": "C002",
@@ -180,12 +216,13 @@
       "target": "SimonSchubert/omarchy-mobile",
       "record": "docs/upstream-prs/004-chromium-host-paths.md",
       "recorded_historical_status": "research_only",
-      "catalog_status": "research_only",
+      "catalog_status": "local_integration_no_upstream_reproducer",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Static source and focused open-queue review on 2026-11-12. See upstream-review.json candidate_refresh_20261112.C004.",
+      "next_action": "Keep the Portal adaptation. Do not prepare an upstream patch until a supported-layout reproduction and provisioning owner are established.",
+      "last_checked_on": "2026-11-12"
     },
     {
       "id": "C005",
@@ -262,15 +299,17 @@
           "state": "MERGED",
           "draft": false,
           "merged": true,
-          "merged_at": "2026-11-09T21:56:15Z"
+          "merged_at": "2026-11-09T21:56:15Z",
+          "checked_on": "2026-11-12"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/008-portal-microphone.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
+      "next_action": "None for this contribution. Upstream PR 3514 remains merged.",
+      "last_checked_on": "2026-11-12"
     },
     {
       "id": "C009",
@@ -415,15 +454,18 @@
           "title": "Keep what was typed out of the log",
           "state": "OPEN",
           "draft": false,
-          "merged": false
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-11-12"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/017-keyboard-log-redaction.patch"
       ],
       "evidence": "Upstream scripts/check.sh passes on x86-64 with the patch, including a new log-redaction QtTest that fails all five cases on the original source. No aarch64 or on-device run.",
-      "freshness": "PR head e782bcd on upstream main 1a4585d, nine files, mergeable at 2026-11-06 readback, no CI registered.",
-      "next_action": "Upstream review of PR #1."
+      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
+      "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
+      "last_checked_on": "2026-11-12"
     },
     {
       "id": "C018",
@@ -548,15 +590,18 @@
           "title": "Fix Neovim repackaging to use its saved build tree",
           "state": "OPEN",
           "draft": true,
-          "merged": false
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-11-12"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/026-nvim-repackage-build-tree.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Confirmed: all three reviewed files are unchanged between upstream base 03027516 and fetched master 6d366008. Published branch preserved at 2f82c5c8.",
-      "next_action": "Existing draft PR remains open and mergeable. Upstream workflow approval remains separate from local validation."
+      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
+      "next_action": "Await upstream workflow approval and review. Tests and Build changed packages report action_required. A merge against current upstream is clean, but no tests were rerun.",
+      "last_checked_on": "2026-11-12"
     },
     {
       "id": "C027",
@@ -572,13 +617,16 @@
           "title": "Document that OS mode hides the controller from other evdev readers",
           "state": "OPEN",
           "draft": false,
-          "merged": false
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-11-12"
         }
       ],
       "patch_exports": [],
       "evidence": "Confirmed on the Portal 2026-11-06: omakade-guide-button logs BTN_MODE in Game mode and nothing in OS mode. Documentation-only change, no code or test change.",
-      "freshness": "Confirmed: PR head 3eabf88 on upstream master 8e22bcb, README.md only, mergeable at 2026-11-06 readback.",
-      "next_action": "Upstream review."
+      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
+      "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
+      "last_checked_on": "2026-11-12"
     },
     {
       "id": "C028",
@@ -601,12 +649,22 @@
       "recorded_historical_status": "PR submitted 2026-11-06",
       "catalog_status": "submitted_open",
       "public_prs": [
-        "https://github.com/omacom/omarchy/pull/17977"
+        {
+          "repository": "omacom/omarchy",
+          "number": 17977,
+          "title": "Call a Snapdragon device a laptop only when it boots through UEFI",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-11-12"
+        }
       ],
       "patch_exports": [],
       "evidence": "First native Portal image build queued the Snapdragon laptop hardware steps. omarchy-hw-platform prints aarch64-qualcomm on the live Portal (ayn,odin2portal qcom,qcs8550 qcom,sm8550), which has no /sys/firmware/efi. Patched detector prints aarch64 there. hw-platform test fails on quattro and passes with the change.",
-      "freshness": "Upstream quattro 14abc0762 on 2026-11-06. No matching issue or PR found by search.",
-      "next_action": "Upstream review. Keep the Portal update guard until a fix lands."
+      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
+      "next_action": "Await upstream review. Three reported checks pass and a merge against current upstream is clean. Preserve the Portal update guard until the fix lands.",
+      "last_checked_on": "2026-11-12"
     },
     {
       "id": "C030",
@@ -753,7 +811,9 @@
       "title": "Fix Neovim repackaging to use its saved build tree",
       "state": "OPEN",
       "draft": true,
-      "merged": false
+      "merged": false,
+      "merged_at": null,
+      "checked_on": "2026-11-12"
     },
     {
       "repository": "SimonSchubert/omarchy-mobile",
@@ -761,7 +821,9 @@
       "title": "Distinguish Bluetooth trust, pairing and saved bonds",
       "state": "OPEN",
       "draft": false,
-      "merged": false
+      "merged": false,
+      "merged_at": null,
+      "checked_on": "2026-11-12"
     },
     {
       "repository": "perminder-klair/omarchy-controller-control",
@@ -863,9 +925,11 @@
       "repository": "ROCKNIX/distribution",
       "number": 3514,
       "title": "SM8550: enable the Odin 2 Portal internal microphone",
-      "state": "OPEN",
+      "state": "MERGED",
       "draft": false,
-      "merged": false
+      "merged": true,
+      "merged_at": "2026-11-09T21:56:15Z",
+      "checked_on": "2026-11-12"
     },
     {
       "repository": "perminder-klair/omarchy-controller-control",
@@ -873,7 +937,9 @@
       "title": "Document that OS mode hides the controller from other evdev readers",
       "state": "OPEN",
       "draft": false,
-      "merged": false
+      "merged": false,
+      "merged_at": null,
+      "checked_on": "2026-11-12"
     },
     {
       "repository": "SimonSchubert/moarchy-keyboard",
@@ -881,11 +947,22 @@
       "title": "Keep what was typed out of the log",
       "state": "OPEN",
       "draft": false,
-      "merged": false
+      "merged": false,
+      "merged_at": null,
+      "checked_on": "2026-11-12"
     }
   ],
   "limits": [
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
-  ]
+  ],
+  "last_refreshed_at": "2026-11-12T20:05:15Z",
+  "readiness_refresh": {
+    "checked_at": "2026-11-12T20:05:15Z",
+    "status": "observed",
+    "human_reviewed": false,
+    "scope": "Repository readiness and the six already-submitted catalog PRs. Remaining card source and overlap reviews retain their earlier dates.",
+    "readiness": "Fork mirrors match the checked upstream revisions. The maintainer approved selecting controller master as default and preserving main, and both were read back. Bugs has uncommitted work and was left untouched. Contribution branches, Portal integration branches and the submodule pin were preserved.",
+    "record": "docs/upstream-prs/upstream-review.json#readiness_refresh_20261112"
+  }
 }

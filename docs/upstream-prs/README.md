@@ -16,7 +16,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C001](001-bluetooth-bond-state.md) | Distinguish Bluetooth trust, pairing and saved bonds | omarchy-mobile | [PR #1](https://github.com/SimonSchubert/omarchy-mobile/pull/1) open |
 | [C002](002-controller-back.md) | Keep dedicated Back input distinct from Select | Controller Control | Merged |
 | [C003](003-controller-touch-editor.md) | Ordinary-window mapper with searchable live shortcuts | Controller Control | Covered by merged work |
-| [C004](004-chromium-host-paths.md) | Resolve Chromium native-message helper paths | omarchy-mobile | Research |
+| [C004](004-chromium-host-paths.md) | Resolve Chromium native-message helper paths | Owner unconfirmed | Local adaptation, no supported upstream reproducer |
 | [C005](005-emacs-scoped-setup.md) | Avoid a full theme switch during Emacs setup | omarchy-emacs | Needs refresh |
 | [C006](006-nvim-build-pin.md) | Pin the LazyVim starter, preserve the build home | Omarchy packages | Needs refresh |
 | [C007](007-mobile-dialog-size.md) | Keep file and render dialogs within handheld bounds | omarchy-mobile | Needs refresh |
@@ -50,6 +50,34 @@ State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.
 "Research" means a problem is confirmed but no accepted fix exists. "Existing
 upstream work" means a related change is already proposed or merged upstream.
+
+## Readiness check, 2026-11-12
+
+Confirmed through GitHub and local Git inspection. This check is agent-written
+and has not received human review. The detailed observations are in
+`upstream-review.json` under `readiness_refresh_20261112`. Earlier source-review
+dates remain in force for cards outside this check.
+
+The Omarchy, package, ROCKNIX and Linux fork mirrors were fast-forwarded to the
+upstream revisions checked. The mobile and keyboard mirrors already matched
+upstream. The controller fork now defaults to its synced `master`, as approved
+by the maintainer. Its older `main` is preserved at `ba34545`, one commit ahead
+and 42 behind upstream. Both branches and the default selection were read back.
+Bugs has uncommitted work that this check did not change. Portal integration
+branches and the controller submodule pin were preserved.
+
+C001, C017 and C027 remain open with unchanged contribution heads and upstream
+bases. C008 remains merged. C026 remains a draft with its Tests and Build
+changed packages runs at `action_required`. C029 remains open with three
+successful reported checks. Local Git merge checks for C026 and C029 against
+the fetched upstream heads are clean. No source tests or hardware checks were
+rerun, and no new contribution was submitted.
+
+C004 was reviewed against current source. The package supplies compatibility
+symlinks, while mobile intentionally omits Chromium setup. Keep its local
+adaptation and require a supported-layout reproducer before an upstream patch.
+C005 is the next scoped patch candidate, subject to a fresh source review and
+comparison with its linked PRs #9 and #11.
 
 ## Patches
 

@@ -6,6 +6,13 @@ commit `93a14a9e4858c6f09a1e5a4fcd442914549bf7bd` on
 `TechLuddite/omarchy-mobile:fix/bluetooth-pairing-state`. Priority: 2.
 Reviewed October 15, 2026.
 
+## Upstream check, 2026-11-12
+
+Confirmed: PR #1 remains open with no submitted reviews. Its head `93a14a9`
+and upstream `main` `08baab5` are unchanged. GitHub reports a clean merge.
+Await upstream review. This metadata check did not rerun the earlier tests or
+physical checks.
+
 ## Problem and scope
 
 The panel labels a trusted-only record `Paired`, offers only Connect for that

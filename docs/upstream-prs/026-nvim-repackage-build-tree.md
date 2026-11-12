@@ -63,6 +63,20 @@ package repository at `96cd7d58` before any of its code ran. Its findings
 concerned existing workflows, vendor text and unrelated build files. The chosen
 recipe and package-only execution were reviewed directly.
 
+## Upstream check, 2026-11-12
+
+Confirmed: draft PR 2116 remains open at `2f82c5c8`, with no submitted reviews.
+Upstream `master` is `4641589d`. The recipe is unchanged from the PR base, while
+`.github/workflows/test.yml` has changed. `git merge-tree --write-tree` reports
+a clean merge with tree `b38b3280d0e6864c5de91e2e2cb5cabb9d33baf6`.
+This checks merge compatibility only. The contribution branch and its export
+were preserved, and no tests were rerun.
+
+The Tests and Build changed packages runs still report `action_required`.
+The successful Auto-merge approved package PRs run does not establish a passing
+test or build. Await upstream workflow approval and review. The remaining
+unsubmitted package cards still need separate source and overlap checks.
+
 ## Upstream overlap and limits
 
 PR searches for `nvim XDG` and `nvim repackage` returned no matches. Open PR

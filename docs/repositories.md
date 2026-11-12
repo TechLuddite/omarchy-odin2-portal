@@ -67,6 +67,26 @@ Upstream projects this port builds on (Omarchy, omarchy-mobile, ROCKNIX,
 Pocknix, Armbian and others) are credited in [CREDITS.md](../CREDITS.md) and
 compared in [prior-art.md](prior-art.md).
 
+## Mirror check, 2026-11-12
+
+Confirmed: the public fork mirror branches were fast-forwarded and read back as
+Omarchy `quattro` `ac6cb9c71`, packages `master` `4641589d`, ROCKNIX `next`
+`bb80e85f98` and Linux `master` `ee8389930`. The mobile `main` `08baab5`
+and keyboard `main` `1a4585d` already match upstream.
+
+The controller fork now defaults to `master` `8e22bcb`, matching upstream, as
+approved by the maintainer. Its older `main` `ba34545` is preserved, one commit
+ahead and 42 behind upstream. The default selection and both heads were read back.
+The local Portal integration branches, contribution branches, installed-kernel
+branch and submodule pin were preserved. Mirror synchronization does not deploy
+source to the Portal.
+
+The Portal checkout was clean before the catalog refresh. Bugs has uncommitted
+work and was left untouched. Hardware plugin `main` is now `7bfeb21`, matching
+its public branch. The detailed scoped check is in
+`upstream-prs/upstream-review.json` under `readiness_refresh_20261112`. This
+record is agent-written and has not received human review.
+
 ## Private data
 
 Device images, backups, raw captures, account data and keys are kept outside

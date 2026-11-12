@@ -5,6 +5,12 @@ Status: `submitted` on 2026-11-06 as [moarchy-keyboard PR #1](https://github.com
 open, not a draft and mergeable at readback. Priority: 1. First reviewed
 October 15, 2026.
 
+## Upstream check, 2026-11-12
+
+Confirmed: PR #1 remains open with no submitted reviews. Its head `e782bcd`
+and upstream `main` `1a4585d` are unchanged. GitHub reports a clean merge.
+Await upstream review. This metadata check did not rerun the earlier tests.
+
 ## Problem
 
 At `main` `1a4585d986b350b3fad533abfb1750f6873681fd`, `src/keyrouter.cpp`

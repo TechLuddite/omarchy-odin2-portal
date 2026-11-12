@@ -502,5 +502,500 @@
     }
   ],
   "method_limits": "Small-repository open queues and available closed PRs were enumerated; omarchy-pkgs open queues were fully paginated and the latest 100 updated closed PRs inspected. Core Omarchy/ROCKNIX use focused searches and selected source/diffs, not exhaustive histories. Search indexing can lag. Unimplemented fixes and device acceptance remain separate.",
-  "note": "Read-only public review. No push, issue, comment, PR, device operation or runtime configuration change. Raw API responses stay private; original adopted pins and draft bases are unchanged."
+  "note": "Read-only public review. No push, issue, comment, PR, device operation or runtime configuration change. Raw API responses stay private; original adopted pins and draft bases are unchanged.",
+  "readiness_refresh_20261112": {
+    "checked_at": "2026-11-12T20:05:15Z",
+    "status": "observed",
+    "human_reviewed": false,
+    "scope": "Repository readiness and the six already-submitted catalog PRs. Remaining card source and overlap reviews retain their earlier dates.",
+    "method": "GitHub REST metadata, branch refs, PRs, reviews, check runs and selected workflow runs. Local Git status, recent commits and upstream fetches; git merge-tree for C026 and C029. Linux ancestry checked through the GitHub comparison endpoint after its kernel.org fetch was interrupted.",
+    "repositories": [
+      {
+        "repository": "TechLuddite/omarchy",
+        "branch": "quattro",
+        "head": "ac6cb9c712848741f994d7ecbaccdbab90b526e8",
+        "upstream": "omacom/omarchy",
+        "upstream_branch": "quattro",
+        "upstream_head": "ac6cb9c712848741f994d7ecbaccdbab90b526e8",
+        "matches": true,
+        "head_before_refresh": "cbd0029fddcfcae0b73cf1c01a1c6031eae98f99",
+        "fast_forwarded_by": 206
+      },
+      {
+        "repository": "TechLuddite/omarchy-pkgs",
+        "branch": "master",
+        "head": "4641589d5bedfa67ae2f577e9dd81e1470dd1973",
+        "upstream": "omacom/omarchy-pkgs",
+        "upstream_branch": "master",
+        "upstream_head": "4641589d5bedfa67ae2f577e9dd81e1470dd1973",
+        "matches": true,
+        "head_before_refresh": "4ec454cbc3623eb8b096612655407594e6bb7adf",
+        "fast_forwarded_by": 452
+      },
+      {
+        "repository": "TechLuddite/omarchy-gamepad-mapping",
+        "branch": "master",
+        "head": "8e22bcba96f5554a141e6e8a1c9f688504ecd25a",
+        "upstream": "perminder-klair/omarchy-controller-control",
+        "upstream_branch": "master",
+        "upstream_head": "8e22bcba96f5554a141e6e8a1c9f688504ecd25a",
+        "matches": true,
+        "head_before_refresh": "ba34545fd2732b188ff6fcc19dcc1c4d7da2d7d1",
+        "fast_forwarded_by": 0,
+        "mirror_branch": "master",
+        "mirror_head": "8e22bcba96f5554a141e6e8a1c9f688504ecd25a",
+        "default_branch_decision": "Approved by the maintainer and applied. Master is default and main is preserved.",
+        "default_branch_before": "main",
+        "preserved_branch": "main",
+        "preserved_head": "ba34545fd2732b188ff6fcc19dcc1c4d7da2d7d1",
+        "preserved_branch_ahead": 1,
+        "preserved_branch_behind": 42
+      },
+      {
+        "repository": "TechLuddite/omarchy-mobile",
+        "branch": "main",
+        "head": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+        "upstream": "SimonSchubert/omarchy-mobile",
+        "upstream_branch": "main",
+        "upstream_head": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+        "matches": true,
+        "head_before_refresh": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+        "fast_forwarded_by": 0
+      },
+      {
+        "repository": "TechLuddite/moarchy-keyboard",
+        "branch": "main",
+        "head": "1a4585d986b350b3fad533abfb1750f6873681fd",
+        "upstream": "SimonSchubert/moarchy-keyboard",
+        "upstream_branch": "main",
+        "upstream_head": "1a4585d986b350b3fad533abfb1750f6873681fd",
+        "matches": true,
+        "head_before_refresh": "1a4585d986b350b3fad533abfb1750f6873681fd",
+        "fast_forwarded_by": 0
+      },
+      {
+        "repository": "TechLuddite/distribution",
+        "branch": "next",
+        "head": "bb80e85f983296aab3d3b714c25487c860f60a68",
+        "upstream": "ROCKNIX/distribution",
+        "upstream_branch": "next",
+        "upstream_head": "bb80e85f983296aab3d3b714c25487c860f60a68",
+        "matches": true,
+        "head_before_refresh": "e0fb1430ceaf7a7144be06751730c3d06325fe54",
+        "fast_forwarded_by": 43
+      },
+      {
+        "repository": "TechLuddite/linux",
+        "branch": "master",
+        "head": "ee83899302a0457a3ba47464a13e8682bd7ba27d",
+        "upstream": "torvalds/linux",
+        "upstream_branch": "master",
+        "upstream_head": "ee83899302a0457a3ba47464a13e8682bd7ba27d",
+        "matches": true,
+        "head_before_refresh": "7475ea8b58616b33c04afb976cf0fbaad9dd63fb",
+        "fast_forwarded_by": 205
+      }
+    ],
+    "submitted_prs": [
+      {
+        "repository": "SimonSchubert/omarchy-mobile",
+        "number": 1,
+        "title": "Distinguish Bluetooth trust, pairing and saved bonds",
+        "state": "OPEN",
+        "draft": false,
+        "merged": false,
+        "merged_at": null,
+        "head": "93a14a9e4858c6f09a1e5a4fcd442914549bf7bd",
+        "base_at_pr_response": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+        "submitted_reviews": []
+      },
+      {
+        "repository": "SimonSchubert/moarchy-keyboard",
+        "number": 1,
+        "title": "Keep what was typed out of the log",
+        "state": "OPEN",
+        "draft": false,
+        "merged": false,
+        "merged_at": null,
+        "head": "e782bcd41ebc421716cf03fd83ffe6a937756d65",
+        "base_at_pr_response": "1a4585d986b350b3fad533abfb1750f6873681fd",
+        "submitted_reviews": []
+      },
+      {
+        "repository": "perminder-klair/omarchy-controller-control",
+        "number": 15,
+        "title": "Document that OS mode hides the controller from other evdev readers",
+        "state": "OPEN",
+        "draft": false,
+        "merged": false,
+        "merged_at": null,
+        "head": "3eabf88608d268bb1df94c26dc1e0765c1da6953",
+        "base_at_pr_response": "8e22bcba96f5554a141e6e8a1c9f688504ecd25a",
+        "submitted_reviews": []
+      },
+      {
+        "repository": "omacom/omarchy-pkgs",
+        "number": 2116,
+        "title": "Fix Neovim repackaging to use its saved build tree",
+        "state": "OPEN",
+        "draft": true,
+        "merged": false,
+        "merged_at": null,
+        "head": "2f82c5c8843aac0a5fc61ee574b9167118939fba",
+        "base_at_pr_response": "0302751673d43c7adda3b09917118dd2319bb7ed",
+        "submitted_reviews": [],
+        "checks": [
+          {
+            "name": "approve",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "auto-merge",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "repository": "omacom/omarchy",
+        "number": 17977,
+        "title": "Call a Snapdragon device a laptop only when it boots through UEFI",
+        "state": "OPEN",
+        "draft": false,
+        "merged": false,
+        "merged_at": null,
+        "head": "210fe19ca0208b3835a88f85b155423950ed5250",
+        "base_at_pr_response": "14abc0762ce38547d1912061969df58962f6f10a",
+        "submitted_reviews": [],
+        "checks": [
+          {
+            "name": "test",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "i18n-check",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Greptile Review",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "repository": "ROCKNIX/distribution",
+        "number": 3514,
+        "title": "SM8550: enable the Odin 2 Portal internal microphone",
+        "state": "MERGED",
+        "draft": false,
+        "merged": true,
+        "merged_at": "2026-11-09T21:56:15Z",
+        "head": "09336831c5dc375b0062f2982e307bddfbb13b22",
+        "base_at_pr_response": "c790c23d7b7df3e9048374e1b9d2698d2b1b5000",
+        "submitted_reviews": []
+      }
+    ],
+    "owned_repositories": [
+      {
+        "repository": "TechLuddite/Bugs",
+        "default_branch": "main",
+        "head": "c72ce101f315b4408f01231e06bd5c0db2cdee45",
+        "private": true
+      },
+      {
+        "repository": "TechLuddite/odin2-portal-hardware",
+        "default_branch": "main",
+        "head": "7bfeb211b17d0c7d1dce204eef9a1c377616c33e",
+        "private": false
+      },
+      {
+        "repository": "TechLuddite/luddite-voice-osd",
+        "default_branch": "main",
+        "head": "c662faf64b9ca7cf597dcf65a1b46a5453c6b08d",
+        "private": false
+      },
+      {
+        "repository": "TechLuddite/SeeFix",
+        "default_branch": "main",
+        "head": "ac32400569d51d34c453589de98becabbd0d5c11",
+        "private": false
+      }
+    ],
+    "package_workflow_runs": [
+      {
+        "id": 41807839114,
+        "name": "Tests",
+        "status": "completed",
+        "conclusion": "action_required",
+        "head_sha": "2f82c5c8843aac0a5fc61ee574b9167118939fba"
+      },
+      {
+        "id": 41807839097,
+        "name": "Build changed packages",
+        "status": "completed",
+        "conclusion": "action_required",
+        "head_sha": "2f82c5c8843aac0a5fc61ee574b9167118939fba"
+      },
+      {
+        "id": 41807839118,
+        "name": "Approve PR workflows",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "2f82c5c8843aac0a5fc61ee574b9167118939fba"
+      },
+      {
+        "id": 41807839068,
+        "name": "Auto-merge approved package PRs",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2f82c5c8843aac0a5fc61ee574b9167118939fba"
+      }
+    ],
+    "merge_checks": [
+      {
+        "card": "C026",
+        "upstream_head": "4641589d5bedfa67ae2f577e9dd81e1470dd1973",
+        "head": "2f82c5c8843aac0a5fc61ee574b9167118939fba",
+        "result": "clean",
+        "tree": "b38b3280d0e6864c5de91e2e2cb5cabb9d33baf6",
+        "source_review": "The recipe is unchanged since the PR base. The workflow changed. No tests rerun."
+      },
+      {
+        "card": "C029",
+        "upstream_head": "ac6cb9c712848741f994d7ecbaccdbab90b526e8",
+        "head": "210fe19ca0208b3835a88f85b155423950ed5250",
+        "result": "clean",
+        "tree": "347aafbfc9fd9efa9d36098780fdf57aab509a16",
+        "source_review": "The detector and its focused test are unchanged since the PR base. The file-layout document changed. No tests rerun."
+      }
+    ],
+    "readiness": "Fork mirrors match the checked upstream revisions. The maintainer approved selecting controller master as default and preserving main, and both were read back. Bugs has uncommitted work and was left untouched. Contribution branches, Portal integration branches and the submodule pin were preserved.",
+    "limits": [
+      "This is a scoped repository check, not an account-wide audit.",
+      "No device action, source build, test execution, new submission or published PR history rewrite.",
+      "No claim that the remaining unsubmitted cards are ready."
+    ]
+  },
+  "candidate_refresh_20261112": {
+    "C004": {
+      "checked_on": "2026-11-12",
+      "status": "local_integration_no_upstream_reproducer",
+      "human_reviewed": false,
+      "decision": "Keep the Portal adaptation. Do not prepare an upstream patch until a supported-layout reproduction and provisioning owner are established.",
+      "sources": [
+        {
+          "repository": "omacom/omarchy",
+          "ref": "ac6cb9c712848741f994d7ecbaccdbab90b526e8",
+          "paths": [
+            "default/chromium/native-messaging-hosts/com.omarchy.copy_url.json",
+            "default/chromium/native-messaging-hosts/com.omarchy.ytdlp.json",
+            "bin/omarchy-install-chromium-copy-url",
+            "bin/omarchy-install-chromium-ytdlp"
+          ]
+        },
+        {
+          "repository": "omacom/omarchy-pkgs",
+          "ref": "4641589d5bedfa67ae2f577e9dd81e1470dd1973",
+          "paths": [
+            "pkgbuilds/omarchy-dev/PKGBUILD"
+          ]
+        },
+        {
+          "repository": "SimonSchubert/omarchy-mobile",
+          "ref": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
+          "paths": [
+            "vm/build-disk.sh",
+            "vm/packages/omitted"
+          ]
+        }
+      ],
+      "findings": [
+        "Current Omarchy templates use __HOST_PATH__; the installers render $OMARCHY_PATH/bin helper paths.",
+        "The stock package creates /usr/share/omarchy/bin symlinks to the installed /usr/bin commands.",
+        "The mobile image relocates the commands but intentionally does not run Chromium setup."
+      ],
+      "queue_checks": [
+        {
+          "name": "mobileOpenQueue",
+          "total": 1,
+          "incomplete_results": false,
+          "items": [
+            {
+              "number": 1,
+              "title": "Distinguish Bluetooth trust, pairing and saved bonds",
+              "state": "open",
+              "is_pr": true
+            }
+          ]
+        },
+        {
+          "query": "repo:omacom/omarchy is:issue is:open \"native messaging\"",
+          "total": 10,
+          "incomplete_results": false,
+          "items": [
+            {
+              "number": 8916,
+              "title": "Removing 1Password from app menu leaves native-messaging integrations behind",
+              "state": "open"
+            },
+            {
+              "number": 10978,
+              "title": "Brave-Origin missing from native messaging host registration (yt-dlp + copy-url)",
+              "state": "open"
+            },
+            {
+              "number": 16518,
+              "title": "[SECURITY] Stable mirror lacks brotli 1.2.1 and Node.js security releases (CVE-2026-111497)",
+              "state": "open"
+            },
+            {
+              "number": 14724,
+              "title": "Brave Origin: yt-dlp (Alt+Shift+D) and Copy URL (Alt+Shift+L) extensions silently fail \u2014 native messaging host not installed",
+              "state": "open"
+            },
+            {
+              "number": 11582,
+              "title": "Bundled Chromium extensions (copy-url, yt-dlp, whatsapp-slim) silently fail to load on Google Chrome 153 \u2014 --load-extension is ignored",
+              "state": "open"
+            },
+            {
+              "number": 10469,
+              "title": "omarchy-chromium-ytdlp-host does not unset LD_PRELOAD from Chromium/Vivaldi, crashing ffmpeg",
+              "state": "open"
+            },
+            {
+              "number": 7822,
+              "title": "Crash watcher reports normal 1Password window close as a crash",
+              "state": "open"
+            },
+            {
+              "number": 7870,
+              "title": "omarchy-install-service-1password launches 1Password without setsid, so it dies on SIGHUP when the installer terminal closes",
+              "state": "open"
+            },
+            {
+              "number": 7785,
+              "title": "Lid-close suspend freezes the backgrounded `1password --lock` helper, which dumps core (SIGTRAP) on resume",
+              "state": "open"
+            },
+            {
+              "number": 7983,
+              "title": "Copy URL repair (migration 1786643346) is stamped complete on fresh installs, and its Preferences edit does not persist",
+              "state": "open"
+            }
+          ]
+        },
+        {
+          "query": "repo:omacom/omarchy is:pull-request is:open \"native messaging\"",
+          "total": 14,
+          "incomplete_results": false,
+          "items": [
+            {
+              "number": 15221,
+              "title": "Add Vivaldi as a supported browser",
+              "state": "open"
+            },
+            {
+              "number": 11848,
+              "title": "Add transcript download extension (Alt+Shift+S) to Chromium-based browsers",
+              "state": "open"
+            },
+            {
+              "number": 11631,
+              "title": "Open web app links in the default browser",
+              "state": "open"
+            },
+            {
+              "number": 7817,
+              "title": "Install the bundled extensions into Google Chrome",
+              "state": "open"
+            },
+            {
+              "number": 12754,
+              "title": "Add Vivaldi browser support with native and live Omarchy theming",
+              "state": "open"
+            },
+            {
+              "number": 17476,
+              "title": "Theme Google Calendar with the current Omarchy theme",
+              "state": "open"
+            },
+            {
+              "number": 13481,
+              "title": "Add opt-in default-browser links for web apps",
+              "state": "open"
+            },
+            {
+              "number": 12384,
+              "title": "Encode browser native-host paths as JSON",
+              "state": "open"
+            },
+            {
+              "number": 10239,
+              "title": "Add Feeds with browser subscriptions and agent-assisted catch-up",
+              "state": "open"
+            },
+            {
+              "number": 7542,
+              "title": "Apply the theme accent color to Zen",
+              "state": "open"
+            },
+            {
+              "number": 9037,
+              "title": "Clean up 1Password integrations on removal",
+              "state": "open"
+            },
+            {
+              "number": 9265,
+              "title": "Add a tile mode to the bundled YouTube web app",
+              "state": "open"
+            },
+            {
+              "number": 11975,
+              "title": "feat: choose a separate browser for web apps",
+              "state": "open"
+            },
+            {
+              "number": 10884,
+              "title": "Add browser theme sync with CSS and JavaScript APIs",
+              "state": "open"
+            }
+          ]
+        },
+        {
+          "query": "repo:omacom/omarchy-pkgs is:issue is:open \"native messaging\"",
+          "total": 0,
+          "incomplete_results": false,
+          "items": []
+        },
+        {
+          "query": "repo:omacom/omarchy-pkgs is:pull-request is:open \"native messaging\"",
+          "total": 3,
+          "incomplete_results": false,
+          "items": [
+            {
+              "number": 1840,
+              "title": "Add omafox 1.1.0 for Firefox and Zen theme synchronization",
+              "state": "open"
+            },
+            {
+              "number": 146,
+              "title": "Add omarchy-webapp-theme",
+              "state": "open"
+            },
+            {
+              "number": 1120,
+              "title": "Add omareader-bin: Live sync web theme to current Omarchy Theme",
+              "state": "open"
+            }
+          ]
+        }
+      ],
+      "limits": "Static source and focused open-queue review only. No runtime reproducer, full matching-diff review, closed-history audit or new submission."
+    }
+  }
 }

@@ -1,15 +1,44 @@
 # C004: Resolve Chromium native-message helper paths from installed executables
 
 Target: [SimonSchubert/omarchy-mobile](https://github.com/SimonSchubert/omarchy-mobile).
-Status: `research_only`. Priority: 3. Initial evidence October 13, reviewed
-October 15, 2026. Not submitted.
+Status: `local_integration_no_upstream_reproducer`. Priority: 3. Initial
+evidence October 13, reviewed October 15, 2026 and refreshed 2026-11-12.
+Not submitted. The upstream owner remains unconfirmed.
+
+## Current disposition, 2026-11-12
+
+Keep the Portal adaptation locally. Current source inspection does not justify
+an upstream patch for the reported missing helper path.
+
+Confirmed: Omarchy `quattro` `ac6cb9c71` uses `__HOST_PATH__` in both manifest
+templates. `bin/omarchy-install-chromium-copy-url` and its yt-dlp counterpart
+render the path from `$OMARCHY_PATH/bin`. The package repository `master`
+`4641589d`, in `pkgbuilds/omarchy-dev/PKGBUILD`, installs the helpers into
+`/usr/bin` and creates corresponding `/usr/share/omarchy/bin` symlinks. That
+package layout provides the path the installers use.
+
+Confirmed: mobile `main` remains `08baab5`. Its `vm/build-disk.sh:201` copies
+the commands to `/usr/bin`, and `vm/packages/omitted:151` explicitly says that
+the image does not run Chromium setup. The Portal's
+`native/install-primary-apps.sh:226` repairs this custom layout locally.
+These observations do not establish a defect in supported stock provisioning.
+
+The mobile open queue contains only C001. Focused open issue and PR searches
+for `native messaging` in Omarchy and its package repository found related
+browser integration work, including core PR 12384 on JSON path encoding. This
+check did not review every matching diff or all closed history, and does not
+establish whether another report reproduces C004. No runtime tests were run.
+
+Reopen patch preparation only with a failing supported-layout reproduction
+and a confirmed provisioning owner. The earlier Portal fixtures remain
+evidence for its local repair.
 
 ## Problem
 
-The installed native prototype places helpers under `/usr/bin`, while the
-Chromium templates refer to `/usr/share/omarchy/bin`. Pacman owns neither
-inspected file, so the local path repair does not identify an upstream package
-defect. Mobile's `vm/build-disk.sh` also relocates commands to `/usr/bin`,
+The originally inspected native prototype placed helpers under `/usr/bin`,
+while its Chromium manifests referred to `/usr/share/omarchy/bin`. Pacman owned
+neither inspected file, so the local path repair does not identify an upstream
+package defect. Mobile's `vm/build-disk.sh` also relocates commands to `/usr/bin`,
 while `vm/packages/omitted` states that Chromium/native-host setup is not run.
 The relocation comes from prototype-style image assembly, and mobile
 intentionally omits Chromium setup.

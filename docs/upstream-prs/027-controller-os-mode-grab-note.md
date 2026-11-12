@@ -47,6 +47,14 @@ based on upstream master `8e22bcb`.
 Omakade and Controller Control both have a feature named "Game Mode". The PR
 names the Omakade one explicitly.
 
+## Upstream check, 2026-11-12
+
+Confirmed: PR #15 remains open with no submitted reviews. Its head `3eabf88`
+and upstream `master` `8e22bcb` are unchanged. GitHub reports a clean merge.
+The fork now defaults to the synced `master`, as approved by the maintainer.
+Its older `main` was preserved. This does not change the PR's base. Await
+upstream review.
+
 ## Open
 
 - Upstream review of PR #15.

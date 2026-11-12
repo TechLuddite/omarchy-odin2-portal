@@ -1,0 +1,51 @@
+From 1426023ae0a6ea720b7588ece746724cb6688972 Mon Sep 17 00:00:00 2001
+From: TechLuddite <techluddite@outlook.com>
+Date: Thu, 12 Nov 2026 12:46:44 -0800
+Subject: [PATCH] Render only the Emacs colors during setup
+
+Setup ran omarchy-theme-set on the current theme to produce
+omarchy-colors.el. That reapplies the theme to every app, changes the
+wallpaper and can ask for sudo. Render the Emacs color template directly
+with omarchy-theme-color instead, as omarchy--render-colors already does
+on startup, then reload a running Emacs. The full theme switch remains
+the fallback when the scoped render is not possible.
+
+Co-Authored-By: Claude Fable 5.2 (low effort, Claude Code) on behalf of TechLuddite
+---
+ bin/omarchy-emacs-setup | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/bin/omarchy-emacs-setup b/bin/omarchy-emacs-setup
+index b99bc49..bb24d26 100755
+--- a/bin/omarchy-emacs-setup
++++ b/bin/omarchy-emacs-setup
+@@ -77,8 +77,24 @@ omarchy-emacs-sync-hooks
+ # blended shades forever.
+ cp "$SHARE_DIR/omarchy-colors.el.tpl" "$THEMED_DIR/"
+ 
+-# Generate colors for the current theme
+-if command -v omarchy-theme-set &>/dev/null; then
++# Generate colors for the current theme. Render only the Emacs colors, the same
++# way omarchy--render-colors does in config/omarchy.el. A full omarchy-theme-set
++# would reapply the theme to every app and change the wallpaper.
++theme_dir="$HOME/.local/state/omarchy/current/theme"
++[[ -d $theme_dir ]] || theme_dir="$HOME/.config/omarchy/current/theme"
++
++if [[ -r $theme_dir/colors.toml && -w $theme_dir ]] && command -v omarchy-theme-color &>/dev/null &&
++  colors=$(omarchy-theme-color --file "$theme_dir/colors.toml" --all) && [[ -n $colors ]]; then
++  content=$(<"$THEMED_DIR/omarchy-colors.el.tpl")
++  while IFS=$'\t' read -r key value; do
++    [[ -n $key && -n $value ]] && content=${content//"{{ $key }}"/"$value"}
++  done <<<"$colors"
++  printf '%s\n' "$content" >"$theme_dir/omarchy-colors.el.tmp"
++  mv "$theme_dir/omarchy-colors.el.tmp" "$theme_dir/omarchy-colors.el"
++
++  # The theme name did not change, so a running Emacs will not reload by itself.
++  omarchy-restart-emacs
++elif command -v omarchy-theme-set &>/dev/null; then
+   theme=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null)
+   if [[ -n $theme ]]; then
+     omarchy-theme-set "$theme"
+-- 
+2.56.0
+

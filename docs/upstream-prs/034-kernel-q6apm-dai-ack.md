@@ -1,11 +1,13 @@
 # C034: q6apm-dai playback DSP wedge after a stream stop
 
 Target: Linux ASoC Qualcomm (`sound/soc/qcom/qdsp6/q6apm-dai.c`).
-Status: Draft. Not yet submitted upstream. Fork `TechLuddite/linux` branch
-`portal/v7.4-rc1-q6apm-ack`, head `529a84ea8da99535a191157d8987591d67affbd3`,
-base Linux v7.4-rc1 `6628e7d4c6b2`, drafted 2026-11-09. Author Perry Dale. The
-same commit is the head of `portal/v7.4-rc1-clean`, so Portal kernel builds carry
-it.
+Status: Draft. Not yet submitted upstream. The candidate is fork
+`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v2`, head
+`fd8314867137387c2110d4546826a1818f275f06`, one commit on Linux v7.4-rc1
+`6628e7d4c6b2`, prepared 2026-11-12. It has not been run on hardware. The
+first revision is `529a84ea8da99535a191157d8987591d67affbd3` on
+`portal/v7.4-rc1-q6apm-ack`, drafted 2026-11-09. That commit is also the head
+of `portal/v7.4-rc1-clean`, so it is what the Portal runs. Author Perry Dale.
 
 ## Patch
 
@@ -23,17 +25,53 @@ pause and restart streams trigger it.
 
 ## Fix
 
-Queue only while the graph is running, cap one ack at `runtime->periods` writes,
-and reset `queue_ptr` in prepare.
+Queue only while the graph is running, and reset `queue_ptr` in prepare. The
+first revision also capped one ack at `runtime->periods` writes. v2 removes
+that cap. See the readiness audit below.
 
 ## Checks
 
-A direct ioctl reproducer wedged the unpatched module and did not wedge the
-patched one. The patched module was installed on the Portal on 2026-11-09. A
-game session with repeated pauses and restarts kept sound working, confirmed on
-the device.
+These results are for the first revision, `529a84ea8`. A direct ioctl
+reproducer wedged the unpatched module and did not wedge the patched one. The
+patched module was installed on the Portal on 2026-11-09. A game session with
+repeated pauses and restarts kept sound working, confirmed on the device. v2
+has not been built into a module or run on the device.
+
+## Readiness audit, 2026-11-12
+
+This audit is agent-written and has not received human review. The Linux clone is shallow, so the fixed commit,
+mainline master and the stable branches were read through GitHub mirrors. The
+lore, patchwork and kernel.org Git web pages refused automated access.
+
+- Confirmed by reading the code: the cap in the first revision compares the
+  signed `avail_periods` with the unsigned `runtime->periods`. When `queue_ptr`
+  is ahead of `appl_ptr`, a negative value converts to a large unsigned one
+  and the cap sets it to `periods`, so each ack queues `periods` buffers. The
+  audit names `SNDRV_PCM_IOCTL_RESET` as one way to reach that state. The
+  reported wedge is blocked by the state guard without the cap.
+- Confirmed: the state guard and the prepare reset are correct. Ack runs under
+  the stream lock on a nonatomic front end, the pre-start fill still works,
+  and capture, push-pull and compress paths are unaffected.
+- Confirmed: the first revision placed the disclosure paragraph after the
+  `Fixes:` and `Cc: stable` tags and did not say how the fix was tested.
+- Confirmed: v2 removes the cap, moves the disclosure above the tags, states
+  what was and was not tested, and adds a Cc for the address Srinivas
+  Kandagatla used on `cab45ab95ce7`. `checkpatch --strict` reports only the
+  missing Signed-off-by, which the maintainer adds, and unknown commit id
+  warnings caused by the shallow clone.
+- Confirmed: the change applies to v7.4-rc1 and next-20261105. The audit also
+  reports that it applies to mainline master of 2026-11-12, 7.2.y and 7.3.y,
+  and fails on 7.1.y and older stable branches that carry `cab45ab95ce7`.
+  Those need hand backports.
+- Likely: no competing fix has been posted. The search covered list subjects
+  through archive mirrors, not mail bodies.
+- Confirmed: `get_maintainer.pl` output matches the planned recipients.
 
 ## Open
 
-- Search the mailing list archives for an existing fix.
-- Whether to drop the reset in trigger stop now that prepare resets `queue_ptr`.
+- Retest on the Portal with `q6apm-dai.ko` built from v2, then update the
+  changelog sentence that says this revision has not been run on hardware.
+- Check lore by hand for an existing fix, including mail bodies.
+- Whether to drop the reset in trigger stop now that prepare resets
+  `queue_ptr`. The audit recommends keeping it in this patch for a minimal
+  stable diff and asking the q6apm maintainer below the `---` line.

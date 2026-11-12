@@ -230,12 +230,14 @@
       "target": "scottjones/omarchy-emacs",
       "record": "docs/upstream-prs/005-emacs-scoped-setup.md",
       "recorded_historical_status": "coordinate_existing_pr",
-      "catalog_status": "catalogued_requires_upstream_refresh",
+      "catalog_status": "patch_on_fork_not_submitted",
       "public_prs": [],
-      "patch_exports": [],
-      "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "patch_exports": [
+        "docs/upstream-prs/patches/005-emacs-scoped-setup.patch"
+      ],
+      "evidence": "Upstream main 83227d75 still runs omarchy-theme-set in bin/omarchy-emacs-setup line 84, read 2026-11-12. Candidate patch on TechLuddite/omarchy-emacs scoped-setup-render 1426023. Synthetic mock-home test only. The full setup script is untested.",
+      "freshness": "Upstream source, PRs #9 and #11 and open issues read 2026-11-12.",
+      "next_action": "Test the full setup on the Portal. Then, with the maintainer's approval of each submission, comment on PR #11 and open one PR."
     },
     {
       "id": "C006",
@@ -672,12 +674,12 @@
       "target": "Linux LED subsystem",
       "record": "docs/upstream-prs/030-kernel-htr3212-leds.md",
       "recorded_historical_status": "draft",
-      "catalog_status": "draft_not_submitted",
+      "catalog_status": "draft_not_submitted_rebase_required",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "Seven-patch series on TechLuddite/linux upstream/htr3212-v2 and -v3. RAM-boot test on the Portal 2026-11-07: all 24 channels register, colour correct, LEDs off across s2idle with patch 7.",
-      "freshness": "Drafted on Linux v7.4-rc1 base.",
-      "next_action": "Rebase on the LED tree before submission (next-20261105 probe changes)."
+      "evidence": "Seven-patch series on TechLuddite/linux upstream/htr3212-v3 b720225ea. RAM-boot test on the Portal 2026-11-07: all 24 channels register, colour correct, LEDs off across s2idle with patch 7. Audit 2026-11-12: Jun Yan's v8 series of 2026-06-07 overlaps patches 1, 2 and 5, and the branch conflicts with next-20261105.",
+      "freshness": "Drafted on Linux v7.4-rc1 base. Audited 2026-11-12 against next-20261105 and list archive mirrors.",
+      "next_action": "Check lore by hand for the state of Jun Yan's v8, then rebase onto it or the LED tree and reduce to four patches."
     },
     {
       "id": "C031",
@@ -685,12 +687,12 @@
       "target": "Linux input subsystem",
       "record": "docs/upstream-prs/031-kernel-ayn-odin2-gamepad.md",
       "recorded_historical_status": "draft",
-      "catalog_status": "draft_not_submitted",
+      "catalog_status": "draft_not_submitted_open_question",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "New driver on TechLuddite/linux upstream/ayn-odin2-gamepad-v5. RAM-boot test on the Portal 2026-11-07: all 16 buttons, 6 axes and both grips work.",
-      "freshness": "Drafted on Linux v7.4-rc1 base.",
-      "next_action": "Settle the Back button code, grip placement and input IDs before submission."
+      "evidence": "New driver on TechLuddite/linux upstream/ayn-odin2-gamepad-v5 c1fc0ad9c. RAM-boot test on the Portal 2026-11-07 of the v4 code: all 16 buttons, 6 axes and both grips work. v5 has not been booted. Audit 2026-11-12 found no memory-safety or locking defect.",
+      "freshness": "Drafted on Linux v7.4-rc1 base. Audited 2026-11-12. Merges cleanly onto next-20261105.",
+      "next_action": "Open with the maintainer: face-button codes by label (v5) or by position (gamepad.rst, v3). Then fix the stale hardware-test sentence, the overlong changelog line and the MODULE_AUTHOR credit, and settle the Back button code, grip placement and input IDs."
     },
     {
       "id": "C032",
@@ -698,12 +700,12 @@
       "target": "Linux Qualcomm device trees",
       "record": "docs/upstream-prs/032-kernel-portal-touch-orientation.md",
       "recorded_historical_status": "draft",
-      "catalog_status": "draft_not_submitted",
+      "catalog_status": "patch_on_fork_not_submitted",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07.",
-      "freshness": "Drafted on Linux v7.4-rc1 base.",
-      "next_action": "Confirm transform 0 on unpatched 7.4 and the intended userspace of the pre-rotation."
+      "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07. Postable patch on TechLuddite/linux upstream/portal-touch-orientation d00330a13 with Fixes 0398b1a6d1fa.",
+      "freshness": "Prepared 2026-11-12 on Linux v7.4-rc1 base. Applies to next-20261105.",
+      "next_action": "Maintainer review and Signed-off-by, then send on its own as a v7.4-rc fix, separately from the later Portal device tree series."
     },
     {
       "id": "C033",
@@ -724,12 +726,12 @@
       "target": "Linux ASoC Qualcomm",
       "record": "docs/upstream-prs/034-kernel-q6apm-dai-ack.md",
       "recorded_historical_status": "draft",
-      "catalog_status": "draft_not_submitted",
+      "catalog_status": "draft_not_submitted_retest_required",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "Direct ioctl reproducer wedges the unpatched module and not the patched one. Patched module on the Portal 2026-11-09 kept sound working through repeated pauses and restarts.",
-      "freshness": "Drafted on Linux v7.4-rc1 base.",
-      "next_action": "Search the mailing list archives for an existing fix before submission."
+      "evidence": "First revision 529a84ea8: direct ioctl reproducer wedges the unpatched module and not the patched one, and the patched module on the Portal 2026-11-09 kept sound working through repeated pauses and restarts. v2 on TechLuddite/linux upstream/q6apm-dai-ack-v2 fd8314867 removes a cap with a signedness bug. v2 has not been run on hardware.",
+      "freshness": "v2 prepared 2026-11-12 on Linux v7.4-rc1 base. Applies to next-20261105.",
+      "next_action": "Retest on the Portal with a module built from v2, check lore by hand for an existing fix, then maintainer review and Signed-off-by."
     }
   ],
   "additional_app_and_seefix_records": [

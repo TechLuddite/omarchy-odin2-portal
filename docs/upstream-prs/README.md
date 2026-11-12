@@ -17,7 +17,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C002](002-controller-back.md) | Keep dedicated Back input distinct from Select | Controller Control | Merged |
 | [C003](003-controller-touch-editor.md) | Ordinary-window mapper with searchable live shortcuts | Controller Control | Covered by merged work |
 | [C004](004-chromium-host-paths.md) | Resolve Chromium native-message helper paths | Owner unconfirmed | Local adaptation, no supported upstream reproducer |
-| [C005](005-emacs-scoped-setup.md) | Avoid a full theme switch during Emacs setup | omarchy-emacs | Needs refresh |
+| [C005](005-emacs-scoped-setup.md) | Avoid a full theme switch during Emacs setup | omarchy-emacs | Patch on fork, not sent |
 | [C006](006-nvim-build-pin.md) | Pin the LazyVim starter, preserve the build home | Omarchy packages | Needs refresh |
 | [C007](007-mobile-dialog-size.md) | Keep file and render dialogs within handheld bounds | omarchy-mobile | Needs refresh |
 | [C008](008-portal-microphone.md) | Portal onboard microphone through DMIC3/SWR_MIC7 | ROCKNIX | [PR #3514](https://github.com/ROCKNIX/distribution/pull/3514) merged |
@@ -40,11 +40,11 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C027](027-controller-os-mode-grab-note.md) | Document that OS mode hides the controller from other readers | Controller Control | [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) open |
 | [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | Issue drafted |
 | [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) open |
-| [C030](030-kernel-htr3212-leds.md) | HTR3212 joystick ring LEDs in IS31FL32xx | Linux | Draft, not sent |
-| [C031](031-kernel-ayn-odin2-gamepad.md) | AYN Odin 2 gamepad driver with rear grips | Linux | Draft, not sent |
-| [C032](032-kernel-portal-touch-orientation.md) | Portal device tree touch orientation | Linux | Draft, not sent |
+| [C030](030-kernel-htr3212-leds.md) | HTR3212 joystick ring LEDs in IS31FL32xx | Linux | Draft, rebase needed |
+| [C031](031-kernel-ayn-odin2-gamepad.md) | AYN Odin 2 gamepad driver with rear grips | Linux | Draft, button codes open |
+| [C032](032-kernel-portal-touch-orientation.md) | Portal device tree touch orientation | Linux | Patch on fork, not sent |
 | [C033](033-sdl-ayn-odin2-mapping.md) | SDL mapping for the Odin 2 gamepad | SDL | Draft, not sent |
-| [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | Draft, not sent |
+| [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | v2 on fork, retest pending |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.
@@ -78,6 +78,26 @@ symlinks, while mobile intentionally omits Chromium setup. Keep its local
 adaptation and require a supported-layout reproducer before an upstream patch.
 C005 is the next scoped patch candidate, subject to a fresh source review and
 comparison with its linked PRs #9 and #11.
+
+## Readiness audit, 2026-11-12
+
+Four read-only audits covered C005, C030, C031 with C032, and C034. The audit
+is agent-written and has not received human review. Each card has a "Readiness
+audit, 2026-11-12" section, and the structured record is in
+`upstream-review.json` under `readiness_audit_20261112`. No upstream
+submission was made.
+
+C005 is still a defect on upstream `main`, and a candidate patch is on the
+`TechLuddite/omarchy-emacs` fork with a synthetic test only. C030 is
+overlapped by Jun Yan's v8 series and needs a rebase and a reduction to four
+patches after a hand check of lore. C031's latest candidate is v5, and its
+face-button codes are an open question with the maintainer. C032 has a
+postable single patch on the Linux fork, to be sent on its own as a v7.4-rc
+fix. C034 has a v2 on the Linux fork that removes a signedness bug in the
+first revision, and it has not yet been run on hardware.
+
+The lore, patchwork and kernel.org Git web pages refused automated access, so
+the mailing list overlap checks for the kernel cards remain a hand check.
 
 ## Patches
 

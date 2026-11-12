@@ -854,12 +854,12 @@
             },
             {
               "number": 14724,
-              "title": "Brave Origin: yt-dlp (Alt+Shift+D) and Copy URL (Alt+Shift+L) extensions silently fail \u2014 native messaging host not installed",
+              "title": "Brave Origin: yt-dlp (Alt+Shift+D) and Copy URL (Alt+Shift+L) extensions silently fail — native messaging host not installed",
               "state": "open"
             },
             {
               "number": 11582,
-              "title": "Bundled Chromium extensions (copy-url, yt-dlp, whatsapp-slim) silently fail to load on Google Chrome 153 \u2014 --load-extension is ignored",
+              "title": "Bundled Chromium extensions (copy-url, yt-dlp, whatsapp-slim) silently fail to load on Google Chrome 153 — --load-extension is ignored",
               "state": "open"
             },
             {
@@ -996,6 +996,111 @@
         }
       ],
       "limits": "Static source and focused open-queue review only. No runtime reproducer, full matching-diff review, closed-history audit or new submission."
+    }
+  },
+  "readiness_audit_20261112": {
+    "checked_at": "2026-11-12",
+    "status": "observed",
+    "human_reviewed": false,
+    "scope": "Read-only readiness audits of C005, C030, C031, C032 and C034, and the fork branches prepared from them. No upstream submission was made.",
+    "method": "Local Git read commands on the shallow Linux clone (v7.4-rc1 and next-20261105 only), checkpatch --strict, get_maintainer.pl, git merge-tree, GitHub REST reads of upstream and mirror repositories, and web search of list archive mirrors. The lore, patchwork and kernel.org Git web pages refused automated access. No source build, hardware test or device operation.",
+    "cards": {
+      "C005": {
+        "upstream": "scottjones/omarchy-emacs",
+        "upstream_branch": "main",
+        "upstream_head": "83227d75fb6233a11544af319277ba68f9b4ed49",
+        "fork_branch": "TechLuddite/omarchy-emacs scoped-setup-render",
+        "fork_head": "1426023ae0a6ea720b7588ece746724cb6688972",
+        "status": "patch_on_fork_not_submitted",
+        "findings": [
+          "Setup still runs omarchy-theme-set on the current theme at bin/omarchy-emacs-setup line 84.",
+          "PR #11 is open without review, edits the same lines and only skips the wallpaper change.",
+          "PR #9 is open without review and does not touch setup.",
+          "The candidate patch renders omarchy-colors.el with omarchy-theme-color and keeps the full switch as a fallback."
+        ],
+        "tests": "Synthetic mock-home run of the changed block and bash -n. The full setup script is untested.",
+        "outstanding": [
+          "Portal test of the full setup script",
+          "Maintainer approval of each upstream submission"
+        ]
+      },
+      "C030": {
+        "fork_branch": "TechLuddite/linux upstream/htr3212-v3",
+        "fork_head": "b720225ea",
+        "base": "6628e7d4c6b2",
+        "patches": 7,
+        "status": "draft_not_submitted_rebase_required",
+        "findings": [
+          "Jun Yan's v8 series of 2026-06-07 overlaps patches 1, 2 and 5 and carries a Reviewed-by on its binding conversion.",
+          "v8 is not in next-20261105. Its state after the review of 2026-06-17 is unknown.",
+          "Patch 5 has the probe error path and remove ordering problems raised in review of v8.",
+          "The branch conflicts with next-20261105 in drivers/leds/leds-is31fl32xx.c.",
+          "Patch 7 sets LED_CORE_SUSPENDRESUME for every chip in the family."
+        ],
+        "decision": "Accepted by the maintainer on 2026-11-12: rebase onto v8 or the LED tree after a hand check of lore and reduce to four patches.",
+        "outstanding": [
+          "Hand check of lore and the LED tree",
+          "Rebase and reduction",
+          "Cover letter and test statements"
+        ]
+      },
+      "C031": {
+        "fork_branch": "TechLuddite/linux upstream/ayn-odin2-gamepad-v5",
+        "fork_head": "c1fc0ad9c",
+        "base": "6628e7d4c6b2",
+        "patches": 2,
+        "status": "draft_not_submitted_open_question",
+        "findings": [
+          "v5 reports the face buttons by label. Documentation/input/gamepad.rst specifies codes by physical position, which v3 used.",
+          "The patch 2 changelog still says the driver has not been run on hardware. The v4 code ran on the device on 2026-11-07 and v5 has not been booted.",
+          "MODULE_AUTHOR names the original author, which the original driver does not.",
+          "checkpatch --strict reports one changelog line over 75 characters on v5.",
+          "No memory-safety or locking defect was found. The patches merge cleanly onto next-20261105."
+        ],
+        "decision": "Open. The maintainer did not accept the recommendation to return to positional codes on 2026-11-12, and no driver change was made. Grip placement is not decided.",
+        "outstanding": [
+          "Face-button code decision",
+          "Changelog and credit corrections",
+          "Hand check of lore for overlap"
+        ]
+      },
+      "C032": {
+        "fork_branch": "TechLuddite/linux upstream/portal-touch-orientation",
+        "fork_head": "d00330a1346dddfc9b12b88ddb75ad0de514c8b1",
+        "base": "6628e7d4c6b2",
+        "patches": 1,
+        "status": "patch_on_fork_not_submitted",
+        "fixes": "0398b1a6d1fa",
+        "findings": [
+          "The test commit a5df4e76a has the correct two-line deletion and was rewritten as a postable patch.",
+          "The Portal device tree first appears in v7.4-rc1, so no released kernel carries the pre-rotation."
+        ],
+        "decision": "Accepted by the maintainer on 2026-11-12: send on its own as a v7.4-rc fix.",
+        "outstanding": [
+          "Maintainer review and Signed-off-by"
+        ]
+      },
+      "C034": {
+        "fork_branch": "TechLuddite/linux upstream/q6apm-dai-ack-v2",
+        "fork_head": "fd8314867137387c2110d4546826a1818f275f06",
+        "base": "6628e7d4c6b2",
+        "patches": 1,
+        "status": "draft_not_submitted_retest_required",
+        "fixes": "cab45ab95ce7",
+        "first_revision": "529a84ea8da99535a191157d8987591d67affbd3",
+        "findings": [
+          "The cap in the first revision compares a signed count with an unsigned one and can queue a full ring of buffers on every ack when queue_ptr is ahead of appl_ptr.",
+          "The state guard and the prepare reset are correct and block the reported wedge without the cap.",
+          "v2 removes the cap and moves the disclosure paragraph above the tags.",
+          "The change applies to v7.4-rc1 and next-20261105. Older stable branches need hand backports."
+        ],
+        "tests": "The first revision was run on the Portal on 2026-11-09. v2 has not been run on hardware.",
+        "outstanding": [
+          "Portal retest of a module built from v2",
+          "Hand check of lore for an existing fix",
+          "Maintainer review and Signed-off-by"
+        ]
+      }
     }
   }
 }

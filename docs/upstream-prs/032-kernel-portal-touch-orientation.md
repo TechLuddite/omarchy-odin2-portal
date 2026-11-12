@@ -3,7 +3,10 @@
 Target: Linux Qualcomm device trees (`qcs8550-ayntec-odin2portal.dts`).
 Status: Draft. Not yet submitted upstream. Found 2026-11-07 on the first mainline
 boot (Linux v7.4-rc1, candidate A). Test change `a5df4e76a` on fork branch
-`portal/v7.4-rc1-clean`.
+`portal/v7.4-rc1-clean`. Postable patch on fork `TechLuddite/linux` branch
+`upstream/portal-touch-orientation`, head
+`d00330a1346dddfc9b12b88ddb75ad0de514c8b1`, one commit on Linux v7.4-rc1
+`6628e7d4c6b2`, prepared 2026-11-12. Author Perry Dale.
 
 ## Problem
 
@@ -38,13 +41,38 @@ the same review, which is unverified without hardware.
 Confirmed on the device on candidate B: with the two properties removed, touches
 land correctly with the unchanged Hyprland config (transform 1).
 
+## Readiness audit, 2026-11-12
+
+This audit is agent-written and has not received human review.
+
+- Confirmed: `a5df4e76a` is a test commit with a "test:" subject and a
+  Co-Authored-By trailer. Its two-line deletion is correct and applies to
+  next-20261105.
+- Confirmed through the GitHub mirror of mainline: both properties came in
+  with `0398b1a6d1fa` "arm64: dts: qcom: Add AYN Odin 2 Portal", authored by
+  Teguh Sobirin with Aaron Kling as co-developer. The file first appears in
+  v7.4-rc1, so no released kernel carries the pre-rotation.
+- Confirmed: the new branch carries the same deletion under the subject
+  "arm64: dts: qcom: qcs8550-ayntec-odin2portal: Drop touchscreen
+  pre-rotation", with `Fixes: 0398b1a6d1fa`, the tool disclosure paragraph and
+  Cc lines for Teguh Sobirin and Aaron Kling. `checkpatch --strict` reports
+  only the missing Signed-off-by, which the maintainer adds, and an unknown
+  commit id warning caused by the shallow clone.
+- Closed: "Confirm transform 0 on unpatched 7.4". The
+  [mainline kernel record](../mainline-kernel.md) already has transform 0
+  correct on the device for candidate A.
+
+Plan, accepted by the maintainer on 2026-11-12: send this patch on its own as
+a v7.4-rc fix, separately from the later Portal device tree series. Thor has
+the same pattern and is left out because it is untested.
+
 ## Open
 
-- Confirm transform 0 on unpatched 7.4 on the device.
 - Which userspace the pre-rotation was written for. Teguh Sobirin, the author of
   the AYN device trees, would know.
 
 ## Credits
 
-Teguh Sobirin (mainline AYN device trees), Linux input touchscreen helpers,
+Teguh Sobirin and Aaron Kling (mainline AYN device trees), Linux input
+touchscreen helpers,
 Hyprland touch calibration.

@@ -2,7 +2,11 @@
 
 Target: [scottjones/omarchy-emacs](https://github.com/scottjones/omarchy-emacs).
 Status: `coordinate_existing_pr`. Priority: 2. Initial evidence October 13,
-reviewed October 15, 2026. Not submitted.
+reviewed October 15, 2026, source review refreshed 2026-11-12. Not submitted.
+Candidate patch on fork `TechLuddite/omarchy-emacs` branch
+`scoped-setup-render`, head `1426023ae0a6ea720b7588ece746724cb6688972`, base
+upstream `main` `83227d7`. Export:
+[patches/005-emacs-scoped-setup.patch](patches/005-emacs-scoped-setup.patch).
 
 ## Problem
 
@@ -32,6 +36,38 @@ A native themed GUI and file-save fixture passed without a full theme switch.
 Upstream `main` was `83227d75fb6233a11544af319277ba68f9b4ed49`. The
 [upstream review record](upstream-review.json) lists the queue checks. Local
 package recipe: [native/packages/omarchy-emacs/PKGBUILD](../../native/packages/omarchy-emacs/PKGBUILD).
+
+## Readiness audit, 2026-11-12
+
+This audit is agent-written and has not received human review.
+
+- Confirmed: upstream `main` is still
+  `83227d75fb6233a11544af319277ba68f9b4ed49`. `bin/omarchy-emacs-setup` line 84
+  still runs `omarchy-theme-set "$theme"` on the current theme. Read against
+  Omarchy 4.5.0, that call reapplies the whole theme, cycles the wallpaper and
+  can prompt for sudo.
+- Confirmed: PR #11 (kstaikov, open, no review) edits the same lines and only
+  skips the wallpaper change. PR #9 (yannouuuu, open, no review) does not touch
+  setup. Open issues #8, #10, #12, #13 and #14 do not cover this defect.
+- Confirmed: the upstream repository has had no commits since 2026-08-26, and
+  neither PR has received a maintainer response.
+- Confirmed: the candidate patch changes one file, 18 insertions and 2
+  deletions. It renders `omarchy-colors.el` in shell with
+  `omarchy-theme-color --all`, matching `omarchy--render-colors` in
+  `config/omarchy.el`, then calls `omarchy-restart-emacs`. The full theme
+  switch remains the fallback when the scoped render is not possible.
+- Confirmed, synthetic only: in a mock home with a real `colors.toml` and
+  stubbed commands, the changed block rendered the file with no unrendered
+  tokens and called only the Emacs restart. With `colors.toml` removed it fell
+  back to `omarchy-theme-set`. `bash -n` passes.
+- Not tested: the full setup script on a real install with Emacs running. That
+  needs the Portal.
+- Likely review objections: a third renderer beside Omarchy's and the Elisp
+  one, the overlap with PR #11, and the opt-out requested in issue #13.
+
+Planned route, each step subject to the maintainer's approval of that
+submission: test the full setup on the Portal, comment on PR #11 to propose the
+scoped render with credit to kstaikov, then open one PR.
 
 ## Before submission
 

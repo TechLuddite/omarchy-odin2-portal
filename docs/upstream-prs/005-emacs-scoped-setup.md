@@ -60,8 +60,15 @@ This audit is agent-written and has not received human review.
   stubbed commands, the changed block rendered the file with no unrendered
   tokens and called only the Emacs restart. With `colors.toml` removed it fell
   back to `omarchy-theme-set`. `bash -n` passes.
-- Not tested: the full setup script on a real install with Emacs running. That
-  needs the Portal.
+- Confirmed on the device on 2026-11-12 (omarchy-emacs 1.10.1-2, emacs-wayland
+  31.1-2, maintainer go-ahead in session): the patched setup script ran to
+  completion with an Emacs daemon running. `omarchy-theme-set` was not called.
+  The regenerated `omarchy-colors.el` was byte-identical to the file Omarchy had
+  rendered. `theme.name` and the background link were unchanged. The running
+  Emacs picked up the accent color after setup. Only the Emacs color file, the
+  two Emacs hooks and the color template changed under the Omarchy state and
+  config directories. The device was restored from the test backup afterwards.
+- Not tested: a theme whose own files ship `omarchy-colors.el`, and Omarchy 3.
 - Likely review objections: a third renderer beside Omarchy's and the Elisp
   one, the overlap with PR #11, and the opt-out requested in issue #13.
 

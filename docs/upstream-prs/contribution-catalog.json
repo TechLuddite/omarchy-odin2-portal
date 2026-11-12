@@ -235,7 +235,7 @@
       "patch_exports": [
         "docs/upstream-prs/patches/005-emacs-scoped-setup.patch"
       ],
-      "evidence": "Upstream main 83227d75 still runs omarchy-theme-set in bin/omarchy-emacs-setup line 84, read 2026-11-12. Candidate patch on TechLuddite/omarchy-emacs scoped-setup-render 1426023. Synthetic mock-home test only. The full setup script is untested.",
+      "evidence": "Upstream main 83227d75 still runs omarchy-theme-set in bin/omarchy-emacs-setup line 84, read 2026-11-12. Candidate patch on TechLuddite/omarchy-emacs scoped-setup-render 1426023. Synthetic mock-home test only. The full setup script is untested. Confirmed on the Portal 2026-11-12: the patched setup ran with an Emacs daemon running, omarchy-theme-set was not called, the regenerated omarchy-colors.el was byte-identical to the Omarchy render, theme name and background were unchanged, and the running Emacs reloaded.",
       "freshness": "Upstream source, PRs #9 and #11 and open issues read 2026-11-12.",
       "next_action": "Test the full setup on the Portal. Then, with the maintainer's approval of each submission, comment on PR #11 and open one PR."
     },
@@ -703,7 +703,7 @@
       "catalog_status": "patch_on_fork_not_submitted",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07. Postable patch on TechLuddite/linux upstream/portal-touch-orientation d00330a13 with Fixes 0398b1a6d1fa.",
+      "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07. Postable patch on TechLuddite/linux upstream/portal-touch-orientation-v2 0bb1ac263 with Fixes 0398b1a6d1fa.",
       "freshness": "Prepared 2026-11-12 on Linux v7.4-rc1 base. Applies to next-20261105.",
       "next_action": "Maintainer review and Signed-off-by, then send on its own as a v7.4-rc fix, separately from the later Portal device tree series."
     },
@@ -729,7 +729,7 @@
       "catalog_status": "draft_not_submitted_retest_required",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "First revision 529a84ea8: direct ioctl reproducer wedges the unpatched module and not the patched one, and the patched module on the Portal 2026-11-09 kept sound working through repeated pauses and restarts. v2 on TechLuddite/linux upstream/q6apm-dai-ack-v2 fd8314867 removes a cap with a signedness bug. v2 has not been run on hardware.",
+      "evidence": "First revision 529a84ea8: direct ioctl reproducer wedges the unpatched module and not the patched one, and the patched module on the Portal 2026-11-09 kept sound working through repeated pauses and restarts. v2 on TechLuddite/linux upstream/q6apm-dai-ack-v3 e50f5b39f removes a cap with a signedness bug. v2 has not been run on hardware.",
       "freshness": "v2 prepared 2026-11-12 on Linux v7.4-rc1 base. Applies to next-20261105.",
       "next_action": "Retest on the Portal with a module built from v2, check lore by hand for an existing fix, then maintainer review and Signed-off-by."
     }

@@ -2,9 +2,15 @@
 
 Target: Linux ASoC Qualcomm (`sound/soc/qcom/qdsp6/q6apm-dai.c`).
 Status: Draft. Not yet submitted upstream. The candidate is fork
-`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v2`, head
-`fd8314867137387c2110d4546826a1818f275f06`, one commit on Linux v7.4-rc1
-`6628e7d4c6b2`, prepared 2026-11-12. It has not been run on hardware. The
+`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v3`, head
+`e50f5b39f60c5c9e9333d759f30511a49536b7ca`, one commit on Linux v7.4-rc1
+`6628e7d4c6b2`, prepared 2026-11-12. It has not been run on hardware. v3
+computes the pending frames as a signed value, queues nothing when `queue_ptr`
+is ahead of `appl_ptr`, and queues at most one ring of periods per call. It
+follows a second-model review of v2 (`upstream/q6apm-dai-ack-v2`, `fd8314867`),
+which found that prepare sets the running state before ALSA resets `appl_ptr`
+and without the stream lock. Known and left out of this fix: a re-prepare frees
+the fragments while the state stays running, which predates the patch. The
 first revision is `529a84ea8da99535a191157d8987591d67affbd3` on
 `portal/v7.4-rc1-q6apm-ack`, drafted 2026-11-09. That commit is also the head
 of `portal/v7.4-rc1-clean`, so it is what the Portal runs. Author Perry Dale.

@@ -88,7 +88,7 @@ audit, 2026-11-12" section, and the structured record is in
 submission was made.
 
 C005 is still a defect on upstream `main`, and a candidate patch is on the
-`TechLuddite/omarchy-emacs` fork with a synthetic test only. C030 is
+`TechLuddite/omarchy-emacs` fork, tested on the Portal on 2026-11-12. C030 is
 overlapped by Jun Yan's v8 series and needs a rebase and a reduction to four
 patches after a hand check of lore. C031's latest candidate is v5, and its
 face-button codes are an open question with the maintainer. C032 has a

@@ -1065,8 +1065,8 @@
         ]
       },
       "C032": {
-        "fork_branch": "TechLuddite/linux upstream/portal-touch-orientation",
-        "fork_head": "d00330a1346dddfc9b12b88ddb75ad0de514c8b1",
+        "fork_branch": "TechLuddite/linux upstream/portal-touch-orientation-v2",
+        "fork_head": "0bb1ac263643977f59afbf264cf5984362cd7524",
         "base": "6628e7d4c6b2",
         "patches": 1,
         "status": "patch_on_fork_not_submitted",
@@ -1081,8 +1081,8 @@
         ]
       },
       "C034": {
-        "fork_branch": "TechLuddite/linux upstream/q6apm-dai-ack-v2",
-        "fork_head": "fd8314867137387c2110d4546826a1818f275f06",
+        "fork_branch": "TechLuddite/linux upstream/q6apm-dai-ack-v3",
+        "fork_head": "e50f5b39f60c5c9e9333d759f30511a49536b7ca",
         "base": "6628e7d4c6b2",
         "patches": 1,
         "status": "draft_not_submitted_retest_required",

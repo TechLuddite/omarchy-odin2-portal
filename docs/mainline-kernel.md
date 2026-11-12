@@ -32,7 +32,7 @@ Rootfs additions, all additive and inert on 7.2: firmware link
 | Area | A | B |
 |---|---|---|
 | Display, GPU, Hyprland | Works (on the device) | Works |
-| Touch | Mirrored with the standard Hyprland transform 1. Transform 0 correct (on the device) | Correct with the unchanged config (on the device) |
+| Touch | Rotated (recorded as mirrored until 2026-11-12) with the standard Hyprland transform 1. Transform 0 correct (on the device) | Correct with the unchanged config (on the device) |
 | Speakers | Browser audio works (on the device). aw88166 logs PLL lock failures at boot only | Same boot log |
 | Microphone | Not tested | 10 s of counting aloud heard clearly on playback (on the device). Recording deleted |
 | Wi-Fi, USB network, battery, fan, DSPs | Works | Works |

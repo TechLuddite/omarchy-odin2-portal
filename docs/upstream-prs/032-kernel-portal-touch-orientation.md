@@ -4,8 +4,8 @@ Target: Linux Qualcomm device trees (`qcs8550-ayntec-odin2portal.dts`).
 Status: Draft. Not yet submitted upstream. Found 2026-11-07 on the first mainline
 boot (Linux v7.4-rc1, candidate A). Test change `a5df4e76a` on fork branch
 `portal/v7.4-rc1-clean`. Postable patch on fork `TechLuddite/linux` branch
-`upstream/portal-touch-orientation`, head
-`d00330a1346dddfc9b12b88ddb75ad0de514c8b1`, one commit on Linux v7.4-rc1
+`upstream/portal-touch-orientation-v2`, head
+`0bb1ac263643977f59afbf264cf5984362cd7524`, one commit on Linux v7.4-rc1
 `6628e7d4c6b2`, prepared 2026-11-12. Author Perry Dale.
 
 ## Problem
@@ -19,7 +19,7 @@ together places touches wrongly.
 ## Evidence
 
 - Observed on the device on 2026-11-07: with the standard Hyprland setting
-  (`touchdevice` output DSI-1, transform 1), touches landed mirrored on 7.4 and
+  (`touchdevice` output DSI-1, transform 1), touches landed rotated on 7.4 (the maintainer's description on 2026-11-12, earlier recorded as mirrored) and
   correctly on 7.2.
 - Kernel order (`drivers/input/touchscreen.c`): invert, then swap. Native (u, v)
   becomes (1 - v, u) normalized, which equals Hyprland's transform 1 matrix
@@ -67,6 +67,13 @@ a v7.4-rc fix, separately from the later Portal device tree series. Thor has
 the same pattern and is left out because it is untested.
 
 ## Open
+
+- The maintainer noted on 2026-11-12 that the first boot on the original
+  kernel rendered the display upside down, and that the local setup may contain
+  an orientation fix made outside this touch issue. Read back that day on the
+  patched 7.4 kernel: monitor DSI-1 transform 1, panel `rotation` 270 and no
+  touch orientation properties in the live device tree. Which local setting
+  corrected the upside-down display is not identified.
 
 - Which userspace the pre-rotation was written for. Teguh Sobirin, the author of
   the AYN device trees, would know.

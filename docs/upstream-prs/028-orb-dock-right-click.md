@@ -1,7 +1,7 @@
 # C028: Orb desktop right-click skips the stock dock's transparent band
 
 Target: [tcballard/omarchy-plugin-orb](https://github.com/tcballard/omarchy-plugin-orb).
-Status: issue drafted 2026-11-06. Not yet filed upstream.
+Status: filed by the maintainer on 2026-11-12 as [issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17). Upstream was rechecked that day: `main` still at `d3d20152`, `desktop-click.lua` unchanged, no overlapping issue or PR.
 
 ## Problem
 

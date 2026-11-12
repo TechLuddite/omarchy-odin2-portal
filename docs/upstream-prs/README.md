@@ -38,7 +38,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C023](023-package-license-files.md) | Install the MIT notices in Try and Omazed packages | Omarchy packages | Needs refresh |
 | [C026](026-nvim-repackage-build-tree.md) | Neovim package-only source isolation | Omarchy packages | Draft PR 2116 open |
 | [C027](027-controller-os-mode-grab-note.md) | Document that OS mode hides the controller from other readers | Controller Control | [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) open |
-| [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | Issue drafted |
+| [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) open |
 | [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) open |
 | [C030](030-kernel-htr3212-leds.md) | HTR3212 joystick ring LEDs in IS31FL32xx | Linux | Draft, rebase needed |
 | [C031](031-kernel-ayn-odin2-gamepad.md) | AYN Odin 2 gamepad driver with rear grips | Linux | Draft, button codes open |

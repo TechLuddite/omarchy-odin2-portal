@@ -636,12 +636,12 @@
       "target": "tcballard/omarchy-plugin-orb",
       "record": "docs/upstream-prs/028-orb-dock-right-click.md",
       "recorded_historical_status": "issue drafted 2026-11-06",
-      "catalog_status": "issue_drafted",
+      "catalog_status": "issue_open",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "Confirmed on the Portal 2026-11-06 with hyprctl layers: omarchy-dock is a mapped 1280x245 band that moves to y 275-520 with the OSK shown, and Orb's desktop-click.lua passes any click inside it. The dead area is confirmed on the device.",
-      "freshness": "Orb main d3d20152 (v0.3.0) has the same desktop-click.lua as installed 0.2.0 14b6c348; no matching issue or PR on 2026-11-06.",
-      "next_action": "Confirm the bottom band without the on-screen keyboard, then file the issue."
+      "freshness": "Orb main d3d20152 (v0.3.0) has the same desktop-click.lua as installed 0.2.0 14b6c348; no matching issue or PR on 2026-11-06. Rechecked unchanged on 2026-11-12 before filing.",
+      "next_action": "Await upstream response on issue 17, filed 2026-11-12 (https://github.com/tcballard/omarchy-plugin-orb/issues/17). The bottom band without the on-screen keyboard remains unchecked and the issue says so."
     },
     {
       "id": "C029",

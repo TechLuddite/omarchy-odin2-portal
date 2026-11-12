@@ -89,3 +89,10 @@ scoped render with credit to kstaikov, then open one PR.
 Scott Jones/omarchy-emacs (MIT) and Omarchy contributors. kstaikov and
 yannouuuu wrote the related upstream proposals, and their changes were not
 copied. See [source pins](../../sources.json) and [credits](../../CREDITS.md).
+
+## Upstream contact, 2026-11-12
+
+The maintainer posted a [comment on PR #11](https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) proposing the scoped render as
+a superset of that PR, with a link to the fork branch. It asks whether the
+change should go into PR #11 or into a separate PR that credits it. No PR has
+been opened. Next: wait for a reply from kstaikov or the upstream maintainer.

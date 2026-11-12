@@ -237,7 +237,7 @@
       ],
       "evidence": "Upstream main 83227d75 still runs omarchy-theme-set in bin/omarchy-emacs-setup line 84, read 2026-11-12. Candidate patch on TechLuddite/omarchy-emacs scoped-setup-render 1426023. Synthetic mock-home test only. The full setup script is untested. Confirmed on the Portal 2026-11-12: the patched setup ran with an Emacs daemon running, omarchy-theme-set was not called, the regenerated omarchy-colors.el was byte-identical to the Omarchy render, theme name and background were unchanged, and the running Emacs reloaded.",
       "freshness": "Upstream source, PRs #9 and #11 and open issues read 2026-11-12.",
-      "next_action": "Test the full setup on the Portal. Then, with the maintainer's approval of each submission, comment on PR #11 and open one PR."
+      "next_action": "Await a reply to the 2026-11-12 comment on PR 11 (https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) before opening a PR."
     },
     {
       "id": "C006",

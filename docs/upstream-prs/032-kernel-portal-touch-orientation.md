@@ -66,6 +66,14 @@ Plan, accepted by the maintainer on 2026-11-12: send this patch on its own as
 a v7.4-rc fix, separately from the later Portal device tree series. Thor has
 the same pattern and is left out because it is untested.
 
+## Lore check, 2026-11-12
+
+Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, not human reviewed.
+
+- Confirmed: no posting since 2026-08-01 changes the Portal touchscreen node.
+  The Portal device tree arrived through the v9 AYN QCS8550 series and the
+  Qualcomm arm64 pull for 7.4 (2026-10-12).
+
 ## Open
 
 - The maintainer noted on 2026-11-12 that the first boot on the original

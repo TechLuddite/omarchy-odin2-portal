@@ -73,6 +73,18 @@ lore, patchwork and kernel.org Git web pages refused automated access.
   through archive mirrors, not mail bodies.
 - Confirmed: `get_maintainer.pl` output matches the planned recipients.
 
+## Lore check, 2026-11-12
+
+Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, not human reviewed.
+
+- Confirmed: no posted fix for the post-stop wedge. A search for q6apm-dai
+  with queue_ptr, ack or appl_ptr since 2026-09-01 returned the "wrap the
+  position of a full ring to 0" series and its stable backports, and one RFC.
+- Confirmed: Zhang Jiaxi's "[RFC PATCH 0/4] ASoC: qcom: q6apm: correct PCM
+  formats and error handling" (2026-10-08, no replies) changes `q6apm_dai_ack`
+  to observe a DSP error latch. It addresses failed data receipts, not this
+  bug. If it is revised and applied first, this patch needs a textual rebase.
+
 ## Open
 
 - Retest on the Portal with `q6apm-dai.ko` built from v2, then update the

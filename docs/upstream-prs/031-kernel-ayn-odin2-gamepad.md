@@ -82,6 +82,16 @@ access, so the overlap search used web search and mirrors.
 - The desktop broker expects the separate "Odin Rear Paddles" device for mode
   gestures. It would need to read `BTN_GRIPL`/`BTN_GRIPR` from the pad.
 
+## Lore check, 2026-11-12
+
+Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, not human reviewed.
+
+- Confirmed: no posting since 2026-08-01 mentions rsinput or an Odin 2 gamepad
+  driver.
+- Aaron Kling is the active submitter for the AYN device trees and posted an
+  aw88166 codec series on 2026-09-25. Consider adding Aaron Kling to the gamepad
+  outreach.
+
 ## Open
 
 - Face-button codes, open with the maintainer since 2026-11-12. v5 reports

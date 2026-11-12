@@ -88,6 +88,27 @@ series to four patches: the vendor prefix, the HTR3212 compatible, the HTR3212
 chip definition and suspend handling. Cc Jun Yan and Pawel Zalewski on any
 posting that touches their work.
 
+## Lore check, 2026-11-12
+
+Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, not human reviewed.
+
+- Confirmed: no v9 of Jun Yan's series and no applied notice after Lee Jones's
+  review of v8 on 2026-06-17. v8 is still pending.
+- Confirmed: the driver is under active change. Rosen Penev's I2C ID table fix
+  (v3, 2026-10-18) and fwnode conversion (2026-09-07) each drew an applied
+  "(subset)" reply from Lee Jones, and Lee Jones posted "leds: is31fl32xx: Clamp
+  channel current limit in is31fl3293_reset()" on 2026-10-21 as patch 19 of 21.
+  Rebase onto the LED tree's next branch, not v7.4-rc1.
+- Confirmed: Flavio Amieiro's IS31FL3206 series (v4, 2026-10-28) adds a
+  compatible to the existing text binding with an Acked-by from Krzysztof
+  Kozlowski. A new compatible is therefore accepted without the YAML conversion.
+  The IS31FL3206 has a different register layout from the HTR3212 (PWM base
+  0x04, LED control base 0x17), so that series does not cover the HTR3212.
+- Confirmed: no posting mentions HTR3212 since 2026-08-01.
+- Plan: send K4 to Jun Yan. If there is no v9, post the HTR3212 compatible,
+  vendor prefix and chip definition against the text binding, as the IS31FL3206
+  series does.
+
 ## Open
 
 - LED current: the carried driver writes 0x03 (enable plus Imax/2), the draft

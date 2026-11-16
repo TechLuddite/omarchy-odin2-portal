@@ -2,8 +2,9 @@
 
 Target: Linux ASoC Qualcomm (`sound/soc/qcom/qdsp6/q6apm-dai.c`).
 Status: Draft. Not yet submitted upstream. The candidate is fork
-`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v4`, head `056875d1d`
-(same code as v3, tested changelog). v3 is `upstream/q6apm-dai-ack-v3`, head
+`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v8`, head `75de3b25f`, two
+patches on Linux v7.4-rc1 (see "Full fix" below). Earlier single-patch
+candidates: v4 `056875d1d` (same code as v3, tested changelog), and v3, `upstream/q6apm-dai-ack-v3`, head
 `e50f5b39f60c5c9e9333d759f30511a49536b7ca`, one commit on Linux v7.4-rc1
 `6628e7d4c6b2`, prepared 2026-11-12 and run on the Portal on 2026-11-15 (see the Portal test
 below). v3
@@ -144,3 +145,75 @@ has not yet repeated the game session on this build.
 
 Open: a game session on this build, and whether to carry a running stream
 across a reset in this patch or leave it for a later change.
+
+## Full fix, 2026-11-15
+
+Agent-written with the maintainer's go-ahead to finish the reset case before
+sending. Not human reviewed. The maintainer has not yet run a game session on
+this build.
+
+Candidate: `upstream/q6apm-dai-ack-v8`, two patches on v7.4-rc1 `6628e7d4c6b2`.
+
+1. `0c42d1f61` "queue playback buffers only while the graph runs", with both
+   Fixes tags and Cc stable. `.ack` queues only while the graph runs and the
+   PCM state is PREPARED, RUNNING, PAUSED or DRAINING. Prepare marks the
+   stream stopped under the stream lock. The pending count is taken modulo
+   the boundary and nothing is queued when it exceeds what ALSA holds for
+   playback.
+2. `75de3b25f` "keep a playback stream running across a PCM reset". The driver
+   counts the buffers the DSP holds, queues from `.ack` and from the
+   write-done event through one helper, aligns `queue_ptr` in an ioctl
+   callback for the PCM reset, and stops the stream with an xrun when a send
+   fails.
+
+How it got there:
+
+- Confirmed: a first hook-only version (local v5) and a counter-only version
+  (local v6) were each reviewed by an Opus 5.5 agent and v6 also by Codex.
+  The reviews found, and source traces confirmed, an over-queue window between
+  the reset hook and ALSA's `appl_ptr` reset, wrong arithmetic for a paused
+  reset, data left unqueued when a completion raced a write, a permanent stall
+  after a reset with an empty queue past the first lap, queueing after a drop
+  before start, and an unbounded total in patch 1 alone. v8 addresses each. A
+  third review of v7 confirmed that and found the dropped send error, fixed in
+  v8.
+- Confirmed: the reproducer in `patches/034-q6apm-ack-*.c` now has ten cases:
+  plain playback, drop then `appl_ptr` updates, five resets on a running
+  stream, reset before start, underrun, drain, drop before start, full ring
+  queued before start then reset, 30 drained streams, reset with the queue
+  played out in the second lap, and 40 resets and prepares while a second
+  thread moves `appl_ptr`.
+
+Portal results, module built in the Portal's native tree:
+
+- Confirmed: patches 1 and 2 passed all ten cases in every run, with a stopped
+  stream counted as a failure and no GPR command timeout. The loaded module is
+  sha256 `f2e0a5da90e29026...`, which differs from the pushed code by one
+  comment.
+- Confirmed: patch 1 alone showed no GPR command timeout. A reset on a running
+  stream past the first ring stops that stream until its next prepare, as its
+  changelog says.
+- Confirmed: the unpatched v7.4-rc1 driver fails the first drop round of the
+  same program with `Error queuing playback buffer -16`, GPR command timeouts
+  and a prepare that returns -ETIMEDOUT.
+- Confirmed: a debug build that failed two sends during PipeWire playback
+  stopped the stream each time and PipeWire restarted it.
+- Confirmed by a debug log: on this device the DSP does not consume queued
+  buffers before the stream starts.
+- Not exercised: the boundary wrap, a paused stream, and which samples the DSP
+  plays for buffers it held at a reset.
+
+Known and left alone, named in the patch 2 changelog: the graph keeps playing
+while the stream is paused, and a write-done event the core drops leaves the
+buffer count one too high until the next prepare. Also pre-existing and not
+addressed: a final partial period is never queued on drain, and prepare ignores
+the result of the graph stop.
+
+State left on the Portal: build tree `~/Projects/linux-clean` is on branch
+`test/q6apm-ack-v7` with test commits, the module files and the logs from the
+wedged boot are in `~/.local/state/q6apm-ack-v3/20261116T015505Z/`, and the test
+program is in `~/Scratchpad/claude/2026-11-15-q6apm/`.
+
+Open: the maintainer's game session, review, Signed-off-by, and a cover letter
+for the two patches. Stable trees before the push-pull change will need
+backports of patch 1.

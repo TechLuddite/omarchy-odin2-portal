@@ -117,3 +117,17 @@ Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, no
 
 Teguh Sobirin wrote the RSInput driver this one is derived from. ROCKNIX carries
 it and contributed the original Odin 2 paddle support in #3050.
+
+## Refresh, 2026-11-15
+
+Agent-written, not human reviewed.
+
+- Confirmed: both commits of `upstream/ayn-odin2-gamepad-v5` cherry-pick
+  cleanly onto v7.4-rc3, `next-20261113`, the input tree `next`
+  `ab13b5fc808e` and the qcom tree `for-next` `6a876df46867`.
+- Confirmed: the branch holds the binding and the driver only. It has no
+  device tree nodes.
+- Confirmed: no tree checked and no lore posting since 2026-08-01 has an AYN,
+  Odin 2 or rsinput gamepad driver or binding.
+- Confirmed: Aaron Kling's aw88166 series of 2026-09-25 has no v2 and no
+  applied notice.

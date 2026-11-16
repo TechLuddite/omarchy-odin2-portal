@@ -91,3 +91,20 @@ Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, no
 Teguh Sobirin and Aaron Kling (mainline AYN device trees), Linux input
 touchscreen helpers,
 Hyprland touch calibration.
+
+## Refresh, 2026-11-15
+
+Agent-written, not human reviewed.
+
+- Confirmed: `0bb1ac263` cherry-picks cleanly onto v7.4-rc3, `next-20261113`
+  and the qcom tree `for-next` `6a876df46867`. The `qcs8550-ayntec-*` files
+  are byte-identical to v7.4-rc1 in all three, and the two touchscreen
+  properties are still present there.
+- Confirmed: Krzysztof Kozlowski posted "arm64: dts: qcom: qcs8550-ayntec:
+  Use hyphens for nodenames" on 2026-11-13. It renames two nodes in
+  `qcs8550-ayntec-common.dtsi`, has a Reviewed-by from Abel Vesa and is not
+  applied. It does not touch the Portal file, so it does not conflict.
+- Confirmed: checkpatch `--strict` reports only the missing Signed-off-by
+  and an unknown commit id for the Fixes tag, which the shallow clone causes.
+- Confirmed: the Portal still runs `7.4.0-rc1-ll-portal-clean+` and its live
+  device tree has no touchscreen swap or invert property.

@@ -87,9 +87,30 @@ Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, no
 
 ## Open
 
-- Retest on the Portal with `q6apm-dai.ko` built from v2, then update the
+- Retest on the Portal with `q6apm-dai.ko` built from v3, then update the
   changelog sentence that says this revision has not been run on hardware.
 - Check lore by hand for an existing fix, including mail bodies.
 - Whether to drop the reset in trigger stop now that prepare resets
   `queue_ptr`. The audit recommends keeping it in this patch for a minimal
   stable diff and asking the q6apm maintainer below the `---` line.
+
+## Refresh, 2026-11-15
+
+Agent-written, not human reviewed.
+
+- Confirmed: `e50f5b39f` cherry-picks cleanly onto v7.4-rc3, `next-20261113`
+  and the ASoC tree `for-next` `4e019254b80b`. `q6apm_dai_ack`,
+  `q6apm_dai_prepare` and the `queue_ptr` handling are unchanged in all three.
+- Confirmed: between v7.4-rc1 and rc3 the sibling driver `q6asm-dai.c` gained
+  `prtd->queue_ptr = 0;` in `q6asm_dai_prepare`, with a comment that ALSA
+  resets `appl_ptr` on every prepare. This is the same reset this patch adds
+  to q6apm and can be cited as precedent.
+- Confirmed: no message on lore since 2026-10-09 mentions `q6apm_dai_ack` or
+  `queue_ptr` in a q6apm patch. Zhang Jiaxi's RFC has one reply, from Mark
+  Brown on 2026-10-09, about threading only.
+- Likely, from subjects only: Julius Bairaktaris posted "q6apm-dai: reject
+  compress rings larger than the DMA buffer" on 2026-11-11 and Srinivas
+  Kandagatla replied on 2026-11-15. If applied it may need a textual rebase
+  here.
+- Confirmed: checkpatch `--strict` reports only the missing Signed-off-by and
+  unknown commit ids caused by the shallow clone.

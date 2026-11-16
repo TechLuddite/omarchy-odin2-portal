@@ -40,11 +40,11 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C027](027-controller-os-mode-grab-note.md) | Document that OS mode hides the controller from other readers | Controller Control | [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) open |
 | [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) open |
 | [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) open |
-| [C030](030-kernel-htr3212-leds.md) | HTR3212 joystick ring LEDs in IS31FL32xx | Linux | Draft, rebase needed |
+| [C030](030-kernel-htr3212-leds.md) | HTR3212 joystick ring LEDs in IS31FL32xx | Linux | Draft, v4 on fork, outreach pending |
 | [C031](031-kernel-ayn-odin2-gamepad.md) | AYN Odin 2 gamepad driver with rear grips | Linux | Draft, button codes open |
 | [C032](032-kernel-portal-touch-orientation.md) | Portal device tree touch orientation | Linux | Patch on fork, not sent |
 | [C033](033-sdl-ayn-odin2-mapping.md) | SDL mapping for the Odin 2 gamepad | SDL | Draft, not sent |
-| [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | v2 on fork, retest pending |
+| [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | v3 on fork, retest pending |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.
@@ -78,6 +78,30 @@ symlinks, while mobile intentionally omits Chromium setup. Keep its local
 adaptation and require a supported-layout reproducer before an upstream patch.
 C005 is the next scoped patch candidate, subject to a fresh source review and
 comparison with its linked PRs #9 and #11.
+
+## Readiness check, 2026-11-15
+
+Agent-written and not human reviewed. Details are in `upstream-review.json`
+under `readiness_refresh_20261115` and in the refresh sections of cards 030,
+031, 032 and 034.
+
+No open contribution changed since 2026-11-12. C001, C017, C027 and C029 have
+the same heads and no new comments or reviews. C026 is still a draft with its
+runs at `action_required`. C028 issue 17 and the C005 comment on PR 11 have no
+reply. Omarchy, the packages repository and ROCKNIX moved, and their fork
+mirrors were fast-forwarded and read back. C026 and C029 still merge cleanly
+onto the new bases.
+
+The Linux candidates were checked against v7.4-rc3, `next-20261113` and their
+subsystem trees. C031, C032 and C034 apply cleanly and no overlapping posting
+exists on lore. C030 was rebased onto the LED tree as `upstream/htr3212-v4`,
+which has not been compiled or run.
+
+Card text found stale and not yet rewritten: the overlap lists of C009, C020
+and C021, the revision in C019 and the omazed version in C023. New upstream
+work to weigh at the next refresh of C004, C007 and C028 is listed in the
+JSON record. New Snapdragon steps in Omarchy are gated only on the platform
+check that C029 corrects.
 
 ## Readiness audit, 2026-11-12
 

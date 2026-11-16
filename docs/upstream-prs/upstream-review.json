@@ -1102,5 +1102,66 @@
         ]
       }
     }
+  },
+  "readiness_refresh_20261115": {
+    "checked_on": "2026-11-15",
+    "status": "observed",
+    "human_reviewed": false,
+    "scope": "All open catalog PRs and the issue, upstream default branches for every card, fork mirrors, the four Linux candidates against v7.4-rc3, next-20261113 and subsystem trees, and lore.",
+    "method": "GitHub REST through gh, git merge-tree, shallow kernel fetches with cherry-pick in throwaway worktrees, checkpatch --strict, lore read through a browser. No source tests, builds or hardware checks were run.",
+    "open_contributions_unchanged": [
+      "C001 PR 1 head 93a14a9",
+      "C017 PR 1 head e782bcd",
+      "C026 PR 2116 head 2f82c5c draft, runs still action_required",
+      "C027 PR 15 head 3eabf88",
+      "C028 issue 17, no comments",
+      "C029 PR 17977 head 210fe19, checks success",
+      "C005 comment 6836125032 on PR 11, no reply"
+    ],
+    "upstream_heads": {
+      "omacom/omarchy quattro": "4bf10ed28342b597009dcf573ffc0d70b94b31e3",
+      "omacom/omarchy-pkgs master": "cce66eb75505f769d6894305f0e720f64d31e7a4",
+      "ROCKNIX/distribution next": "397e1ed87901f8577e0addf2ca63890b62b08e1f",
+      "SimonSchubert/omarchy-mobile main": "08baab5",
+      "SimonSchubert/moarchy-keyboard main": "1a4585d",
+      "perminder-klair/omarchy-controller-control master": "8e22bcb",
+      "scottjones/omarchy-emacs main": "83227d7",
+      "tcballard/omarchy-plugin-orb main": "d3d20152",
+      "libsdl-org/SDL main": "cf1e8b0",
+      "ammen99/wf-recorder": "c5de474"
+    },
+    "fork_mirrors_fast_forwarded": {
+      "TechLuddite/omarchy quattro": "ac6cb9c -> 4bf10ed",
+      "TechLuddite/omarchy-pkgs master": "4641589 -> cce66eb",
+      "TechLuddite/distribution next": "bb80e85 -> 397e1ed"
+    },
+    "merge_checks": {
+      "C026 against cce66eb": "clean",
+      "C029 against 4bf10ed": "clean",
+      "C005 scoped-setup-render 1426023 against 83227d7": "clean, conflicts with PR 11 head cef496f as recorded"
+    },
+    "kernel": {
+      "v7.4-rc3": "aebb7274476403040d582c61478df8f4a7bf9cd3",
+      "next-20261113": "1b7a128c0c0f23d9c1aae87157bcb3a957a4f50a",
+      "leds for-leds-next": "4e88404a72e5e26720539e5555c383069cefb486",
+      "sound for-next": "4e019254b80b70f6fb90d17a50f211de1daf7ffe",
+      "qcom for-next": "6a876df4686788cd39128b62d7fcbff62f39278f",
+      "input next": "ab13b5fc808e043a13f861a7c1c2ba8173c22b84",
+      "C031 C032 C034": "cherry-pick clean on every base",
+      "C030": "rebased as upstream/htr3212-v4 4066a097f71d61fef1671ccee3e843ab4ee65255, one id table hunk resolved"
+    },
+    "stale_card_text_found": {
+      "C009": "PR 874 closed unmerged 2026-10-20, issue 767 closed 2026-11-08, issue 199 open",
+      "C019": "card records d5ac4cb, upstream is 8e22bcb, find_pads still excludes a media-only node (read only)",
+      "C020": "PRs 6507, 9985 and 14879 closed, PR 9408 open and updated 2026-11-13, PR 18955 open, iconSource() unchanged",
+      "C021": "PR 15265 closed 2026-10-18, PR 14597 open",
+      "C023": "omazed is now 2.2.1-1 and still installs no LICENSE"
+    },
+    "new_upstream_work_to_recheck": {
+      "C004": "omacom/omarchy 4f26515d (#18735) repairs bundled extensions and native hosts when switching Chromium-based browsers",
+      "C007": "omacom/omarchy 9ca4de1d (#19035) makes folio the portal file chooser, floating 875x600",
+      "C028": "open dock PRs 18849 to 18857, 18712, 18930 and 18691 edit DockWindow.qml, none merged",
+      "C029": "3f974d01 (#18745) and f928a2f1 (#18978) add Snapdragon steps gated only on omarchy-hw-aarch64-qualcomm"
+    }
   }
 }

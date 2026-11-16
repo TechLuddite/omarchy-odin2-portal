@@ -2,8 +2,10 @@
 
 Target: Linux LED subsystem (`drivers/leds/leds-is31fl32xx.c`).
 Status: Draft. Not yet submitted upstream and not ready to send. The
-candidate is fork `TechLuddite/linux` branch `upstream/htr3212-v3`, head
-`b720225ea`, seven patches on Linux v7.4-rc1 `6628e7d4c6b2`, drafted
+candidate is fork `TechLuddite/linux` branch `upstream/htr3212-v4`, head
+`4066a097f`, seven patches on the LED tree `for-leds-next` `4e88404a72e5`,
+rebased 2026-11-15 and not compiled or run since. `upstream/htr3212-v3`
+(`b720225ea`) is the tested series on Linux v7.4-rc1 `6628e7d4c6b2`, drafted
 2026-11-07. `upstream/htr3212-v2` (`4ed8c8bd0`) is the same series without
 patch 7, and `upstream/htr3212` is an older draft. An outside series overlaps
 three of the seven patches. See the readiness audit below. Author Perry Dale.
@@ -124,3 +126,30 @@ Teguh Sobirin wrote the out-of-tree HTR3212 driver that established the register
 layout. ROCKNIX carries it. Pawel Zalewski, Lucca Fachinetti and Jun Yan wrote
 the earlier DT schema conversions. Jun Yan's v8 series is the one this work
 will build on.
+
+## Refresh, 2026-11-15
+
+Agent-written, not human reviewed. Sources: shallow fetches of v7.4-rc3
+`aebb72744764`, `next-20261113` `1b7a128c0c0f` and the LED tree
+`for-leds-next` `4e88404a72e5`, and lore read through a browser.
+
+- Confirmed: a new candidate, `upstream/htr3212-v4`, head `4066a097f`, is on
+  the fork. It is the same seven patches rebased onto `for-leds-next`
+  `4e88404a72e5`. The only conflict was the `is31fl32xx_id[]` table, where the
+  HTR3212 entry now carries `.driver_data` like the other entries. The
+  diffstat is unchanged (5 files, +201/-67). checkpatch `--strict` reports
+  only the missing Signed-off-by and the MAINTAINERS note for the new YAML
+  file. v4 has not been compiled or run on hardware. v3 stays on the fork.
+- Confirmed: `for-leds-next` holds "leds: is31fl32xx: Fix NULL pointer
+  dereference when binding via I2C ID table" (`fb5119647`) and "leds:
+  is31fl32xx: Clamp channel current limit in is31fl3293_reset()"
+  (`251bbc060`). The fwnode conversion by Rosen Penev is in mainline v7.4.
+- Confirmed: no tree checked has a new chip, a YAML binding, a `heroic`
+  vendor prefix or Jun Yan's v8. The 22 kHz ordering bug fixed by patch 1 is
+  still present in `for-leds-next`.
+- Confirmed: no v9 from Jun Yan. Flavio Amieiro posted v5 of the IS31FL3206
+  series on 2026-11-15, rebased on `for-leds-next`, still against the text
+  binding. Lee Jones reviewed v4 2/2 on 2026-11-13 and a v6 is expected. It
+  adds a chipdef field and id table entries, so this series needs another
+  small rebase if it lands first.
+- Confirmed: nothing on lore mentions HTR3212.

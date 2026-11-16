@@ -2,7 +2,8 @@
 
 Target: Linux ASoC Qualcomm (`sound/soc/qcom/qdsp6/q6apm-dai.c`).
 Status: Draft. Not yet submitted upstream. The candidate is fork
-`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v3`, head
+`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v4`, head `056875d1d`
+(same code as v3, tested changelog). v3 is `upstream/q6apm-dai-ack-v3`, head
 `e50f5b39f60c5c9e9333d759f30511a49536b7ca`, one commit on Linux v7.4-rc1
 `6628e7d4c6b2`, prepared 2026-11-12. It has not been run on hardware. v3
 computes the pending frames as a signed value, queues nothing when `queue_ptr`
@@ -114,3 +115,31 @@ Agent-written, not human reviewed.
   here.
 - Confirmed: checkpatch `--strict` reports only the missing Signed-off-by and
   unknown commit ids caused by the shallow clone.
+
+## Portal test, 2026-11-15
+
+Agent-run with the maintainer's go-ahead, not human reviewed. The maintainer
+has not yet repeated the game session on this build.
+
+- Confirmed: `q6apm-dai.ko` was built from the v3 source in the Portal's
+  native tree (branch `test/q6apm-ack-v3`), installed with sha256
+  `11d7259a783d6fe9...` and loaded after a reboot. The earlier module is kept
+  on the Portal under `~/.local/state/q6apm-ack-v3/20261116T015505Z/files/`.
+- Confirmed: the reproducer is now in `patches/034-q6apm-ack-repro.c` and
+  `patches/034-q6apm-ack-ioctl.c`. The original test program was not kept.
+- Confirmed: four runs against v3 passed plain playback, ten rounds of drop
+  followed by an `appl_ptr` update, underrun recovery and drain. The kernel
+  log shows no GPR command timeout after boot, and `pw-play` worked afterwards.
+- Confirmed: after `SNDRV_PCM_IOCTL_RESET` on a running stream, v3 stalls that
+  stream until its next prepare. The DSP keeps answering and the next prepare
+  plays normally.
+- Confirmed: the same reset step against the 2026-11-09 module (`529a84ea8`,
+  unsigned cap) left the DSP unresponsive (`CMD timeout`, `failed to stop APM
+  port (-110)`) until reboot. All Portal audio was silent in that state, a
+  game then failed and Hyprland aborted. The logs are in the state directory
+  above.
+- Confirmed: `upstream/q6apm-dai-ack-v4`, head `056875d1d`, has the same code
+  as v3 and a changelog that reports this test and the reset behaviour.
+
+Open: a game session on this build, and whether to carry a running stream
+across a reset in this patch or leave it for a later change.

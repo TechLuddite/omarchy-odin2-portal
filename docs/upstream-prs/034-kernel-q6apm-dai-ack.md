@@ -5,7 +5,8 @@ Status: Draft. Not yet submitted upstream. The candidate is fork
 `TechLuddite/linux` branch `upstream/q6apm-dai-ack-v4`, head `056875d1d`
 (same code as v3, tested changelog). v3 is `upstream/q6apm-dai-ack-v3`, head
 `e50f5b39f60c5c9e9333d759f30511a49536b7ca`, one commit on Linux v7.4-rc1
-`6628e7d4c6b2`, prepared 2026-11-12. It has not been run on hardware. v3
+`6628e7d4c6b2`, prepared 2026-11-12 and run on the Portal on 2026-11-15 (see the Portal test
+below). v3
 computes the pending frames as a signed value, queues nothing when `queue_ptr`
 is ahead of `appl_ptr`, and queues at most one ring of periods per call. It
 follows a second-model review of v2 (`upstream/q6apm-dai-ack-v2`, `fd8314867`),
@@ -88,8 +89,8 @@ Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, no
 
 ## Open
 
-- Retest on the Portal with `q6apm-dai.ko` built from v3, then update the
-  changelog sentence that says this revision has not been run on hardware.
+- Done 2026-11-15: retest on the Portal with `q6apm-dai.ko` built from v3. The
+  v4 changelog reports it.
 - Check lore by hand for an existing fix, including mail bodies.
 - Whether to drop the reset in trigger stop now that prepare resets
   `queue_ptr`. The audit recommends keeping it in this patch for a minimal

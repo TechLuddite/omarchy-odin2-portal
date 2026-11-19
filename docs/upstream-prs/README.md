@@ -40,8 +40,8 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C027](027-controller-os-mode-grab-note.md) | Document that OS mode hides the controller from other readers | Controller Control | [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) open |
 | [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) open |
 | [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) open |
-| [C030](030-kernel-htr3212-leds.md) | HTR3212 joystick ring LEDs in IS31FL32xx | Linux | Draft, v4 on fork, outreach pending |
-| [C031](031-kernel-ayn-odin2-gamepad.md) | AYN Odin 2 gamepad driver with rear grips | Linux | Draft, button codes open |
+| [C030](030-kernel-htr3212-leds.md) | HTR3212 joystick ring LEDs in IS31FL32xx | Linux | Draft, v4 on fork, author outreach sent 2026-11-18 |
+| [C031](031-kernel-ayn-odin2-gamepad.md) | AYN Odin 2 gamepad driver with rear grips | Linux | Draft, button codes open, author outreach sent 2026-11-18 |
 | [C032](032-kernel-portal-touch-orientation.md) | Portal device tree touch orientation | Linux | Patch on fork, not sent |
 | [C033](033-sdl-ayn-odin2-mapping.md) | SDL mapping for the Odin 2 gamepad | SDL | Draft, not sent |
 | [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | v8 on fork (two patches), tested on Portal, game session pending |
@@ -102,6 +102,28 @@ and C021, the revision in C019 and the omazed version in C023. New upstream
 work to weigh at the next refresh of C004, C007 and C028 is listed in the
 JSON record. New Snapdragon steps in Omarchy are gated only on the platform
 check that C029 corrects.
+
+## Readiness check, 2026-11-18
+
+Agent-written and not human reviewed. Details are in `upstream-review.json`
+under `readiness_refresh_20261118`.
+
+No open contribution changed since 2026-11-15. The only new activity is an
+automated comment on Omarchy PR 17977 (C029) on 2026-11-18, which reports that
+its classification is unsettled and asks nothing of the author.
+
+The Linux candidates were checked against v7.4-rc3, `next-20261118`, the ASoC
+`for-next` branch and the LED tree `for-leds-next` (`c92d6666f`). C030 (v4),
+C031 (v5), C032 (v2) and C034 (v8) all apply. The ASoC tree gained error-path
+changes in `q6apm-dai.c` that do not touch the playback queueing. Lore shows
+no v9 of the is31fl32xx powerdown series, no v6 of the IS31FL3206 series and
+no competing q6apm-dai fix. Two q6apm-dai commits appeared in the 6.6 stable
+review queue on 2026-11-18. Both are already in v7.4-rc1, the base of C034.
+
+The first outreach batch went to the original authors on 2026-11-18: four
+emails covering the LED series plan (C030) and the gamepad driver credit and
+protocol questions (C031). The private outreach tracker holds the recipients
+and texts. The LED series posting waits for replies or for 2026-12-02.
 
 ## Readiness audit, 2026-11-12
 

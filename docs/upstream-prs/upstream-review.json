@@ -1163,5 +1163,29 @@
       "C028": "open dock PRs 18849 to 18857, 18712, 18930 and 18691 edit DockWindow.qml, none merged",
       "C029": "3f974d01 (#18745) and f928a2f1 (#18978) add Snapdragon steps gated only on omarchy-hw-aarch64-qualcomm"
     }
+  },
+  "readiness_refresh_20261118": {
+    "date": "2026-11-18",
+    "review": "agent-written, not human reviewed",
+    "github": {
+      "changed": "none",
+      "note": "Automated comment on omacom/omarchy PR 17977 on 2026-11-18, classification unsettled, no request to the author."
+    },
+    "linux": {
+      "trees": {
+        "mainline": "v7.4-rc3",
+        "next": "next-20261118",
+        "asoc_for_next": "e2aee84df35a",
+        "leds_for_leds_next": "c92d6666ffac"
+      },
+      "apply_check": {
+        "C030 upstream/htr3212-v4": "applies on for-leds-next and next-20261118",
+        "C031 upstream/ayn-odin2-gamepad-v5": "applies on v7.4-rc3 and next-20261118",
+        "C032 upstream/portal-touch-orientation-v2": "applies on v7.4-rc3 and next-20261118",
+        "C034 upstream/q6apm-dai-ack-v8": "applies on v7.4-rc3, ASoC for-next and next-20261118"
+      },
+      "lore": "No v9 of the is31fl32xx powerdown series, no v6 of the IS31FL3206 series, no competing q6apm-dai fix. 6.6 stable review of 2026-11-18 carries two q6apm-dai commits that are already in v7.4-rc1."
+    },
+    "outreach": "Batch 1 (four emails to original authors, C030 and C031) sent 2026-11-18. Recipients and texts are in the private outreach tracker."
   }
 }

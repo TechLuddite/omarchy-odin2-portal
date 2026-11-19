@@ -731,7 +731,7 @@
       "patch_exports": [],
       "evidence": "First revision 529a84ea8: direct ioctl reproducer wedges the unpatched module and not the patched one, and the patched module on the Portal 2026-11-09 kept sound working through repeated pauses and restarts. v2 on TechLuddite/linux upstream/q6apm-dai-ack-v3 e50f5b39f removes a cap with a signedness bug. v2 has not been run on hardware. Portal test 2026-11-15: module built from v3 passed four reproducer runs with no DSP timeout. A reset on a running stream stalls that stream until its next prepare. upstream/q6apm-dai-ack-v4 056875d1d carries the same code with a tested changelog. Full fix 2026-11-15: upstream/q6apm-dai-ack-v8 75de3b25f, two patches. Ten-case reproducer passed on the Portal with patches 1 and 2, the unpatched driver fails its first drop round, three agent reviews applied.",
       "freshness": "v2 prepared 2026-11-12 on Linux v7.4-rc1 base. Applies to next-20261105. Rechecked 2026-11-15 against v7.4-rc3, next-20261113 and the subsystem tree: applies cleanly, no overlapping posting.",
-      "next_action": "Maintainer game session on the v8 module, then review, cover letter and Signed-off-by."
+      "next_action": "Maintainer review of the two patches and the cover letter draft, Signed-off-by, then git send-email. Game session on the v8 module passed (reported 2026-11-18)."
     }
   ],
   "additional_app_and_seefix_records": [

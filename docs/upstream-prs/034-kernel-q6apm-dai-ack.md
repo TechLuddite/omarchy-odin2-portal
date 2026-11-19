@@ -217,3 +217,16 @@ program is in `~/Scratchpad/claude/2026-11-15-q6apm/`.
 Open: the maintainer's game session, review, Signed-off-by, and a cover letter
 for the two patches. Stable trees before the push-pull change will need
 backports of patch 1.
+
+## Game session, reported 2026-11-18
+
+The maintainer reported on 2026-11-18 that play sessions on the v8 module
+(sha256 `f2e0a5da90e2`) had no audio loss. This is the maintainer's physical
+observation. Read from the device the same day: the module was still installed
+and loaded, and the kernel logs of the last four boots hold no
+`Error queuing playback buffer`, no `Failed to set media format` and no GPR
+command timeout other than the single boot-time `1001021` line that every boot
+shows before the module loads. Agent-written, not human reviewed.
+
+Open: the maintainer's review of both patches and of the cover letter draft,
+the Signed-off-by, and a working `git send-email` setup.

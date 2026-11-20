@@ -46,7 +46,7 @@ status is in [hardware.md](hardware.md). Physical control checks are in
 | H7 | Wider hardware | Charging, docks and sensors. [Hardware](hardware.md) |
 | H8 | Manual fan control on mainline | The mainline DT binds the fan to `cpu7-bottom-thermal`, so the kernel owns it. Candidate: disable that zone while Manual or Max is selected and drive `pwm1` from the helper, restoring it on release, suspend, helper exit and above the hot limit. [Mainline kernel](mainline-kernel.md) |
 | H9 | Sleep on mainline | s2idle is accepted. Wi-Fi returns 16 to 26 s after resume, limited by ath12k regulatory domain recovery. Once `systemd-logind` was killed by its watchdog across suspend and NetworkManager stayed asleep. Cause open. [Sleep helpers](../native/sleep/README.md) |
-| H10 | Audio DSP wedge in q6apm | Fixed by `529a84ea8` on `portal/v7.4-rc1-q6apm-ack`: `q6apm_dai_ack()` queued one GPR write per period after a stream stop. Confirmed on the device with the reproducer and Proton audio. The image builder (R7) still ships the unpatched module. Upstream: [C034](upstream-prs/034-kernel-q6apm-dai-ack.md) |
+| H10 | Audio DSP wedge in q6apm | Fixed by `529a84ea8` on `portal/v7.4-rc1-q6apm-ack`: `q6apm_dai_ack()` queued one GPR write per period after a stream stop. Confirmed on the device with the reproducer and Proton audio. The image builder (R7) still ships the unpatched module. Upstream: [C034](upstream-prs/034-kernel-q6apm-dai-ack.md), posted to the lists on 2026-11-20 as a two-patch series that supersedes `529a84ea8`. |
 
 ## Apps, games and capture
 

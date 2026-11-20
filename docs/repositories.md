@@ -47,7 +47,8 @@ Related pages:
 | Branch | Content |
 | --- | --- |
 | `portal/v7.4-rc1-clean` | Installed Portal kernel. Mainline plus the draft drivers and fixes. Head `529a84ea8` includes the q6apm ack fix. |
-| `portal/v7.4-rc1-q6apm-ack` | The q6apm ack fix alone, for upstream ([C034](upstream-prs/034-kernel-q6apm-dai-ack.md)). |
+| `portal/v7.4-rc1-q6apm-ack` | The first revision of the q6apm ack fix alone ([C034](upstream-prs/034-kernel-q6apm-dai-ack.md)). |
+| `upstream/q6apm-dai-ack-v8-signed` | The q6apm fix as posted to the lists on 2026-11-20, two patches, head `a4bcae0a3` ([C034](upstream-prs/034-kernel-q6apm-dai-ack.md)). |
 | `portal/v7.4-rc1` | Mainline plus the carried ROCKNIX drivers, kept for comparison. |
 | `upstream/htr3212-v3` | LED driver draft, 7 patches ([C030](upstream-prs/030-kernel-htr3212-leds.md)). |
 | `upstream/ayn-odin2-gamepad-v5` | Gamepad driver draft ([C031](upstream-prs/031-kernel-ayn-odin2-gamepad.md)). |

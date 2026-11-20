@@ -1187,5 +1187,30 @@
       "lore": "No v9 of the is31fl32xx powerdown series, no v6 of the IS31FL3206 series, no competing q6apm-dai fix. 6.6 stable review of 2026-11-18 carries two q6apm-dai commits that are already in v7.4-rc1."
     },
     "outreach": "Batch 1 (four emails to original authors, C030 and C031) sent 2026-11-18. Recipients and texts are in the private outreach tracker."
+  },
+  "submission_20261120": {
+    "date": "2026-11-20",
+    "review": "agent-written, not human reviewed",
+    "C034": {
+      "sent_at": "2026-11-20T19:47Z",
+      "sent_by": "maintainer, git send-email 2.56.0",
+      "posted_branch": "TechLuddite/linux upstream/q6apm-dai-ack-v8-signed a4bcae0a3",
+      "base": "v7.4-rc1 6628e7d4c6b2",
+      "subjects": [
+        "[PATCH 0/2] ASoC: qcom: q6apm-dai: stop the playback queue from wedging the DSP",
+        "[PATCH 1/2] ASoC: qcom: q6apm-dai: queue playback buffers only while the graph runs",
+        "[PATCH 2/2] ASoC: qcom: q6apm-dai: keep a playback stream running across a PCM reset"
+      ],
+      "lore_thread": "https://lore.kernel.org/all/LV5PR84MB40268B01B9F458296BE453ACA7782@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/",
+      "lore_state": "cover letter with both patches threaded under it, no replies when checked on 2026-11-20",
+      "pre_send_check": "self-addressed send on 2026-11-20: thread headers correct, bodies equal to the signed patch files"
+    },
+    "lore_overlap_check": {
+      "query": "q6apm-dai postings since 2026-11-19",
+      "found": "[PATCH 4/4] ASoC: qcom: q6apm-dai: allow the mDSP IOMMU path, Mohit Sharma, 2026-11-19, one hunk in q6apm_dai_probe()",
+      "result": "no overlap with the C034 hunks in q6apm_dai_prepare() and q6apm_dai_ack()"
+    },
+    "mail_route": "git send-email over the provider's SMTP with OAuth2. The provider replaces Message-IDs. git send-email 2.56.0 corrects thread headers, b4 0.15.2 does not. The kernel.org web endpoint's verification mail did not arrive.",
+    "outreach": "No reply to the Batch 1 emails of 2026-11-18 by 2026-11-20. C032 waits for a reply or 2026-11-25. LED series waits for replies or 2026-12-02."
   }
 }

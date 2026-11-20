@@ -125,6 +125,29 @@ emails covering the LED series plan (C030) and the gamepad driver credit and
 protocol questions (C031). The private outreach tracker holds the recipients
 and texts. The LED series posting waits for replies or for 2026-12-02.
 
+## Submission, 2026-11-20
+
+Agent-written and not human reviewed. Details are in `upstream-review.json`
+under `submission_20261120`.
+
+C034 is the first Linux candidate on the lists. The maintainer sent the
+two-patch q6apm-dai series with its cover letter on 2026-11-20 at 19:47 UTC,
+and lore shows both patches threaded under the cover letter:
+<https://lore.kernel.org/all/LV5PR84MB40268B01B9F458296BE453ACA7782@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/>
+
+Lore was searched the same day for other q6apm-dai postings since 2026-11-19.
+The only one is "[PATCH 4/4] ASoC: qcom: q6apm-dai: allow the mDSP IOMMU
+path" by Mohit Sharma (2026-11-19). It changes one hunk in
+`q6apm_dai_probe()` and does not overlap the C034 hunks in
+`q6apm_dai_prepare()` and `q6apm_dai_ack()`.
+
+Kernel series from this project go out with `git send-email`. The sender's
+mail provider replaces the Message-ID of outgoing mail, which
+`git send-email` 2.56.0 corrects in the thread headers and b4 0.15.2 does not.
+The C034 card has the details. C032 is next on the same route and waits for a
+reply from the original author or for 2026-11-25. The Batch 1 emails of
+2026-11-18 had no reply by 2026-11-20.
+
 ## Readiness audit, 2026-11-12
 
 Four read-only audits covered C005, C030, C031 with C032, and C034. The audit

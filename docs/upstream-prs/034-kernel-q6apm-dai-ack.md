@@ -1,9 +1,11 @@
 # C034: q6apm-dai playback DSP wedge after a stream stop
 
 Target: Linux ASoC Qualcomm (`sound/soc/qcom/qdsp6/q6apm-dai.c`).
-Status: Draft. Not yet submitted upstream. The candidate is fork
-`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v8`, head `75de3b25f`, two
-patches on Linux v7.4-rc1 (see "Full fix" below). Earlier single-patch
+Status: Submitted 2026-11-20 as a two-patch series with a cover letter, awaiting
+review (see "Submission, 2026-11-20" below). The posted commits are fork
+`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v8-signed`, head `a4bcae0a3`,
+the same tree as `upstream/q6apm-dai-ack-v8` (`75de3b25f`) with the maintainer's
+Signed-off-by, two patches on Linux v7.4-rc1 (see "Full fix" below). Earlier single-patch
 candidates: v4 `056875d1d` (same code as v3, tested changelog), and v3, `upstream/q6apm-dai-ack-v3`, head
 `e50f5b39f60c5c9e9333d759f30511a49536b7ca`, one commit on Linux v7.4-rc1
 `6628e7d4c6b2`, prepared 2026-11-12 and run on the Portal on 2026-11-15 (see the Portal test
@@ -230,3 +232,28 @@ shows before the module loads. Agent-written, not human reviewed.
 
 Open: the maintainer's review of both patches and of the cover letter draft,
 the Signed-off-by, and a working `git send-email` setup.
+
+## Submission, 2026-11-20
+
+The maintainer sent the series on 2026-11-20 at 19:47 UTC with
+`git send-email` 2.56.0: "[PATCH 0/2] ASoC: qcom: q6apm-dai: stop the playback
+queue from wedging the DSP", patch 1 "queue playback buffers only while the
+graph runs" (Cc stable) and patch 2 "keep a playback stream running across a
+PCM reset". It went to the ASoC and Qualcomm audio maintainers, linux-sound,
+linux-arm-msm and linux-kernel. The thread is on lore with both patches under
+the cover letter:
+<https://lore.kernel.org/all/LV5PR84MB40268B01B9F458296BE453ACA7782@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/>
+
+The subjects carry no version number because v1 to v8 were never posted. A
+self-addressed send made the same day matched the signed patch files line for
+line.
+
+The sender's mail provider replaces the Message-ID of outgoing mail.
+`git send-email` reads the replacement back and threads on it. b4 0.15.2 does
+not, so a b4 send through this provider arrives unthreaded and its patatt
+signature no longer covers the delivered headers. The kernel.org web
+submission endpoint was not usable because its verification mail did not
+arrive at this provider.
+
+Open: review replies. Stable trees before the push-pull change will need
+backports of patch 1. Agent-written, not human reviewed.

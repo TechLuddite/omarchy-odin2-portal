@@ -24,6 +24,13 @@ one-use permit tied to an actual pacman PID, exact archive arguments and SHA256s
 It is removed after the transaction. Other application-only package operations
 are outside this hook unless they also change a protected integration package.
 Stock migration invitation services are masked so they cannot offer bulk replay.
+Omarchy's first-run step treats a masked unit as a failure: with
+`omarchy-migrate-notify.service` or `omarchy-sleep-lock.service` masked,
+`omarchy-provision-first-run` reruns at every login and repeats the welcome,
+keybinding and Wi-Fi notices. After the other steps in
+`~/.local/state/omarchy/first-run.log` show "Completed", run
+`omarchy-done mark first-run-user` once as the desktop user. Done on the
+maintainer's Portal on 2026-11-22.
 The original packaged scripts and historical migration files remain intact.
 
 Root and user recovery archives, plus the refreshed system/user-config deltas,

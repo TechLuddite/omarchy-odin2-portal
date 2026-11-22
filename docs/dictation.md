@@ -1,8 +1,9 @@
 # Dictation and onboard microphone on the AYN Odin 2 Portal
 
 This page covers Omarchy's Voxtype dictation on the Portal and the onboard
-microphone route it records from. Current state: Voxtype 1.1.0 ARM64 CPU runs
-as a user service with local Whisper base.en, and the onboard microphone
+microphone route it records from. Current state since 2026-11-22: the
+`voxtype-bin 1.3.0-1` package runs as a user service with the local Parakeet
+TDT 0.6B v3 `int8` model on CPU, and the onboard microphone
 captures through codec **DMIC3/SWR_MIC7** using the V3 boot image and UCM.
 The onboard microphone was accepted for normal use on the device on
 2026-10-16. The 3.5 mm headset microphone, cold boot, suspend and
@@ -13,15 +14,19 @@ sustained reliability remain open. Controls and the on-screen display are in
 
 | Component | Detail |
 |---|---|
-| Voxtype | 1.1.0, upstream `voxtype-1.1.0-linux-aarch64-cpu`, at `/usr/local/bin/voxtype`. Omarchy's stock installer expects `voxtype-bin`, which the ARM repositories lack. |
-| Binary SHA256 | `2fcf0945d424a116c1947ea738da1afa9f83abbae66cebb53f06189111a6f392` |
-| Signature | Detached release signature verified against upstream CI key `9CCF7915B750CAE8B095ED1AA3FC9F33FD209279` in a throwaway keyring. |
-| Model | Whisper base.en, local. No remote speech endpoint. |
+| Voxtype | Package `voxtype-bin 1.3.0-1` from the `omarchy` repository. `/usr/bin/voxtype` links to `/usr/lib/voxtype/voxtype-onnx`, and `/usr/local/bin/voxtype` links to `/usr/bin/voxtype` so older callers keep working. |
+| Engine and model | `engine = "parakeet"`, `[parakeet] model = "parakeet-tdt-0.6b-v3-int8"` in `~/.config/voxtype/config.toml`. Local, CPU. No remote speech endpoint. |
+| Replacements | `[text] replacements` in the same file corrects names the model mishears. The daemon logs `Word replacements configured: N rules` at start. |
 | Service | Voxtype user service, enabled. `voxtype setup check` passes in the Wayland session. Output uses `wtype` and `wl-copy`. |
 | Microphone Check | `/usr/local/bin/odin-microphone-check`, app drawer entry **Microphone Check**. |
 | Onboard route | V3 `/boot/KERNEL` plus installed HiFi UCM (hashes below). |
 
 ## Install and configure
+
+The steps below installed Voxtype 1.1.0 with Whisper `base.en` on 2026-10-12
+and are kept as the record of that install. `install-dictation.sh` still pins
+the 1.1.0 binary hash and has not been updated for the package. The current
+state was reached as described under "Record, 2026-11-22".
 
 1. As root on the Portal:
    `install-dictation.sh /path/to/voxtype-1.1.0-linux-aarch64-cpu /path/to/native`
@@ -146,3 +151,27 @@ user's audio services restarted.
 
 The mapper fork is recorded in [repositories.md](repositories.md), with
 upstream credits in [the project ledger](../CREDITS.md).
+
+## Record, 2026-11-22
+
+Agent-written, not human reviewed.
+
+- Superwhisper 1.3.1 (the Omarchy default backend from `4.0.0.r8160`) was
+  tried offline-only and removed the same day. It is proprietary, and it does
+  not type into layer-shell panels: with the Bugs composer focused it logged
+  `Paste fell back to the clipboard: panel_has_keyboard`.
+- Voxtype 1.1.0 was the upstream CPU build and had no ONNX engine. The
+  `omarchy` repository gained `voxtype-bin 1.3.0-1` for aarch64, which
+  includes `voxtype-onnx`. The package was installed, `/usr/bin/voxtype` was
+  pointed at `voxtype-onnx`, and the model was selected with
+  `voxtype config select-model parakeet parakeet-tdt-0.6b-v3-int8`.
+- File test, cold start, same clip: 4.7 s of audio took 2.4 s with Parakeet
+  and 4.6 s with Whisper `base.en`. From the daemon journal during the
+  operator's dictation: 6.9 s of audio in 0.46 s, 41.9 s in 2.5 s.
+- The operator reported fast and accurate dictation into the Bugs composer
+  with the rear right paddle. After the replacements table was added, a
+  dictated prompt contained "Omarchy" spelled correctly three times.
+- Removed: the 1.1.0 binary, the Whisper `base.en` model, Superwhisper and
+  EasyEffects, which was installed but not running.
+- The direct dictation controls and the Luddite Voice OSD plugin 0.1.1 were
+  not changed.

@@ -132,3 +132,11 @@ ssh odin2-root  # root: full maintenance, no sudo/password prompt
 After a cable reconnect the host's gadget interface can lose its IPv4 address.
 Adding `192.168.77.1/30` to it restores the direct route for that connection
 only.
+
+## Overlay network, 2026-11-22
+
+The maintainer's Portal also runs `zerotier-one 1.16.2-2` from the `extra`
+repository as a native service, joined to the maintainer's private network.
+SSH over it uses the same key-only rules as above. The network identifier and
+addresses are kept out of this repository. Tailscale is still installed and
+was not changed.

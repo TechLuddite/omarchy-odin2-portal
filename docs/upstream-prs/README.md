@@ -163,6 +163,17 @@ patch 2/2, sent 2026-11-20 at 20:17 UTC. It lists three potential issues: a
 `snd_pcm_stop()` on a paused stream skipping the stop trigger (Medium). None
 has been evaluated yet. No person has replied to the series.
 
+Two items came out of the same day's work and have no card yet:
+
+- Omarchy: `install/user/first-run/enable-user-units.sh` fails first-run when
+  one of its units is masked, so first-run repeats at every login. A one-commit
+  fix is on the local branch `fix/first-run-masked-units` of the omarchy clone,
+  based on `upstream/quattro` at `c79f6930f`, with a pull request text in the
+  private drafts. Not pushed and not submitted. No matching upstream issue or
+  pull request was found.
+- Luddite Voice OSD: issue 1 on the maintainer's own repository asks for an
+  evaluation of Voxtype 1.3.0 and the Parakeet engine.
+
 ## Readiness audit, 2026-11-12
 
 Four read-only audits covered C005, C030, C031 with C032, and C034. The audit

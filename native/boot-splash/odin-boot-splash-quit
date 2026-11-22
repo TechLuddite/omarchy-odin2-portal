@@ -1,0 +1,12 @@
+#!/bin/bash
+# End plymouthd after the autologin session has a Wayland compositor, which by
+# then owns the display. If none appears in 30 s, quit without retaining the
+# frame, which returns tty1 to text mode so the console is readable.
+for _ in $(seq 150); do
+  if compgen -G '/run/user/*/wayland-[0-9]' >/dev/null; then
+    sleep 2
+    exec /usr/bin/plymouth quit --retain-splash
+  fi
+  sleep 0.2
+done
+exec /usr/bin/plymouth quit

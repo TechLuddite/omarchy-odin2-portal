@@ -1,0 +1,13 @@
+# /etc/systemd/system/odin-boot-splash-quit.service
+[Unit]
+Description=End the Portal boot splash once the desktop session is up
+After=plymouth-quit.service
+ConditionPathExists=/run/plymouth/pid
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/odin-boot-splash-quit
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

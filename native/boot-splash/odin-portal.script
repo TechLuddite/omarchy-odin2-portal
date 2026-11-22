@@ -1,0 +1,35 @@
+# Odin 2 Portal boot splash: the current Omarchy background, scaled to cover
+# the screen. background.png is written by odin-boot-splash-sync. Without it
+# the screen stays black.
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+background.image = Image("background.png");
+background.sprite = Sprite();
+global.layout_width = 0;
+global.layout_height = 0;
+
+fun layout() {
+  global.layout_width = Window.GetWidth();
+  global.layout_height = Window.GetHeight();
+  image_width = background.image.GetWidth();
+  image_height = background.image.GetHeight();
+  if (image_width > 0 && image_height > 0) {
+    scale = Math.Max(global.layout_width / image_width, global.layout_height / image_height);
+    width = Math.Int(image_width * scale);
+    height = Math.Int(image_height * scale);
+    background.sprite.SetImage(background.image.Scale(width, height));
+    background.sprite.SetPosition(Window.GetX() + (global.layout_width - width) / 2,
+                                  Window.GetY() + (global.layout_height - height) / 2, 0);
+  }
+}
+
+fun refresh_callback() {
+  if (Window.GetWidth() != global.layout_width || Window.GetHeight() != global.layout_height) {
+    layout();
+  }
+}
+
+layout();
+Plymouth.SetRefreshFunction(refresh_callback);

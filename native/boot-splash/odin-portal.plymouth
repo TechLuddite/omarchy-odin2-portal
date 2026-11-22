@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Odin 2 Portal
+Description=Shows the current Omarchy background while the Portal boots.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/odin-portal
+ScriptFile=/usr/share/plymouth/themes/odin-portal/odin-portal.script

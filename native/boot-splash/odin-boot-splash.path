@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch the current Omarchy background for the Portal boot splash
+
+[Path]
+PathChanged=%h/.local/state/omarchy/current
+PathChanged=%h/.local/state/omarchy/current/background
+
+[Install]
+WantedBy=default.target

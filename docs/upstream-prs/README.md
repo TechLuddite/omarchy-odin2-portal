@@ -148,6 +148,21 @@ The C034 card has the details. C032 is next on the same route and waits for a
 reply from the original author or for 2026-11-25. The Batch 1 emails of
 2026-11-18 had no reply by 2026-11-20.
 
+## Check, 2026-11-22
+
+Agent-written and not human reviewed.
+
+C001, C017, C026, C027 and C029 are open with unchanged heads and no new
+comments or reviews since 2026-11-18. Orb issue 17 (C028) and the C005 comment
+have no reply. Mainline is still at v7.4-rc3.
+
+The C034 thread has one new message: an automated review by `sashiko-bot` of
+patch 2/2, sent 2026-11-20 at 20:17 UTC. It lists three potential issues: a
+`queue_ptr` desync and stall on a reset of a stream that is not running
+(rated High), a lock gap in `q6apm_dai_ioctl()` during reset (Medium) and
+`snd_pcm_stop()` on a paused stream skipping the stop trigger (Medium). None
+has been evaluated yet. No person has replied to the series.
+
 ## Readiness audit, 2026-11-12
 
 Four read-only audits covered C005, C030, C031 with C032, and C034. The audit

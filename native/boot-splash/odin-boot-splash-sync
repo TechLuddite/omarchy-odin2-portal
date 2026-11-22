@@ -1,0 +1,26 @@
+#!/bin/bash
+# Render the current Omarchy background as the Portal boot splash image.
+# Runs as the desktop user. Output: /var/lib/odin-boot-splash/background.png,
+# which the odin-portal Plymouth theme links to.
+set -euo pipefail
+
+out_dir=/var/lib/odin-boot-splash
+link="$HOME/.local/state/omarchy/current/background"
+background=$(readlink -f "$link" 2>/dev/null) || exit 0
+[[ -f $background && -d $out_dir && -w $out_dir ]] || exit 0
+
+case ${background,,} in
+*.jpg | *.jpeg | *.png | *.bmp | *.webp) ;;
+*) exit 0 ;;
+esac
+
+stamp="$out_dir/source"
+identity="$background $(stat -c '%s %Y' "$background")"
+[[ -f $out_dir/background.png && $(cat "$stamp" 2>/dev/null) == "$identity" ]] && exit 0
+
+tmp=$(mktemp "$out_dir/.background.XXXXXX.png")
+trap 'rm -f "$tmp"' EXIT
+magick "$background[0]" -auto-orient -resize '1920x1920>' -strip "PNG24:$tmp"
+chmod 0644 "$tmp"
+mv -f "$tmp" "$out_dir/background.png"
+printf '%s\n' "$identity" >"$stamp"

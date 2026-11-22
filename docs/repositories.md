@@ -26,7 +26,7 @@ Related pages:
 
 | Upstream | Fork | State |
 | --- | --- | --- |
-| `omacom/omarchy` | `TechLuddite/omarchy` | Local integration branch `portal-integration` at upstream `cbd0029fd` (2026-11-08). |
+| `omacom/omarchy` | `TechLuddite/omarchy` | Local integration branch `portal-integration` at upstream `af101a6fa` (2026-11-22), the revision in the Portal's `omarchy-dev` `4.0.0.r8160.gaf101a6-1`. |
 | `omacom/omarchy-pkgs` | `TechLuddite/omarchy-pkgs` | Branch `portal-integration`: upstream `4ec454cb` merged with the Neovim contribution as `4e3aef82` (2026-11-08). Contribution branch `fix/nvim-repackage-build-tree` at `2f82c5c8`, upstream draft PR 2116 ([C026](upstream-prs/026-nvim-repackage-build-tree.md)). |
 
 ## Plugins and upstream forks

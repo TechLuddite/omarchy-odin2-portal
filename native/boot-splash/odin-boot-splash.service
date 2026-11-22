@@ -1,0 +1,7 @@
+[Unit]
+Description=Render the current Omarchy background as the Portal boot splash
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=%h/.local/bin/odin-boot-splash-sync

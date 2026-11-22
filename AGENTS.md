@@ -67,7 +67,7 @@ git-ignored `AGENTS.local.md` beside this file. Read it after this one.
   `native/controls/` is the controls broker, `native/ui/` the odin-ui plugin,
   `native/touch/` the desktop touch plugin, `native/portal-update/` the update
   guard, `native/sleep/` the mainline sleep hooks, `native/boot-splash/` the
-  Plymouth boot splash.
+  Plymouth boot splash (not working, not installed).
 - `scripts/`, `bootstrap/`: inspection, capture, verification, boot-image
   builders, the RAM installer and repository audits.
 - `native/one-time/`: destructive install-time scripts kept for reference.

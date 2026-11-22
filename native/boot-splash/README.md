@@ -1,8 +1,11 @@
 # Portal boot splash
 
-Shows the current Omarchy background while the Portal boots, in place of the
-systemd status lines. It writes no boot image, initramfs or kernel command
-line. Installed on the maintainer's Portal on 2026-11-22.
+Status: not working, and removed from the maintainer's Portal on 2026-11-22.
+Do not install it as it stands. See the last record below.
+
+Meant to show the current Omarchy background while the Portal boots, in place
+of the systemd status lines. It writes no boot image, initramfs or kernel
+command line.
 
 ## How it works
 
@@ -71,3 +74,16 @@ started at 1.92 s and `quit --retain-splash` ran at 2.85 s. The getty on tty1
 started at 2.89 s and Hyprland at 5.9 s, so the console showed for about 3 s
 after the splash. The handoff was changed to `deactivate` with the deferred
 quit described above.
+
+## Record, 2026-11-22, removal
+
+Agent-written, not human reviewed. The operator rebooted with the second
+revision and reported no improvement and a slow boot. The journal of that boot
+shows the getty on tty1 started at 2.85 s, the login session opened at 9.2 s
+and `graphical.target` was reached after 32.9 s. The cause was not traced. The
+30 s limit in `odin-boot-splash-quit` is the likely source of the last figure.
+At the operator's request the system units, drop-ins and quit script were
+moved to `boot-splash-removed/` in the update bank and
+`odin-boot-splash.path` was disabled. The Plymouth theme directory,
+`/var/lib/odin-boot-splash` and the user script and units remain on the
+device and are inert.

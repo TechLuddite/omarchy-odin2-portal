@@ -193,7 +193,7 @@ failed on the base, passed at head `210fe19c` and failed with the detector
 reverted. It asks for output from live hardware: a non-UEFI Qualcomm device
 should report `aarch64` with the Qualcomm predicate exiting 1, and a UEFI
 Snapdragon laptop should keep `aarch64-qualcomm` with exit 0. The Portal can
-supply the non-UEFI half. Not yet run or answered.
+supply the non-UEFI half.
 
 C035 was rechecked against `upstream/quattro` at `de35f241a`, 86 commits past
 its base. `enable-user-units.sh` is unchanged and the branch merges cleanly.
@@ -208,6 +208,8 @@ The PR 17977 hardware check was run on the Portal the same day at head
 `omarchy-hw-aarch64-qualcomm` exits 1. The installed detector prints
 `aarch64-qualcomm`. The device tree's first compatible string reads
 `ayntec,odin2portal`, where the pull request text says `ayn,odin2portal`.
+The maintainer posted this output and the correction as a comment on PR 17977
+the same day. The UEFI laptop half is still open.
 
 ## Readiness audit, 2026-11-12
 

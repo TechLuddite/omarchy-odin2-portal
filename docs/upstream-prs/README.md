@@ -45,7 +45,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C032](032-kernel-portal-touch-orientation.md) | Portal device tree touch orientation | Linux | Patch on fork, not sent |
 | [C033](033-sdl-ayn-odin2-mapping.md) | SDL mapping for the Odin 2 gamepad | SDL | Draft, not sent |
 | [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | Sent to the lists 2026-11-20 (two patches), awaiting review |
-| [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | Draft on a local branch, not pushed, not submitted |
+| [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | [PR #19944](https://github.com/omacom/omarchy/pull/19944) open |
 | [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | [Issue 16976](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976) open |
 
 State meanings: "Needs refresh" means the local evidence is older than the
@@ -199,7 +199,15 @@ C035 was rechecked against `upstream/quattro` at `de35f241a`, 86 commits past
 its base. `enable-user-units.sh` is unchanged and the branch merges cleanly.
 Open issue 12515 reports the same repeat of first-run from a different cause,
 a unit that does not exist, and is waiting on information from its reporter.
-No pull request covers masked units.
+No pull request covered masked units, and the maintainer approved submission:
+C035 is now PR 19944.
+
+The PR 17977 hardware check was run on the Portal the same day at head
+`210fe19c` with no fixture variables set: `uname -m` gives `aarch64`,
+`/sys/firmware/efi` is absent, `omarchy-hw-platform` prints `aarch64` and
+`omarchy-hw-aarch64-qualcomm` exits 1. The installed detector prints
+`aarch64-qualcomm`. The device tree's first compatible string reads
+`ayntec,odin2portal`, where the pull request text says `ayn,odin2portal`.
 
 ## Readiness audit, 2026-11-12
 

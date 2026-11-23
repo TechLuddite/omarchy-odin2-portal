@@ -86,4 +86,7 @@ A host `mesa` update must be followed by the same release in the Steam guest
 tree before any translated game is launched. A 26.3.1 host with a 26.2.4 guest
 hung the GPU on every launch on 2026-11-22. See
 [docs/steam.md](../../docs/steam.md), "Keep guest and host Mesa on the same
-release".
+release". After the transaction the launcher runs
+`/usr/local/libexec/odin-steam-guest-mesa-check` when it is installed. On a
+mismatch it prints the two releases and writes `guest-mesa-mismatch` into the
+bank, and the Steam launcher refuses to start until the guest is updated.

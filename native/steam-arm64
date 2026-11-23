@@ -9,6 +9,16 @@ if [[ ! -x "$client_dir/steam" ]]; then
     echo 'The native ARM64 Steam client has not been installed.' >&2
     exit 1
 fi
+# A guest Turnip on a different Mesa release from the host hangs the GPU on
+# every translated game launch. See docs/steam.md.
+mesa_check=/usr/local/libexec/odin-steam-guest-mesa-check
+if [[ -x $mesa_check && -z ${ODIN_STEAM_ALLOW_MESA_MISMATCH:-} ]] && ! mesa_message=$("$mesa_check" 2>&1); then
+    echo "$mesa_message" >&2
+    if command -v notify-send >/dev/null; then
+        notify-send -u critical 'Steam not started' "$mesa_message" || true
+    fi
+    exit 1
+fi
 if [[ -z ${DISPLAY:-} ]]; then
     for steam_socket in /tmp/.X11-unix/X*; do
         [[ -S "$steam_socket" ]] || continue

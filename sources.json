@@ -556,7 +556,7 @@
     {
       "name": "FEX guest Turnip overlay",
       "url": "https://archive.archlinux.org/",
-      "ref": "vulkan-freedreno 26.2.4-1 at install; vulkan-freedreno and lib32-vulkan-freedreno 26.3.1-2 since 2026-11-22",
+      "ref": "vulkan-freedreno 26.2.4-1 at the first install; vulkan-freedreno and lib32-vulkan-freedreno 26.3.1-2 on the device since 2026-11-22 and in the installer since 2026-11-23, with the 32-bit dependency libraries",
       "purpose": "Only x86 guest Turnip library and two missing dependency libraries overlaid following pinned Pocknix recipe; original package licenses extracted beside the libraries",
       "license": "Original package licenses retained; Mesa, libdisplay-info and xcb-util-keysyms authors retain copyright",
       "files": [
@@ -576,14 +576,24 @@
           "sha256": "312213911881c0742e2a825432feac761e863945b74bb3a6daca97a99778d35e"
         },
         {
+          "name": "lib32-libdisplay-info-0.3.0-1-x86_64.pkg.tar.zst",
+          "url": "https://archive.archlinux.org/packages/l/lib32-libdisplay-info/lib32-libdisplay-info-0.3.0-1-x86_64.pkg.tar.zst",
+          "sha256": "5ffcb2f1e599529014beaadff257ee805ecdf3991948e33ebf398e202ce135f0"
+        },
+        {
+          "name": "lib32-xcb-util-keysyms-0.4.1-2-x86_64.pkg.tar.zst",
+          "url": "https://archive.archlinux.org/packages/l/lib32-xcb-util-keysyms/lib32-xcb-util-keysyms-0.4.1-2-x86_64.pkg.tar.zst",
+          "sha256": "62940da026cc3ca714d6989a542edfe3aaf7ec8b5c148fc9007e2e3b9ec3f5a6"
+        },
+        {
           "name": "vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst",
           "url": "https://archive.archlinux.org/packages/v/vulkan-freedreno/vulkan-freedreno-1%3A26.3.1-2-x86_64.pkg.tar.zst",
-          "sha256": "22df62fba212bf34558440b9ec99fe6f9708c3ad6e3d79b58066d39786a7ec24"
+          "sha256": "82c4752bb702300fbc5321fbb73a30b066ab803f8a7439b94dda2dcbb145b046"
         },
         {
           "name": "lib32-vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst",
           "url": "https://archive.archlinux.org/packages/l/lib32-vulkan-freedreno/lib32-vulkan-freedreno-1%3A26.3.1-2-x86_64.pkg.tar.zst",
-          "sha256": "82c4752bb702300fbc5321fbb73a30b066ab803f8a7439b94dda2dcbb145b046"
+          "sha256": "22df62fba212bf34558440b9ec99fe6f9708c3ad6e3d79b58066d39786a7ec24"
         }
       ]
     },

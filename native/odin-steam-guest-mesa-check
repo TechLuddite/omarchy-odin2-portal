@@ -1,0 +1,30 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Compare the host Mesa release with the x86 Turnip drivers in the Steam guest
+# tree. A host and guest on different Mesa releases hung the Adreno 740 on
+# every game launch on 2026-11-22. See docs/steam.md, "Keep guest and host
+# Mesa on the same release".
+#
+# Usage: odin-steam-guest-mesa-check [HOST_PACKAGE_VERSION] [GUEST_ROOT]
+# Exit 0 when every guest driver matches the host or no guest driver exists,
+# 1 on a mismatch or an unreadable driver.
+set -euo pipefail
+host=${1:-$(pacman -Q mesa | cut -d' ' -f2)}
+guest_root=${2:-/usr/share/guestos/fex-mesa}
+host=${host#*:}
+host=${host%%-*}
+status=0
+for directory in usr/lib usr/lib32; do
+    driver=$guest_root/$directory/libvulkan_freedreno.so
+    [[ -f $driver ]] || continue
+    build=$(grep -aoE '[0-9]+\.[0-9]+\.[0-9]+-arch[0-9.]+' "$driver" | head -n 1 || true)
+    guest=${build%%-*}
+    if [[ $guest != "$host" ]]; then
+        echo "Host Mesa is $host, guest $directory Turnip is ${guest:-unreadable}." >&2
+        status=1
+    fi
+done
+if (( status )); then
+    echo 'Translated games would hang the GPU. Update the guest drivers with update-steam-guest-turnip.sh.' >&2
+fi
+exit "$status"

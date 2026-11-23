@@ -123,7 +123,13 @@ missing `graphics_provider.json`. The fix follows Pocknix at the existing pin:
   **0.4.1-5**, avoiding the older image's Vulkan feature limitations. Only those
   libraries and their original license files are extracted from the verified
   Arch packages. Hashes and download URLs are recorded in `sources.json`.
-- `native/install-steam-guest.sh` checks board, architecture and all four hashes
+- Since 2026-11-23 the installer departs from the Pocknix pins in two ways.
+  It installs Turnip **26.3.1-2** to match the host `mesa` package, and it
+  adds the 32-bit driver and the 32-bit copies of both dependency libraries
+  (`lib32-vulkan-freedreno` 26.3.1-2, `lib32-libdisplay-info` 0.3.0-1,
+  `lib32-xcb-util-keysyms` 0.4.1-2), which 32-bit games need. It refuses to
+  run when the host Mesa release differs from its pinned guest release.
+- `native/install-steam-guest.sh` checks board, architecture and all seven hashes
   before creating `/usr/local/share/odin-steam/guest/`. It refuses existing guest
   state. The base image remains intact. The small overlay carries the updated
   libraries and the two-architecture graphics-provider manifest.
@@ -175,13 +181,35 @@ guest at 26.3.1 none were logged in the first 15 minutes.
 `vulkan-freedreno` and `lib32-vulkan-freedreno` **1:26.3.1-2**, whose build
 string `26.3.1-arch1.2` matches the host package. It stops the guest mount,
 so close Steam first, and it saves the previous drivers to the backup
-directory it is given. `install-steam-guest.sh` still pins 26.2.4-1 for the
-first install and has not been rerun. The 32-bit driver in the overlay was
-added on the device on 2026-10-20 outside that installer.
+directory it is given. `install-steam-guest.sh` pins the same two packages
+since 2026-11-23. The 32-bit files in the maintainer's overlay were added on
+the device on 2026-10-20 outside the installer. They are byte-identical to
+the files the installer now extracts.
 
-After any host Mesa change, compare
-`strings /usr/share/guestos/fex-mesa/usr/lib/libvulkan_freedreno.so | grep -m1 arch`
-with `pacman -Q mesa` before launching a game. The carried revert is on
+`native/odin-steam-guest-mesa-check` compares the host `mesa` release with
+the build string in each guest driver. It exits 1 on a mismatch and ignores a
+package rebuild of the same Mesa release. Both scripts above install it to
+`/usr/local/libexec/`. Three places use it:
+
+- `native/steam-arm64` refuses to start Steam on a mismatch and posts a
+  critical notification. `ODIN_STEAM_ALLOW_MESA_MISMATCH=1` skips the check.
+- `native/portal-update/apply-update.py` runs it after a package update,
+  prints the result and writes `guest-mesa-mismatch` into the bank.
+- By hand after any host Mesa change:
+  `/usr/local/libexec/odin-steam-guest-mesa-check`.
+
+Checked 2026-11-23 on the desktop only: the installer's six package hashes
+against fresh downloads from the Arch archive with valid signatures, its
+extraction into a scratch overlay, the check against the real drivers
+(match, package rebuild, mismatch, no guest tree, unreadable driver) and the
+launcher's refusal with a stub check. Not yet run on the Portal: the
+installer on a clean system, `update-steam-guest-turnip.sh`, and the new
+launcher and update tool. The two 26.3.1-2 driver hashes recorded on
+2026-11-22 were swapped between the file names and are corrected here.
+
+When a new host Mesa release arrives, change `guest_mesa` and the two driver
+hashes in both scripts together, from the matching packages in the Arch
+archive. The carried revert is on
 `TechLuddite/mesa` branch `portal/26.3.1-a740-eco-revert` for the case where
 no matching guest package exists. See
 [C036](upstream-prs/036-mesa-a740-mixed-version-hang.md).

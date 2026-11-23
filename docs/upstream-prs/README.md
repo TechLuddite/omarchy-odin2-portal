@@ -45,7 +45,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C032](032-kernel-portal-touch-orientation.md) | Portal device tree touch orientation | Linux | Patch on fork, not sent |
 | [C033](033-sdl-ayn-odin2-mapping.md) | SDL mapping for the Odin 2 gamepad | SDL | Draft, not sent |
 | [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | Sent to the lists 2026-11-20 (two patches), awaiting review |
-| [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | [PR #19944](https://github.com/omacom/omarchy/pull/19944) open |
+| [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | [PR #19944](https://github.com/omacom/omarchy/pull/19944) closed as a duplicate of upstream PR 19545 |
 | [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | [Issue 16976](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976) open |
 
 State meanings: "Needs refresh" means the local evidence is older than the
@@ -222,8 +222,9 @@ Later the same day:
   three searches run before submission did not find it. PR 19545 makes the
   same change through `LoadState`, updates `test/shell.d/first-run-test.sh`
   and has passed the project's automated review. Greptile and `omarchybot`
-  both report that PR 19944 breaks that test at line 62. Decision on closing
-  PR 19944 is with the maintainer.
+  both report that PR 19944 breaks that test at line 62. The maintainer
+  closed PR 19944 the same day and posted the Portal's first-run log
+  evidence on PR 19545.
 - `omarchybot` answered the PR 17977 hardware output: it matches the expected
   non-UEFI result, and it does not count as verification because it comes from
   the pull request's author. A clarification on the compatible string was

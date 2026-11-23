@@ -1,7 +1,11 @@
 # C035: Omarchy first-run repeats at every login when a user unit is masked
 
 Target: [omacom/omarchy](https://github.com/omacom/omarchy).
-Status: `submitted` as [PR 19944](https://github.com/omacom/omarchy/pull/19944) on 2026-11-23, with the maintainer's
+Status: closed on 2026-11-23 as a duplicate of upstream PR 19545, which was
+opened on 2026-11-20 by another contributor, makes the same fix through
+`LoadState` and updates the first-run test. The Portal's log evidence was
+posted there. The searches run before submission did not find it.
+History: `submitted` as [PR 19944](https://github.com/omacom/omarchy/pull/19944) on 2026-11-23, with the maintainer's
 approval. One commit, `c902c6500`, on the branch `fix/first-run-masked-units`
 of `TechLuddite/omarchy`, based on `upstream/quattro` at `c79f6930f`. It
 merged cleanly into `quattro` at `de35f241a` when submitted. The pull request

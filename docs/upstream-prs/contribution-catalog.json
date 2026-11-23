@@ -752,13 +752,13 @@
       "target": "Omarchy",
       "record": "docs/upstream-prs/035-omarchy-first-run-masked-units.md",
       "recorded_historical_status": "draft",
-      "catalog_status": "submitted_open",
+      "catalog_status": "coordinate_existing_work",
       "public_prs": [
         {
           "repository": "omacom/omarchy",
           "number": 19944,
           "title": "Skip masked user units in first-run so it can complete",
-          "state": "OPEN",
+          "state": "CLOSED",
           "draft": false,
           "merged": false,
           "merged_at": null,
@@ -768,7 +768,7 @@
       "patch_exports": [],
       "evidence": "Portal first-run.log shows 175 failed runs of the enable-user-units step between 2026-10-12 and 2026-11-22 with two units masked. Stub systemctl test 2026-11-22: upstream script exits 1, patched script exits 0 with the five unmasked units enabled and started. Not tested on a fresh install or in a real session.",
       "freshness": "Commit c902c6500 on local branch fix/first-run-masked-units, based on upstream quattro c79f6930f, 2026-11-22. Three searches of omacom/omarchy found no matching issue or pull request.",
-      "next_action": "Await review of PR 19944, submitted 2026-11-23. Rechecked against quattro de35f241a the same day. Related upstream issue 12515 is a different cause."
+      "next_action": "PR 19944 was closed on 2026-11-23 as a duplicate of upstream PR 19545. Follow PR 19545. When it merges, drop the omarchy-done workaround note from native/portal-update/README.md. Related upstream issue 12515 is a different cause."
     },
     {
       "id": "C036",

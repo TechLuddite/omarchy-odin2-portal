@@ -2,7 +2,7 @@
 
 This page covers Omarchy's Voxtype dictation on the Portal and the onboard
 microphone route it records from. Current state since 2026-11-22: the
-`voxtype-bin 1.3.0-1` package runs as a user service with the local Parakeet
+`voxtype-bin 1.3.1-1` package runs as a user service with the local Parakeet
 TDT 0.6B v3 `int8` model on CPU, and the onboard microphone
 captures through codec **DMIC3/SWR_MIC7** using the V3 boot image and UCM.
 The onboard microphone was accepted for normal use on the device on
@@ -14,7 +14,7 @@ sustained reliability remain open. Controls and the on-screen display are in
 
 | Component | Detail |
 |---|---|
-| Voxtype | Package `voxtype-bin 1.3.0-1` from the `omarchy` repository. `/usr/bin/voxtype` links to `/usr/lib/voxtype/voxtype-onnx`, and `/usr/local/bin/voxtype` links to `/usr/bin/voxtype` so older callers keep working. |
+| Voxtype | Package `voxtype-bin 1.3.1-1` from the `omarchy` repository. `/usr/bin/voxtype` links to `/usr/lib/voxtype/voxtype-onnx`, and `/usr/local/bin/voxtype` links to `/usr/bin/voxtype` so older callers keep working. |
 | Engine and model | `engine = "parakeet"`, `[parakeet] model = "parakeet-tdt-0.6b-v3-int8"` in `~/.config/voxtype/config.toml`. Local, CPU. No remote speech endpoint. |
 | Replacements | `[text] replacements` in the same file corrects names the model mishears. The daemon logs `Word replacements configured: N rules` at start. |
 | Service | Voxtype user service, enabled. `voxtype setup check` passes in the Wayland session. Output uses `wtype` and `wl-copy`. |
@@ -173,5 +173,13 @@ Agent-written, not human reviewed.
   dictated prompt contained "Omarchy" spelled correctly three times.
 - Removed: the 1.1.0 binary, the Whisper `base.en` model, Superwhisper and
   EasyEffects, which was installed but not running.
+- 2026-11-23: `voxtype-bin` updated from 1.3.0-1 to 1.3.1-1 with the device
+  owner's go-ahead. The archive matched the repository's SHA256 and carried a
+  good Omarchy signature. After the update `/usr/bin/voxtype` still links to
+  `voxtype-onnx`, `~/.config/voxtype` is unchanged, and the daemon logs
+  `Parakeet Tdt model loaded`. Dictation history, new in 1.3.1, is off. No
+  dictation has been spoken since the update. The config before the update is
+  in `~/.local/state/voxtype-update/20261123T182319Z/`. No 1.3.0 package was
+  kept for rollback.
 - The direct dictation controls and the Luddite Voice OSD plugin 0.1.1 were
   not changed.

@@ -322,6 +322,20 @@ boot at 13:35:58 with no failed units, no GPU fault or call trace, and the
 same single `qcom-apm ... CMD timeout`. This was one short sleep cycle. A long
 sleep and Wi-Fi return time were not measured.
 
+A second, longer sleep was measured the same day: s2idle from 14:10:18 to
+14:45:14 PST (34 min 56 s), off the charger, no game running. The battery
+gauge went from 24% to 14% and `charge_counter` from 1950566 to 1150579 µAh,
+which is about 800 mAh or 1.37 A averaged. That is far above the 2.5% per
+hour recorded on 7.4-rc1 on 2026-11-09. During the sleep the kernel logged 9
+`rcu_preempt kthread starved` reports with stacks in `cpuidle_enter_s2idle`,
+journald reported a `/dev/kmsg` buffer overrun, and after wake
+`CLOCK_BOOTTIME` equalled `CLOCK_MONOTONIC`, so timekeeping was never
+suspended. The same RCU reports are in two 7.4-rc1 boots on 2026-11-22 (5 and
+1), so they did not start with rc4. Cause open. It is not established whether
+the counter drop is real consumption or a gauge correction. Wi-Fi reached
+`activated` 17.0 s after `PM: suspend exit`, inside the 16 to 26 s range
+recorded on rc1.
+
 The onboard microphone was confirmed the same day by a dictation with the
 rear right paddle: the Voxtype journal shows 2.7 s of audio transcribed to 38
 characters at 13:36:36 PST.

@@ -215,8 +215,9 @@ the launcher and `update-steam-guest-turnip.sh`: the updater now refuses a
 backup directory that is already used, restores both drivers and remounts
 the guest if a step fails, and runs the check before it finishes. Those
 revisions were tested on the desktop with stubbed system commands and the
-real driver packages. The Portal still has the first version of the launcher
-and the check. Not yet run on the Portal: the installer on a clean
+real driver packages. The revised launcher and check were installed on the
+Portal the same day, with the previous pair kept in
+`~/.local/state/steam-mesa-guard/20261123T201518Z/`. Not yet run on the Portal: the installer on a clean
 system, `update-steam-guest-turnip.sh` and the changed update tool. The two 26.3.1-2 driver hashes recorded on
 2026-11-22 were swapped between the file names and are corrected here.
 

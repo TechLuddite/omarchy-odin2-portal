@@ -257,3 +257,26 @@ arrive at this provider.
 
 Open: review replies. Stable trees before the push-pull change will need
 backports of patch 1. Agent-written, not human reviewed.
+
+## Evaluation of the sashiko-bot review, 2026-11-23
+
+Agent-written and not human reviewed. Each finding was checked by reading
+`upstream/q6apm-dai-ack-v8` and `sound/core/pcm_native.c` at v7.4-rc1. Nothing
+was run. All three concern patch 2/2. Patch 1/2 drew no finding. The Portal
+runs the v8 module (sha256 `f2e0a5da90e2`), so both patches are in use there.
+
+| Finding | Bot rating | Reading | Result |
+| --- | --- | --- | --- |
+| F1a: reset on a prepared or paused stream after its queued periods have played | High | Likely valid | `in_flight` is 0, yet `q6apm_dai_align_queue()` keeps a ring offset of k periods because the stream is not running. `queue_ptr` is then k periods ahead of an `appl_ptr` that the reset set to `hw_ptr`. If the application writes k periods or fewer and starts, nothing is queued and no write-done event arrives, so the stream does not advance until more than k periods are written. |
+| F1b: full ring queued, reset before start, fewer periods rewritten | High | Likely not a defect | The rewritten periods are not queued again, but the DSP already holds those buffers and reads the rewritten memory. `hw_ptr` then reaches `appl_ptr` and the stream ends in an ordinary underrun. |
+| F2: `snd_pcm_stop(XRUN)` after a failed send while prepared or paused | Medium | Likely valid for the paused case | `snd_pcm_do_stop()` calls the stop trigger only on a running stream, and the playback hardware advertises `SNDRV_PCM_INFO_PAUSE`. From PAUSED the state becomes XRUN without a stop or pause-release trigger, and the next `snd_pcm_prepare()` skips `snd_pcm_pause(substream, false)`. From PREPARED the effect is limited to `prtd->state` staying RUNNING until the next prepare, which already handles that. It needs a failed `q6apm_write_async()` to occur at all. |
+| F3: write-done event between the lock sections of a reset | Medium | Valid, narrow | The reset takes the stream lock in four separate sections. An event after the alignment and before `snd_pcm_post_reset()` sees the old `appl_ptr`. By the arithmetic of `snd_pcm_playback_hw_avail()` that queues stale periods only when the stream was empty in its second ring lap. In other cases the result is negative and nothing is queued. The gap between `snd_pcm_lib_ioctl_reset()` and `hw_ptr_base = 0` exists for every driver that reports periods from an interrupt. |
+
+Not checked: whether F1a can be reached by PipeWire or by any game on the
+Portal, and how often a send fails in practice.
+
+Open question for the maintainer: answer the bot on the list, and whether a
+second revision of patch 2/2 treats a non-running stream with `in_flight == 0`
+as an empty queue. That choice trades the stall in F1a for a DSP buffer index
+that no longer matches the ring offset the application writes to, which the
+changelog already lists as not handled for paused streams.

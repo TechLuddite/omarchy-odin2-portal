@@ -215,6 +215,22 @@ correction to the description, which overstates it.
 The maintainer posted this output and the correction as a comment on PR 17977
 the same day. The UEFI laptop half is still open.
 
+Later the same day:
+
+- PR 19944 (C035) duplicates open PR 19545, "Preserve explicitly masked user
+  services during first run", opened 2026-11-20 by another contributor. The
+  three searches run before submission did not find it. PR 19545 makes the
+  same change through `LoadState`, updates `test/shell.d/first-run-test.sh`
+  and has passed the project's automated review. Greptile and `omarchybot`
+  both report that PR 19944 breaks that test at line 62. Decision on closing
+  PR 19944 is with the maintainer.
+- `omarchybot` answered the PR 17977 hardware output: it matches the expected
+  non-UEFI result, and it does not count as verification because it comes from
+  the pull request's author. A clarification on the compatible string was
+  posted.
+- The three `sashiko-bot` findings on C034 patch 2/2 were evaluated by code
+  reading. See the C034 card.
+
 ## Readiness audit, 2026-11-12
 
 Four read-only audits covered C005, C030, C031 with C032, and C034. The audit

@@ -39,6 +39,7 @@ Related pages:
 | `TechLuddite/distribution` | `ROCKNIX/distribution` | Branch `fix/portal-internal-microphone` at `0933683`, microphone PR 3514 merged 2026-11-09 ([C008](upstream-prs/008-portal-microphone.md)). |
 | `TechLuddite/odin2-portal-hardware` | none | Hardware plugin, published 2026-11-07 at `f4b92e9` (0.4.2) and deployed on the Portal. |
 | `TechLuddite/luddite-voice-osd` | none | Voice OSD 0.1.1 at `c662faf`, deployed on the Portal. See [direct-dictation.md](direct-dictation.md). |
+| `TechLuddite/mesa` | `mesa/mesa` on gitlab.freedesktop.org | Created 2026-11-22. `main` mirrors upstream at `ccce8028776`. Branch `portal/26.3.1-a740-eco-revert` at `0b4b65a092b`: `mesa-26.3.1` with one A740 register commit reverted ([C036](upstream-prs/036-mesa-a740-mixed-version-hang.md)). Not installed on the Portal. |
 
 ## Linux kernel fork
 

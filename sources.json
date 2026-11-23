@@ -556,7 +556,7 @@
     {
       "name": "FEX guest Turnip overlay",
       "url": "https://archive.archlinux.org/",
-      "ref": "vulkan-freedreno 26.2.4-1",
+      "ref": "vulkan-freedreno 26.2.4-1 at install; vulkan-freedreno and lib32-vulkan-freedreno 26.3.1-2 since 2026-11-22",
       "purpose": "Only x86 guest Turnip library and two missing dependency libraries overlaid following pinned Pocknix recipe; original package licenses extracted beside the libraries",
       "license": "Original package licenses retained; Mesa, libdisplay-info and xcb-util-keysyms authors retain copyright",
       "files": [
@@ -574,6 +574,16 @@
           "name": "xcb-util-keysyms-0.4.1-5-x86_64.pkg.tar.zst",
           "url": "https://archive.archlinux.org/packages/x/xcb-util-keysyms/xcb-util-keysyms-0.4.1-5-x86_64.pkg.tar.zst",
           "sha256": "312213911881c0742e2a825432feac761e863945b74bb3a6daca97a99778d35e"
+        },
+        {
+          "name": "vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst",
+          "url": "https://archive.archlinux.org/packages/v/vulkan-freedreno/vulkan-freedreno-1%3A26.3.1-2-x86_64.pkg.tar.zst",
+          "sha256": "22df62fba212bf34558440b9ec99fe6f9708c3ad6e3d79b58066d39786a7ec24"
+        },
+        {
+          "name": "lib32-vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst",
+          "url": "https://archive.archlinux.org/packages/l/lib32-vulkan-freedreno/lib32-vulkan-freedreno-1%3A26.3.1-2-x86_64.pkg.tar.zst",
+          "sha256": "82c4752bb702300fbc5321fbb73a30b066ab803f8a7439b94dda2dcbb145b046"
         }
       ]
     },
@@ -862,6 +872,14 @@
       "inspected_on": "2026-10-16",
       "purpose": "Portal touch-home visual and interaction reference",
       "reuse": "Design reference only; Android/Compose/proot/compositor implementation not copied or installed. OWL runtime is separately attributed to omarchy-widgets."
+    },
+    {
+      "name": "Mesa",
+      "repo": "mesa/mesa",
+      "url": "https://gitlab.freedesktop.org/mesa/mesa",
+      "ref": "mesa-26.3.1 (fec8830e9c9)",
+      "purpose": "Inspected for the A740 SP_DBG_ECO_CNTL change (3283fdb9bf2). Carry revert on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b. No Mesa source is redistributed in this repository",
+      "license": "MIT and others, see upstream"
     }
   ]
 }

@@ -94,6 +94,19 @@
       "fork_mirror_branch": "next",
       "fork_mirror_ahead": 0,
       "fork_mirror_behind": 0
+    },
+    {
+      "code": "W3-MESA",
+      "repository": "TechLuddite/mesa",
+      "default_branch": "main",
+      "upstream": "mesa/mesa (gitlab.freedesktop.org)",
+      "purpose": "Mesa fork for the A740 mixed-release hang (C036). Carries one revert branch.",
+      "upstream_head": "ccce8028776e",
+      "checked_on": "2026-11-22",
+      "public_fork_mirror_head": "ccce8028776e",
+      "fork_mirror_branch": "main",
+      "branch": "portal/26.3.1-a740-eco-revert",
+      "local_head": "0b4b65a092b4"
     }
   ],
   "candidates": [
@@ -745,6 +758,19 @@
       "evidence": "Portal first-run.log shows 175 failed runs of the enable-user-units step between 2026-10-12 and 2026-11-22 with two units masked. Stub systemctl test 2026-11-22: upstream script exits 1, patched script exits 0 with the five unmasked units enabled and started. Not tested on a fresh install or in a real session.",
       "freshness": "Commit c902c6500 on local branch fix/first-run-masked-units, based on upstream quattro c79f6930f, 2026-11-22. Three searches of omacom/omarchy found no matching issue or pull request.",
       "next_action": "Maintainer decides on submission and on how the branch reaches TechLuddite/omarchy (the clone's push URL is disabled). Recheck quattro and open pull requests first."
+    },
+    {
+      "id": "C036",
+      "title": "A740 GPU hangs when two Mesa releases share the GPU across 26.3.1",
+      "target": "Mesa",
+      "record": "docs/upstream-prs/036-mesa-a740-mixed-version-hang.md",
+      "recorded_historical_status": "draft",
+      "catalog_status": "not_submitted",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "2026-11-22 on the Portal, kernel 7.4-rc1: host Mesa 26.3.1 with guest Turnip 26.2.4 gave a GPU hang recovery on 11 of 11 Proton launches. Host 26.2.6 with guest 26.2.4 ran 62 minutes clean. Host 26.3.1 with commit 3283fdb9bf2 reverted ran 36 minutes clean. Host and guest both 26.3.1 ran 16 minutes clean when recorded. Two kernel GPU crash dumps kept privately.",
+      "freshness": "Mesa tags mesa-26.2.6 and mesa-26.3.1, staging/26.3 and main fetched 2026-11-22. Web searches found no matching report. The upstream issue list was not searched directly.",
+      "next_action": "Maintainer decides whether to file the issue. Carry revert kept on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b, not installed."
     }
   ],
   "additional_app_and_seefix_records": [

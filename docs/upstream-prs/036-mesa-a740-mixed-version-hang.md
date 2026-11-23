@@ -1,0 +1,54 @@
+# C036: A740 GPU hangs when two Mesa releases share the GPU across 26.3.1
+
+Target: [mesa/mesa](https://gitlab.freedesktop.org/mesa/mesa), an issue
+report. Status: `draft`, not submitted. The issue text is in the private
+drafts. Submission needs the maintainer's approval. Agent-written and not
+human reviewed.
+
+## Problem
+
+Mesa 26.3.1 carries commit `3283fdb9bf2` (backport of `c534b8df833`),
+"freedreno: update SP_DBG_ECO_CNTL magic reg value on A740". It changes the
+register from `0x10000000` to `0x10200000` for A740 chip IDs, the Portal's
+`0x43050a01` among them.
+
+On the Portal the host runs one Mesa release for the compositor and desktop
+clients, and Steam games run x86 under FEX with the Turnip from a guest tree.
+After a host update to 26.3.1 with the guest at 26.2.4, every Proton game
+launch ended in a kernel GPU hang recovery within 40 seconds to 6 minutes.
+The same split exists wherever a container or runtime ships its own Mesa.
+
+## Evidence, 2026-11-22
+
+Kernel 7.4-rc1, Alien Isolation through Proton Experimental and DXVK, each
+run launched by the maintainer:
+
+| Host Mesa | Guest Turnip | Result |
+| --- | --- | --- |
+| 26.3.1 | 26.2.4 | Recovery on 11 of 11 launches |
+| 26.2.6 | 26.2.4 | 62 minutes, no recovery |
+| 26.3.1 with `3283fdb9bf2` reverted | 26.2.4 | 36 minutes, no recovery |
+| 26.3.1 | 26.3.1 | 16 minutes when recorded, no recovery |
+
+Two kernel GPU crash dumps from the failing state are kept in the private
+evidence. Xwayland, memory pressure and msm buffer eviction were tested and
+ruled out. The full record is in [steam.md](../steam.md).
+
+## Not established
+
+- Whether the kernel saves and restores `SP_DBG_ECO_CNTL` per context on this
+  GPU. One crash dump shows the guest's value in the hung context.
+- Whether other A740 devices and kernels behave the same.
+- A longer run of the matched 26.3.1 pair.
+
+## Portal fix
+
+The guest drivers were updated to 26.3.1-2 with
+`native/update-steam-guest-turnip.sh`, and the host is on the stock 26.3.1
+packages. The revert is kept on `TechLuddite/mesa` branch
+`portal/26.3.1-a740-eco-revert` (`0b4b65a092b`) and is not installed.
+
+## Open
+
+- The maintainer decides whether to file the issue. Recheck the upstream
+  issue list and `staging/26.3` first.

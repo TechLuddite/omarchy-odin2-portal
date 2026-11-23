@@ -81,3 +81,9 @@ given on stdin. A prompt beyond `answers` reads EOF, which pacman treats as
 second run. Move `STARTED` into an `attempt-N/` record only after `pacman -Q`
 matches the baseline again. Migrations stay held: review each new one, and
 apply only reviewed transforms. Run no update hooks or bulk migration.
+
+A host `mesa` update must be followed by the same release in the Steam guest
+tree before any translated game is launched. A 26.3.1 host with a 26.2.4 guest
+hung the GPU on every launch on 2026-11-22. See
+[docs/steam.md](../../docs/steam.md), "Keep guest and host Mesa on the same
+release".

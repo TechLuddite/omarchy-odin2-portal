@@ -46,6 +46,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C033](033-sdl-ayn-odin2-mapping.md) | SDL mapping for the Odin 2 gamepad | SDL | Draft, not sent |
 | [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | Sent to the lists 2026-11-20 (two patches), awaiting review |
 | [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | Draft on a local branch, not pushed, not submitted |
+| [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | Issue draft, not submitted |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.
@@ -164,12 +165,16 @@ patch 2/2, sent 2026-11-20 at 20:17 UTC. It lists three potential issues: a
 `snd_pcm_stop()` on a paused stream skipping the stop trigger (Medium). None
 has been evaluated yet. No person has replied to the series.
 
-Two items came out of the same day's work:
+Three items came out of the same day's work:
 
 - Omarchy, now [C035](035-omarchy-first-run-masked-units.md):
   `install/user/first-run/enable-user-units.sh` fails first-run when one of
   its units is masked, so first-run repeats at every login. A one-commit fix
   is on a local branch. Not pushed and not submitted.
+- Mesa, [C036](036-mesa-a740-mixed-version-hang.md): a host update to Mesa
+  26.3.1 with the Steam guest driver at 26.2.4 hung the GPU on every game
+  launch. Updating the guest driver to 26.3.1 fixed it. An upstream issue is
+  drafted and not submitted.
 - Luddite Voice OSD, no card: issue 1 on the maintainer's own repository asks for an
   evaluation of Voxtype 1.3.0 and the Parakeet engine.
 

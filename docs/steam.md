@@ -144,6 +144,48 @@ To roll back, stop and remove the guest service only after translated games
 exit, then unmount the guest tree before removing its files. Do not force an
 unmount of a busy runtime.
 
+## Keep guest and host Mesa on the same release
+
+Translated games load the guest tree's x86 Turnip, not the host driver. The
+host `mesa` package drives the compositor and desktop applications. Both share
+the one GPU, so the guest drivers must be the same Mesa release as the host.
+
+Record, 2026-11-22: a host update from Mesa 26.2.6 to 26.3.1 left the guest at
+26.2.4. Every Proton game launch then ended in a kernel GPU hang recovery
+(`hangcheck recover!`, offending task `dxvk-submit`) within 40 seconds to 6
+minutes, 11 of 11 launches. Tests, each launched by the maintainer with Alien
+Isolation:
+
+| Host Mesa | Guest Turnip | Result |
+| --- | --- | --- |
+| 26.3.1 | 26.2.4 | Recovery on every launch |
+| 26.2.6 files restored | 26.2.4 | 62 minutes, no recovery |
+| 26.3.1 with Mesa commit `3283fdb9bf2` reverted | 26.2.4 | 36 minutes, no recovery |
+| 26.3.1 | 26.3.1 | 15 minutes at the time of writing, no recovery |
+
+Commit `3283fdb9bf2` changes the A740 value of `SP_DBG_ECO_CNTL` from
+`0x10000000` to `0x10200000`, so a 26.3.1 host and an older guest write
+different values to one GPU. Xwayland 24.1.14 in place of 24.1.15 made no
+difference. The older guest also logged GPU translation faults
+(`type=TRANSLATION source=BR_SP`) in every run since 2026-11-14. With the
+guest at 26.3.1 none were logged in the first 15 minutes.
+
+`native/update-steam-guest-turnip.sh` replaces both guest drivers
+(`usr/lib` and `usr/lib32`) from the verified Arch packages
+`vulkan-freedreno` and `lib32-vulkan-freedreno` **1:26.3.1-2**, whose build
+string `26.3.1-arch1.2` matches the host package. It stops the guest mount,
+so close Steam first, and it saves the previous drivers to the backup
+directory it is given. `install-steam-guest.sh` still pins 26.2.4-1 for the
+first install and has not been rerun. The 32-bit driver in the overlay was
+added on the device on 2026-10-20 outside that installer.
+
+After any host Mesa change, compare
+`strings /usr/share/guestos/fex-mesa/usr/lib/libvulkan_freedreno.so | grep -m1 arch`
+with `pacman -Q mesa` before launching a game. The carried revert is on
+`TechLuddite/mesa` branch `portal/26.3.1-a740-eco-revert` for the case where
+no matching guest package exists. See
+[C036](upstream-prs/036-mesa-a740-mixed-version-hang.md).
+
 ## Per-game launcher fix
 
 Some Linux x86 game launcher scripts set `LD_LIBRARY_PATH=.` before starting

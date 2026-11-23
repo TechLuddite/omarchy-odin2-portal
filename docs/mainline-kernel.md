@@ -145,3 +145,25 @@ Results after a normal reboot:
 | Root `pacman -Sy` into a temporary database | `omarchy`, `moarchy` and `btsouth` synced through the `alpm` sandbox. `core`, `extra`, `alarm` and `aur` timed out because `ca.us.mirror.archlinuxarm.org` was unreachable from the desktop as well |
 | Non-root `checkupdates` | Still fails. Under fakeroot the sandbox reports a Landlock `EPERM`. Not yet compared with a healthy mirror |
 | Physical acceptance on this kernel | Display, touch, speakers, microphone, gamepad, LEDs, rumble and sleep confirmed on the device as one combined check (2026-11-08). Per-item results were not recorded separately |
+
+## Rebase to v7.4-rc4, 2026-11-23
+
+Agent-written and not human reviewed. Not built and not booted.
+
+`portal/v7.4-rc4-clean` (`487c1a1b55b0`) on `TechLuddite/linux` is the 20
+commits of `portal/v7.4-rc1-clean` rebased onto `v7.4-rc4` (`b6a9fa34ce41`).
+The rebase had no conflict and `git range-diff` reports all 20 patches
+unchanged. `portal/v7.4-rc1-clean` is untouched and is still what the Portal
+runs. Between rc1 and rc4, mainline changed one file the carried commits also
+touch: `3857bc06e5a4`, "ASoC: qcom: q6apm-dai: reject compress rings larger
+than the DMA buffer".
+
+The upstream candidate branches also merge cleanly onto v7.4-rc4:
+`upstream/q6apm-dai-ack-v8`, `upstream/portal-touch-orientation-v2`,
+`upstream/htr3212-v4` and `upstream/ayn-odin2-gamepad-v5`.
+
+Open: the branch carries the older single q6apm fix (`529a84ea8` before the
+rebase), while the Portal runs a separately built module with the two-patch
+v8 series. A build for the device has to choose one. The build, install and
+boot test each need the device owner's go-ahead, with USB connected for
+recovery.

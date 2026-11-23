@@ -331,7 +331,10 @@ hour recorded on 7.4-rc1 on 2026-11-09. During the sleep the kernel logged 9
 journald reported a `/dev/kmsg` buffer overrun, and after wake
 `CLOCK_BOOTTIME` equalled `CLOCK_MONOTONIC`, so timekeeping was never
 suspended. The same RCU reports are in two 7.4-rc1 boots on 2026-11-22 (5 and
-1), so they did not start with rc4. Cause open. It is not established whether
+1), so they did not start with rc4. The device was in its full performance mode, reported from the device: read
+36 minutes after wake, all three cpufreq policies used the `performance`
+governor while `powerprofilesctl get` returned `power-saver`. The mode during
+the 2026-11-09 measurement was not recorded. Cause open. It is not established whether
 the counter drop is real consumption or a gauge correction. Wi-Fi reached
 `activated` 17.0 s after `PM: suspend exit`, inside the 16 to 26 s range
 recorded on rc1.

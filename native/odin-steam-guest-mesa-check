@@ -1,29 +1,57 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Compare the host Mesa release with the x86 Turnip drivers in the Steam guest
-# tree. A host and guest on different Mesa releases hung the Adreno 740 on
+# Compare the host Mesa release with the x86 Turnip drivers of the Steam
+# guest. A host and guest on different Mesa releases hung the Adreno 740 on
 # every game launch on 2026-11-22. See docs/steam.md, "Keep guest and host
 # Mesa on the same release".
 #
 # Usage: odin-steam-guest-mesa-check [HOST_PACKAGE_VERSION] [GUEST_ROOT]
-# Exit 0 when every guest driver matches the host or no guest driver exists,
-# 1 on a mismatch or an unreadable driver.
+# Exit 0: every guest driver matches the host, or no guest is installed.
+# Exit 1: a driver is on another release, or an installed guest has no
+#         readable driver.
+# Exit 2: the host Mesa version could not be read.
+# Only final releases compare equal. A release candidate or development
+# build on either side is reported as a mismatch.
 set -euo pipefail
-host=${1:-$(pacman -Q mesa | cut -d' ' -f2)}
-guest_root=${2:-/usr/share/guestos/fex-mesa}
+guest_base=/usr/local/share/odin-steam/guest
+guest_target=/usr/share/guestos/fex-mesa
+if (( $# >= 1 )); then
+    host=$1
+elif ! host=$(pacman -Q mesa 2>/dev/null | cut -d' ' -f2) || [[ -z $host ]]; then
+    echo 'The host Mesa version could not be read with pacman.' >&2
+    exit 2
+fi
 host=${host#*:}
 host=${host%%-*}
+if (( $# >= 2 )); then
+    guest_root=$2
+elif mountpoint -q "$guest_target"; then
+    guest_root=$guest_target
+else
+    # The guest is not mounted. Read the overlay, which holds the drivers.
+    guest_root=$guest_base/overlay
+fi
 status=0
+found=0
 for directory in usr/lib usr/lib32; do
     driver=$guest_root/$directory/libvulkan_freedreno.so
     [[ -f $driver ]] || continue
-    build=$(grep -aoE '[0-9]+\.[0-9]+\.[0-9]+-arch[0-9.]+' "$driver" | head -n 1 || true)
-    guest=${build%%-*}
+    found=1
+    build=$(grep -aoE 'Mesa [0-9]+\.[0-9]+\.[0-9]+[-a-z0-9.]*' "$driver" | head -n 1 || true)
+    guest=${build#Mesa }
+    case $guest in
+        *-rc*|*-devel*) ;;
+        *) guest=${guest%%-*} ;;
+    esac
     if [[ $guest != "$host" ]]; then
         echo "Host Mesa is $host, guest $directory Turnip is ${guest:-unreadable}." >&2
         status=1
     fi
 done
+if (( ! found )) && [[ $# -lt 2 && -f $guest_base/ArchLinux.sqsh ]]; then
+    echo "The Steam guest is installed but no Turnip driver was found under $guest_root." >&2
+    status=1
+fi
 if (( status )); then
     echo 'Translated games would hang the GPU. Update the guest drivers with update-steam-guest-turnip.sh.' >&2
 fi

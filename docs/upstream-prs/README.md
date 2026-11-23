@@ -173,8 +173,8 @@ Three items came out of the same day's work:
   is on a local branch. Not pushed and not submitted.
 - Mesa, [C036](036-mesa-a740-mixed-version-hang.md): a host update to Mesa
   26.3.1 with the Steam guest driver at 26.2.4 hung the GPU on every game
-  launch. Updating the guest driver to 26.3.1 fixed it. Upstream issue 16976
-  was filed on 2026-11-23.
+  launch. Updating the guest driver to 26.3.1 fixed it. An upstream issue
+  was drafted, and filed the next day as issue 16976.
 - Luddite Voice OSD, no card: issue 1 on the maintainer's own repository asks for an
   evaluation of Voxtype 1.3.0 and the Parakeet engine.
 

@@ -27,7 +27,7 @@ run launched by the maintainer:
 | 26.3.1 | 26.2.4 | Recovery on 11 of 11 launches |
 | 26.2.6 | 26.2.4 | 62 minutes, no recovery |
 | 26.3.1 with `3283fdb9bf2` reverted | 26.2.4 | 36 minutes, no recovery |
-| 26.3.1 | 26.3.1 | 16 minutes when recorded, no recovery |
+| 26.3.1 | 26.3.1 | No recovery and no translation fault from 2026-11-22 23:00 to 2026-11-23 05:26, three games launched |
 
 Two kernel GPU crash dumps from the failing state are kept in the private
 evidence. Xwayland, memory pressure and msm buffer eviction were tested and
@@ -38,16 +38,17 @@ ruled out. The full record is in [steam.md](../steam.md).
 - Whether the kernel saves and restores `SP_DBG_ECO_CNTL` per context on this
   GPU. One crash dump shows the guest's value in the hung context.
 - Whether other A740 devices and kernels behave the same.
-- A longer run of the matched 26.3.1 pair.
+- The two GPU recoveries in the journal from 2026-11-15, before the host
+  update. The issue discloses them as unexplained.
 
 ## Portal fix
 
-The guest drivers were updated to 26.3.1-2 with
-`native/update-steam-guest-turnip.sh`, and the host is on the stock 26.3.1
-packages. The revert is kept on `TechLuddite/mesa` branch
+The guest drivers were replaced by hand with the 26.3.1-2 files that
+`native/update-steam-guest-turnip.sh` installs, and the host is on the stock
+26.3.1 packages. Since 2026-11-23 the installer pins the same release and the
+Steam launcher refuses to start on a mismatch (see [steam.md](../steam.md)). The revert is kept on `TechLuddite/mesa` branch
 `portal/26.3.1-a740-eco-revert` (`0b4b65a092b`) and is not installed.
 
 ## Open
 
-- The maintainer decides whether to file the issue. Recheck the upstream
-  issue list and `staging/26.3` first.
+- Await a reply on issue 16976. No reply by 2026-11-23.

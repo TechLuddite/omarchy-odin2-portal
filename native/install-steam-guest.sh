@@ -9,7 +9,8 @@ set -euo pipefail
 [[ $# == 1 ]] || { echo 'Usage: install-steam-guest.sh VERIFIED_DOWNLOAD_DIRECTORY' >&2; exit 2; }
 source_directory=$(cd "$(dirname "$0")" && pwd)
 # The guest Turnip must be the same Mesa release as the host `mesa` package.
-# When the host moves, change this release and the two driver hashes together.
+# When the host moves, change this release and the two driver packages (file
+# names and hashes) here and in update-steam-guest-turnip.sh together.
 guest_mesa=26.3.1
 host_mesa=$(pacman -Q mesa | cut -d' ' -f2)
 host_mesa=${host_mesa#*:}

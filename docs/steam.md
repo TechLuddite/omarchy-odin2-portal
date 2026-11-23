@@ -167,14 +167,14 @@ Isolation:
 | 26.3.1 | 26.2.4 | Recovery on every launch |
 | 26.2.6 files restored | 26.2.4 | 62 minutes, no recovery |
 | 26.3.1 with Mesa commit `3283fdb9bf2` reverted | 26.2.4 | 36 minutes, no recovery |
-| 26.3.1 | 26.3.1 | 15 minutes at the time of writing, no recovery |
+| 26.3.1 | 26.3.1 | No recovery from 2026-11-22 23:00 to 2026-11-23 05:26, three games launched |
 
 Commit `3283fdb9bf2` changes the A740 value of `SP_DBG_ECO_CNTL` from
 `0x10000000` to `0x10200000`, so a 26.3.1 host and an older guest write
 different values to one GPU. Xwayland 24.1.14 in place of 24.1.15 made no
 difference. The older guest also logged GPU translation faults
 (`type=TRANSLATION source=BR_SP`) in every run since 2026-11-14. With the
-guest at 26.3.1 none were logged in the first 15 minutes.
+guest at 26.3.1 none were logged in that session.
 
 `native/update-steam-guest-turnip.sh` replaces both guest drivers
 (`usr/lib` and `usr/lib32`) from the verified Arch packages
@@ -187,14 +187,17 @@ the device on 2026-10-20 outside the installer. They are byte-identical to
 the files the installer now extracts.
 
 `native/odin-steam-guest-mesa-check` compares the host `mesa` release with
-the build string in each guest driver. It exits 1 on a mismatch and ignores a
-package rebuild of the same Mesa release. Both scripts above install it to
+the `Mesa` version string in each guest driver. It reads the mounted guest
+tree, or the overlay when the guest is not mounted. It exits 1 on a mismatch
+or when an installed guest has no readable driver, 2 when the host version
+cannot be read, and it ignores a package rebuild of the same Mesa release.
+Release candidates never compare equal. Both scripts above install it to
 `/usr/local/libexec/`. Three places use it:
 
 - `native/steam-arm64` refuses to start Steam on a mismatch and posts a
   critical notification. `ODIN_STEAM_ALLOW_MESA_MISMATCH=1` skips the check.
 - `native/portal-update/apply-update.py` runs it after a package update,
-  prints the result and writes `guest-mesa-mismatch` into the bank.
+  prints any failure and writes it to `guest-mesa-check` in the bank.
 - By hand after any host Mesa change:
   `/usr/local/libexec/odin-steam-guest-mesa-check`.
 
@@ -207,8 +210,13 @@ installed on the maintainer's Portal on 2026-11-23 with the device owner's
 go-ahead. The replaced launcher matched the repository's previous version
 and is kept in `~/.local/state/steam-mesa-guard/20261123T183048Z/`. On the
 device the check exits 0 against the installed pair and 1 against a
-simulated host release of 26.3.2. Steam has not been started through the
-new launcher yet. Not yet run on the Portal: the installer on a clean
+simulated host release of 26.3.2. A review the same day changed the check,
+the launcher and `update-steam-guest-turnip.sh`: the updater now refuses a
+backup directory that is already used, restores both drivers and remounts
+the guest if a step fails, and runs the check before it finishes. Those
+revisions were tested on the desktop with stubbed system commands and the
+real driver packages. The Portal still has the first version of the launcher
+and the check. Not yet run on the Portal: the installer on a clean
 system, `update-steam-guest-turnip.sh` and the changed update tool. The two 26.3.1-2 driver hashes recorded on
 2026-11-22 were swapped between the file names and are corrected here.
 

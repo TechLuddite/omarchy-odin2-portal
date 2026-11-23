@@ -15,7 +15,7 @@ status is in [hardware.md](hardware.md). Physical control checks are in
 | R4 | Bluetooth pairing agent | Stock `bt-agent` is absent on the ARM install. Blueman's applet supplies prompts today. [Bluetooth](bluetooth.md) |
 | R5 | Repository workflow | Contribution forks and the integration branch are proposed. [Workflow](repository-workflow.md) |
 | R6 | Leftover installers and device files | `install-odin-controls.py` still writes `mode_gate`. `native/install-portal-helpers.py` has not performed a real write. `odin-mapper-daemon` has no installer. Unused `omarchy-mobile-toggle-keyboard`, `opencode` and `pi` launchers remain on the device. |
-| R7 | Mainline kernel in the image | The builder still assumes the ROCKNIX kernel and masks suspend. The image needs the `portal/v7.4-rc1-clean` kernel at `529a84ea8` or later (Landlock enabled, q6apm ack fix), the `qcom/sm8550/ayntec -> ayn` firmware link, the mainline udev rules, the paddle relay, `native/sleep/` helpers and unmasked suspend. Rebuild against 7.4 final. [Mainline kernel](mainline-kernel.md) |
+| R7 | Mainline kernel in the image | The builder still assumes the ROCKNIX kernel and masks suspend. The image needs the kernel the Portal runs since 2026-11-23, `portal/v7.4-rc4-clean-q6apm-v8` at `44d4158f1758` (Landlock enabled, two-patch q6apm fix), the `qcom/sm8550/ayntec -> ayn` firmware link, the mainline udev rules, the paddle relay, `native/sleep/` helpers and unmasked suspend. Rebuild against 7.4 final. [Mainline kernel](mainline-kernel.md) |
 
 ## Desktop and controls
 

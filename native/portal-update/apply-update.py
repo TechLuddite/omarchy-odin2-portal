@@ -89,10 +89,14 @@ def main():
     # in that state. Record it here so the reviewer updates the guest next.
     check = Path('/usr/local/libexec/odin-steam-guest-mesa-check')
     if check.exists():
-        result = subprocess.run([str(check)], capture_output=True, text=True)
-        if result.returncode:
-            (bank / 'guest-mesa-mismatch').write_text(result.stdout + result.stderr)
-            print(result.stderr + 'Run update-steam-guest-turnip.sh before starting Steam.', flush=True)
+        try:
+            result = subprocess.run([str(check)], capture_output=True, text=True, timeout=30)
+            report = result.stdout + result.stderr if result.returncode else ''
+        except (OSError, subprocess.TimeoutExpired) as error:
+            report = f'Steam guest Mesa check did not run: {error}\n'
+        if report:
+            (bank / 'guest-mesa-check').write_text(report)
+            print(report, end='', flush=True)
     if code:
         raise SystemExit(code)
     print('Reviewed package update completed. Migrations remain held.', flush=True)

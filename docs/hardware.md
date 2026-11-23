@@ -3,8 +3,9 @@
 This page records, for each hardware area of the AYN Odin 2 Portal, the
 acceptance criteria and the latest recorded result under the current kernel,
 firmware and Omarchy session. Since 2026-11-07 the installed kernel is
-mainline Linux 7.4-rc1 from `TechLuddite/linux` (see
-[mainline-kernel.md](mainline-kernel.md)). Results dated earlier were recorded
+mainline Linux from `TechLuddite/linux` (see
+[mainline-kernel.md](mainline-kernel.md)): 7.4-rc1 until 2026-11-23, then
+7.4-rc4. Results below that name 7.4-rc1 have not been repeated on 7.4-rc4. Results dated earlier were recorded
 on the ROCKNIX 7.2 V3 kernel. Native Omarchy boots from internal UFS with
 hardware GPU rendering, upright landscape display, working touch, Wi-Fi,
 Bluetooth input, onboard microphone, speaker playback, rumble, gamepad and rear

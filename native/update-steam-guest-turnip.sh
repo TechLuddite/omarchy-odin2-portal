@@ -12,7 +12,8 @@ set -euo pipefail
 [[ $EUID == 0 && $(uname -m) == aarch64 ]] || { echo 'Run as root on ARM64' >&2; exit 1; }
 [[ $(tr -d '\0' </sys/firmware/devicetree/base/model) == 'AYN Odin 2 Portal' ]] || exit 1
 [[ $# == 2 ]] || { echo 'Usage: update-steam-guest-turnip.sh VERIFIED_DOWNLOAD_DIRECTORY BACKUP_DIRECTORY' >&2; exit 2; }
-backup=$2
+backup=$(realpath -m "$2")
+[[ ! -e $backup/usr ]] || { echo "$backup already holds a backup; give a new directory" >&2; exit 1; }
 source_directory=$(cd "$(dirname "$0")" && pwd)
 guest_mesa=26.3.1
 host_mesa=$(pacman -Q mesa | cut -d' ' -f2)
@@ -25,7 +26,7 @@ sha256sum --check <<'HASHES'
 22df62fba212bf34558440b9ec99fe6f9708c3ad6e3d79b58066d39786a7ec24  lib32-vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst
 HASHES
 overlay=/usr/local/share/odin-steam/guest/overlay
-[[ -f $overlay/usr/lib/libvulkan_freedreno.so && -f $overlay/usr/lib32/libvulkan_freedreno.so ]] || { echo 'Guest overlay drivers not found' >&2; exit 1; }
+[[ -f $overlay/usr/lib/libvulkan_freedreno.so && -f $overlay/usr/lib32/libvulkan_freedreno.so ]] || { echo 'The overlay lacks the 64-bit or the 32-bit Turnip driver. An install made before 2026-11-23 has no 32-bit files: add them as docs/steam.md describes, or reinstall the guest.' >&2; exit 1; }
 if pgrep -x steam >/dev/null; then echo 'Close Steam first' >&2; exit 1; fi
 
 stage=$(mktemp -d)
@@ -33,14 +34,25 @@ trap 'rm -rf "$stage"' EXIT
 tar --zstd -xf vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst -C "$stage" usr/lib/libvulkan_freedreno.so usr/share/licenses
 tar --zstd -xf lib32-vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst -C "$stage" usr/lib32/libvulkan_freedreno.so usr/share/licenses
 
-systemctl stop odin-steam-guest.service
-if mountpoint -q /usr/share/guestos/fex-mesa; then echo 'Guest tree is still mounted' >&2; exit 1; fi
 install -d "$backup/usr/lib" "$backup/usr/lib32"
 cp -a "$overlay/usr/lib/libvulkan_freedreno.so" "$backup/usr/lib/"
 cp -a "$overlay/usr/lib32/libvulkan_freedreno.so" "$backup/usr/lib32/"
+
+# From here a failure puts both previous drivers back and remounts the guest.
+restore() {
+    cp -a "$backup/usr/lib/libvulkan_freedreno.so" "$overlay/usr/lib/libvulkan_freedreno.so"
+    cp -a "$backup/usr/lib32/libvulkan_freedreno.so" "$overlay/usr/lib32/libvulkan_freedreno.so"
+    systemctl start odin-steam-guest.service || true
+    echo 'Update failed. The previous drivers were restored.' >&2
+}
+trap 'restore; rm -rf "$stage"' ERR
+systemctl stop odin-steam-guest.service
+if mountpoint -q /usr/share/guestos/fex-mesa; then echo 'Guest tree is still mounted' >&2; false; fi
 install -m 0755 "$stage/usr/lib/libvulkan_freedreno.so" "$overlay/usr/lib/libvulkan_freedreno.so"
 install -m 0755 "$stage/usr/lib32/libvulkan_freedreno.so" "$overlay/usr/lib32/libvulkan_freedreno.so"
 cp -a "$stage/usr/share/licenses/." "$overlay/usr/share/licenses/"
+"$source_directory/odin-steam-guest-mesa-check" "$host_mesa" "$overlay"
+trap - ERR
 install -D -m 0755 "$source_directory/odin-steam-guest-mesa-check" /usr/local/libexec/odin-steam-guest-mesa-check
 systemctl start odin-steam-guest.service
 echo "Guest Turnip updated. Previous drivers are in $backup."

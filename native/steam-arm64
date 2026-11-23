@@ -12,7 +12,8 @@ fi
 # A guest Turnip on a different Mesa release from the host hangs the GPU on
 # every translated game launch. See docs/steam.md.
 mesa_check=/usr/local/libexec/odin-steam-guest-mesa-check
-if [[ -x $mesa_check && -z ${ODIN_STEAM_ALLOW_MESA_MISMATCH:-} ]] && ! mesa_message=$("$mesa_check" 2>&1); then
+if [[ -x $mesa_check && ${ODIN_STEAM_ALLOW_MESA_MISMATCH:-} != 1 ]] && ! mesa_message=$("$mesa_check" 2>&1); then
+    mesa_message=${mesa_message:-The Steam guest Mesa check failed without a message.}
     echo "$mesa_message" >&2
     if command -v notify-send >/dev/null; then
         notify-send -u critical 'Steam not started' "$mesa_message" || true

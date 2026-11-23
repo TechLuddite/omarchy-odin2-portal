@@ -322,7 +322,9 @@ boot at 13:35:58 with no failed units, no GPU fault or call trace, and the
 same single `qcom-apm ... CMD timeout`. This was one short sleep cycle. A long
 sleep and Wi-Fi return time were not measured.
 
-Not checked on the device: microphone.
+The onboard microphone was confirmed the same day by a dictation with the
+rear right paddle: the Voxtype journal shows 2.7 s of audio transcribed to 38
+characters at 13:36:36 PST.
 
 Rollback to the previous mainline build: enter the bootloader, `fastboot
 boot` the desktop copy `KERNEL.7.4-rc1-ll-clean-d0878fee.img` over USB (its

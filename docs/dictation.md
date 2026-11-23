@@ -175,8 +175,9 @@ upstream credits in [the project ledger](../CREDITS.md).
   owner's go-ahead. The archive matched the repository's SHA256 and carried a
   good Omarchy signature. After the update `/usr/bin/voxtype` still links to
   `voxtype-onnx`, `~/.config/voxtype` is unchanged, and the daemon logs
-  `Parakeet Tdt model loaded`. Dictation history, new in 1.3.1, is off. No
-  dictation has been spoken since the update. The config before the update is
+  `Parakeet Tdt model loaded`. Dictation history, new in 1.3.1, is off. A
+  dictation with the rear right paddle was reported working on the device the
+  same day, on the 7.4-rc4 kernel. The config before the update is
   in `~/.local/state/voxtype-update/20261123T182319Z/`. No 1.3.0 package was
   kept for rollback.
 - The direct dictation controls and the Luddite Voice OSD plugin 0.1.1 were

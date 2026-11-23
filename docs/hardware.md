@@ -6,7 +6,7 @@ firmware and Omarchy session. Since 2026-11-07 the installed kernel is
 mainline Linux from `TechLuddite/linux` (see
 [mainline-kernel.md](mainline-kernel.md)): 7.4-rc1 until 2026-11-23, then
 7.4-rc4. On 7.4-rc4 a game session, touch, speakers, gamepad, ring LEDs,
-rumble, sleep, resume and cold boot were confirmed on the device on 2026-11-23
+rumble, sleep, resume, cold boot and the onboard microphone were confirmed on the device on 2026-11-23
 ([boot-recovery.md](boot-recovery.md)). Other results below that name 7.4-rc1
 have not been repeated on 7.4-rc4. Results dated earlier were recorded
 on the ROCKNIX 7.2 V3 kernel. Native Omarchy boots from internal UFS with

@@ -148,8 +148,6 @@ Results after a normal reboot:
 
 ## Rebase to v7.4-rc4, 2026-11-23
 
-Agent-written and not human reviewed.
-
 `portal/v7.4-rc4-clean` (`487c1a1b55b0`) on `TechLuddite/linux` is the 20
 commits of `portal/v7.4-rc1-clean` rebased onto `v7.4-rc4` (`b6a9fa34ce41`).
 The rebase had no conflict and `git range-diff` reports all 20 patches

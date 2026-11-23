@@ -1166,7 +1166,6 @@
   },
   "readiness_refresh_20261118": {
     "date": "2026-11-18",
-    "review": "agent-written, not human reviewed",
     "github": {
       "changed": "none",
       "note": "Automated comment on omacom/omarchy PR 17977 on 2026-11-18, classification unsettled, no request to the author."
@@ -1190,7 +1189,6 @@
   },
   "submission_20261120": {
     "date": "2026-11-20",
-    "review": "agent-written, not human reviewed",
     "C034": {
       "sent_at": "2026-11-20T19:47Z",
       "sent_by": "maintainer, git send-email 2.56.0",

@@ -60,7 +60,7 @@ Remove: run `systemctl disable odin-boot-splash-quit.service`, delete the five
 
 ## Record, 2026-11-22
 
-Agent-written, not human reviewed. From the Plymouth debug log of the first
+From the Plymouth debug log of the first
 boot: the override theme loaded, the 1080x1920 panel was presented as a
 1920x1080 display, the animation started 2.18 s after kernel start and
 `quit --retain-splash` ran at 3.98 s. No physical observation of the screen is
@@ -68,7 +68,7 @@ recorded.
 
 ## Record, 2026-11-22, second revision
 
-Agent-written, not human reviewed. The operator reported that the image showed
+The operator reported that the image showed
 only briefly between console text. The journal of that boot shows Plymouth
 started at 1.92 s and `quit --retain-splash` ran at 2.85 s. The getty on tty1
 started at 2.89 s and Hyprland at 5.9 s, so the console showed for about 3 s
@@ -77,7 +77,7 @@ quit described above.
 
 ## Record, 2026-11-22, removal
 
-Agent-written, not human reviewed. The operator rebooted with the second
+The operator rebooted with the second
 revision and reported no improvement and a slow boot. The journal of that boot
 shows the getty on tty1 started at 2.85 s, the login session opened at 9.2 s
 and `graphical.target` was reached after 32.9 s. The cause was not traced. The

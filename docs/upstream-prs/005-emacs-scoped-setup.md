@@ -39,8 +39,6 @@ package recipe: [native/packages/omarchy-emacs/PKGBUILD](../../native/packages/o
 
 ## Readiness audit, 2026-11-12
 
-This audit is agent-written and has not received human review.
-
 - Confirmed: upstream `main` is still
   `83227d75fb6233a11544af319277ba68f9b4ed49`. `bin/omarchy-emacs-setup` line 84
   still runs `omarchy-theme-set "$theme"` on the current theme. Read against

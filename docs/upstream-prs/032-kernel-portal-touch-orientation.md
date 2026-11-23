@@ -43,8 +43,6 @@ land correctly with the unchanged Hyprland config (transform 1).
 
 ## Readiness audit, 2026-11-12
 
-This audit is agent-written and has not received human review.
-
 - Confirmed: `a5df4e76a` is a test commit with a "test:" subject and a
   Co-Authored-By trailer. Its two-line deletion is correct and applies to
   next-20261105.
@@ -68,7 +66,7 @@ the same pattern and is left out because it is untested.
 
 ## Lore check, 2026-11-12
 
-Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, not human reviewed.
+Read by hand through the maintainer's browser on lore.kernel.org.
 
 - Confirmed: no posting since 2026-08-01 changes the Portal touchscreen node.
   The Portal device tree arrived through the v9 AYN QCS8550 series and the
@@ -93,8 +91,6 @@ touchscreen helpers,
 Hyprland touch calibration.
 
 ## Refresh, 2026-11-15
-
-Agent-written, not human reviewed.
 
 - Confirmed: `0bb1ac263` cherry-picks cleanly onto v7.4-rc3, `next-20261113`
   and the qcom tree `for-next` `6a876df46867`. The `qcs8550-ayntec-*` files

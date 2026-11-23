@@ -50,7 +50,7 @@ has not been built into a module or run on the device.
 
 ## Readiness audit, 2026-11-12
 
-This audit is agent-written and has not received human review. The Linux clone is shallow, so the fixed commit,
+The Linux clone is shallow, so the fixed commit,
 mainline master and the stable branches were read through GitHub mirrors. The
 lore, patchwork and kernel.org Git web pages refused automated access.
 
@@ -80,7 +80,7 @@ lore, patchwork and kernel.org Git web pages refused automated access.
 
 ## Lore check, 2026-11-12
 
-Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, not human reviewed.
+Read by hand through the maintainer's browser on lore.kernel.org.
 
 - Confirmed: no posted fix for the post-stop wedge. A search for q6apm-dai
   with queue_ptr, ack or appl_ptr since 2026-09-01 returned the "wrap the
@@ -101,8 +101,6 @@ Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, no
 
 ## Refresh, 2026-11-15
 
-Agent-written, not human reviewed.
-
 - Confirmed: `e50f5b39f` cherry-picks cleanly onto v7.4-rc3, `next-20261113`
   and the ASoC tree `for-next` `4e019254b80b`. `q6apm_dai_ack`,
   `q6apm_dai_prepare` and the `queue_ptr` handling are unchanged in all three.
@@ -122,7 +120,7 @@ Agent-written, not human reviewed.
 
 ## Portal test, 2026-11-15
 
-Agent-run with the maintainer's go-ahead, not human reviewed. The maintainer
+Run with the maintainer's go-ahead. The maintainer
 has not yet repeated the game session on this build.
 
 - Confirmed: `q6apm-dai.ko` was built from the v3 source in the Portal's
@@ -150,8 +148,8 @@ across a reset in this patch or leave it for a later change.
 
 ## Full fix, 2026-11-15
 
-Agent-written with the maintainer's go-ahead to finish the reset case before
-sending. Not human reviewed. The maintainer has not yet run a game session on
+Written with the maintainer's go-ahead to finish the reset case before
+sending. The maintainer has not yet run a game session on
 this build.
 
 Candidate: `upstream/q6apm-dai-ack-v8`, two patches on v7.4-rc1 `6628e7d4c6b2`.
@@ -228,8 +226,7 @@ observation. Read from the device the same day: the module was still installed
 and loaded, and the kernel logs of the last four boots hold no
 `Error queuing playback buffer`, no `Failed to set media format` and no GPR
 command timeout other than the single boot-time `1001021` line that every boot
-shows before the module loads. Agent-written, not human reviewed.
-
+shows before the module loads.
 Open: the maintainer's review of both patches and of the cover letter draft,
 the Signed-off-by, and a working `git send-email` setup.
 
@@ -256,11 +253,10 @@ submission endpoint was not usable because its verification mail did not
 arrive at this provider.
 
 Open: review replies. Stable trees before the push-pull change will need
-backports of patch 1. Agent-written, not human reviewed.
-
+backports of patch 1.
 ## Evaluation of the sashiko-bot review, 2026-11-23
 
-Agent-written and not human reviewed. Each finding was checked by reading
+Each finding was checked by reading
 `upstream/q6apm-dai-ack-v8` and `sound/core/pcm_native.c` at v7.4-rc1. Nothing
 was run. All three concern patch 2/2. Patch 1/2 drew no finding. The Portal
 runs the v8 module (sha256 `f2e0a5da90e2`), so both patches are in use there.

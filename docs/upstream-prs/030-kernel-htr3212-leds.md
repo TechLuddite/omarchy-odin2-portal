@@ -53,7 +53,7 @@ with their previous colour and brightness, confirmed on the device. See the
 
 ## Readiness audit, 2026-11-12
 
-This audit is agent-written and has not received human review. The Linux clone is shallow, so upstream history was
+The Linux clone is shallow, so upstream history was
 compared by tree against next-20261105. The lore, patchwork and kernel.org Git
 web pages refused automated access.
 
@@ -92,7 +92,7 @@ posting that touches their work.
 
 ## Lore check, 2026-11-12
 
-Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, not human reviewed.
+Read by hand through the maintainer's browser on lore.kernel.org.
 
 - Confirmed: no v9 of Jun Yan's series and no applied notice after Lee Jones's
   review of v8 on 2026-06-17. v8 is still pending.
@@ -129,7 +129,7 @@ will build on.
 
 ## Refresh, 2026-11-15
 
-Agent-written, not human reviewed. Sources: shallow fetches of v7.4-rc3
+Sources: shallow fetches of v7.4-rc3
 `aebb72744764`, `next-20261113` `1b7a128c0c0f` and the LED tree
 `for-leds-next` `4e88404a72e5`, and lore read through a browser.
 

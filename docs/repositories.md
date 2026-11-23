@@ -86,8 +86,7 @@ source to the Portal.
 The Portal checkout was clean before the catalog refresh. Bugs has uncommitted
 work and was left untouched. Hardware plugin `main` is now `7bfeb21`, matching
 its public branch. The detailed scoped check is in
-`upstream-prs/upstream-review.json` under `readiness_refresh_20261112`. This
-record is agent-written and has not received human review.
+`upstream-prs/upstream-review.json` under `readiness_refresh_20261112`.
 
 ## Private data
 

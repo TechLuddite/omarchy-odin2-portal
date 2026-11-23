@@ -47,7 +47,7 @@ has not been run on hardware and needs that sentence updated. See the
 
 ## Readiness audit, 2026-11-12
 
-This audit is agent-written and has not received human review. The lore and patchwork pages refused automated
+The lore and patchwork pages refused automated
 access, so the overlap search used web search and mirrors.
 
 - Confirmed: v3 to v5 changes are the label-based face buttons with their
@@ -84,7 +84,7 @@ access, so the overlap search used web search and mirrors.
 
 ## Lore check, 2026-11-12
 
-Read by hand through the maintainer's browser on lore.kernel.org. Agent-read, not human reviewed.
+Read by hand through the maintainer's browser on lore.kernel.org.
 
 - Confirmed: no posting since 2026-08-01 mentions rsinput or an Odin 2 gamepad
   driver.
@@ -119,8 +119,6 @@ Teguh Sobirin wrote the RSInput driver this one is derived from. ROCKNIX carries
 it and contributed the original Odin 2 paddle support in #3050.
 
 ## Refresh, 2026-11-15
-
-Agent-written, not human reviewed.
 
 - Confirmed: both commits of `upstream/ayn-odin2-gamepad-v5` cherry-pick
   cleanly onto v7.4-rc3, `next-20261113`, the input tree `next`

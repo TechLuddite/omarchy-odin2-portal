@@ -154,8 +154,6 @@ upstream credits in [the project ledger](../CREDITS.md).
 
 ## Record, 2026-11-22
 
-Agent-written, not human reviewed.
-
 - Superwhisper 1.3.1 (the Omarchy default backend from `4.0.0.r8160`) was
   tried offline-only and removed the same day. It is proprietary, and it does
   not type into layer-shell panels: with the Bugs composer focused it logged

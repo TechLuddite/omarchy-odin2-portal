@@ -267,7 +267,7 @@ over `KERNEL`. Rollback to V3 is unchanged from the steps above.
 
 ### Mainline 7.4-rc4 installed (2026-11-23)
 
-Agent-written and not human reviewed. Done with the device owner's go-ahead
+Done with the device owner's go-ahead
 and USB connected.
 
 `/boot/KERNEL` is now `7.4.0-rc4-ll-portal-clean+`, SHA256

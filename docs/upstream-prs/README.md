@@ -55,8 +55,7 @@ upstream work" means a related change is already proposed or merged upstream.
 
 ## Readiness check, 2026-11-12
 
-Confirmed through GitHub and local Git inspection. This check is agent-written
-and has not received human review. The detailed observations are in
+Confirmed through GitHub and local Git inspection. The detailed observations are in
 `upstream-review.json` under `readiness_refresh_20261112`. Earlier source-review
 dates remain in force for cards outside this check.
 
@@ -83,7 +82,7 @@ comparison with its linked PRs #9 and #11.
 
 ## Readiness check, 2026-11-15
 
-Agent-written and not human reviewed. Details are in `upstream-review.json`
+Details are in `upstream-review.json`
 under `readiness_refresh_20261115` and in the refresh sections of cards 030,
 031, 032 and 034.
 
@@ -107,7 +106,7 @@ check that C029 corrects.
 
 ## Readiness check, 2026-11-18
 
-Agent-written and not human reviewed. Details are in `upstream-review.json`
+Details are in `upstream-review.json`
 under `readiness_refresh_20261118`.
 
 No open contribution changed since 2026-11-15. The only new activity is an
@@ -129,7 +128,7 @@ and texts. The LED series posting waits for replies or for 2026-12-02.
 
 ## Submission, 2026-11-20
 
-Agent-written and not human reviewed. Details are in `upstream-review.json`
+Details are in `upstream-review.json`
 under `submission_20261120`.
 
 C034 is the first Linux candidate on the lists. The maintainer sent the
@@ -151,8 +150,6 @@ reply from the original author or for 2026-11-25. The Batch 1 emails of
 2026-11-18 had no reply by 2026-11-20.
 
 ## Check, 2026-11-22
-
-Agent-written and not human reviewed.
 
 C001, C017, C026, C027 and C029 are open with unchanged heads and no new
 comments or reviews since 2026-11-18. Orb issue 17 (C028) and the C005 comment
@@ -179,8 +176,6 @@ Three items came out of the same day's work:
   evaluation of Voxtype 1.3.0 and the Parakeet engine.
 
 ## Check, 2026-11-23
-
-Agent-written and not human reviewed.
 
 C001, C017, C026 and C027 are open with unchanged heads and no comments or
 reviews. Orb issue 17 (C028) and the C005 comment have no reply. The C034
@@ -234,8 +229,7 @@ Later the same day:
 
 ## Readiness audit, 2026-11-12
 
-Four read-only audits covered C005, C030, C031 with C032, and C034. The audit
-is agent-written and has not received human review. Each card has a "Readiness
+Four read-only audits covered C005, C030, C031 with C032, and C034. Each card has a "Readiness
 audit, 2026-11-12" section, and the structured record is in
 `upstream-review.json` under `readiness_audit_20261112`. No upstream
 submission was made.

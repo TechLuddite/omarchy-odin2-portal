@@ -156,8 +156,8 @@ graphics, display, touch, Wi-Fi, Bluetooth input, the onboard microphone,
 controller and rear paddles work. Since 2026-11-07 the Portal runs mainline
 Linux from our fork, with sleep (s2idle) and cold boot accepted on 7.4-rc1.
 It moved to 7.4-rc4 on 2026-11-23, where a game session, touch, speakers,
-gamepad, ring LEDs and rumble were confirmed on the device. Sleep, cold boot
-and the microphone have not been repeated on 7.4-rc4. The
+gamepad, ring LEDs, rumble, sleep, resume and cold boot were confirmed on the
+device. The microphone has not been repeated on 7.4-rc4. The
 alternate boot slot, the 3.5 mm headset microphone, Wi-Fi return time after
 sleep and sustained use are not yet accepted.
 

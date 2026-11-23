@@ -315,7 +315,14 @@ effect on `qcom-hv-haptics`, and two rumbles were felt. Both runs ended with
 logged `poll HPWR_DISABLED failed after stopped play` each time, as on rc1.
 The cause of the `EINVAL` is not established.
 
-Not checked on the device: microphone, sleep and a cold boot.
+Sleep, resume and a cold boot were then reported working from the device the
+same day. The log shows one s2idle cycle (`PM: suspend entry` 13:34:46,
+`PM: suspend exit` 13:34:59 PST), a clean journal stop at 13:35:47 and a new
+boot at 13:35:58 with no failed units, no GPU fault or call trace, and the
+same single `qcom-apm ... CMD timeout`. This was one short sleep cycle. A long
+sleep and Wi-Fi return time were not measured.
+
+Not checked on the device: microphone.
 
 Rollback to the previous mainline build: enter the bootloader, `fastboot
 boot` the desktop copy `KERNEL.7.4-rc1-ll-clean-d0878fee.img` over USB (its

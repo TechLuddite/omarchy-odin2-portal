@@ -154,7 +154,8 @@ What works on the maintainer's Portal, with the physical checks still open, is
 in [docs/hardware.md](docs/hardware.md). In short, internal boot, hardware
 graphics, display, touch, Wi-Fi, Bluetooth input, the onboard microphone,
 controller and rear paddles work. Since 2026-11-07 the Portal runs mainline
-Linux 7.4-rc1 from our fork, with sleep (s2idle) and cold boot accepted. The
+Linux from our fork, with sleep (s2idle) and cold boot accepted on 7.4-rc1.
+It moved to 7.4-rc4 on 2026-11-23, which has no physical acceptance yet. The
 alternate boot slot, the 3.5 mm headset microphone, Wi-Fi return time after
 sleep and sustained use are not yet accepted.
 

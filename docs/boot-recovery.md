@@ -264,3 +264,55 @@ Rollback to the previous mainline build: `fastboot boot` the desktop copy
 `KERNEL.7.4-rc1-clean-led-4dd70a33.img` over USB (its module tree is still
 installed), then write it as `KERNEL.new`, verify `4dd70a33…` and rename it
 over `KERNEL`. Rollback to V3 is unchanged from the steps above.
+
+### Mainline 7.4-rc4 installed (2026-11-23)
+
+Agent-written and not human reviewed. Done with the device owner's go-ahead
+and USB connected.
+
+`/boot/KERNEL` is now `7.4.0-rc4-ll-portal-clean+`, SHA256
+`818aa6e2ed8bcdc6231db10311ff924ff6d60341b959ad38651d9c0a625bdb0b`, built
+from fork branch `portal/v7.4-rc4-clean-q6apm-v8` (`44d4158f1758`). See the
+[mainline kernel record](mainline-kernel.md) for the source and build.
+
+- Packing: the same method as the previous image. Before use it was checked by
+  unpacking the desktop copy of `d0878fee…` and repacking its parts, which
+  reproduced that hash. The new image has `gzip -n -9` of the new `Image`
+  (`64ea21c7…`), the device tree appended (`8b42c556…`, byte-identical to the
+  previous build's), the unchanged ramdisk (`b37bddca…`) and command line,
+  header v0, os_version 13.0.0, patch level 2026-10.
+- Modules: `/usr/lib/modules/7.4.0-rc4-ll-portal-clean+` (327, `depmod` run),
+  the same module list as the rc1 tree. The trees for
+  `7.4.0-rc1-ll-portal-clean+`, `7.4.0-rc1-portal-clean+`, `7.4.0-rc1-portal+`
+  and `7.2.0` are kept.
+- RAM boot first: `systemctl reboot --reboot-argument=bootloader` entered
+  fastboot in about 12 s, and `fastboot boot` of the image reached SSH in
+  about 24 s with no failed units. Steam was running when the reboot was
+  issued and was closed by it.
+- Install: written as `KERNEL.new`, verified after dropping caches, renamed
+  over `KERNEL`. A normal reboot reached SSH in about 27 s with no failed
+  system or user units, no kernel warning or call trace, and slot A current.
+
+| ESP file | Contents | SHA256 |
+|---|---|---|
+| `KERNEL` | Mainline 7.4-rc4 with Landlock and the two-patch q6apm series | `818aa6e2…db0b` |
+| `KERNEL.v3` | Previous V3 (ROCKNIX 7.2.0, microphone route) | `3c6b2569…6763` |
+| `KERNEL.bak` | Earlier proven baseline | `e8b2e3cb…9f07` |
+| `RECOVERY.img` | Verified RAM bootstrap | `12912504…a259` |
+
+Read from logs on the new kernel: display controller and GPU bound,
+Hyprland and the shell running, Wi-Fi connected, the sound card with speaker
+sink and microphone source in PipeWire, gamepad, touch, haptics and rear
+paddle devices present, Landlock active, the Steam guest mount active. The
+boot log has the same single `qcom-apm ... CMD timeout` at about 8 s and the
+same aw88166 PLL messages as the three previous boots on rc1.
+
+Not checked on the device: touch, speakers by ear, microphone, gamepad, ring
+LEDs, rumble, sleep, a cold boot and a game session. No physical acceptance
+is recorded for this kernel.
+
+Rollback to the previous mainline build: enter the bootloader, `fastboot
+boot` the desktop copy `KERNEL.7.4-rc1-ll-clean-d0878fee.img` over USB (its
+module tree is still installed), then write it as `KERNEL.new`, verify
+`d0878fee…` and rename it over `KERNEL`. The desktop copy of the new image is
+`KERNEL.7.4-rc4-ll-clean-v8-818aa6e2.img`, with `portal-7.4-rc4-ll-clean.config`.

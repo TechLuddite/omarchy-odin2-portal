@@ -148,7 +148,7 @@ Results after a normal reboot:
 
 ## Rebase to v7.4-rc4, 2026-11-23
 
-Agent-written and not human reviewed. Not built and not booted.
+Agent-written and not human reviewed.
 
 `portal/v7.4-rc4-clean` (`487c1a1b55b0`) on `TechLuddite/linux` is the 20
 commits of `portal/v7.4-rc1-clean` rebased onto `v7.4-rc4` (`b6a9fa34ce41`).
@@ -162,8 +162,19 @@ The upstream candidate branches also merge cleanly onto v7.4-rc4:
 `upstream/q6apm-dai-ack-v8`, `upstream/portal-touch-orientation-v2`,
 `upstream/htr3212-v4` and `upstream/ayn-odin2-gamepad-v5`.
 
-Open: the branch carries the older single q6apm fix (`529a84ea8` before the
-rebase), while the Portal runs a separately built module with the two-patch
-v8 series. A build for the device has to choose one. The build, install and
-boot test each need the device owner's go-ahead, with USB connected for
-recovery.
+Built and installed the same day. `portal/v7.4-rc4-clean-q6apm-v8`
+(`44d4158f1758`) is `portal/v7.4-rc4-clean` with its last commit, the older
+single q6apm fix, replaced by the two patches of `upstream/q6apm-dai-ack-v8`.
+That is the series the Portal had been running as a separately built module.
+`q6apm-dai.c` differs from the v8 branch only by mainline's own change
+between rc1 and rc4.
+
+Built natively on the Portal in a new worktree `~/Projects/linux-rc4` with
+`O=~/.cache/k74/rc4-build`, from the previous config after `olddefconfig`.
+The only config differences are two options new in mainline,
+`CONFIG_ARM64_ERRATUM_2738461=y` and
+`CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT=y`. `make -j8 Image modules dtbs`
+exited 0 with no warnings. The build needs `bc`, which is not a package on
+the Portal: put `~/.local/bin` on `PATH`, where the copy used by the earlier
+builds lives. The device tree is byte-identical to the previous build's.
+Installation and rollback are in [boot-recovery.md](boot-recovery.md).

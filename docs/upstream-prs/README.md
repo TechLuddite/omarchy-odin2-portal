@@ -178,6 +178,29 @@ Three items came out of the same day's work:
 - Luddite Voice OSD, no card: issue 1 on the maintainer's own repository asks for an
   evaluation of Voxtype 1.3.0 and the Parakeet engine.
 
+## Check, 2026-11-23
+
+Agent-written and not human reviewed.
+
+C001, C017, C026 and C027 are open with unchanged heads and no comments or
+reviews. Orb issue 17 (C028) and the C005 comment have no reply. The C034
+thread on lore still holds four messages, the last being the `sashiko-bot`
+review. Mesa issue 16976 (C036) was filed the same day and has no reply.
+
+Omarchy PR 17977 (C029) has a new automated comment from 2026-11-22. It
+reports that three model reviews found no code defect and that a fixture probe
+failed on the base, passed at head `210fe19c` and failed with the detector
+reverted. It asks for output from live hardware: a non-UEFI Qualcomm device
+should report `aarch64` with the Qualcomm predicate exiting 1, and a UEFI
+Snapdragon laptop should keep `aarch64-qualcomm` with exit 0. The Portal can
+supply the non-UEFI half. Not yet run or answered.
+
+C035 was rechecked against `upstream/quattro` at `de35f241a`, 86 commits past
+its base. `enable-user-units.sh` is unchanged and the branch merges cleanly.
+Open issue 12515 reports the same repeat of first-run from a different cause,
+a unit that does not exist, and is waiting on information from its reporter.
+No pull request covers masked units.
+
 ## Readiness audit, 2026-11-12
 
 Four read-only audits covered C005, C030, C031 with C032, and C034. The audit

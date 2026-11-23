@@ -202,9 +202,14 @@ Checked 2026-11-23 on the desktop only: the installer's six package hashes
 against fresh downloads from the Arch archive with valid signatures, its
 extraction into a scratch overlay, the check against the real drivers
 (match, package rebuild, mismatch, no guest tree, unreadable driver) and the
-launcher's refusal with a stub check. Not yet run on the Portal: the
-installer on a clean system, `update-steam-guest-turnip.sh`, and the new
-launcher and update tool. The two 26.3.1-2 driver hashes recorded on
+launcher's refusal with a stub check. The launcher and the check were
+installed on the maintainer's Portal on 2026-11-23 with the device owner's
+go-ahead. The replaced launcher matched the repository's previous version
+and is kept in `~/.local/state/steam-mesa-guard/20261123T183048Z/`. On the
+device the check exits 0 against the installed pair and 1 against a
+simulated host release of 26.3.2. Steam has not been started through the
+new launcher yet. Not yet run on the Portal: the installer on a clean
+system, `update-steam-guest-turnip.sh` and the changed update tool. The two 26.3.1-2 driver hashes recorded on
 2026-11-22 were swapped between the file names and are corrected here.
 
 When a new host Mesa release arrives, change `guest_mesa` and the two driver

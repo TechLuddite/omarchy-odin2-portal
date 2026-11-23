@@ -208,6 +208,10 @@ The PR 17977 hardware check was run on the Portal the same day at head
 `omarchy-hw-aarch64-qualcomm` exits 1. The installed detector prints
 `aarch64-qualcomm`. The device tree's first compatible string reads
 `ayntec,odin2portal`, where the pull request text says `ayn,odin2portal`.
+Both are accurate for their kernels: the ROCKNIX device tree in use on
+2026-11-06 says `ayn,odin2portal`, and the mainline device tree in use since
+2026-11-07 says `ayntec,odin2portal`. The comment calls the difference a
+correction to the description, which overstates it.
 The maintainer posted this output and the correction as a comment on PR 17977
 the same day. The UEFI laptop half is still open.
 

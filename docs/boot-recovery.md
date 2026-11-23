@@ -307,9 +307,15 @@ paddle devices present, Landlock active, the Steam guest mount active. The
 boot log has the same single `qcom-apm ... CMD timeout` at about 8 s and the
 same aw88166 PLL messages as the three previous boots on rc1.
 
-Not checked on the device: touch, speakers by ear, microphone, gamepad, ring
-LEDs, rumble, sleep, a cold boot and a game session. No physical acceptance
-is recorded for this kernel.
+Reported from the device on 2026-11-23, after a game session on this kernel:
+game audio and video, touch, speakers, gamepad and ring LEDs work. Rumble was
+then tested separately: two test runs each started a 400 ms constant-force
+effect on `qcom-hv-haptics`, and two rumbles were felt. Both runs ended with
+`EINVAL` from the effect upload call although the motor fired, and the driver
+logged `poll HPWR_DISABLED failed after stopped play` each time, as on rc1.
+The cause of the `EINVAL` is not established.
+
+Not checked on the device: microphone, sleep and a cold boot.
 
 Rollback to the previous mainline build: enter the bootloader, `fastboot
 boot` the desktop copy `KERNEL.7.4-rc1-ll-clean-d0878fee.img` over USB (its

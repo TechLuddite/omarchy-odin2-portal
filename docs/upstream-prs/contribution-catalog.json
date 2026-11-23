@@ -764,13 +764,13 @@
       "title": "A740 GPU hangs when two Mesa releases share the GPU across 26.3.1",
       "target": "Mesa",
       "record": "docs/upstream-prs/036-mesa-a740-mixed-version-hang.md",
-      "recorded_historical_status": "draft",
-      "catalog_status": "not_submitted",
+      "recorded_historical_status": "issue drafted 2026-11-22",
+      "catalog_status": "issue_open",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "2026-11-22 on the Portal, kernel 7.4-rc1: host Mesa 26.3.1 with guest Turnip 26.2.4 gave a GPU hang recovery on 11 of 11 Proton launches. Host 26.2.6 with guest 26.2.4 ran 62 minutes clean. Host 26.3.1 with commit 3283fdb9bf2 reverted ran 36 minutes clean. Host and guest both 26.3.1 ran 16 minutes clean when recorded. Two kernel GPU crash dumps kept privately.",
-      "freshness": "Mesa tags mesa-26.2.6 and mesa-26.3.1, staging/26.3 and main fetched 2026-11-22. Web searches found no matching report. The upstream issue list was not searched directly.",
-      "next_action": "Maintainer decides whether to file the issue. Carry revert kept on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b, not installed."
+      "evidence": "2026-11-22 on the Portal, kernel 7.4-rc1: host Mesa 26.3.1 with guest Turnip 26.2.4 gave a GPU hang recovery on 11 of 11 Proton launches. Host 26.2.6 with guest 26.2.4 ran 62 minutes clean. Host 26.3.1 with commit 3283fdb9bf2 reverted ran 36 minutes clean. Host and guest both 26.3.1 logged no recovery and no translation fault from 2026-11-22 23:00 to 2026-11-23 05:26, three games launched. Two kernel GPU crash dumps kept privately.",
+      "freshness": "Mesa tags mesa-26.2.6 and mesa-26.3.1, staging/26.3 and main fetched 2026-11-22. Web searches found no matching report. Two searches of the upstream issue list on 2026-11-23 (SP_DBG_ECO_CNTL, a740 hang 26.3) returned nothing.",
+      "next_action": "Await upstream response on issue 16976, filed 2026-11-23 (https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976). Crash dumps were not attached. Carry revert kept on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b, not installed."
     }
   ],
   "additional_app_and_seefix_records": [

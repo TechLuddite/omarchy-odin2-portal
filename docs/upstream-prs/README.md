@@ -46,7 +46,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C033](033-sdl-ayn-odin2-mapping.md) | SDL mapping for the Odin 2 gamepad | SDL | Draft, not sent |
 | [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | Sent to the lists 2026-11-20 (two patches), awaiting review |
 | [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | Draft on a local branch, not pushed, not submitted |
-| [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | Issue draft, not submitted |
+| [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | [Issue 16976](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976) open |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.
@@ -173,8 +173,8 @@ Three items came out of the same day's work:
   is on a local branch. Not pushed and not submitted.
 - Mesa, [C036](036-mesa-a740-mixed-version-hang.md): a host update to Mesa
   26.3.1 with the Steam guest driver at 26.2.4 hung the GPU on every game
-  launch. Updating the guest driver to 26.3.1 fixed it. An upstream issue is
-  drafted and not submitted.
+  launch. Updating the guest driver to 26.3.1 fixed it. Upstream issue 16976
+  was filed on 2026-11-23.
 - Luddite Voice OSD, no card: issue 1 on the maintainer's own repository asks for an
   evaluation of Voxtype 1.3.0 and the Parakeet engine.
 

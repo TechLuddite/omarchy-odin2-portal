@@ -1,9 +1,8 @@
 # C036: A740 GPU hangs when two Mesa releases share the GPU across 26.3.1
 
 Target: [mesa/mesa](https://gitlab.freedesktop.org/mesa/mesa), an issue
-report. Status: `draft`, not submitted. The issue text is in the private
-drafts. Submission needs the maintainer's approval. Agent-written and not
-human reviewed.
+report. Status: [issue 16976](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976) open, filed by the maintainer on
+2026-11-23 without the crash dumps. The issue text was agent-written.
 
 ## Problem
 

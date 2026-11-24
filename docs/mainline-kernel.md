@@ -4,6 +4,14 @@ This page records the mainline Linux 7.4-rc1 candidates for the Portal, their
 RAM boot tests on 2026-11-07 and the follow-up changes. Installation and
 rollback are in [boot-recovery.md](boot-recovery.md).
 
+## Current state (2026-11-23)
+
+The Portal runs `7.4.0-rc4-ll-portal-clean+`, built from `TechLuddite/linux`
+branch `portal/v7.4-rc4-clean-q6apm-v8` (`44d4158f1758`) with the config in
+[native/kernel/](../native/kernel/README.md), which also holds the build and
+install procedure. The sections below are the dated record, oldest first.
+Candidate A and the 7.4-rc1 builds are history.
+
 ## RAM boot tests (2026-11-07)
 
 Both candidates were RAM-booted with `fastboot boot` from ROCKNIX-ABL, slot A.

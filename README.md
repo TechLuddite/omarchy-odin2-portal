@@ -184,6 +184,13 @@ and 13, 2026. They are the basis for a release installer, not one.
 [docs/boot-recovery.md](docs/boot-recovery.md) records the boot failures found
 along the way and how they were repaired.
 
+To repeat the installation with your own coding agent, start at
+[docs/reproducing.md](docs/reproducing.md). It gives the execution order, the
+values tied to the reference device and the steps the agent has to derive.
+[docs/prerequisites.md](docs/prerequisites.md) lists the tools and downloads,
+and [native/kernel/README.md](native/kernel/README.md) covers the mainline
+kernel.
+
 ## Portal integration
 
 After first boot, these installers add the Portal-specific pieces. Each was run
@@ -246,6 +253,7 @@ Before a public release:
 | `scripts/` | Device inspection, capture, verification and boot-image builders, plus repository audits |
 | `bootstrap/` | RAM installer init and status page |
 | `native/` | Portal installers, services, udev rules and integration code |
+| `native/kernel/` | The mainline kernel configuration, its two rootfs files and the build procedure |
 | `native/controls/` | Controls broker, voice and mode handling, with mocked tests |
 | `native/ui/` | Controls UI built on Omarchy's shell components |
 | `native/touch/` | Desktop touch-gesture plugin |

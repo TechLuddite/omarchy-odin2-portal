@@ -1,0 +1,4 @@
+# Test rule (2026-11-07) for the draft mainline ayn-odin2-gamepad driver.
+# It reports BUS_HOST (0x19) without vendor or product IDs, and BTN_BACK
+# would otherwise make input_id classify the pad as a mouse.
+SUBSYSTEM=="input", KERNEL=="event*|js*", ATTRS{name}=="AYN Odin2 Gamepad", ATTRS{id/bustype}=="0019", ENV{ID_INPUT_JOYSTICK}="1", ENV{ID_INPUT_MOUSE}=""

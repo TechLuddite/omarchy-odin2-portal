@@ -1,5 +1,24 @@
 # Boot recovery investigation, 2026-10-12
 
+## Current state (2026-11-23)
+
+This page is a dated record, oldest first. The state it ends in:
+
+| Item | Value |
+| --- | --- |
+| Bootloader | ROCKNIX ABL 1.1.8 in both slots, slot A active, bootable and successful |
+| `vbmeta_a` | Empty native image, flags 3. Slot B's AVB metadata is still stock |
+| ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` |
+| `/boot/KERNEL` | Mainline `7.4.0-rc4-ll-portal-clean+`, SHA256 `818aa6e2…db0b` |
+| `/boot/KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route, `3c6b2569…6763` |
+| `/boot/KERNEL.bak` | Earlier proven ROCKNIX 7.2.0 baseline, `e8b2e3cb…9f07` |
+| `/boot/RECOVERY.img` | RAM installer, `12912504…a259` |
+| Rollback | `fastboot boot` a saved image over USB, then write it as `KERNEL.new`, verify and rename. Details in the last section |
+| Not tested | Slot B boot, restoring the base image |
+
+How to build and install the kernel is in
+[native/kernel/README.md](../native/kernel/README.md).
+
 Current result: normal internal boot is restored and slot A is marked successful.
 The [repaired checkpoint](#repaired-installed-boot-checkpoint) records the
 verified outcome. Earlier sections below are the chronological investigation.

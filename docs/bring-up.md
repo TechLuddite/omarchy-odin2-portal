@@ -2,7 +2,9 @@
 
 This page turns the original bring-up into an install sequence for native
 Omarchy on the internal UFS of the AYN Odin 2 Portal. It follows the phase table
-in the [README](../README.md#how-the-installation-was-done). The sequence was
+in the [README](../README.md#how-the-installation-was-done). [reproducing.md](reproducing.md) gives the execution order, the device-specific
+constants and the unrecorded steps, and [prerequisites.md](prerequisites.md)
+lists the tools and downloads. The sequence was
 run by hand on one device, a 1 TB Portal, on 2026-10-12 and 2026-10-13. A fresh end-to-end run has not been done. Several scripts check
 values specific to that device (disk size, partition offsets, image digests)
 and refuse to run elsewhere. The root filesystem in phase 6 was built with a
@@ -132,8 +134,12 @@ and extended attributes.
 
 ## Phase 6: Root filesystem
 
-Archived 2026-11-06, replaced by `native/rootfs/build.sh` ([plan](rootfs-builder.md)).
-This section records how the reference Portal was built.
+There are two builders and neither is a proven path to the current system.
+`native/rootfs/build.sh` is the one to use ([plan](rootfs-builder.md)). It
+has built an image, and that image has not been installed on hardware. The
+rest of this section records the archived Docker builder that made the
+reference Portal on 2026-10-12, which installed a mobile shell that was
+retired a week later.
 
 Inputs: Dockerfile, an Arch Linux ARM container
 pinned by digest, runs build-rootfs.sh as its
@@ -172,6 +178,24 @@ Pitfalls the build already handles:
 Verify on the device: the package database consistency check and Hyprland's
 configuration parser pass, `/` is `sda18` and `/boot` is `sda17`, and systemd
 reports no failed services.
+
+The archived builder is no longer in the tree. Read it from history with
+`git show 785b9fd:docs/history/native/build-rootfs.sh`, and the same path for
+`Dockerfile` and `configure-rootfs.sh`.
+
+### Files placed by hand
+
+The build ended with "device kernel/firmware and boot files are staged
+separately". These files were then copied into the root filesystem by hand.
+On the reference Portal no package owns them (read 2026-11-23), so neither
+builder installs them and a new installation has to place them.
+
+| Files on the Portal | Origin | Notes |
+| --- | --- | --- |
+| `/usr/lib/firmware/` (132 files, 161 MiB), including `qcom/sm8550/ayn/odin2portal/`, the Adreno 740 files, `ath12k/WCN7850/`, `qca/` and `aw88166.bin` | The ROCKNIX SM8550 release image ([prerequisites.md](prerequisites.md)). `scripts/build-bootstrap.py` copies the same `firmware` tree into the RAM installer | There is no `linux-firmware` package on the Portal. The exact copy command was not recorded |
+| `/usr/lib/modules/7.2.0/` | The same ROCKNIX release image | Needed until the mainline kernel is installed, and kept afterwards for rollback |
+| `/usr/share/alsa/ucm2/AYN/` and `/usr/share/alsa/ucm2/conf.d/sm8550/AYN-Odin2.conf` | AYN's `alsa-ucm-conf`, pinned in [sources.json](../sources.json), with the microphone change described in [dictation.md](dictation.md) | The installed HiFi file's SHA256 is in dictation.md |
+| `/usr/lib/firmware/qcom/sm8550/ayntec -> ayn` | A link added for the mainline kernel | See [native/kernel/README.md](../native/kernel/README.md) |
 
 ## Phase 7: Boot images
 

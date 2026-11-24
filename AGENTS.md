@@ -11,6 +11,8 @@ git-ignored `AGENTS.local.md` beside this file. Read it after this one.
 2. Read [docs/repositories.md](docs/repositories.md) before working across this
    repository, the controller fork or other owning projects.
 3. Check `git status` and recent commits. Preserve existing work.
+4. To repeat the installation on another Portal, follow
+   [docs/reproducing.md](docs/reproducing.md).
 
 ## Device safety
 

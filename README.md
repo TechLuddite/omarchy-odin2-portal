@@ -1,4 +1,35 @@
-# Omarchy on the AYN Odin 2 Portal
+<h1 align="center">Omarchy on the AYN Odin 2 Portal</h1>
+
+<p align="center">
+  Native Omarchy on the handheld's internal storage, on a mainline Linux kernel.
+</p>
+
+<p align="center">
+  <img alt="Status: pre-release" src="https://img.shields.io/badge/status-pre--release-orange">
+  <img alt="Device: AYN Odin 2 Portal" src="https://img.shields.io/badge/device-AYN%20Odin%202%20Portal-8a2be2">
+  <img alt="Kernel: mainline 7.4-rc4" src="https://img.shields.io/badge/kernel-mainline%207.4--rc4-f5c211?logo=linux&logoColor=black">
+  <img alt="Arch Linux ARM" src="https://img.shields.io/badge/Arch%20Linux%20ARM-aarch64-1793d1?logo=archlinux&logoColor=white">
+  <img alt="Omarchy on Hyprland" src="https://img.shields.io/badge/Omarchy-Hyprland-7aa2f7">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776ab?logo=python&logoColor=white">
+  <img alt="Shell" src="https://img.shields.io/badge/Shell-4eaa25?logo=gnubash&logoColor=white">
+  <img alt="QML" src="https://img.shields.io/badge/QML-41cd52?logo=qt&logoColor=white">
+  <img alt="Lua" src="https://img.shields.io/badge/Lua-000080?logo=lua&logoColor=white">
+  <img alt="C" src="https://img.shields.io/badge/C-555555?logo=c&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#read-this-first">Read this first</a> ·
+  <a href="#what-works">What works</a> ·
+  <a href="#how-the-installation-was-done">Installation</a> ·
+  <a href="#portal-integration">Integration</a> ·
+  <a href="#release-status">Release status</a> ·
+  <a href="docs/hardware.md">Hardware</a> ·
+  <a href="CREDITS.md">Credits</a>
+</p>
 
 Native [Omarchy](https://github.com/omacom/omarchy) (Arch Linux ARM and
 Hyprland) on the AYN Odin 2 Portal's internal UFS storage, replacing Android.
@@ -12,6 +43,28 @@ run step by step on one device. Release validation is open work (see
 
 This project supports the **AYN Odin 2 Portal** only, not the original Odin 2
 or Odin 2 Mini.
+
+## What works
+
+Results on the maintainer's Portal. [docs/hardware.md](docs/hardware.md) has
+the criteria, dates and limits for every row, and is the record to trust where
+this summary is shorter.
+
+| Area | State |
+| --- | --- |
+| Boot from internal UFS, cold boot | Works. The alternate boot slot is not accepted |
+| GPU | Hardware rendering with Freedreno and Turnip |
+| Display and touch | Works, upright landscape |
+| Wi-Fi | Works. Return time after sleep is not accepted |
+| Bluetooth | Mouse and keyboard work. A pairing agent is still needed |
+| Speakers | Works |
+| Onboard microphone and dictation | Works |
+| 3.5 mm headset microphone | No passing test |
+| Gamepad and rear paddles | Works |
+| Ring LEDs and rumble | Works |
+| Sleep and resume (s2idle) | Works on mainline |
+| Steam | The native ARM64 client runs. x86 games go through FEX and results vary by game, see [docs/steam.md](docs/steam.md) |
+| USB-C display output, motion sensors, microSD | Untested |
 
 ## Built on
 

@@ -339,6 +339,18 @@ the counter drop is real consumption or a gauge correction. Wi-Fi reached
 `activated` 17.0 s after `PM: suspend exit`, inside the 16 to 26 s range
 recorded on rc1.
 
+A repeat in save mode was measured the same evening: s2idle from 16:37:47 to
+17:45:45 PST (67 min 58 s), off the charger, `schedutil` governor on all
+three policies, `power-saver` profile. The gauge went from 86% to 85% and
+`charge_counter` from 6914630 to 6826982 µAh, about 88 mAh. The counter did
+not move during the 7 awake minutes before the sleep at about 1 A, so it is
+too coarse here for a current figure. The result is about one point in 68
+minutes, against ten points in 35 minutes in the first run. This sleep also
+logged 4 `rcu_preempt kthread starved` reports and `CLOCK_BOOTTIME` again
+equalled `CLOCK_MONOTONIC`, so neither separates the two runs. Two things
+differed, the performance mode and the charge level (24% and 86% at the
+start), and they have not been separated.
+
 The onboard microphone was confirmed the same day by a dictation with the
 rear right paddle: the Voxtype journal shows 2.7 s of audio transcribed to 38
 characters at 13:36:36 PST.

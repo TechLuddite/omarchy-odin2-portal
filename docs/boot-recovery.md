@@ -349,7 +349,15 @@ minutes, against ten points in 35 minutes in the first run. This sleep also
 logged 4 `rcu_preempt kthread starved` reports and `CLOCK_BOOTTIME` again
 equalled `CLOCK_MONOTONIC`, so neither separates the two runs. Two things
 differed, the performance mode and the charge level (24% and 86% at the
-start), and they have not been separated.
+start).
+
+A third run separated them: s2idle from 17:48:11 to 18:14:14 PST (26 min
+2 s) in performance mode (`performance` governor at the last reading before
+sleep), off the charger, starting at 85%. The gauge went from 85% to 84% and
+`charge_counter` from 6817420 to 6761644 µAh, about 56 mAh, with one RCU
+report. Performance mode at high charge therefore did not reproduce the first
+run's drop. The first run's ten points are likely a fuel gauge correction at
+low charge. A sleep starting near 25% in save mode would confirm that.
 
 The onboard microphone was confirmed the same day by a dictation with the
 rear right paddle: the Voxtype journal shows 2.7 s of audio transcribed to 38

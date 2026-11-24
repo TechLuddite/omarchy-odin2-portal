@@ -36,6 +36,13 @@ Hyprland) on the AYN Odin 2 Portal's internal UFS storage, replacing Android.
 No VM, no Android dual boot and no microSD card. It runs daily on the
 maintainer's Portal.
 
+| The Omarchy desktop on the Portal | A local language model in LM Studio |
+| --- | --- |
+| ![The Omarchy desktop on the Portal's screen, with the bar and the Bugs bubble](docs/media/desktop.webp) | ![LM Studio answering a prompt from a local model on the Portal](docs/media/local-model.webp) |
+
+Both are screen captures from the device, taken on 2026-11-23 on the 7.4-rc4
+kernel.
+
 **Status: pre-release.** There is no tested installer for another device yet.
 The scripts below are specific to the Portal's captured storage layout and were
 run step by step on one device. Release validation is open work (see
@@ -249,7 +256,8 @@ git submodule update --init --single-branch
 
 Keep device images, firmware extracted from the device, logs and captures out
 of Git. `python3 scripts/audit-public-tree.py` runs as a pre-commit check and
-rejects private artifacts and credential formats.
+rejects private artifacts and credential formats. The only binary files it
+accepts are reviewed WebP screenshots in `docs/media/`.
 
 [docs/repositories.md](docs/repositories.md) maps the related repositories.
 [AGENTS.md](AGENTS.md) holds the working rules for AI coding agents.

@@ -34,6 +34,8 @@ SECRET_PATTERNS = {
     'credential URL': re.compile(rb'https?://[^\s/:@]{2,}:[^\s/@]{4,}@'),
 }
 LIMIT = 1024 * 1024
+# Screenshots a person has looked at before committing. Nothing else binary is accepted.
+REVIEWED_MEDIA = re.compile(r'docs/media/[a-z0-9-]+\.webp')
 
 
 def git(*args):
@@ -65,9 +67,13 @@ def known_secrets(root):
     return result
 
 
-def content_reasons(data, secrets):
+def content_reasons(data, secrets, name=''):
     if len(data) > LIMIT:
         return ['oversized source blob']
+    if REVIEWED_MEDIA.fullmatch(name):
+        if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+            return []
+        return ['docs/media file is not a WebP image']
     if b'\0' in data:
         return ['binary blob in source-only tree']
     try:
@@ -115,7 +121,7 @@ def main():
             failures.append((name, 'oversized source blob'))
             continue
         data = git('cat-file', 'blob', oid)
-        failures.extend((name, reason) for reason in content_reasons(data, secrets))
+        failures.extend((name, reason) for reason in content_reasons(data, secrets, name))
         seen.add(oid)
     historical = 0
     if args.history:
@@ -133,7 +139,7 @@ def main():
                 failures.append((name or oid, 'historical oversized source blob'))
                 continue
             data = git('cat-file', 'blob', oid)
-            failures.extend((name or oid, 'historical ' + reason) for reason in content_reasons(data, secrets))
+            failures.extend((name or oid, 'historical ' + reason) for reason in content_reasons(data, secrets, name))
             seen.add(oid)
     if failures:
         for name, reason in sorted(set(failures)):

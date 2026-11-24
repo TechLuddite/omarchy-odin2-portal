@@ -40,7 +40,15 @@ maintainer's Portal.
 | --- | --- |
 | ![The Omarchy desktop on the Portal's screen, with the bar and the Bugs bubble](docs/media/desktop.webp) | ![LM Studio answering a prompt from a local model on the Portal](docs/media/local-model.webp) |
 
-Both are screen captures from the device, taken on 2026-11-23 on the 7.4-rc4
+| Cliamp streaming music | The system summary |
+| --- | --- |
+| ![Cliamp playing a track from its radio, with the spectrum display and playlist](docs/media/cliamp.webp) | ![The Omarchy about screen showing the Omarchy version, the 7.4-rc4 kernel and Hyprland](docs/media/about.webp) |
+
+| OpenCode | Grok Build |
+| --- | --- |
+| ![The OpenCode terminal agent's start screen](docs/media/opencode.webp) | ![The Grok Build terminal agent's start screen](docs/media/grok.webp) |
+
+All are screen captures from the device, taken on 2026-11-23 on the 7.4-rc4
 kernel.
 
 **Status: pre-release.** There is no tested installer for another device yet.

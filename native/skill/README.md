@@ -28,7 +28,10 @@ As root on the Portal, from a checkout or a copy of this directory:
 The skill is copied to `/usr/local/share/odin2-portal/skills/this-device`,
 because `/usr/share/omarchy/` belongs to the Omarchy package. It is linked
 into `~/.agents/skills`, `~/.claude/skills` and every other skill directory of
-the user that holds the stock `omarchy` link. Grok reads `~/.claude/skills`.
+the user that holds the stock `omarchy` link. Grok reads `~/.claude/skills`,
+and OpenCode reads `~/.agents/skills` and `~/.claude/skills`. On the reference
+unit on 2026-11-24, `grok inspect` (1.0.92) and `opencode debug skill`
+(1.19.0) both listed `this-device`.
 A `this-device` directory of the user's own is left in place. Omarchy's
 migrations only relink their own skill names, so an update does not remove
 the link. `remove` deletes the links and the directory.

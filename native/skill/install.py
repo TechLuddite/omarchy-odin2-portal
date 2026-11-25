@@ -59,6 +59,7 @@ def as_user(user, function, *arguments):
     """Run a file operation with the user's ids, so links and directories are theirs."""
     if os.geteuid() != 0:
         return function(*arguments)
+    sys.stdout.flush()
     child = os.fork()
     if child == 0:
         try:
@@ -69,6 +70,7 @@ def as_user(user, function, *arguments):
         except Exception as error:  # reported by the parent through the exit code
             print(f"  {error}", file=sys.stderr)
             os._exit(1)
+        sys.stdout.flush()
         os._exit(0)
     return os.waitpid(child, 0)[1] == 0
 

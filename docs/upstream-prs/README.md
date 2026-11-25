@@ -227,6 +227,30 @@ Later the same day:
 - The three `sashiko-bot` findings on C034 patch 2/2 were evaluated by code
   reading. See the C034 card.
 
+## Check, 2026-11-25
+
+One contribution has a new reply from a person. On Mesa issue 16976 (C036)
+the freedreno maintainer Rob Clark asks whether the hang depends on
+preemption (`msm.enable_preemption=0`) and suggests a wait-for-idle before
+the raw magic register writes. The C036 card has the details. Neither test
+has been run.
+
+Nothing else changed since 2026-11-23. C001, C017, C026 and C027 have the
+same heads and no comments or reviews. PR 17977 (C029) and PR 19545 (the
+upstream fix that replaced C035) have no activity after the `omarchybot`
+replies of 2026-11-23, and both still wait on their maintainers. Orb issue 17
+(C028) and the C005 comment have no reply.
+
+The C034 thread on lore still holds four messages. A lore search for
+`q6apm-dai` since 2026-11-20 shows one new series that touches the same
+file: "[PATCH v2 00/24] ASoC: qcom: AudioReach Active speaker protection for
+WSA88xx" by Srinivas Kandagatla (2026-11-22), whose patch 11/24 adds S32_LE
+format support to `q6apm-dai`. Its overlap with the C034 hunks has not been
+read. Mainline moved to v7.4-rc4 on 2026-11-22.
+
+Replies to the private outreach emails of 2026-11-18 are outside what this
+check can read.
+
 ## Readiness audit, 2026-11-12
 
 Four read-only audits covered C005, C030, C031 with C032, and C034. Each card has a "Readiness

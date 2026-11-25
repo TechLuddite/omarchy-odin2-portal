@@ -51,4 +51,16 @@ Steam launcher refuses to start on a mismatch (see [steam.md](../steam.md)). The
 
 ## Open
 
-- Await a reply on issue 16976. No reply by 2026-11-23.
+- Answer the freedreno maintainer's reply on issue 16976, read 2026-11-25.
+  Rob Clark asks whether the hang is tied to preemption: does booting with
+  `msm.enable_preemption=0` stop it. He reads the value as lost across
+  preemption, expects the shader processor to be idle at that point, and
+  suggests trying `tu_cs_emit_wfi(cs);` before the loop that writes the raw
+  magic registers. He adds that `comm` and `cmdline` can be redacted by hand
+  in a devcoredump. The issue also gained the `turnip` label and one
+  thumbs-up.
+- Neither test has been run. Both need the failing mix back (host 26.3.1,
+  guest Turnip 26.2.4), which the installer pin and the launcher check now
+  prevent, so each needs the owner's go-ahead. The parameter exists on the
+  Portal as `/sys/module/msm/parameters/enable_preemption`, writable by root.
+  Whether a runtime write takes effect without a reboot is not checked.

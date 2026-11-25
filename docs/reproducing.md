@@ -43,6 +43,7 @@ installer needs tools from the built root filesystem.
 | 10 | 8, retire Android | yes |
 | 11 | Portal integration installers from the README | yes |
 | 12 | Mainline kernel, [native/kernel/README.md](../native/kernel/README.md) | yes |
+| 13 | Agent skill, [native/skill/README.md](../native/skill/README.md) | yes, one directory under `/usr/local/share` and links in the user's skill directories |
 
 Steps 1 to 5 are safe to run and repeat. Stop for a human decision before
 each of steps 6, 8, 9, 10 and 12.
@@ -63,6 +64,7 @@ change the constant with the reason written beside it.
 | `scripts/build-esp-recovery.py` | Two digests | The native boot image and the RAM installer image built on the reference host |
 | `scripts/build-bootstrap.py` | Two digests | The ROCKNIX 20261001 kernel `Image` and Portal device tree |
 | `scripts/backup-base.py` | One digest | The EDL programmer |
+| `native/skill/this-device/reference.json` | Kernel release and five digests | The kernel, UCM profile and ESP images of the reference Portal. `portal-state` reports a difference as a note and does not fail on it. Replace the values with your own after step 12 |
 
 Likely on other storage sizes: only the `sda` size and the `userdata` size
 differ, and the 16 partitions before `userdata` are laid out the same. This
@@ -112,3 +114,7 @@ approve them. The guide states the result each one must produce.
 - The Portal integration installers were each run on the live device and
   never in sequence on a fresh install.
 - Restoring the base image is untested. Treat the installation as one-way.
+- The `this-device` skill was installed on the reference Portal only. Its
+  sheets describe that unit after step 12. On a device that still runs the
+  ROCKNIX kernel, `portal-state` fails its mainline userspace check, and the
+  kernel release in `boot-kernel.md` is not the running one.

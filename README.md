@@ -265,6 +265,7 @@ Before a public release:
 | `native/controls/` | Controls broker, voice and mode handling, with mocked tests |
 | `native/ui/` | Controls UI built on Omarchy's shell components |
 | `native/touch/` | Desktop touch-gesture plugin |
+| `native/skill/` | The `this-device` agent skill for agents running on the Portal, with its installer |
 | `plugins/controller-control/` | Pinned Controller Control fork (submodule) |
 | `docs/` | Current documentation |
 | `docs/upstream-prs/` | Upstream contribution catalog and patch exports |

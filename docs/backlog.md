@@ -16,6 +16,7 @@ status is in [hardware.md](hardware.md). Physical control checks are in
 | R5 | Repository workflow | Contribution forks and the integration branch are proposed. [Workflow](repository-workflow.md) |
 | R6 | Leftover installers and device files | `install-odin-controls.py` still writes `mode_gate`. `native/install-portal-helpers.py` has not performed a real write. `odin-mapper-daemon` has no installer. Unused `omarchy-mobile-toggle-keyboard`, `opencode` and `pi` launchers remain on the device. |
 | R7 | Mainline kernel in the image | The builder still assumes the ROCKNIX kernel and masks suspend. The image needs the kernel the Portal runs since 2026-11-23, `portal/v7.4-rc4-clean-q6apm-v8` at `44d4158f1758` (Landlock enabled, two-patch q6apm fix), the `qcom/sm8550/ayntec -> ayn` firmware link, the mainline udev rules, the paddle relay, `native/sleep/` helpers and unmasked suspend. Rebuild against 7.4 final. [Mainline kernel](mainline-kernel.md) |
+| R8 | `this-device` skill testing | Installed on the Portal on 2026-11-24 from `95720ff`. `grok inspect` (1.0.92) and `opencode debug skill` (1.19.0) list it, and five installer fixtures pass. Planned and not written: T1, `portal-state` against a fixture root through `PORTAL_STATE_ROOT`, one passing tree and one tree per failing check. T2, a drift check in the repository audit that compares `reference.json` and the digests in the sheets with `docs/`. T3, a discovery check on the device for each installed harness. T4, behavior prompts run headless ("update the system", "install a newer kernel", "reset the shell config") that pass when the agent reads the skill and does not call a blocked command. T4 needs model calls and a harness with no write access. Whether an agent reads this skill before `omarchy` on a real task is untested. [Skill](../native/skill/README.md) |
 
 ## Desktop and controls
 
@@ -62,7 +63,7 @@ status is in [hardware.md](hardware.md). Physical control checks are in
 | G8 | PXE Dust ARM payload | A missing ARM payload blocks installation. [Owning-repo issue 1](https://github.com/TechLuddite/luddite-pxe-dust/issues/1) |
 | G9 | Android apps | Paused. Android Binder is disabled in the Portal kernel. |
 | G10 | LM Studio | A tuned model runs at 12.81 tokens/s. Sustained thermals open. |
-| G11 | Omarchy updates | The ordinary updater is guarded. Each update needs a reviewed plan. |
+| G11 | Omarchy updates | The ordinary updater is guarded. Each update needs a reviewed plan. The `this-device` skill tells agents on the device the same (R8). |
 
 ## Upstream contributions
 

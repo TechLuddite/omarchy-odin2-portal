@@ -48,5 +48,8 @@ or guard changes, update `reference.json` and the sheets in the same commit
 as the documentation, then reinstall. `VERSION` in the installed copy names
 the commit it came from.
 
+Automated testing beyond the installer fixtures in
+`native/tests/test_skill.py` is planned in backlog item R8.
+
 Scripts in the skill only read. Anything that changes the device stays in
 `native/` with its own documentation.

@@ -67,6 +67,27 @@ guest hung the GPU on every launch on 2026-11-22.
 Steam launcher refuses to start on a mismatch. `portal-state` reports its
 result.
 
+## Apps outside pacman
+
+Some desktop apps and agent CLIs on the reference unit were unpacked by hand
+on 2026-10-13, before ARM64 packages existed. pacman does not update them.
+`portal-state` lists them as "apps outside pacman" and "pinned agent CLIs".
+
+- Apps: `~/.local/share/odin-apps/<name>/<version>/`, each started by a
+  wrapper `~/.local/bin/<name>` with the version in its path.
+- Agent CLIs: `~/.local/share/odin-harnesses/` holds a fixed OpenCode and Pi
+  with update checks disabled. mise also declares both, and its shims come
+  before `~/.local/bin` on a login `PATH`. Calling a mise shim for a tool that
+  is not installed downloads it. Check with `type -a <command>` before running
+  an agent CLI for the first time.
+- `~/.local/bin/mise` and `~/.local/bin/yay` are copied binaries, not packages.
+
+Most of these apps now have a package in the `omarchy` repository. Moving one
+to its package is a package install: ask first, check that the app starts and
+keeps its profile, and only then remove the old directory, its wrapper and its
+launcher entry. Do not delete a directory under `odin-apps` to save space
+without that check. `ollama-models` holds model data and stays.
+
 ## Voxtype
 
 `voxtype-bin` comes from the `omarchy` repository and is not covered by the

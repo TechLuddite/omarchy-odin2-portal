@@ -208,6 +208,27 @@ def check_runtime():
     add("power", "info", ", ".join(governors) or "unknown", f"profile: {profile or 'unknown'}")
 
 
+def check_unpackaged():
+    """Apps and agent CLIs unpacked by hand. pacman does not update them."""
+    homes = [Path.home()] if ROOT == Path("/") else sorted(ROOT.glob("home/*"))
+    for home in homes:
+        for label, relative in (("apps outside pacman", ".local/share/odin-apps"),
+                                ("pinned agent CLIs", ".local/share/odin-harnesses")):
+            directory = home / relative
+            if not os.access(directory, os.R_OK):
+                continue
+            found = []
+            for entry in sorted(directory.iterdir()):
+                if not entry.is_dir() or entry.name in ("licenses", "workshop", "ollama-models"):
+                    continue
+                versions = [child.name for child in sorted(entry.iterdir())
+                            if child.is_dir() and child.name[:1].isdigit()]
+                found.append(f"{entry.name} {versions[-1]}" if versions else entry.name)
+            if found:
+                add(label, "note", str(len(found)),
+                    ", ".join(found) + ". Fixed versions, see updates.md")
+
+
 def main():
     as_json = "--json" in sys.argv[1:]
     if any(argument in ("-h", "--help") for argument in sys.argv[1:]):
@@ -222,6 +243,7 @@ def main():
     check_boot(ref)
     check_units()
     check_runtime()
+    check_unpackaged()
     failed = [entry for entry in results if entry["state"] == "fail"]
     if as_json:
         print(json.dumps({"failed": len(failed), "checks": results}, indent=2))

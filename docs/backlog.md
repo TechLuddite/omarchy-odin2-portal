@@ -64,6 +64,7 @@ status is in [hardware.md](hardware.md). Physical control checks are in
 | G9 | Android apps | Paused. Android Binder is disabled in the Portal kernel. |
 | G10 | LM Studio | A tuned model runs at 12.81 tokens/s. Sustained thermals open. |
 | G11 | Omarchy updates | The ordinary updater is guarded. Each update needs a reviewed plan. The `this-device` skill tells agents on the device the same (R8). |
+| G12 | Apps outside pacman and duplicate agent CLIs | Twenty apps unpacked by hand on 2026-10-13 have no update path, and 18 now have a package. OpenCode, Pi, Grok and Node exist in more than one copy. Claude Code, Codex and `gh` moved to the mise installs on 2026-11-24. The package moves wait for a reviewed update. [Apps](apps.md) |
 
 ## Upstream contributions
 

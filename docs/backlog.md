@@ -65,6 +65,7 @@ status is in [hardware.md](hardware.md). Physical control checks are in
 | G10 | LM Studio | A tuned model runs at 12.81 tokens/s. Sustained thermals open. |
 | G11 | Omarchy updates | The ordinary updater is guarded. Each update needs a reviewed plan. The `this-device` skill tells agents on the device the same (R8). |
 | G12 | Apps outside pacman | Done on 2026-11-25: reviewed update to Omarchy r8308, nine apps moved to packages, seven removed, agent CLIs on mise, `mise` and `yay` as packages. Open: Ollama, `bw` and LM Studio have no update path, and five held migrations are undecided. [Apps](apps.md) |
+| G13 | Owner reports after the r8308 reboot | Recorded on 2026-11-25, none fixed: Obsidian and LocalSend window fit, Herdr without a menu entry, the agent plugin listing only Grok, and the Voxtype GGUF model transcribing 3 to 5 times slower than the ONNX model. [Apps](apps.md) |
 
 ## Upstream contributions
 

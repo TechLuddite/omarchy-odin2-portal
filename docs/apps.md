@@ -99,3 +99,18 @@ The 21 new migrations were read and none was run by the migration runner.
   `native/`, or move them when a current package exists.
 - Firefox update policy (1795507470) and Podman (1795354646) are undecided.
 - `qt6-graphs` is an orphan and needs a reviewed transaction to remove.
+
+## Owner reports after the first reboot, 2026-11-25
+
+Reported by the owner through the Bugs overlay after a reboot on Omarchy
+r8308. Recorded only. No fix was applied and none of these was reproduced by
+an agent.
+
+| Code | Report | Read from the device |
+| --- | --- | --- |
+| B1 | The Obsidian window does not fit the screen perfectly. | Not examined. |
+| B2 | The LocalSend window does not fit the screen perfectly. | Not examined. |
+| B3 | Herdr is missing from the app menu. | The `herdr` package installs `/usr/bin/herdr` and no desktop entry. The earlier user entry was removed with the hand-unpacked copy. A copy is in `~/.local/state/app-migration/20261125T082335Z/applications/herdr.desktop`. |
+| B4 | The Omarchy agent plugin lists only Grok. | `~/.claude/.credentials.json` and `~/.codex/auth.json` are absent, so Claude Code and Codex have not been signed in on the device. Whether the plugin lists a harness by its login is not checked. |
+| B5 | Dictation feels slower after the owner changed the Voxtype model. | Confirmed from the Voxtype journal. `[parakeet] model` went from the ONNX directory `parakeet-tdt-0.6b-v3-int8` to `parakeet-tdt-0.6b-v3-Q8_0.gguf` at 00:50 PST. ONNX: 0.27 to 0.31 s for about 40 characters, 0.90 s for 241 characters. GGUF: 0.73 to 0.98 s for about 3 s of audio, 4.54 s for 16.2 s (250 characters). The ONNX directory is still on the device. |
+

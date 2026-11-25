@@ -63,4 +63,47 @@ Steam launcher refuses to start on a mismatch (see [steam.md](../steam.md)). The
   guest Turnip 26.2.4), which the installer pin and the launcher check now
   prevent, so each needs the owner's go-ahead. The parameter exists on the
   Portal as `/sys/module/msm/parameters/enable_preemption`, writable by root.
-  Whether a runtime write takes effect without a reboot is not checked.
+
+## Test preparation, 2026-11-25
+
+Prepared on the desktop. Nothing on the Portal was changed and no test was
+run.
+
+- Preemption is active on the current kernel: the parameter reads `-1`
+  (auto) and `/sys/kernel/debug/dri/0/gpu` lists four ringbuffers.
+- The parameter is read once in `a6xx_gpu_init()` to choose four rings or
+  one (`drivers/gpu/drm/msm/adreno/a6xx_gpu.c`, kernel commit
+  `44d4158f1758`). A write to the sysfs file after boot does not change the
+  ring count, so the test needs the parameter on the kernel command line.
+- Test image: the installed `KERNEL` (SHA256 `818aa6e2…db0b`) with
+  ` msm.enable_preemption=0` appended to the command line in the boot image
+  header. 24 bytes differ, the kernel, device tree and ramdisk are
+  unchanged. SHA256
+  `df2a15c82abc132ae94e853e32a68a26f776c694fa307b31fad693c059d7bc81`. It is
+  kept with the private boot images, for `fastboot boot` from RAM. Nothing is
+  written to the ESP and a normal reboot returns to the installed kernel.
+- The 26.2.4 guest drivers saved on 2026-11-22 are still on the Portal under
+  `/var/lib/odin-portal-update/20261122T083518Z/t5-guest-26.2.4/`.
+- The host is now `mesa` 1:26.3.1-3, the same Mesa release as in the issue.
+- Local Mesa branches with `tu_cs_emit_wfi(cs);` before the raw magic
+  register loop in `tu_cmd_buffer.cc`: `portal/26.3.1-a740-wfi-test`
+  (`e88b78d61b1`) and `portal/26.2.4-a740-wfi-test` (`65ca524fe44`). Not
+  built and not pushed.
+
+Planned order, each step with the owner's go-ahead:
+
+1. Restore the 26.2.4 guest drivers into the guest overlay and remount the
+   guest. Launch with `ODIN_STEAM_ALLOW_MESA_MISMATCH=1`.
+2. Control on the installed kernel: confirm the hang still reproduces on
+   kernel 7.4-rc4 and host 26.3.1-3. The issue's evidence is from 7.4-rc1.
+3. Reboot to the bootloader, `fastboot boot` the test image, confirm
+   `/proc/cmdline` and one ringbuffer, then repeat the launch for at least
+   36 minutes, the shortest clean run in the issue.
+4. Report both results on the issue.
+5. Wait-for-idle build only if asked again after step 4. It needs a host
+   build, and an x86 guest build if the guest side is to be covered.
+6. Return the guest to 26.3.1 with `native/update-steam-guest-turnip.sh` and
+   confirm `odin-steam-guest-mesa-check` exits 0.
+
+Open before step 3: `fastboot` is not installed on the desktop
+(`android-tools` is absent).

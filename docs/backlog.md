@@ -64,7 +64,7 @@ status is in [hardware.md](hardware.md). Physical control checks are in
 | G9 | Android apps | Paused. Android Binder is disabled in the Portal kernel. |
 | G10 | LM Studio | A tuned model runs at 12.81 tokens/s. Sustained thermals open. |
 | G11 | Omarchy updates | The ordinary updater is guarded. Each update needs a reviewed plan. The `this-device` skill tells agents on the device the same (R8). |
-| G12 | Apps outside pacman | Done on 2026-11-25: reviewed update to Omarchy r8308, nine apps moved to packages, seven removed, agent CLIs on mise, `mise` and `yay` as packages. Open: Ollama, `bw` and LM Studio have no update path, `btsouth` and 11 orphans remain, Node is installed twice, and five held migrations are undecided. [Apps](apps.md) |
+| G12 | Apps outside pacman | Done on 2026-11-25: reviewed update to Omarchy r8308, nine apps moved to packages, seven removed, agent CLIs on mise, `mise` and `yay` as packages. Open: Ollama, `bw` and LM Studio have no update path, and five held migrations are undecided. [Apps](apps.md) |
 
 ## Upstream contributions
 

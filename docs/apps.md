@@ -17,9 +17,11 @@ transaction, so the sync databases match the installed set and a single
 `mise` and `yay` are the packages `mise-bin` and `yay`. `git` is the
 repository's current release.
 
-The `btsouth` repository supplies only `omakade` 1.17.0. The installed 1.19.0
-comes from `omarchy`, so `btsouth` is redundant. `moarchy` supplies
-`moarchy-keyboard`.
+The `btsouth` repository was removed from `/etc/pacman.conf` on 2026-11-25:
+it supplied only an older `omakade`. `moarchy` supplies `moarchy-keyboard`.
+Ten orphan packages and their unneeded dependencies (27 packages) were removed
+the same day. `qt6-graphs` remains an orphan because the transaction guard
+covers `qt6-*`.
 
 ## Moved from hand-unpacked copies to packages on 2026-11-25
 
@@ -77,7 +79,8 @@ also copied binaries.
 
 The fixed copies under `~/.local/share/odin-harnesses/` (OpenCode 1.19.0, Pi
 0.73.1, Grok 1.0.60) and the native Claude Code and Codex links were removed.
-Node is installed twice: pacman 26.13.1 and mise 26.12.0.
+Node is installed twice and both are needed: pacman's `nodejs` is a
+dependency of `npm` and `yt-dlp`, and mise's Node runs the mise npm tools.
 
 ## Held migrations from r8160 to r8308
 
@@ -92,9 +95,7 @@ The 21 new migrations were read and none was run by the migration runner.
 
 ## Open
 
-- Remove the `btsouth` repository, the 11 orphan packages and the duplicate
-  Halo launcher entry.
-- Decide on one Node.
 - Give Ollama, `bw` and LM Studio an installer with a version file in
   `native/`, or move them when a current package exists.
 - Firefox update policy (1795507470) and Podman (1795354646) are undecided.
+- `qt6-graphs` is an orphan and needs a reviewed transaction to remove.

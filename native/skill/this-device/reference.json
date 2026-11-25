@@ -1,0 +1,12 @@
+{
+  "read": "2026-11-24",
+  "unit": "reference AYN Odin 2 Portal, 1 TB",
+  "kernel": "7.4.0-rc4-ll-portal-clean+",
+  "ucm_sha256": "501d382a7d91853ff421dc6111792e63d2ed7b78dbb31c3e5238ee424b5125f8",
+  "esp_sha256": {
+    "KERNEL": "818aa6e2ed8bcdc6231db10311ff924ff6d60341b959ad38651d9c0a625bdb0b",
+    "KERNEL.v3": "3c6b2569a964ec8c04b5bc96950df3921d58b016b77d40fd72fa597c10986763",
+    "KERNEL.bak": "e8b2e3cb289c7db5ef6a430bcb598c78a0b3ea685566138e6fbc7af641409f07",
+    "RECOVERY.img": "129125049bba685380ced3c186c2f75eb8942954c7f09c9b18646f1875d1a259"
+  }
+}

@@ -1,0 +1,238 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: MIT
+"""Read-only state report for an AYN Odin 2 Portal running the Omarchy port.
+
+It writes nothing and changes nothing. Without root it skips the boot image
+hashes. Exit 0: no check failed. Exit 1: at least one check failed.
+
+Usage: portal-state [--json]
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("PORTAL_STATE_ROOT", "/"))  # tests point this at a fixture
+WRAPPER_MARK = "reviewed Portal transaction"
+SYSTEM_UNITS = ("odin2-portal-hardware.service", "odin-steam-guest.service")
+USER_UNITS = ("odin-controls.service", "voxtype.service", "bugs-overlay.service")
+MAINLINE_FILES = (
+    "usr/lib/firmware/qcom/sm8550/ayntec",
+    "etc/udev/rules.d/61-odin2-gamepad-mainline.rules",
+    "etc/udev/rules.d/62-odin2-tsens-no-wake.rules",
+    "etc/systemd/system/odin-rear-paddles.service.d/10-skip-mainline-clean.conf",
+)
+UCM = "usr/share/alsa/ucm2/AYN/Odin2/HiFi.conf"
+ESP_FILES = ("KERNEL", "KERNEL.v3", "KERNEL.bak", "RECOVERY.img")
+
+results = []
+
+
+def add(name, state, value, detail=""):
+    """state is ok, fail, note (differs from the reference unit) or info."""
+    results.append({"check": name, "state": state, "value": value, "detail": detail})
+
+
+def path(relative):
+    return ROOT / relative
+
+
+def read(relative):
+    try:
+        return path(relative).read_text(errors="replace").strip("\x00 \n")
+    except OSError:
+        return None
+
+
+def sha256(file):
+    digest = hashlib.sha256()
+    with open(file, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def run(*command):
+    try:
+        done = subprocess.run(command, capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        return None, ""
+    return done.returncode, (done.stdout + done.stderr).strip()
+
+
+def reference():
+    try:
+        return json.loads((SKILL / "reference.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def compare(name, value, expected):
+    if expected is None:
+        add(name, "info", value)
+    elif value == expected:
+        add(name, "ok", value, "matches the reference unit")
+    else:
+        add(name, "note", value, f"reference unit: {expected}")
+
+
+def check_identity(ref):
+    model = read("proc/device-tree/model")
+    if model and "Odin 2 Portal" in model:
+        add("model", "ok", model)
+    else:
+        add("model", "fail", model or "unreadable",
+            "this skill is written for the AYN Odin 2 Portal")
+    release = os.uname().release if ROOT == Path("/") else read("proc/sys/kernel/osrelease")
+    compare("kernel", release, ref.get("kernel"))
+    modules = path("usr/lib/modules")
+    if release and (modules / release).is_dir():
+        trees = sorted(entry.name for entry in modules.iterdir() if entry.is_dir())
+        add("modules", "ok", release, "trees: " + ", ".join(trees))
+    else:
+        add("modules", "fail", release or "unknown", "no module tree for the running kernel")
+    cmdline = read("proc/cmdline") or ""
+    add("sleep", "info", "s2idle" if "mem_sleep_default=s2idle" in cmdline else "not set on the command line")
+
+
+def check_guards():
+    for name in ("omarchy", "omarchy-update", "omarchy-migrate"):
+        text = read(f"usr/local/bin/{name}")
+        if text and WRAPPER_MARK in text:
+            add(f"wrapper {name}", "ok", f"/usr/local/bin/{name}")
+        else:
+            add(f"wrapper {name}", "fail", "missing or changed",
+                "the stock updater is not blocked by this command")
+    if ROOT == Path("/"):
+        found = shutil.which("omarchy")
+        state = "ok" if found == "/usr/local/bin/omarchy" else "fail"
+        add("omarchy on PATH", state, found or "not found",
+            "" if state == "ok" else "PATH reaches the stock command first")
+    hook = path("etc/pacman.d/hooks/00-odin-portal-transaction.hook")
+    guard = path("usr/local/lib/odin-portal-update/transaction-guard.py")
+    if hook.is_file() and guard.is_file() and os.access(guard, os.X_OK):
+        add("pacman guard", "ok", str(hook))
+    else:
+        add("pacman guard", "fail", "missing", "protected packages can be changed by a plain pacman call")
+    absent = [tool for tool in ("snapper", "limine", "fwupdmgr") if not shutil.which(tool)]
+    add("not installed", "info", ", ".join(absent) or "none",
+        "the omarchy skill's snapshot, kernel and firmware commands do not apply")
+
+
+def check_files(ref):
+    missing = [name for name in MAINLINE_FILES if not os.path.lexists(path(name))]
+    if missing:
+        add("mainline userspace", "fail", "missing", ", ".join("/" + name for name in missing))
+    else:
+        add("mainline userspace", "ok", f"{len(MAINLINE_FILES)} files present")
+    ucm = path(UCM)
+    if ucm.is_file():
+        compare("UCM profile", sha256(ucm), ref.get("ucm_sha256"))
+    else:
+        add("UCM profile", "fail", "missing", "/" + UCM)
+    voxtype = path("usr/bin/voxtype")
+    target = os.path.realpath(voxtype) if os.path.lexists(voxtype) else None
+    if target and target.endswith("voxtype-onnx"):
+        add("voxtype", "ok", target)
+    else:
+        add("voxtype", "note", target or "not installed", "expected a link to voxtype-onnx")
+
+
+def check_boot(ref):
+    boot = path("boot")
+    try:
+        usage = shutil.disk_usage(boot)
+        free = usage.free // (1 << 20)
+        add("ESP free", "ok" if free >= 100 else "note", f"{free} MiB",
+            "" if free >= 100 else "too little to stage a new KERNEL image")
+    except OSError:
+        add("ESP free", "fail", "unreadable", "/boot is not mounted")
+    if not os.access(boot, os.R_OK):
+        add("ESP images", "info", "skipped", "run with root to hash /boot")
+        return
+    expected = ref.get("esp_sha256", {})
+    for name in ESP_FILES:
+        image = boot / name
+        if image.is_file():
+            compare(f"ESP {name}", sha256(image), expected.get(name))
+        else:
+            add(f"ESP {name}", "fail" if name == "KERNEL" else "note", "missing")
+    extra = sorted(entry.name for entry in boot.iterdir() if entry.name not in ESP_FILES)
+    if extra:
+        add("ESP other files", "note", ", ".join(extra))
+
+
+def check_units():
+    if ROOT != Path("/"):
+        return
+    for unit in SYSTEM_UNITS:
+        _, state = run("systemctl", "is-active", unit)
+        add(unit, "ok" if state == "active" else "fail", state or "unknown")
+    code, failed = run("systemctl", "--failed", "--no-legend", "--plain")
+    names = [line.split()[0] for line in failed.splitlines() if line.strip()] if code == 0 else []
+    add("failed system units", "ok" if not names else "fail", str(len(names)), ", ".join(names))
+    if os.geteuid() == 0:
+        add("user units", "info", "skipped", "run as the desktop user to check them")
+        return
+    for unit in USER_UNITS:
+        _, state = run("systemctl", "--user", "is-active", unit)
+        add(unit, "ok" if state == "active" else "fail", state or "unknown")
+    code, failed = run("systemctl", "--user", "--failed", "--no-legend", "--plain")
+    names = [line.split()[0] for line in failed.splitlines() if line.strip()] if code == 0 else []
+    add("failed user units", "ok" if not names else "fail", str(len(names)), ", ".join(names))
+
+
+def check_runtime():
+    if ROOT != Path("/"):
+        return
+    check = "/usr/local/libexec/odin-steam-guest-mesa-check"
+    if os.access(check, os.X_OK):
+        code, output = run(check)
+        if code == 0:
+            add("Steam guest Mesa", "ok", "matches the host")
+        else:
+            add("Steam guest Mesa", "fail", "mismatch or unreadable", output.replace("\n", " "))
+    else:
+        add("Steam guest Mesa", "info", "check not installed")
+    capacity = read("sys/class/power_supply/qcom-battmgr-bat/capacity")
+    status = read("sys/class/power_supply/qcom-battmgr-bat/status")
+    add("battery", "info", f"{capacity or '?'}%", status or "")
+    governors = sorted({(entry / "scaling_governor").read_text().strip()
+                        for entry in Path("/sys/devices/system/cpu/cpufreq").glob("policy*")
+                        if (entry / "scaling_governor").is_file()})
+    _, profile = run("powerprofilesctl", "get")
+    add("power", "info", ", ".join(governors) or "unknown", f"profile: {profile or 'unknown'}")
+
+
+def main():
+    as_json = "--json" in sys.argv[1:]
+    if any(argument in ("-h", "--help") for argument in sys.argv[1:]):
+        print(__doc__.strip())
+        return 0
+    ref = reference()
+    version = (SKILL / "VERSION")
+    add("skill", "info", version.read_text().strip() if version.is_file() else "no VERSION file")
+    check_identity(ref)
+    check_guards()
+    check_files(ref)
+    check_boot(ref)
+    check_units()
+    check_runtime()
+    failed = [entry for entry in results if entry["state"] == "fail"]
+    if as_json:
+        print(json.dumps({"failed": len(failed), "checks": results}, indent=2))
+    else:
+        width = max(len(entry["check"]) for entry in results)
+        for entry in results:
+            detail = f"  ({entry['detail']})" if entry["detail"] else ""
+            print(f"{entry['state']:<5} {entry['check']:<{width}}  {entry['value']}{detail}")
+        print(f"\n{len(failed)} failed of {len(results)} checks")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

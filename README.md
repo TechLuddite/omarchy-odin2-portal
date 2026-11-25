@@ -223,6 +223,14 @@ migrations, because the Portal's kernel, boot chain and audio UCM are custom.
 Each update needs a reviewed plan. [native/portal-update/README.md](native/portal-update/README.md)
 describes the adoption tooling and the guard.
 
+## For agents on the device
+
+`native/skill/` holds `this-device`, an agent skill installed beside the stock
+Omarchy skills. It tells a coding agent running on the Portal which rules of
+the stock `omarchy` skill do not apply here (updates, kernel, snapshots,
+plugin reloads), what needs the owner's go-ahead, and how to read the device
+state with a read-only report. See [native/skill/README.md](native/skill/README.md).
+
 ## Release status
 
 What works on the maintainer's Portal, with the physical checks still open, is

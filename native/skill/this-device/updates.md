@@ -25,8 +25,9 @@ answer: tell the person which package triggered it.
   the person asked for it: `omarchy pkg add <pkg>` or `pacman -S <pkg>`.
   pacman lists every package in the transaction before it asks. Read that
   list. If it contains a covered package as a dependency upgrade, answer no.
-- If a download fails with 404 because the local sync database is older than
-  the mirror, stop and tell the person. Do not run `pacman -Sy`. Refreshing
+- The sync databases are set by each reviewed update and are never refreshed
+  between updates. If a download fails with 404 because the mirror has moved
+  on, stop and tell the person. Do not run `pacman -Sy`. Refreshing
   the database and then installing one package upgrades its dependencies
   without the rest of the system.
 - AUR packages build on the device for ARM64. Many AUR packages are x86-64
@@ -55,7 +56,7 @@ outline:
    transforms are applied. No bulk migration and no update hooks are run.
 
 The last bank on the reference unit is
-`/var/lib/odin-portal-update/20261122T083518Z/`. The audit of the original
+`/var/lib/odin-portal-update/20261125T080953Z/`. The audit of the original
 adoption is `/usr/local/share/odin-portal-update/audit.json`.
 
 ## Mesa and Steam
@@ -69,24 +70,25 @@ result.
 
 ## Apps outside pacman
 
-Some desktop apps and agent CLIs on the reference unit were unpacked by hand
-on 2026-10-13, before ARM64 packages existed. pacman does not update them.
-`portal-state` lists them as "apps outside pacman" and "pinned agent CLIs".
+Three apps on the reference unit are unpacked by hand because no current
+package exists: Ollama, the Bitwarden CLI (`bw`) and LM Studio. They live in
+`~/.local/share/odin-apps/<name>/<version>/`, each started by a wrapper
+`~/.local/bin/<name>` with the version in its path. pacman does not update
+them, and `portal-state` lists them as "apps outside pacman".
+`ollama-models` holds model data and stays.
 
-- Apps: `~/.local/share/odin-apps/<name>/<version>/`, each started by a
-  wrapper `~/.local/bin/<name>` with the version in its path.
-- Agent CLIs: `~/.local/share/odin-harnesses/` holds a fixed OpenCode and Pi
-  with update checks disabled. mise also declares both, and its shims come
-  before `~/.local/bin` on a login `PATH`. Calling a mise shim for a tool that
-  is not installed downloads it. Check with `type -a <command>` before running
-  an agent CLI for the first time.
-- `~/.local/bin/mise` and `~/.local/bin/yay` are copied binaries, not packages.
+Everything else follows stock Omarchy. Desktop apps are packages. Claude Code,
+Codex, OpenCode and `gh` are mise tools declared in
+`/etc/mise/conf.d/omarchy-tools.toml`, and Pi is the package
+`pi-coding-agent`. Calling a mise shim for a declared tool that is not
+installed downloads it, so check with `type -a <command>` before running an
+agent CLI for the first time. Do not unpack another copy of an app that has a
+package.
 
-Most of these apps now have a package in the `omarchy` repository. Moving one
-to its package is a package install: ask first, check that the app starts and
-keeps its profile, and only then remove the old directory, its wrapper and its
-launcher entry. Do not delete a directory under `odin-apps` to save space
-without that check. `ollama-models` holds model data and stays.
+Electron apps here need `--ozone-platform=wayland --enable-wayland-ime` for
+the on-screen keyboard. VS Code reads them from `~/.config/code-flags.conf`.
+Bitwarden gets them from the entry
+`~/.local/share/applications/bitwarden.desktop`.
 
 ## Voxtype
 

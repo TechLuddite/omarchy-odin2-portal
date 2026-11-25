@@ -1,82 +1,100 @@
 # Where each app on the reference unit comes from
 
-Read on the reference AYN Odin 2 Portal on 2026-11-24. The aim is one source
-per app, the one stock Omarchy uses: pacman packages for desktop apps and mise
-for agent CLIs and `gh`. This page records what does not follow that yet.
-The work is backlog item G12.
+State of the reference AYN Odin 2 Portal on 2026-11-25. The rule is one source
+per app, the one stock Omarchy uses: pacman packages for desktop apps, mise
+for the agent CLIs it declares and for `gh`. Backlog item G12 tracks what is
+left.
 
 ## pacman
 
-No package is pinned: `IgnorePkg` is unset. The last full reviewed update ran
-on 2026-11-22. `checkupdates` listed 34 pending updates on 2026-11-24. Three
-groups in it need the reviewed transaction in
-[native/portal-update/README.md](../native/portal-update/README.md):
-`omarchy-dev` with `omarchy-settings-dev`, `mesa` with `vulkan-freedreno`, and
-`qtengine`. `git` 2.56.1 is the repository's current release.
+No package is pinned: `IgnorePkg` is unset. The reviewed update of 2026-11-25
+(bank `/var/lib/odin-portal-update/20261125T080953Z/`, 36 archives) brought
+Omarchy to `4.0.0.r8308`, and `pacman -Qu` listed nothing afterwards. The
+update's staging databases were copied to `/var/lib/pacman/sync` after the
+transaction, so the sync databases match the installed set and a single
+`pacman -S <package>` resolves against the same snapshot.
+
+`mise` and `yay` are the packages `mise-bin` and `yay`. `git` is the
+repository's current release.
 
 The `btsouth` repository supplies only `omakade` 1.17.0. The installed 1.19.0
 comes from `omarchy`, so `btsouth` is redundant. `moarchy` supplies
 `moarchy-keyboard`.
 
-## Unpacked by hand on 2026-10-13
+## Moved from hand-unpacked copies to packages on 2026-11-25
 
-These sit in `~/.local/share/odin-apps/<name>/<version>/`, each started by a
-wrapper in `~/.local/bin`. They total 9.5 GB. No installer in this repository
-produced them and nothing updates them.
+Twenty apps were unpacked by hand into `~/.local/share/odin-apps/` on
+2026-10-13, before ARM64 packages existed. These now come from the `omarchy`
+repository. Each opened a window from its package on the device, and the
+profile under `~/.config` was kept.
 
-| App | Installed | Package on 2026-11-24 |
+| App | Package | Version | Window check |
+| --- | --- | --- | --- |
+| Bitwarden | `bitwarden` | 2026.10.4 | Wayland, with the flags below |
+| VS Code | `visual-studio-code-bin` | 1.147.0 | Wayland |
+| Zed | `zed` | 1.29.3 | Wayland |
+| Obsidian | `obsidian` | 1.15.1 | Wayland |
+| LocalSend | `localsend` | 1.19.0 | Wayland |
+| Aether | `aether` | 4.33.0 | Wayland |
+| Tensaku | `tensaku` | 0.29.0 | Wayland |
+| cliamp | `cliamp` | 2.4.1 | `--version` only |
+| Herdr | `herdr` | 0.9.5 | `--version` only |
+
+The old wrappers passed `--ozone-platform=wayland --enable-wayland-ime`.
+VS Code reads them from `~/.config/code-flags.conf`. Bitwarden has no flags
+file and opened under XWayland without them, so
+`~/.local/share/applications/bitwarden.desktop` overrides the packaged entry
+with the two flags.
+
+Removed at the owner's request, not migrated: 1Password, the 1Password CLI,
+Brave, Zen, Cursor, Sublime Text and OpenClaw. Their profile directories under
+`~/.config` were left in place.
+
+## Still outside pacman
+
+`portal-state` lists these as "apps outside pacman".
+
+| App | Installed | Why |
 | --- | --- | --- |
-| 1Password | 8.12.40 | `1password` 8.12.48 |
-| 1Password CLI | 2.41.0 | `1password-cli` 2.42.0 |
-| Aether | 4.32.0 | `aether` 4.33.0 |
-| Bitwarden | 2026.9.1 | `bitwarden` 2026.10.4 |
-| Bitwarden CLI | 2026.9.1 | `bitwarden-cli` 2026.2.0, older |
-| Brave | 1.97.56 | `brave-bin` 1.100.59 |
-| cliamp | 2.3.0 | `cliamp` 2.4.1 |
-| VS Code | 1.141.1 | `visual-studio-code-bin` 1.147.0 |
-| Cursor | 3.24.12 | `cursor-bin` 3.31.15 |
-| Herdr | 0.9.1 | `herdr` 0.9.5 |
-| LocalSend | 1.18.2 | `localsend` 1.19.0 |
-| Obsidian | 1.14.4 | `obsidian` 1.15.1 |
-| Ollama | 0.40.3 | `ollama` 0.35.0, older |
-| OpenClaw | 2026.10.2 | `openclaw` 2026.11.7 |
-| Sublime Text | 4215 | `sublime-text-4` 4.4215, same |
-| Tensaku | 0.29.0 | `tensaku` 0.29.0, same |
-| Zed | 1.23.3 | `zed` 1.29.3 |
-| Zen | 1.23.2b | `zen-browser-bin` 1.24.3b |
-| LM Studio | 0.4.26-4 | none |
+| Ollama | 0.40.3 | The package is older (0.35.0) |
+| Bitwarden CLI (`bw`) | 2026.9.1 | The package is older (2026.2.0) |
+| LM Studio | 0.4.26-4 | No package |
 
-All packages named are in the `omarchy` repository for aarch64, except
-`bitwarden-cli` in `extra`.
-
-Also copied by hand into `~/.local/bin`: `mise` 2026.10.9 (the `omarchy`
-repository has `mise-bin` 2026.11.13), `yay` 13.0.1 (`yay` 13.1.0), `bc` and
-`ninja`.
+Each lives in `~/.local/share/odin-apps/<name>/<version>/` with a wrapper in
+`~/.local/bin`. Nothing updates them. `bc` and `ninja` in `~/.local/bin` are
+also copied binaries.
 
 ## Agent CLIs and gh
 
-Stock Omarchy declares these in `/etc/mise/conf.d/omarchy-tools.toml` at
-`latest`, installed on first use and updated by mise.
+| Tool | Source | Version on 2026-11-25 |
+| --- | --- | --- |
+| Claude Code | mise | 2.1.332 |
+| Codex | mise | 0.172.0 |
+| OpenCode | mise | 2.4.1 |
+| gh | mise | 2.105.0 |
+| Pi | package `pi-coding-agent`, as Omarchy r8308 ships it | 1.6.0 |
+| Grok | its own updater in `~/.grok/bin`, started by `~/.local/bin/grok` | 1.0.92 |
 
-| Tool | State on 2026-11-24 |
+The fixed copies under `~/.local/share/odin-harnesses/` (OpenCode 1.19.0, Pi
+0.73.1, Grok 1.0.60) and the native Claude Code and Codex links were removed.
+Node is installed twice: pacman 26.13.1 and mise 26.12.0.
+
+## Held migrations from r8160 to r8308
+
+The 21 new migrations were read and none was run by the migration runner.
+
+| Disposition | Migrations |
 | --- | --- |
-| Claude Code | mise 2.1.332, installed 2026-11-24. The earlier native 2.1.292 link remains in `~/.local/bin`, behind mise on a login `PATH` |
-| Codex | mise 0.172.0, installed 2026-11-24. The earlier standalone 0.163.0 link remains in `~/.local/bin`, behind mise |
-| gh | mise 2.105.0, upgraded from 2.102.0 on 2026-11-24 |
-| Grok | Self-updating 1.0.92 in `~/.grok/bin`. An unused 1.0.60 is in `~/.local/share/odin-harnesses/grok` |
-| OpenCode | Fixed 1.19.0 in `odin-harnesses` with update checks off, and 2.4.1 in mise |
-| Pi | Fixed 0.73.1 in `odin-harnesses` in offline mode, and 1.6.0 in mise |
-| Node | pacman 26.13.1 and mise 26.12.0 |
+| Applied by hand | 1794472964 (`xdg-user-dirs` marked explicit), 1795318856 (Pi as a package), 1795294173 and 1795372675 and 1795376239 (Pi defaults through `omarchy-agent-pi-defaults`), 1795538865 (user manager reload) |
+| Already met | 1795380483 (no `omarchy.local-models` entry in `shell.json`) |
+| Other hardware | 1794864665, 1795284903, 1795337583, 1795348551, 1795354093, 1795430592, 1795450903, 1795551325, 1795570820 |
+| Not applied | 1795354646 (Podman and crun), 1795354955 (kmscon), 1795441583 (shutdown ramfs timer, needs mkinitcpio), 1795507470 (Firefox update policy), 1795509904 (zram and reclaim tuning: the Portal has no swap and keeps its own sysctl file) |
 
-## Order of work
+## Open
 
-1. Run a reviewed update. It refreshes the sync databases, which every
-   package install below needs.
-2. Install `mise-bin` and `yay` as packages and remove the copied binaries.
-3. Move each packaged app to its package, one at a time: install, check that
-   it starts and keeps its profile, then remove its `odin-apps` directory,
-   wrapper and launcher entry. Browsers and password managers go last.
-4. Keep Ollama, the Bitwarden CLI and LM Studio by hand until a package is
-   current, with an installer and a version file in `native/`.
-5. Keep one copy of each agent CLI, the mise one, and remove the fixed copies.
-6. Remove the `btsouth` repository, duplicate launcher entries and orphans.
+- Remove the `btsouth` repository, the 11 orphan packages and the duplicate
+  Halo launcher entry.
+- Decide on one Node.
+- Give Ollama, `bw` and LM Studio an installer with a version file in
+  `native/`, or move them when a current package exists.
+- Firefox update policy (1795507470) and Podman (1795354646) are undecided.

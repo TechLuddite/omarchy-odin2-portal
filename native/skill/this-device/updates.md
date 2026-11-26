@@ -7,7 +7,7 @@ system update.
 
 | Guard | Location | Effect |
 | --- | --- | --- |
-| Command wrapper | `/usr/local/bin/omarchy`, `omarchy-update`, `omarchy-migrate` | `omarchy update`, `omarchy up`, `omarchy migrate` and the two direct commands print a notice and exit 1. Other `omarchy` subcommands pass through to `/usr/bin/omarchy` |
+| Command wrapper | `/usr/local/bin/omarchy`, `omarchy-update`, `omarchy-migrate`, and the same three names in `/usr/local/lib/odin-portal-update/guard-bin`, which `~/.config/hypr/odin-path.lua` puts first in the desktop session's `PATH` | `omarchy update`, `omarchy up`, `omarchy migrate` and the two direct commands print a notice and exit 1. Other `omarchy` subcommands pass through to `/usr/bin/omarchy` |
 | pacman hook | `/etc/pacman.d/hooks/00-odin-portal-transaction.hook`, running `/usr/local/lib/odin-portal-update/transaction-guard.py` | Aborts before the transaction unless a root-only one-use permit matches the pacman process, its exact archive arguments and their SHA256 |
 
 The hook covers install, upgrade and removal of: `omarchy*`, `hyprland`,

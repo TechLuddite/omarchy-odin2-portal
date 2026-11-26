@@ -24,6 +24,17 @@ one-use permit tied to an actual pacman PID, exact archive arguments and SHA256s
 It is removed after the transaction. Other application-only package operations
 are outside this hook unless they also change a protected integration package.
 Stock migration invitation services are masked so they cannot offer bulk replay.
+
+Omarchy's `default/hypr/envs.lua` puts `$OMARCHY_PATH/bin` first in `PATH` for
+every process Hyprland starts, ahead of the wrappers in `/usr/local/bin`. The
+directory `/usr/local/lib/odin-portal-update/guard-bin` holds links for
+`omarchy`, `omarchy-update` and `omarchy-migrate` only, each to
+`../omarchy-portal-command`. `odin-path.lua`, installed as
+`~/.config/hypr/odin-path.lua` and loaded by a `require("hypr.odin-path")` line
+at the end of `~/.config/hypr/hyprland.lua`, puts that directory first. Both
+were installed by hand on the reference unit on 2026-11-26. `adopt-system.py`
+does not create them yet.
+
 Omarchy's first-run step treats a masked unit as a failure: with
 `omarchy-migrate-notify.service` or `omarchy-sleep-lock.service` masked,
 `omarchy-provision-first-run` reruns at every login and repeats the welcome,

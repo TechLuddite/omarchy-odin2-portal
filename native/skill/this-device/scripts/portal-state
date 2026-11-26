@@ -18,6 +18,7 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parent.parent
 ROOT = Path(os.environ.get("PORTAL_STATE_ROOT", "/"))  # tests point this at a fixture
 WRAPPER_MARK = "reviewed Portal transaction"
+WRAPPER_PATHS = ("/usr/local/bin/omarchy", "/usr/local/lib/odin-portal-update/guard-bin/omarchy")
 SYSTEM_UNITS = ("odin2-portal-hardware.service", "odin-steam-guest.service")
 USER_UNITS = ("odin-controls.service", "voxtype.service", "bugs-overlay.service")
 MAINLINE_FILES = (
@@ -109,7 +110,7 @@ def check_guards():
                 "the stock updater is not blocked by this command")
     if ROOT == Path("/"):
         found = shutil.which("omarchy")
-        state = "ok" if found == "/usr/local/bin/omarchy" else "fail"
+        state = "ok" if found in WRAPPER_PATHS else "fail"
         add("omarchy on PATH", state, found or "not found",
             "" if state == "ok" else "PATH reaches the stock command first")
     hook = path("etc/pacman.d/hooks/00-odin-portal-transaction.hook")

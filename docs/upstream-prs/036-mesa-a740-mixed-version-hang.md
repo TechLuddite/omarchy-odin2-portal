@@ -135,5 +135,13 @@ under `/var/lib/odin-portal-update/c036-preempt-test/20261126T035957Z/`.
 They hold local paths and are not published.
 
 The guest was returned to 26.3.1 the same evening from the copy taken before
-the test, and `odin-steam-guest-mesa-check` exits 0. Not yet done: the reply
-on the issue, and the wait-for-idle build.
+the test, and `odin-steam-guest-mesa-check` exits 0. The Portal was rebooted to the
+installed kernel afterwards: preemption reads `-1`, four ringbuffers, no
+failed unit.
+
+The maintainer approved the reply and it was posted on issue 16976 on
+2026-11-25. It gives the three runs, offers the crash dumps and asks whether
+the wait-for-idle build is wanted on the host alone or in the 26.2.4 guest as
+well. Copies of the three dumps with the `cmdline` line replaced are kept in
+the private evidence, compressed, ready to attach. `comm` is `dxvk-submit` in
+each and was left. The wait-for-idle build waits for the answer.

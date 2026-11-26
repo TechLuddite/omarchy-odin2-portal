@@ -107,3 +107,33 @@ Planned order, each step with the owner's go-ahead:
 
 Open before step 3: `fastboot` is not installed on the desktop
 (`android-tools` is absent).
+
+## Preemption test, 2026-11-25
+
+Result: the hang also occurs with preemption off. Run on the reference
+Portal with the owner launching the games. Kernel
+`7.4.0-rc4-ll-portal-clean+` in every run, host `mesa` 1:26.3.1-3, guest
+Turnip 26.2.4 restored from the 2026-11-22 copy, Steam started with
+`ODIN_STEAM_ALLOW_MESA_MISMATCH=1`. Times are PST.
+
+| Run | Preemption | Game | Launch | Recovery | Kernel log |
+| --- | --- | --- | --- | --- | --- |
+| Control | on, 4 ringbuffers | Alien Isolation | 21:21:39 | 21:22:46, 67 s | `gpu fault ring 2 … status 00E504E7`, `hangcheck recover!`, offending task `dxvk-submit`. 10 `type=TRANSLATION source=BR_SP` faults in the 9 s before |
+| Control | on | Dead Space | not read | 21:30:27 | `gpu fault ring 2 … status 00E705E7`, same recovery and task, no translation fault |
+| Test | off, 1 ringbuffer | Alien Isolation | 21:35:58 | 21:40:04, 246 s | `gpu fault ring 0 … status 00E41007`, same recovery and task. 299 translation faults from 21:36:55 to 21:40:03 |
+
+The test run was a RAM boot of the prepared image with `fastboot boot`.
+Read back before the launch: `/proc/cmdline` ends in
+`msm.enable_preemption=0`, the parameter reads `0`, the GPU debug file lists
+one ringbuffer, no unit failed and `/boot/KERNEL` kept its hash. The owner
+reported a lower frame rate and constant stutter in the test run before the
+hang. One run per configuration, so the longer time to the hang with
+preemption off is not a finding.
+
+Three kernel GPU crash dumps and both kernel logs are kept on the device
+under `/var/lib/odin-portal-update/c036-preempt-test/20261126T035957Z/`.
+They hold local paths and are not published.
+
+The guest was returned to 26.3.1 the same evening from the copy taken before
+the test, and `odin-steam-guest-mesa-check` exits 0. Not yet done: the reply
+on the issue, and the wait-for-idle build.

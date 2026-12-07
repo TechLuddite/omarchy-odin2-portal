@@ -50,7 +50,10 @@ What it installs:
 
 - `~/.config/systemd/user/odin-llama-router.service`
 - `~/.config/odin-inference/models.ini` (generated from local GGUF models on
-  first install and preserved on later runs unless `--refresh-preset` is passed)
+  first install and preserved on later runs unless `--refresh-preset` is passed;
+  skips `mmproj*`, `dspark-*`, and secondary multi-shard files)
+- `odin-local` provider entry in `~/.pi/agent/models.json` when `~/.pi/agent`
+  exists (preserving existing providers; pass `--no-sync-pi` to skip)
 
 Key runtime settings:
 

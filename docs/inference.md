@@ -82,6 +82,8 @@ KleidiAI, zero Adreno GPU faults in `dmesg`):
 | `Qwen3.5-4B` (`Q4_K_M`, `rpk=1`) | 2.54 GiB / 4.21B | 37.73 pp / 10.28 tg | 81.12 pp / 9.06 tg | 83.49 pp / 8.08 tg |
 | `LFM2.5-8B-A1B` (`Q4_0`) | 4.50 GiB / 8.47B (1.5B act) | 75.15 pp / 31.22 tg | 193.94 pp / 22.41 tg | 211.82 pp / 16.59 tg |
 | `granite-4.0-h-tiny` (`Q4_0`) | 3.69 GiB / 6.94B (1B act) | 84.32 pp / 27.27 tg | 162.89 pp / 16.81 tg | 209.15 pp / 11.51 tg |
+| `Inkling-2-Mini-GSQ-RCO` (`IQ2_S`) | 8.35 GiB / 26.07B looped MoE | 8.88 pp / 6.05 tg | 11.42 pp / 5.36 tg | 11.89 pp / 3.48 tg |
+| `Qwen4-35B-A3B` (`UD-IQ1_S`, `--lazy-mode on`) | 9.08 GiB active + 10.73 GiB Engram / 56.38B (3B act) | 18.75 pp / 9.66 tg | 35.49 pp / 8.40 tg | 36.10 pp / 6.38 tg |
 
 End-to-end `llama-server` on `LFM2.5-8B-A1B-Q4_0.gguf` (40p / 160g short gen,
 1675p / 96g long prefill):
@@ -125,6 +127,12 @@ End-to-end `llama-server` on `LFM2.5-8B-A1B-Q4_0.gguf` (40p / 160g short gen,
 - **Ruled out: partial GPU layer offload.** Testing `-ngl 10`, `20`, and `30`
   on `gemma-4-E4B` landed strictly between `-ngl 0` (best decode) and `-ngl 99`
   (best prefill and thermals).
+- **Ruled out: MoE speculative drafting on bandwidth-bound ARM64.** Adding
+  `dspark-Inkling-2-Mini-Q8_0.gguf` (`--spec-type draft-dspark`) to
+  `Inkling-2-Mini-GSQ-RCO-IQ2_S` reduced pure CPU generation from 6.3 to
+  5.0 tok/s, and enabling embedded `--spec-type draft-mtp` on
+  `Qwen4-35B-A3B-UD-IQ1_S` Hybrid reduced generation from 8.40 to 7.0 tok/s
+  because multi-token verification reads additional routed experts per step.
 
 ## Native router service (`odin-llama-router.service`)
 
@@ -132,7 +140,9 @@ End-to-end `llama-server` on `LFM2.5-8B-A1B-Q4_0.gguf` (40p / 160g short gen,
 as a `systemd --user` service bound to `127.0.0.1:8088` with `CPUAffinity=3-7`,
 `Nice=10`, `--models-max 1`, `--sleep-idle-seconds 300`, `--offline`, and
 `--no-webui`. Each local model gets a Portal-tuned preset in
-`~/.config/odin-inference/models.ini`.
+`~/.config/odin-inference/models.ini`, and `install-llama-router.py` registers
+an `odin-local` provider in `~/.pi/agent/models.json` (preserving existing
+providers such as `odin-desktop`) so `pi` can load any preset on demand.
 
 Verified live on 2026-12-07 on the reference Portal (12 presets from 7 GGUFs):
 
@@ -141,6 +151,12 @@ Verified live on 2026-12-07 on the reference Portal (12 presets from 7 GGUFs):
 - `gemma-4-e4b-vk` (headless Turnip Vulkan under `systemd --user`): 18.15 s
   wall including model swap and cold load, 7.52 tok/s tg, router and worker
   both pinned to `3-7`, `loaded_after_swap=['gemma-4-e4b-vk']`.
+- `qwen4-35b-a3b` -> `inkling-2-mini` swap (16 presets across 9 GGUFs,
+  `odin-local` registered in `~/.pi/agent/models.json` alongside existing
+  `odin-desktop` entries and verified in `pi --list-models`): `qwen4-35b-a3b`
+  17.25 s wall including cold load (8.12 tok/s tg, pinned `3-7`), swapped
+  cleanly to `inkling-2-mini` in 24.85 s wall (4.71 tok/s tg, pinned `3-7`,
+  `loaded_after_swap=['inkling-2-mini']`).
 
 ## Qualcomm Hexagon v73 CDSP NPU status
 

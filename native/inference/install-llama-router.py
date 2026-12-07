@@ -46,10 +46,87 @@ DEFAULT_MODEL_ROOTS = (
 
 # Filenames to skip when auto-discovering standalone chat/completion GGUFs.
 SKIP_PREFIXES = ("mmproj", "dspark-")
+SHARD_RE = re.compile(r"-(\d{5})-of-(\d{5})\.gguf$", re.IGNORECASE)
+
+# Human-readable metadata for pi (~/.pi/agent/models.json) provider sync.
+PI_MODEL_META = {
+    "lfm2.5-8b-a1b": ("LFM2.5 8B-A1B MoE (CPU 30t/s)", False, 8192, 4096),
+    "lfm2.5-8b-a1b-vk": ("LFM2.5 8B-A1B MoE (Turnip Vulkan)", False, 8192, 4096),
+    "qwen4-35b-a3b": ("Qwen4 35B-A3B UD-IQ1_S (Hybrid lazy-mode)", True, 16384, 8192),
+    "qwen4-35b-a3b-cpu": ("Qwen4 35B-A3B UD-IQ1_S (CPU lazy-mode)", True, 16384, 8192),
+    "inkling-2-mini": ("Inkling 2 Mini IQ2_S (Hybrid)", True, 16384, 8192),
+    "inkling-2-mini-cpu": ("Inkling 2 Mini IQ2_S (CPU)", True, 16384, 8192),
+    "gemma-4-e4b": ("Gemma 4 E4B Q4_K_M (Hybrid)", True, 8192, 4096),
+    "gemma-4-e4b-vk": ("Gemma 4 E4B Q4_K_M (Turnip Vulkan)", True, 8192, 4096),
+    "qwen3.5-4b": ("Qwen3.5 4B Q4_0 (CPU KleidiAI)", True, 8192, 4096),
+    "qwen3.5-4b-vk": ("Qwen3.5 4B Q4_0 (Turnip Vulkan)", True, 8192, 4096),
+    "qwen3.5-4b-q4km": ("Qwen3.5 4B Q4_K_M (Hybrid)", True, 8192, 4096),
+    "granite-4.0-h-tiny": ("Granite 4.0 H-Tiny Q4_0 (CPU 27t/s)", False, 8192, 4096),
+    "granite-4.0-h-tiny-vk": ("Granite 4.0 H-Tiny Q4_0 (Turnip Vulkan)", False, 8192, 4096),
+    "nemotron-3.5-bolt-e4b": ("Nemotron 3.5 Bolt E4B (Hybrid)", True, 8192, 4096),
+    "nemotron-3.5-bolt-e4b-vk": ("Nemotron 3.5 Bolt E4B (Turnip Vulkan)", True, 8192, 4096),
+    "bonsai-27b": ("Bonsai 27B Q1_0 (Turnip Vulkan)", False, 4096, 2048),
+}
 
 # Curated SM8550 Portal presets keyed by exact GGUF basename.
 # Each entry maps to one or more (section_name, extra_options) definitions.
 CURATED_PRESETS = {
+    "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf": [
+        (
+            "qwen4-35b-a3b",
+            {
+                "n-gpu-layers": "0",
+                "lazy-mode": "on",
+                "cache-type-k": "q8_0",
+                "cache-type-v": "q8_0",
+                "ctx-size": "16384",
+                "temp": "1.0",
+                "top-p": "0.95",
+                "top-k": "20",
+            },
+        ),
+        (
+            "qwen4-35b-a3b-cpu",
+            {
+                "device": "none",
+                "n-gpu-layers": "0",
+                "lazy-mode": "on",
+                "cache-type-k": "q8_0",
+                "cache-type-v": "q8_0",
+                "ctx-size": "16384",
+                "temp": "1.0",
+                "top-p": "0.95",
+                "top-k": "20",
+            },
+        ),
+    ],
+    "Inkling-2-Mini-GSQ-RCO-IQ2_S.gguf": [
+        (
+            "inkling-2-mini",
+            {
+                "n-gpu-layers": "0",
+                "cache-type-k": "q8_0",
+                "cache-type-v": "q8_0",
+                "ctx-size": "16384",
+                "temp": "1.0",
+                "top-p": "1.0",
+                "top-k": "0",
+            },
+        ),
+        (
+            "inkling-2-mini-cpu",
+            {
+                "device": "none",
+                "n-gpu-layers": "0",
+                "cache-type-k": "q8_0",
+                "cache-type-v": "q8_0",
+                "ctx-size": "16384",
+                "temp": "1.0",
+                "top-p": "1.0",
+                "top-k": "0",
+            },
+        ),
+    ],
     "LFM2.5-8B-A1B-Q4_0.gguf": [
         (
             "lfm2.5-8b-a1b",
@@ -192,6 +269,9 @@ def discover_ggufs(roots: list[Path]) -> list[Path]:
             lower = name.lower()
             if any(lower.startswith(prefix) for prefix in SKIP_PREFIXES):
                 continue
+            shard = SHARD_RE.search(name)
+            if shard and int(shard.group(1)) > 1:
+                continue
             # Preserve first match by root priority.
             found.setdefault(name, gguf.resolve())
     return list(found.values())
@@ -268,11 +348,68 @@ def backup_file(path: Path, backup_dir: Path) -> None:
     shutil.copy2(path, backup_dir / path.name)
 
 
-def atomic_write(path: Path, content: str) -> None:
+def atomic_write(path: Path, content: str, mode: int | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.new")
     tmp.write_text(content, encoding="utf-8")
+    if mode is not None:
+        os.chmod(tmp, mode)
     tmp.replace(path)
+
+
+def sync_pi_models(host: str, port: int, model_ids: list[str], backup_dir: Path, dry_run: bool) -> None:
+    pi_dir = Path.home() / ".pi/agent"
+    if not pi_dir.is_dir():
+        return
+    models_json = pi_dir / "models.json"
+    if models_json.is_file():
+        data = json.loads(models_json.read_text(encoding="utf-8"))
+        orig_mode = os.stat(models_json).st_mode & 0o777
+    else:
+        data = {"providers": {}}
+        orig_mode = 0o600
+    providers = data.setdefault("providers", {})
+
+    # Order preferred daily drivers first, then any remaining discovered presets.
+    preferred_order = list(PI_MODEL_META.keys())
+    ordered_ids = [mid for mid in preferred_order if mid in model_ids] + [
+        mid for mid in sorted(model_ids) if mid not in preferred_order
+    ]
+    entries = []
+    for mid in ordered_ids:
+        display, reasoning, ctx_win, max_tok = PI_MODEL_META.get(mid, (mid, False, 8192, 4096))
+        entries.append(
+            {
+                "id": mid,
+                "name": display,
+                "reasoning": reasoning,
+                "input": ["text"],
+                "contextWindow": ctx_win,
+                "maxTokens": max_tok,
+                "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
+            }
+        )
+
+    providers["odin-local"] = {
+        "baseUrl": f"http://{host}:{port}/v1",
+        "api": "openai-completions",
+        "apiKey": "odin-local",
+        "models": entries,
+        "compat": {
+            "supportsDeveloperRole": False,
+            "supportsReasoningEffort": False,
+            "supportsStore": False,
+            "supportsUsageInStreaming": True,
+        },
+    }
+
+    rendered = json.dumps(data, indent=2) + "\n"
+    changed = sha256_file(models_json) != sha256_bytes(rendered.encode("utf-8"))
+    print(f"pi_models:    {models_json} (provider=odin-local, {len(entries)} models, {'update' if changed else 'unchanged'})")
+    if dry_run or not changed:
+        return
+    backup_file(models_json, backup_dir)
+    atomic_write(models_json, rendered, mode=orig_mode)
 
 
 def run_systemctl(*args: str, check: bool = True) -> subprocess.CompletedProcess:
@@ -370,6 +507,8 @@ def cmd_install(args: argparse.Namespace) -> int:
 
     print(f"endpoint: http://{args.host}:{args.port}/v1")
     print(f"router_models ({len(models)}): {', '.join(models)}")
+    if not args.no_sync_pi:
+        sync_pi_models(args.host, args.port, models, backup_dir, dry_run=False)
     return 0
 
 
@@ -424,6 +563,11 @@ def parse_args() -> argparse.Namespace:
                 "--refresh-preset",
                 action="store_true",
                 help="Regenerate ~/.config/odin-inference/models.ini even if it already exists",
+            )
+            sp.add_argument(
+                "--no-sync-pi",
+                action="store_true",
+                help="Do not register the odin-local provider in ~/.pi/agent/models.json",
             )
             sp.add_argument("--dry-run", action="store_true", help="Report planned actions without writing")
 

@@ -189,3 +189,28 @@ Verified live on 2026-12-07 on the reference Portal (`7.4.0-rc4-ll-portal-clean+
    `fastrpc-cdsp` and `dma_heap/system`) so desktop-user `HTP0` sessions can
    allocate multi-GiB scattered system DMA-BUF buffers and benchmark full
    `-ngl 99` Hexagon v73 offload against Turnip Vulkan and 5-core KleidiAI CPU.
+
+## Upstream `omarchy-local-ai` status (`C037`)
+
+Checked on 2026-12-07 against `omacom/omarchy-local-ai` `master`
+(`7e11ee3ef3b5`):
+
+- Upstream `omacom/omarchy#17977` ([C029](upstream-prs/029-qualcomm-platform-needs-uefi.md))
+  and `omacom/omarchy#21464` (Hexagon NPU udev rule) are merged. Because
+  `#17977` intentionally classifies non-UEFI device-tree Qualcomm devices as
+  `aarch64`, the Portal prints `aarch64` from `omarchy-hw-platform`.
+- Open `omacom/omarchy-local-ai` PR #203 adds `qualcomm_gpus()` for Snapdragon
+  X2 Elite (`qcom,glymur`) but gates on `platform == "aarch64-qualcomm"`,
+  reports 100% of RAM instead of Turnip's 75% Vulkan device-local heap, and
+  omits the 16 GB RAM class and SM8550/QCS8550.
+- Local prototype branch `portal/qualcomm-sm8550-turnip` (`dbbe4b217ae2`,
+  tracked in [C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md))
+  extends `agent_local.py` and `tests/engine-test.sh` to detect both UEFI
+  (`aarch64-qualcomm`) and non-UEFI (`aarch64`) Qualcomm Turnip GPUs with a
+  75% memory share and 16 GB / 48 GB RAM classes. All 675 engine checks and
+  20 unittest tests pass, and running `machine_profile()` read-only on the
+  Portal returns `qualcomm-adreno-740`, `ram_class = 16`, and
+  `memory_gib = 11.36` (matching Mesa 26.3.1 Turnip).
+- Any future containerized Turnip `llamacpp` image for Adreno 740 must account
+  for [C036](upstream-prs/036-mesa-a740-mixed-version-hang.md) (Mesa issue
+  16976) so host and container Mesa releases do not mismatch across `26.3.1`.

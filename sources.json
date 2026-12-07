@@ -908,6 +908,15 @@
       "inspected_on": "2026-12-06",
       "purpose": "Built natively on the Portal to provide libcdsprpc.so, cdsprpcd, and fastrpc_test for Hexagon v73 CDSP FastRPC verification. No source is redistributed in this repository.",
       "license": "BSD-3-Clause"
+    },
+    {
+      "name": "omarchy-local-ai",
+      "repo": "omacom/omarchy-local-ai",
+      "url": "https://github.com/omacom/omarchy-local-ai",
+      "ref": "7e11ee3ef3b551a5d0369d75d3150327906f3d25",
+      "inspected_on": "2026-12-07",
+      "purpose": "Inspected for ARM64 Qualcomm Turnip GPU detection and 16 GB RAM class support; local prototype branch portal/qualcomm-sm8550-turnip at dbbe4b217ae2 (C037). No source is redistributed in this repository.",
+      "license": "MIT"
     }
   ]
 }

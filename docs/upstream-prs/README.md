@@ -39,7 +39,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C026](026-nvim-repackage-build-tree.md) | Neovim package-only source isolation | Omarchy packages | Draft PR 2116 open |
 | [C027](027-controller-os-mode-grab-note.md) | Document that OS mode hides the controller from other readers | Controller Control | [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) open |
 | [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) open |
-| [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) open |
+| [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) merged |
 | [C030](030-kernel-htr3212-leds.md) | HTR3212 joystick ring LEDs in IS31FL32xx | Linux | Draft, v4 on fork, author outreach sent 2026-11-18 |
 | [C031](031-kernel-ayn-odin2-gamepad.md) | AYN Odin 2 gamepad driver with rear grips | Linux | Draft, button codes open, author outreach sent 2026-11-18 |
 | [C032](032-kernel-portal-touch-orientation.md) | Portal device tree touch orientation | Linux | Patch on fork, not sent |
@@ -47,6 +47,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | Sent to the lists 2026-11-20 (two patches), awaiting review |
 | [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | [PR #19944](https://github.com/omacom/omarchy/pull/19944) closed as a duplicate of upstream PR 19545 |
 | [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | [Issue 16976](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976) open |
+| [C037](037-omarchy-local-ai-qualcomm-sm8550.md) | Detect Qualcomm SM8550/Adreno 740 Turnip GPUs and 16 GB RAM class | omarchy-local-ai | Prototype on local branch `portal/qualcomm-sm8550-turnip` (`dbbe4b217ae2`), overlaps open PR #203 |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.

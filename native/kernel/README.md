@@ -23,9 +23,9 @@ it for the first boot is possible in principle and untested here.
 
 ## Source
 
-Repository `TechLuddite/linux`, branch `portal/v7.4-rc4-clean-q6apm-v8`,
-commit `44d4158f1758`. It is `v7.4-rc4` plus the carried commits described in
-the mainline kernel record.
+Repository `TechLuddite/linux`, branch `portal/v7.4-rc4-clean-q6apm-v8-fan`,
+commit `901f3ffb03ec`. It is `v7.4-rc4` plus the carried commits described in
+the mainline kernel record (including the H8 Portal DTB fan detachment).
 
 ## Build (as run on 2026-11-23)
 
@@ -52,7 +52,8 @@ install command was not kept. Results to compare:
 - Release name `7.4.0-rc4-ll-portal-clean+`. The trailing `+` comes from the
   tree state, so a build from a clean tagged checkout may differ.
 - `arch/arm64/boot/Image` had SHA256 `64ea21c7…` and the device tree
-  `arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb` had `8b42c556…`.
+  `arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb` had `8d61c6c5…`
+  (previously `8b42c556…` before H8).
   A different compiler version changes the `Image` hash.
 - 327 modules.
 

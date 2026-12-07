@@ -43,11 +43,13 @@ Related pages:
 
 ## Linux kernel fork
 
-`TechLuddite/linux` tracks Linux mainline (v7.4-rc1, `6628e7d4c6b2`).
+`TechLuddite/linux` tracks Linux mainline (`v7.4-rc4`, `b6a9fa34ce41`; earlier `v7.4-rc1`, `6628e7d4c6b2`).
 
 | Branch | Content |
 | --- | --- |
-| `portal/v7.4-rc1-clean` | Installed Portal kernel. Mainline plus the draft drivers and fixes. Head `529a84ea8` includes the q6apm ack fix. |
+| `portal/v7.4-rc4-clean-q6apm-v8-fan` | Installed Portal kernel (since 2026-12-06). `portal/v7.4-rc4-clean-q6apm-v8` plus the H8 Portal DTB fan detachment (`901f3ffb03ec`). |
+| `portal/v7.4-rc4-clean-q6apm-v8` | Previous Portal kernel (`44d4158f1758`, 2026-11-23). Mainline 7.4-rc4 plus draft drivers and two-patch q6apm fix. |
+| `portal/v7.4-rc1-clean` | Earlier 7.4-rc1 Portal kernel. Mainline plus the draft drivers and fixes. Head `529a84ea8` includes the q6apm ack fix. |
 | `portal/v7.4-rc1-q6apm-ack` | The first revision of the q6apm ack fix alone ([C034](upstream-prs/034-kernel-q6apm-dai-ack.md)). |
 | `upstream/q6apm-dai-ack-v8-signed` | The q6apm fix as posted to the lists on 2026-11-20, two patches, head `a4bcae0a3` ([C034](upstream-prs/034-kernel-q6apm-dai-ack.md)). |
 | `portal/v7.4-rc1` | Mainline plus the carried ROCKNIX drivers, kept for comparison. |

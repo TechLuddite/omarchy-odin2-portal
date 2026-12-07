@@ -1,6 +1,6 @@
 # Boot recovery investigation, 2026-10-12
 
-## Current state (2026-11-23)
+## Current state (2026-12-06)
 
 This page is a dated record, oldest first. The state it ends in:
 
@@ -9,7 +9,7 @@ This page is a dated record, oldest first. The state it ends in:
 | Bootloader | ROCKNIX ABL 1.1.8 in both slots, slot A active, bootable and successful |
 | `vbmeta_a` | Empty native image, flags 3. Slot B's AVB metadata is still stock |
 | ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` |
-| `/boot/KERNEL` | Mainline `7.4.0-rc4-ll-portal-clean+`, SHA256 `818aa6e2…db0b` |
+| `/boot/KERNEL` | Mainline `7.4.0-rc4-ll-portal-clean+` (H8 fan DTB), SHA256 `0ecb2fa2…5912` |
 | `/boot/KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route, `3c6b2569…6763` |
 | `/boot/KERNEL.bak` | Earlier proven ROCKNIX 7.2.0 baseline, `e8b2e3cb…9f07` |
 | `/boot/RECOVERY.img` | RAM installer, `12912504…a259` |
@@ -387,3 +387,29 @@ boot` the desktop copy `KERNEL.7.4-rc1-ll-clean-d0878fee.img` over USB (its
 module tree is still installed), then write it as `KERNEL.new`, verify
 `d0878fee…` and rename it over `KERNEL`. The desktop copy of the new image is
 `KERNEL.7.4-rc4-ll-clean-v8-818aa6e2.img`, with `portal-7.4-rc4-ll-clean.config`.
+
+### Userspace fan control DTB update (2026-12-06)
+
+Done with the device owner's go-ahead and USB connected (backlog H8).
+
+`/boot/KERNEL` is now `7.4.0-rc4-ll-portal-clean+` with the updated Portal DTB
+from `TechLuddite/linux` branch `portal/v7.4-rc4-clean-q6apm-v8-fan`
+(`901f3ffb03ec`), SHA256
+`0ecb2fa27558cc27dbcd551545d223e20723ee9bbb1af4ed4921d0470f295912`.
+
+- Packing: unchanged `Image.gz` (`e21b5997…`), unchanged 327 modules in
+  `/usr/lib/modules/7.4.0-rc4-ll-portal-clean+`, unchanged ramdisk and command
+  line, with the new `qcs8550-ayntec-odin2portal.dtb` (`8d61c6c5…`) appended.
+  Repacking the previous `Image.gz` + `8b42c556…` DTB + ramdisk reproduced
+  `818aa6e2…` byte for byte before packing the candidate.
+- RAM boot first: `fastboot boot` reached Wi-Fi SSH cleanly with 0 failed of 27
+  `portal-state` checks, 0 `pwm-fan` thermal-zone bindings, `gpuss-0-thermal`
+  bound to `devfreq-3d00000.gpu`, CPU 90/95/110 C trips preserved, and
+  `odin2-portal-hardware` reporting `fan_owner: "helper"`. Auto, Manual and Max
+  fan modes were confirmed physically on the device.
+- Install: written as `/boot/KERNEL.new`, verified after dropping caches,
+  renamed over `/boot/KERNEL` (`KERNEL.v3`, `KERNEL.bak` and `RECOVERY.img`
+  unchanged). Normal internal UFS reboot passed 27 of 27 `portal-state` checks
+  with `fan_owner: "helper"`, `fan_mode: "max"`, PWM 255 and 6367 RPM.
+- Rollback: `fastboot boot` the saved `818aa6e2…` image, then write as
+  `KERNEL.new`, verify and rename over `/boot/KERNEL`.

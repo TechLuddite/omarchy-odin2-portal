@@ -4,10 +4,12 @@ This page records the mainline Linux 7.4-rc1 candidates for the Portal, their
 RAM boot tests on 2026-11-07 and the follow-up changes. Installation and
 rollback are in [boot-recovery.md](boot-recovery.md).
 
-## Current state (2026-12-06)
+## Current state (2026-12-07)
 
-The Portal runs `7.4.0-rc4-ll-portal-clean+`, built from `TechLuddite/linux`
-branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`) with the config in
+The Portal runs `7.4.0-rc4-npu-ll-portal-clean+`, built from `TechLuddite/linux`
+branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`) with DMA-BUF heaps
+(`CONFIG_DMABUF_HEAPS=y`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`,
+`CONFIG_DMABUF_HEAPS_CMA=y`) and 128 MiB CMA (`CONFIG_CMA_SIZE_MBYTES=128`) in
 [native/kernel/](../native/kernel/README.md), which also holds the build and
 install procedure. The sections below are the dated record, oldest first.
 Candidate A and the 7.4-rc1 builds are history.

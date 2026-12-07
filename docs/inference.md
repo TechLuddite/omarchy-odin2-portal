@@ -21,9 +21,13 @@ Measured on 2026-12-06 and 2026-12-07 on the reference Portal:
   `qcom/sm8550/ayntec/cdsp.mbn`, `CDSP.HT.2.8-00906-KAILUA-1`, 8 IOMMU compute
   context banks, `UNSIGNED_PD_SUPPORT=1`, 8 MiB VTCM SRAM, 4x 128B HVX, HMX).
 - OS and kernel: `omarchy-dev 4.6.0.r8961.ga31cf3f-1`, mainline
-  `7.4.0-rc4-ll-portal-clean+` with `H8` fan-control DTB (`901f3ffb03ec`,
-  `/boot/KERNEL` `0ecb2fa2…`), `odin2-portal-hardware` `fan_owner: "helper"`,
-  `fan_mode: max` (PWM 255, ~6370 to 6397 RPM), CPU policies on `performance`.
+  `7.4.0-rc4-npu-ll-portal-clean+` (built from `portal/v7.4-rc4-clean-q6apm-v8-fan`
+  `901f3ffb03ec`, `/boot/KERNEL` `5b444e0a…`, `CONFIG_DMABUF_HEAPS=y`,
+  `CONFIG_DMABUF_HEAPS_SYSTEM=y`, `CONFIG_DMABUF_HEAPS_CMA=y`,
+  `CONFIG_CMA_SIZE_MBYTES=128`, 8 GiB `zstd` zram swap via
+  `odin-zram-swap.service`, and `70-qualcomm-hexagon-npu.rules`),
+  `odin2-portal-hardware` `fan_owner: "helper"`, `fan_mode: max` (PWM 255,
+  ~6370 to 6397 RPM), CPU policies on `performance`.
 - Native inference build: `ggml-org/llama.cpp` at `bfc7585f888b552474a0e9a5a5be441ed2b378e4`
   compiled natively on the Portal with `-DGGML_VULKAN=ON`,
   `-DGGML_CPU_KLEIDIAI=ON`, `-DGGML_NATIVE=OFF`, and
@@ -140,7 +144,7 @@ Verified live on 2026-12-07 on the reference Portal (12 presets from 7 GGUFs):
 
 ## Qualcomm Hexagon v73 CDSP NPU status
 
-Verified live on 2026-12-07 on the reference Portal (`7.4.0-rc4-ll-portal-clean+`):
+Verified live on 2026-12-07 on the reference Portal (`7.4.0-rc4-npu-ll-portal-clean+`):
 
 1. **Hardware and firmware confirmed.** Probing `/dev/fastrpc-cdsp` via
    `FASTRPC_IOCTL_GET_DSP_INFO` confirmed that `remoteproc1`
@@ -154,41 +158,49 @@ Verified live on 2026-12-07 on the reference Portal (`7.4.0-rc4-ll-portal-clean+
    matching DSP image (`CDSP.HT.2.8-00906-KAILUA-1_20240104_214203`), readable
    read-only via `debugfs` without mounting `dsp_a` or unpacking an external
    backup. Never commit any file extracted from `dsp_a` to Git.
-3. **End-to-end unsigned PD and `ggml-hexagon` execution confirmed.**
-   - Built `qualcomm/fastrpc` (`cee3789f0dad7238908acf3c6fded7d17a71ba6a`)
-     natively on the Portal into `~/.local/fastrpc/`. With
-     `fastrpc_shell_unsigned_3` exposed under `/usr/lib/dsp/cdsp/`,
-     `fastrpc_test -d 3 -U 1 -t linux` passed `libcalculator.so`
-     (`Sum = 499500`, `Max = 999`), `libmultithreading.so`, and the FARF and
-     `HAP_mem` tests of `libhap_example.so` on domain 3 (`nsp1000`).
-   - Cross-compiled `ggml-org/llama.cpp` (`bfc7585f888b`) with
-     `ghcr.io/snapdragon-toolchain/arm64-linux:v0.8`
-     (`arm64-linux-snapdragon-release`, `libggml-hexagon.so` +
-     `libggml-htp-v73.so`) and deployed to `~/Projects/llama.cpp/pkg-hexagon/`.
-   - `llama-bench --list-devices` enumerated `HTP0: Hexagon` (`Hexagon Arch
-     version v73`, domain `nsp1000:1000`). Running `llama-bench -dev HTP0
-     -ngl 1 -fa 1 -b 64 -ub 64 -t 5 -p 64 -n 16` on `Qwen3.5-4B-Q4_0.gguf`
-     opened an unsigned PD, loaded `libggml-htp-v73.so` on the CDSP
-     (`remote_handle64_open` succeeded), and completed (`47.89 pp64 /
-     11.06 tg16`).
-4. **Single remaining kernel blocker for full-model (`-ngl 99`) offload.**
-   The running kernel `7.4.0-rc4-ll-portal-clean+` has
-   `# CONFIG_DMABUF_HEAPS is not set`, so `/dev/dma_heap/system` does not
-   exist. `rpcmem_linux.c` logs
-   `Unable to open /dev/dma_heap/system, falling back to fastrpc ioctl`, which
-   allocates contiguous buffers from the 32 MiB kernel CMA pool
-   (`CmaTotal: 32768 kB`, `CmaFree: 15308 kB`). Full-model offload
-   (`Qwen3.5-4B-Q4_0 -ngl 99`) therefore fails at
-   `rpcmem_alloc(524288000)` (`failed to allocate HTP0 buffer of size
-   524288000`).
-5. **Next step (requires owner go-ahead for a kernel rebuild).** Enable
-   `CONFIG_DMABUF_HEAPS=y` and `CONFIG_DMABUF_HEAPS_SYSTEM=y` in
-   `native/kernel/config` (and `TechLuddite/linux`) on the next kernel build,
-   and install the upstream Omarchy udev rule from `omacom/omarchy#21464`
-   (`/etc/udev/rules.d/70-qualcomm-hexagon-npu.rules`: `uaccess` on
-   `fastrpc-cdsp` and `dma_heap/system`) so desktop-user `HTP0` sessions can
-   allocate multi-GiB scattered system DMA-BUF buffers and benchmark full
-   `-ngl 99` Hexagon v73 offload against Turnip Vulkan and 5-core KleidiAI CPU.
+3. **Kernel DMA-BUF heaps, CMA, udev ACL, and zram enabled.** Rebuilding
+   `7.4.0-rc4-npu-ll-portal-clean+` with `CONFIG_DMABUF_HEAPS=y`,
+   `CONFIG_DMABUF_HEAPS_SYSTEM=y`, `CONFIG_DMABUF_HEAPS_CMA=y`, and
+   `CONFIG_CMA_SIZE_MBYTES=128`, together with
+   `native/kernel/70-qualcomm-hexagon-npu.rules` (`uaccess` on
+   `/dev/fastrpc-cdsp` and `/dev/dma_heap/system`, matching
+   `omacom/omarchy#21464`) and `odin-zram-swap.service` (8 GiB `zstd` zram
+   swap), enabled unprivileged desktop-user `rpcmem_alloc` and full-model
+   `ggml-hexagon` offload. `fastrpc-healthcheck` reports
+   `System heap -> available`, and `fastrpc_test -d 3 -U 1 -t linux` passes
+   3 of 3 tests (`libcalculator.so`, `libmultithreading.so`, and
+   `libhap_example.so` including `HAP_perf`) as `techluddite`.
+4. **Full-model Hexagon v73 `HTP0` benchmark results (`Qwen3.5-4B-Q4_0.gguf`).**
+   Cross-compiled `ggml-org/llama.cpp` (`bfc7585f888b`) with
+   `ghcr.io/snapdragon-toolchain/arm64-linux:v0.8` (`libggml-hexagon.so` +
+   `libggml-htp-v73.so`) and `qualcomm/fastrpc` (`cee3789f0dad`), running as
+   unprivileged `techluddite` with `GGML_HEXAGON_HOSTBUF=0`:
+
+   | Backend (`Qwen3.5-4B Q4_0`, `cpu3-7`, `-t 5`) | `pp512` | `pp1024` | `tg128` | Peak CPU / GPU / NPU |
+   | --- | ---: | ---: | ---: | --- |
+   | Pure CPU KleidiAI (`-dev none`) | 48.17 tok/s | n/a | 11.70 tok/s | n/a |
+   | Adreno 740 Turnip Vulkan (`-ngl 99 -fa 1`) | 113.75 tok/s | n/a | 7.38 tok/s | n/a |
+   | Hexagon v73 `HTP0` (`-ngl 99 -fa 1 -b 512 -ub 256`) | **1109.99 to 1117.77 tok/s** | **1106.78 tok/s** | **15.96 to 16.49 tok/s** | **73.7 to 80.0 C / 54.7 to 56.3 C / 55.5 to 57.0 C** |
+   | Hexagon v73 `HTP0` (`-ngl 99 -fa 1 -b 2048 -ub 512`) | **1346.74 tok/s** | n/a | **16.39 tok/s** | n/a |
+
+   Hexagon v73 `HTP0` beats Adreno 740 Turnip Vulkan by **9.8x to 11.8x** on
+   prompt prefill and **2.2x** on decode, and beats 5-big-core KleidiAI CPU by
+   **23x to 28x** on prompt prefill and **1.4x** on decode while keeping the
+   NSP die at **55.5 to 57.0 C**. Coherent single-turn `llama-cli` generation
+   on `HTP0` (`-c 1024 -b 512 -ub 256`) ran at 16.0 tok/s with clean exit 0,
+   and immediate back-to-back runs reused `compute-cb@1` with zero IOVA leak.
+5. **32-bit FastRPC IOVA ceiling and mainline `fastrpc.c` abort-path leak.**
+   On SM8550, mainline `drivers/misc/fastrpc.c` uses `default_soc_data`
+   (`dma_addr_bits_cdsp = 32`), capping each `compute-cb@N` context bank to a
+   4 GiB IOVA window. Keeping `GGML_HEXAGON_HOSTBUF=0` and bounded batch sizes
+   (`-b 512 -ub 256`) keeps `Qwen3.5-4B Q4_0` comfortably inside 4 GiB IOVA.
+   If a process exceeds 4 GiB IOVA and terminates via `SIGABRT` mid-session
+   (with `-ERESTARTSYS` / `-512` on invoke teardown), mainline 7.4-rc4
+   `fastrpc_device_release()` leaks that session's `fastrpc_map` IOVA mappings
+   on that `compute-cb@N` until reboot; clean process exits release all IOVA
+   mappings cleanly. Larger 4.5 to 5 GiB models (`LFM2.5-8B-A1B`,
+   `gemma-4-E4B`) require either partial offload or widening
+   `dma_addr_bits_cdsp` past 32 bits if supported by the SM8550 CDSP firmware.
 
 ## Upstream `omarchy-local-ai` status (`C037`)
 

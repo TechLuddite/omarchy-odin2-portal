@@ -9,7 +9,7 @@ This page is a dated record, oldest first. The state it ends in:
 | Bootloader | ROCKNIX ABL 1.1.8 in both slots, slot A active, bootable and successful |
 | `vbmeta_a` | Empty native image, flags 3. Slot B's AVB metadata is still stock |
 | ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` |
-| `/boot/KERNEL` | Mainline `7.4.0-rc4-ll-portal-clean+` (H8 fan DTB), SHA256 `0ecb2fa2…5912` |
+| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` (H8 fan DTB + DMA-BUF heaps + 128 MiB CMA), SHA256 `5b444e0a…1214` |
 | `/boot/KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route, `3c6b2569…6763` |
 | `/boot/KERNEL.bak` | Earlier proven ROCKNIX 7.2.0 baseline, `e8b2e3cb…9f07` |
 | `/boot/RECOVERY.img` | RAM installer, `12912504…a259` |
@@ -413,3 +413,38 @@ from `TechLuddite/linux` branch `portal/v7.4-rc4-clean-q6apm-v8-fan`
   with `fan_owner: "helper"`, `fan_mode: "max"`, PWM 255 and 6367 RPM.
 - Rollback: `fastboot boot` the saved `818aa6e2…` image, then write as
   `KERNEL.new`, verify and rename over `/boot/KERNEL`.
+
+### Hexagon NPU DMA-BUF heap and CMA kernel update (2026-12-07)
+
+Done with the device owner's go-ahead and USB connected.
+
+`/boot/KERNEL` is now `7.4.0-rc4-npu-ll-portal-clean+`, built from the same
+`TechLuddite/linux` branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`)
+with five config changes in `native/kernel/portal-7.4-rc4.config`
+(`4b74145f…`): `CONFIG_LOCALVERSION="-npu-ll-portal-clean"`,
+`CONFIG_DMABUF_HEAPS=y`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`,
+`CONFIG_DMABUF_HEAPS_CMA=y`, and `CONFIG_CMA_SIZE_MBYTES=128`. Boot image
+SHA256 is
+`5b444e0ac0c852f37871226eb7200dff1bbf8df91e00934c37fb68934ad51214`.
+
+- Packing: `Image` (`5d9d7ac6…`), `Image.gz` (`b9e8ee0f…`), unchanged H8 Portal
+  DTB `qcs8550-ayntec-odin2portal.dtb` (`8d61c6c5…`), unchanged ramdisk
+  (`b37bddca…`), and unchanged command line.
+- Modules: 327 modules installed in
+  `/usr/lib/modules/7.4.0-rc4-npu-ll-portal-clean+` (`depmod` run), keeping
+  `/usr/lib/modules/7.4.0-rc4-ll-portal-clean+` and older trees intact for
+  rollback.
+- Rootfs additions: `/etc/udev/rules.d/70-qualcomm-hexagon-npu.rules`
+  (desktop user `uaccess` on `/dev/fastrpc-cdsp` and `/dev/dma_heap/system`,
+  matching `omacom/omarchy#21464`) and `odin-zram-swap.service` (8 GiB `zstd`
+  zram swap via `/usr/local/bin/odin-zram-swap`, `vm.swappiness=100`,
+  `vm.page-cluster=0`).
+- RAM boot first: `fastboot boot` booted cleanly with `/dev/dma_heap/system`
+  and `/dev/fastrpc-cdsp` accessible to the desktop user, `CmaTotal: 131072 kB`,
+  and full-model `Qwen3.5-4B-Q4_0` running on Hexagon v73 `HTP0`.
+- Install: written as `/boot/KERNEL.new`, verified after dropping caches,
+  renamed over `/boot/KERNEL`, and updated `reference.json`. Normal internal
+  UFS reboot passed 27 of 27 user and 26 of 26 root `portal-state` checks, with
+  8 GiB `zstd` zram active and back-to-back zero-crash `HTP0` runs verified.
+- Rollback: `fastboot boot` the saved `0ecb2fa2…` (`7.4.0-rc4-ll-portal-clean+`)
+  image, then write as `KERNEL.new`, verify and rename over `/boot/KERNEL`.

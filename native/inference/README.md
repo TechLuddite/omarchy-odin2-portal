@@ -78,3 +78,18 @@ Check service health or remove the unit:
 python3 native/inference/install-llama-router.py status
 python3 native/inference/install-llama-router.py remove
 ```
+
+## Compressed zram swap (`odin-zram-swap.service`)
+
+`odin-zram-swap.sh` and `odin-zram-swap.service` configure an 8 GiB `zstd`
+zram swap device (`/dev/zram0`, priority 100, `vm.swappiness=100`,
+`vm.page-cluster=0`) so cold desktop memory compresses in RAM rather than
+evicting model weights or pressing pinned DMA-BUF NPU buffers on the 15.1 GiB
+handheld, with zero UFS flash writes. Install as root:
+
+```sh
+install -Dm755 native/inference/odin-zram-swap.sh /usr/local/bin/odin-zram-swap
+install -Dm644 native/inference/odin-zram-swap.service /etc/systemd/system/odin-zram-swap.service
+systemctl daemon-reload
+systemctl enable --now odin-zram-swap.service
+```

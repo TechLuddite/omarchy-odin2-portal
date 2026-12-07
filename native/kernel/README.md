@@ -8,8 +8,9 @@ and the installed images and rollback are in
 
 | File | Purpose |
 | --- | --- |
-| `portal-7.4-rc4.config` | The running kernel's configuration, SHA256 `dc858fbdda03c98ad6f2eba4a3819fceb2fdeecad7e15b483ee50ee756e52f44`. It equals `/proc/config.gz` on the reference Portal (read 2026-11-23). |
+| `portal-7.4-rc4.config` | The running kernel's configuration, SHA256 `4b74145f82e01878d05c5565d3b1fbe61c8c25778336d5962f81506913c3feeb`. It equals `/proc/config.gz` on the reference Portal (read 2026-12-07). Enables `CONFIG_DMABUF_HEAPS=y`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`, `CONFIG_DMABUF_HEAPS_CMA=y`, and `CONFIG_CMA_SIZE_MBYTES=128` for Hexagon v73 CDSP offload. |
 | `61-odin2-gamepad-mainline.rules` | udev rule that tags the mainline gamepad as a joystick. Install to `/etc/udev/rules.d/`. |
+| `70-qualcomm-hexagon-npu.rules` | udev rule granting active desktop user `uaccess` to `/dev/fastrpc-cdsp` and `/dev/dma_heap/system` (matches upstream `omacom/omarchy#21464`). Install to `/etc/udev/rules.d/`. |
 | `10-skip-mainline-clean.conf` | Drop-in that stops the userspace paddle bridge on this kernel. Install to `/etc/systemd/system/odin-rear-paddles.service.d/`. |
 
 ## What is tested and what is not
@@ -49,11 +50,10 @@ ones. The clone and `modules_install` lines are written for this page: the
 recorded build used a Git worktree of an existing clone, and the module
 install command was not kept. Results to compare:
 
-- Release name `7.4.0-rc4-ll-portal-clean+`. The trailing `+` comes from the
-  tree state, so a build from a clean tagged checkout may differ.
-- `arch/arm64/boot/Image` had SHA256 `64ea21c7…` and the device tree
+- Release name `7.4.0-rc4-npu-ll-portal-clean+` (matches `*-portal-clean+` in `10-skip-mainline-clean.conf`).
+- `arch/arm64/boot/Image` had SHA256 `5d9d7ac6…` and the device tree
   `arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dtb` had `8d61c6c5…`
-  (previously `8b42c556…` before H8).
+  (unchanged H8 fan-control DTB).
   A different compiler version changes the `Image` hash.
 - 327 modules.
 

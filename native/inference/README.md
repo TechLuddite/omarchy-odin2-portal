@@ -96,3 +96,15 @@ install -Dm644 native/inference/odin-zram-swap.service /etc/systemd/system/odin-
 systemctl daemon-reload
 systemctl enable --now odin-zram-swap.service
 ```
+
+## Live telemetry HUD (`portal-metrics-hud.py`)
+
+`portal-metrics-hud.py` prints a live 1.5 s terminal dashboard for CPU core
+utilization and clocks (`A510` vs `Big 3-7`), Adreno 740 Turnip frequency and
+thermal sensors, Hexagon v73 CDSP readiness/thermals/CMA, RAM and `zram0`
+compression, PWM fan RPM, `wlp1s0` throughput, and `odin-llama-router` loaded
+model state:
+
+```sh
+python3 native/inference/portal-metrics-hud.py
+```

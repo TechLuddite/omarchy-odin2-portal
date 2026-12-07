@@ -140,11 +140,52 @@ Verified live on 2026-12-07 on the reference Portal (12 presets from 7 GGUFs):
 
 ## Qualcomm Hexagon v73 CDSP NPU status
 
-Probing `/dev/fastrpc-cdsp` via `FASTRPC_IOCTL_GET_DSP_INFO` confirmed that
-`remoteproc1` (`qcom/sm8550/ayntec/cdsp.mbn`, `CDSP.HT.2.8-00906-KAILUA-1`)
-reports Hexagon v73 (`0x1008c73`), `UNSIGNED_PD_SUPPORT=1`, 8 MiB VTCM,
-4x 128B HVX, and HMX. `cdsp.mbn` requests `/platform/fastrpc_shell_unsigned_3`,
-which is absent from the base Linux root filesystem. Enabling `ggml-hexagon`
-(`--device HTP0`) requires a build-matched `fastrpc_shell_unsigned_3`,
-`qualcomm/fastrpc` userspace (`libcdsprpc.so` and `cdsprpcd`), and the
-Hexagon v73 backend libraries (`libggml-hexagon.so` and `libggml-htp-v73.so`).
+Verified live on 2026-12-07 on the reference Portal (`7.4.0-rc4-ll-portal-clean+`):
+
+1. **Hardware and firmware confirmed.** Probing `/dev/fastrpc-cdsp` via
+   `FASTRPC_IOCTL_GET_DSP_INFO` confirmed that `remoteproc1`
+   (`qcom/sm8550/ayntec/cdsp.mbn`, `CDSP.HT.2.8-00906-KAILUA-1`, 8 IOMMU
+   compute context banks) exposes Hexagon v73 (`0x1008c73`),
+   `UNSIGNED_PD_SUPPORT=1`, 8 MiB VTCM SRAM, 4x 128B HVX, and HMX
+   (`depth=1, spatial=3`).
+2. **Matching unsigned shell present on internal UFS.** The intact Android
+   `dsp_a` ext4 partition (`/dev/disk/by-partlabel/dsp_a`) contains
+   `cdsp/fastrpc_shell_unsigned_3` (1,249,368 bytes) built from the exact
+   matching DSP image (`CDSP.HT.2.8-00906-KAILUA-1_20240104_214203`), readable
+   read-only via `debugfs` without mounting `dsp_a` or unpacking an external
+   backup. Never commit any file extracted from `dsp_a` to Git.
+3. **End-to-end unsigned PD and `ggml-hexagon` execution confirmed.**
+   - Built `qualcomm/fastrpc` (`cee3789f0dad7238908acf3c6fded7d17a71ba6a`)
+     natively on the Portal into `~/.local/fastrpc/`. With
+     `fastrpc_shell_unsigned_3` exposed under `/usr/lib/dsp/cdsp/`,
+     `fastrpc_test -d 3 -U 1 -t linux` passed `libcalculator.so`
+     (`Sum = 499500`, `Max = 999`), `libmultithreading.so`, and the FARF and
+     `HAP_mem` tests of `libhap_example.so` on domain 3 (`nsp1000`).
+   - Cross-compiled `ggml-org/llama.cpp` (`bfc7585f888b`) with
+     `ghcr.io/snapdragon-toolchain/arm64-linux:v0.8`
+     (`arm64-linux-snapdragon-release`, `libggml-hexagon.so` +
+     `libggml-htp-v73.so`) and deployed to `~/Projects/llama.cpp/pkg-hexagon/`.
+   - `llama-bench --list-devices` enumerated `HTP0: Hexagon` (`Hexagon Arch
+     version v73`, domain `nsp1000:1000`). Running `llama-bench -dev HTP0
+     -ngl 1 -fa 1 -b 64 -ub 64 -t 5 -p 64 -n 16` on `Qwen3.5-4B-Q4_0.gguf`
+     opened an unsigned PD, loaded `libggml-htp-v73.so` on the CDSP
+     (`remote_handle64_open` succeeded), and completed (`47.89 pp64 /
+     11.06 tg16`).
+4. **Single remaining kernel blocker for full-model (`-ngl 99`) offload.**
+   The running kernel `7.4.0-rc4-ll-portal-clean+` has
+   `# CONFIG_DMABUF_HEAPS is not set`, so `/dev/dma_heap/system` does not
+   exist. `rpcmem_linux.c` logs
+   `Unable to open /dev/dma_heap/system, falling back to fastrpc ioctl`, which
+   allocates contiguous buffers from the 32 MiB kernel CMA pool
+   (`CmaTotal: 32768 kB`, `CmaFree: 15308 kB`). Full-model offload
+   (`Qwen3.5-4B-Q4_0 -ngl 99`) therefore fails at
+   `rpcmem_alloc(524288000)` (`failed to allocate HTP0 buffer of size
+   524288000`).
+5. **Next step (requires owner go-ahead for a kernel rebuild).** Enable
+   `CONFIG_DMABUF_HEAPS=y` and `CONFIG_DMABUF_HEAPS_SYSTEM=y` in
+   `native/kernel/config` (and `TechLuddite/linux`) on the next kernel build,
+   and install the upstream Omarchy udev rule from `omacom/omarchy#21464`
+   (`/etc/udev/rules.d/70-qualcomm-hexagon-npu.rules`: `uaccess` on
+   `fastrpc-cdsp` and `dma_heap/system`) so desktop-user `HTP0` sessions can
+   allocate multi-GiB scattered system DMA-BUF buffers and benchmark full
+   `-ngl 99` Hexagon v73 offload against Turnip Vulkan and 5-core KleidiAI CPU.

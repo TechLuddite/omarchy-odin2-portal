@@ -897,8 +897,17 @@
       "url": "https://github.com/ggml-org/llama.cpp",
       "ref": "bfc7585f888b552474a0e9a5a5be441ed2b378e4",
       "inspected_on": "2026-12-06",
-      "purpose": "Built natively on the Portal with Turnip Vulkan (-DGGML_VULKAN=ON) and Arm KleidiAI (-DGGML_CPU_KLEIDIAI=ON) for local inference benchmarks and odin-llama-router.service. No llama.cpp source is redistributed in this repository.",
+      "purpose": "Built natively on the Portal with Turnip Vulkan (-DGGML_VULKAN=ON) and Arm KleidiAI (-DGGML_CPU_KLEIDIAI=ON) for local inference benchmarks and odin-llama-router.service, and cross-compiled with GGML_HEXAGON=ON for Hexagon v73 CDSP verification. No llama.cpp source is redistributed in this repository.",
       "license": "MIT (with fetched Arm KleidiAI under Apache-2.0)"
+    },
+    {
+      "name": "qualcomm-fastrpc",
+      "repo": "qualcomm/fastrpc",
+      "url": "https://github.com/qualcomm/fastrpc",
+      "ref": "cee3789f0dad7238908acf3c6fded7d17a71ba6a",
+      "inspected_on": "2026-12-06",
+      "purpose": "Built natively on the Portal to provide libcdsprpc.so, cdsprpcd, and fastrpc_test for Hexagon v73 CDSP FastRPC verification. No source is redistributed in this repository.",
+      "license": "BSD-3-Clause"
     }
   ]
 }

@@ -1,0 +1,14 @@
+[Unit]
+Description=Odin 2 Portal native llama-server OpenAI router (Turnip Vulkan + KleidiAI)
+After=network.target
+
+[Service]
+Type=simple
+CPUAffinity=3-7
+Nice=10
+ExecStart=@LLAMA_SERVER@ --host @HOST@ --port @PORT@ --offline --no-webui --models-preset @PRESET_PATH@ --models-max 1 --sleep-idle-seconds 300
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

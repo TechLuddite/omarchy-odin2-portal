@@ -890,6 +890,15 @@
       "ref": "mesa-26.3.1 (fec8830e9c9)",
       "purpose": "Inspected for the A740 SP_DBG_ECO_CNTL change (3283fdb9bf2). Carry revert on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b. No Mesa source is redistributed in this repository",
       "license": "MIT and others, see upstream"
+    },
+    {
+      "name": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "ref": "bfc7585f888b552474a0e9a5a5be441ed2b378e4",
+      "inspected_on": "2026-12-06",
+      "purpose": "Built natively on the Portal with Turnip Vulkan (-DGGML_VULKAN=ON) and Arm KleidiAI (-DGGML_CPU_KLEIDIAI=ON) for local inference benchmarks and odin-llama-router.service. No llama.cpp source is redistributed in this repository.",
+      "license": "MIT (with fetched Arm KleidiAI under Apache-2.0)"
     }
   ]
 }

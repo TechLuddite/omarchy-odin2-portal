@@ -117,9 +117,9 @@ End-to-end `llama-server` on `LFM2.5-8B-A1B-Q4_0.gguf` (40p / 160g short gen,
   temperatures.
 - **Bandwidth vs compute crossover.** Five pinned big ARMv9 cores saturate
   LPDDR5X read bandwidth faster than Adreno 740 Turnip on batch-1 `Q4_0` and
-  `Q4_K_M` decode, while Turnip Vulkan wins compute-bound prefill by 2.5x to
-  2.8x and 1-bit unpacking (`Bonsai-27B-Q1_0`) by 2.8x while lowering peak CPU
-  temperature by 11 to 20 C.
+  `Q4_K_M` decode, while Turnip Vulkan wins compute-bound prefill by 2.2x to
+  2.8x and 1-bit unpacking decode (`Bonsai-27B-Q1_0`) by 2.0x while lowering
+  peak CPU temperature by 11 to 18 C.
 - **Ruled out: GPU devfreq governor lock.** Locking `3d00000.gpu` to
   `performance` (680 MHz) produced identical throughput to `simple_ondemand` on
   both `gemma-4-E4B` (133.52 vs 133.45 pp, 7.62 vs 7.59 tg) and `Bonsai-27B`
@@ -185,12 +185,14 @@ Verified live on 2026-12-07 on the reference Portal (`7.4.0-rc4-npu-ll-portal-cl
    `ggml-hexagon` offload. `fastrpc-healthcheck` reports
    `System heap -> available`, and `fastrpc_test -d 3 -U 1 -t linux` passes
    3 of 3 tests (`libcalculator.so`, `libmultithreading.so`, and
-   `libhap_example.so` including `HAP_perf`) as `techluddite`.
+   `libhap_example.so` including `HAP_perf`) as the desktop user. Accepted
+   tradeoff: `70-qualcomm-hexagon-npu.rules` grants the active local seat user
+   access to load unsigned CDSP code and allocate system-heap DMA-BUFs.
 4. **Full-model Hexagon v73 `HTP0` benchmark results (`Qwen3.5-4B-Q4_0.gguf`).**
    Cross-compiled `ggml-org/llama.cpp` (`bfc7585f888b`) with
    `ghcr.io/snapdragon-toolchain/arm64-linux:v0.8` (`libggml-hexagon.so` +
    `libggml-htp-v73.so`) and `qualcomm/fastrpc` (`cee3789f0dad`), running as
-   unprivileged `techluddite` with `GGML_HEXAGON_HOSTBUF=0`:
+   the unprivileged desktop user with `GGML_HEXAGON_HOSTBUF=0`:
 
    | Backend (`Qwen3.5-4B Q4_0`, `cpu3-7`, `-t 5`) | `pp512` | `pp1024` | `tg128` | Peak CPU / GPU / NPU |
    | --- | ---: | ---: | ---: | --- |
@@ -211,10 +213,10 @@ Verified live on 2026-12-07 on the reference Portal (`7.4.0-rc4-npu-ll-portal-cl
    4 GiB IOVA window. Keeping `GGML_HEXAGON_HOSTBUF=0` and bounded batch sizes
    (`-b 512 -ub 256`) keeps `Qwen3.5-4B Q4_0` comfortably inside 4 GiB IOVA.
    If a process exceeds 4 GiB IOVA and terminates via `SIGABRT` mid-session
-   (with `-ERESTARTSYS` / `-512` on invoke teardown), mainline 7.4-rc4
-   `fastrpc_device_release()` leaks that session's `fastrpc_map` IOVA mappings
-   on that `compute-cb@N` until reboot; clean process exits release all IOVA
-   mappings cleanly. Larger 4.5 to 5 GiB models (`LFM2.5-8B-A1B`,
+   (with `-ERESTARTSYS` / `-512` on invoke teardown), the affected
+   `compute-cb@N` context bank retains leaked IOVA mappings until reboot
+   (suspected `fastrpc_device_release()` teardown path, pending minimal
+   reproducer); clean process exits release all IOVA mappings cleanly. Larger 4.5 to 5 GiB models (`LFM2.5-8B-A1B`,
    `gemma-4-E4B`) require either partial offload or widening
    `dma_addr_bits_cdsp` past 32 bits if supported by the SM8550 CDSP firmware.
 
@@ -233,15 +235,17 @@ Checked on 2026-12-08 against `omacom/omarchy-local-ai` `master`
   not reject a missing `msm` render node, and received an `omarchybot` hold on
   2026-12-08 because adding `48` to `RAM_CLASSES` broke video recommendations
   on 48 GB Strix Point machines.
-- Fork branch `portal/qualcomm-sm8550-turnip` (`c1603cc` on
-  `TechLuddite/omarchy-local-ai`, [fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1),
+- Fork branch `portal/qualcomm-sm8550-turnip` (`6492b8e` on
+  `TechLuddite/omarchy-local-ai`, merged into `portal-integration` via
+  [fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1),
   tracked in [C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md))
   extends `agent_local.py` and `tests/engine-test.sh` to detect both UEFI
   (`aarch64-qualcomm`) and non-UEFI (`aarch64`) Qualcomm Turnip GPUs with a
-  75% memory share and a live `msm`/`msm_dpu` render-node check while keeping
-  `RAM_CLASSES` unchanged. All 691 engine checks and 20 unittest tests pass,
-  and running `machine_profile()` read-only on the Portal returns
-  `qualcomm-adreno-740` and `memory_gib = 11.36` (matching Mesa 26.3.1 Turnip).
+  75% memory share estimate and a verified `/dev/dri/renderD*` character-device
+  check while keeping `RAM_CLASSES` unchanged and `master` a clean upstream
+  mirror. All 691 engine checks and 20 unittest tests pass, and running
+  `machine_profile()` read-only on the Portal returns `qualcomm-adreno-740`
+  and `memory_gib = 11.36` (matching Mesa 26.3.1 Turnip).
 - Any future containerized Turnip `llamacpp` image for Adreno 740 must account
   for [C036](upstream-prs/036-mesa-a740-mixed-version-hang.md) (Mesa issue
   16976) so host and container Mesa releases do not mismatch across `26.3.1`.

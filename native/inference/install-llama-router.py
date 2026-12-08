@@ -18,12 +18,14 @@ writing atomically, reloads systemd --user, and reads back /v1/models.
 import argparse
 import datetime
 import hashlib
+import ipaddress
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -331,13 +333,33 @@ def render_preset_ini(ggufs: list[Path]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def validate_bind(host: str, port: int) -> None:
+    if not (1 <= port <= 65535):
+        raise SystemExit(f"Invalid --port {port}: expected 1..65535.")
+    if host == "localhost":
+        return
+    try:
+        if ipaddress.ip_address(host).is_loopback:
+            return
+    except ValueError:
+        pass
+    raise SystemExit(
+        f"Refusing non-loopback --host {host!r}: odin-llama-router has no server-side authentication."
+    )
+
+
+def systemd_quote(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%").replace("$", "$$")
+    return f'"{escaped}"'
+
+
 def render_service(template_path: Path, llama_server: Path, host: str, port: int, preset_path: Path) -> str:
     template = template_path.read_text(encoding="utf-8")
     return (
-        template.replace("@LLAMA_SERVER@", str(llama_server))
+        template.replace("@LLAMA_SERVER@", systemd_quote(str(llama_server)))
         .replace("@HOST@", host)
         .replace("@PORT@", str(port))
-        .replace("@PRESET_PATH@", str(preset_path))
+        .replace("@PRESET_PATH@", systemd_quote(str(preset_path)))
     )
 
 
@@ -348,22 +370,43 @@ def backup_file(path: Path, backup_dir: Path) -> None:
     shutil.copy2(path, backup_dir / path.name)
 
 
+def restore_file(path: Path, backup_dir: Path, existed_before: bool) -> None:
+    backup = backup_dir / path.name
+    if existed_before and backup.is_file():
+        shutil.copy2(backup, path)
+    elif not existed_before and path.is_file():
+        path.unlink()
+
+
 def atomic_write(path: Path, content: str, mode: int | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.new")
-    tmp.write_text(content, encoding="utf-8")
-    if mode is not None:
-        os.chmod(tmp, mode)
-    tmp.replace(path)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp = Path(tmp_name)
+    try:
+        if mode is not None:
+            os.fchmod(fd, mode)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(content)
+        tmp.replace(path)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def sync_pi_models(host: str, port: int, model_ids: list[str], backup_dir: Path, dry_run: bool) -> None:
-    pi_dir = Path.home() / ".pi/agent"
+    pi_dir = Path(os.environ.get("PI_CODING_AGENT_DIR", str(Path.home() / ".pi/agent"))).expanduser()
     if not pi_dir.is_dir():
         return
     models_json = pi_dir / "models.json"
     if models_json.is_file():
-        data = json.loads(models_json.read_text(encoding="utf-8"))
+        try:
+            data = json.loads(models_json.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            print(f"Warning: skipping pi sync because {models_json} is not valid JSON ({exc})", file=sys.stderr)
+            return
+        if not isinstance(data, dict):
+            print(f"Warning: skipping pi sync because {models_json} root is not a JSON object", file=sys.stderr)
+            return
         orig_mode = os.stat(models_json).st_mode & 0o777
     else:
         data = {"providers": {}}
@@ -438,6 +481,7 @@ def query_models(host: str, port: int, timeout_s: float = 15.0) -> list[str] | N
 def cmd_install(args: argparse.Namespace) -> int:
     if os.geteuid() == 0:
         raise SystemExit("Run install-llama-router.py as the desktop user, not root.")
+    validate_bind(args.host, args.port)
 
     script_dir = Path(__file__).resolve().parent
     template_path = script_dir / "odin-llama-router.service.in"
@@ -447,12 +491,14 @@ def cmd_install(args: argparse.Namespace) -> int:
     llama_server = find_llama_server(args.llama_server)
     roots = [Path(p).expanduser() for p in args.models_dir] if args.models_dir else list(DEFAULT_MODEL_ROOTS)
     ggufs = discover_ggufs(roots)
-    if not ggufs:
-        print("Warning: no standalone GGUF models discovered under search roots.", file=sys.stderr)
-
     config_dir = Path.home() / ".config/odin-inference"
     preset_path = config_dir / "models.ini"
     service_path = Path.home() / ".config/systemd/user" / SERVICE_NAME
+
+    if not ggufs:
+        if args.refresh_preset and preset_path.is_file():
+            raise SystemExit("Refusing --refresh-preset: no standalone GGUF models discovered under search roots.")
+        print("Warning: no standalone GGUF models discovered under search roots.", file=sys.stderr)
 
     service_content = render_service(template_path, llama_server, args.host, args.port, preset_path)
     preset_content = render_preset_ini(ggufs)
@@ -460,8 +506,10 @@ def cmd_install(args: argparse.Namespace) -> int:
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     backup_dir = Path.home() / ".local/state/odin-inference" / stamp
 
+    service_existed = service_path.is_file()
+    preset_existed = preset_path.is_file()
     service_changed = sha256_file(service_path) != sha256_bytes(service_content.encode("utf-8"))
-    write_preset = (not preset_path.is_file()) or args.refresh_preset
+    write_preset = (not preset_existed) or args.refresh_preset
     preset_changed = write_preset and (sha256_file(preset_path) != sha256_bytes(preset_content.encode("utf-8")))
 
     print(f"llama-server: {llama_server}")
@@ -475,34 +523,49 @@ def cmd_install(args: argparse.Namespace) -> int:
     if args.dry_run:
         return 0
 
+    def rollback_changes() -> None:
+        if service_changed:
+            restore_file(service_path, backup_dir, service_existed)
+        if preset_changed:
+            restore_file(preset_path, backup_dir, preset_existed)
+        run_systemctl("daemon-reload", check=False)
+        if service_existed:
+            run_systemctl("restart", SERVICE_NAME, check=False)
+        else:
+            run_systemctl("stop", SERVICE_NAME, check=False)
+
     if service_changed:
         backup_file(service_path, backup_dir)
-        atomic_write(service_path, service_content)
+        atomic_write(service_path, service_content, mode=0o644)
     if preset_changed:
         backup_file(preset_path, backup_dir)
-        atomic_write(preset_path, preset_content)
+        atomic_write(preset_path, preset_content, mode=0o644)
 
-    run_systemctl("daemon-reload")
-    if service_changed or preset_changed:
-        run_systemctl("enable", SERVICE_NAME)
-        run_systemctl("restart", SERVICE_NAME)
-    else:
-        run_systemctl("enable", "--now", SERVICE_NAME)
+    try:
+        run_systemctl("daemon-reload")
+        if service_changed or preset_changed:
+            run_systemctl("enable", SERVICE_NAME)
+            run_systemctl("restart", SERVICE_NAME)
+        else:
+            run_systemctl("enable", "--now", SERVICE_NAME)
+    except subprocess.CalledProcessError as exc:
+        print(exc.stderr or str(exc), file=sys.stderr)
+        rollback_changes()
+        return 1
 
     active = run_systemctl("is-active", SERVICE_NAME, check=False).stdout.strip()
     print(f"service_state: {active}")
-    if active != "active":
+    models = query_models(args.host, args.port) if active == "active" else None
+    if active != "active" or models is None:
         journal = subprocess.run(
             ["journalctl", "--user", "-u", SERVICE_NAME, "-n", "20", "--no-pager"],
             capture_output=True,
             text=True,
         )
         print(journal.stdout, file=sys.stderr)
-        return 1
-
-    models = query_models(args.host, args.port)
-    if models is None:
-        print(f"Router did not respond on http://{args.host}:{args.port}/v1/models", file=sys.stderr)
+        if models is None:
+            print(f"Router did not respond on http://{args.host}:{args.port}/v1/models", file=sys.stderr)
+        rollback_changes()
         return 1
 
     print(f"endpoint: http://{args.host}:{args.port}/v1")

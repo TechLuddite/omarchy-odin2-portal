@@ -25,6 +25,7 @@ KleidiAI enabled:
 ```sh
 git clone https://github.com/ggml-org/llama.cpp ~/Projects/llama.cpp
 cd ~/Projects/llama.cpp
+git checkout bfc7585f888b552474a0e9a5a5be441ed2b378e4
 cmake -B build-vk-kleidi \
   -DCMAKE_BUILD_TYPE=Release \
   -DGGML_VULKAN=ON \

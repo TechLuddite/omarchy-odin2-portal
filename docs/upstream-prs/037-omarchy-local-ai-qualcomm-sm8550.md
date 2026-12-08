@@ -2,10 +2,11 @@
 
 Target: [omacom/omarchy-local-ai](https://github.com/omacom/omarchy-local-ai).
 Status: `patch_on_fork_not_submitted`, branch `portal/qualcomm-sm8550-turnip` at
-`c1603cc` on top of upstream `master` `7026cdfbdb21`
-([fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1) on
-`TechLuddite/omarchy-local-ai`). Not submitted upstream yet. Overlaps with open
-upstream [PR #203](https://github.com/omacom/omarchy-local-ai/pull/203)
+`6492b8e` on top of upstream `master` `7026cdfbdb21`, merged into
+`TechLuddite/omarchy-local-ai` `portal-integration` via
+[fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1) (keeping
+`master` a clean fast-forward mirror per B1). Not submitted upstream yet.
+Overlaps with open upstream [PR #203](https://github.com/omacom/omarchy-local-ai/pull/203)
 ("Detect Qualcomm Snapdragon X2 Elite (qcom,glymur) and add 48 GB RAM class").
 
 ## Problem
@@ -50,33 +51,36 @@ AYN Odin 2 Portal:
   existing `best.toml` selections on 16 GB and 48 GB machines remain intact.
   The live `msm`/`msm_dpu` DRM render-node check was already in place.
 
-## Fork branch change (`TechLuddite/omarchy-local-ai`, `portal/qualcomm-sm8550-turnip`, `c1603cc`)
+## Fork branch change (`TechLuddite/omarchy-local-ai`, `portal/qualcomm-sm8550-turnip`, `6492b8e`)
 
 Two files in `omarchy-local-ai`:
 
 - `agent_local.py`:
-  - Add `"qualcomm"` to `VENDORS`, `QUALCOMM_MEMORY_SHARE = 0.75`, and
-    `QUALCOMM_SOC_FAMILIES` (`qcom,glymur`, `qcom,sm8550`, `qcom,qcs8550`).
+  - Add `"qualcomm"` to `VENDORS`, `QUALCOMM_MEMORY_SHARE = 0.75` (estimated
+    Turnip default heuristic above 4 GiB), and `QUALCOMM_SOC_FAMILIES`
+    (`qcom,glymur`, `qcom,sm8550`, `qcom,qcs8550`).
   - Add `qualcomm_gpus(platform, ram_gib, ...)` accepting both
     `aarch64-qualcomm` and `aarch64`, requiring both a matching device-tree
-    compatible token and a live `msm` or `msm_dpu` DRM render node, and capping
-    `memory_gib` and `max_memory_gib` at `round(ram_gib * 0.75, 2)`.
+    compatible token and a verified `/dev/dri/renderD*` character device
+    (`stat.S_ISCHR`) bound to `msm` or `msm_dpu`, and capping `memory_gib` and
+    `max_memory_gib` at `round(ram_gib * 0.75, 2)`.
   - Wire `qualcomm_gpus()` into `machine_profile()` and reject `kfd` in
     `validate_runtime()` for Qualcomm runtimes.
   - Keep `RAM_CLASSES = (32, 64, 96, 128, 192, 256, 512)` unchanged until
     `best.toml` gains matching entries.
 - `tests/engine-test.sh`:
   - Add unit tests for non-UEFI SM8550/QCS8550 (`aarch64`, 75% Turnip heap),
-    UEFI Snapdragon X2 Elite (`aarch64-qualcomm`, 75% Turnip heap), unknown
-    SoCs, missing DRM render nodes, non-ARM64 hosts, and runtime device
-    validation.
+    UEFI Snapdragon X2 Elite (`aarch64-qualcomm`, synthetic fixture only,
+    untested on X2 Elite hardware), unknown SoCs, missing DRM sysfs, absent
+    `/dev/dri` character nodes, non-ARM64 hosts, and runtime device validation.
 
 ## Verification, 2026-12-07 and 2026-12-08
 
 - Luddite Scout pre-flight passed on `omacom/omarchy-local-ai` at
   `7e11ee3ef3b551a5d0369d75d3150327906f3d25` (MIT, zero high or critical
   findings).
-- On `c1603cc` (rebased onto `7026cdfbdb21`, 2026-12-08):
+- On `6492b8e` (merged into `TechLuddite/omarchy-local-ai` `portal-integration`
+  via PR #1 on 2026-12-08):
   - `./omarchy-local-ai validate .` passed (37 recipes, 24 runtimes).
   - `./tests/engine-test.sh` passed completely (691 of 691 engine checks and
     20 of 20 `test_mirror_*.py` unit tests, exit 0).

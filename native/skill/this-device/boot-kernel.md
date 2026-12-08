@@ -19,11 +19,11 @@ commands `omarchy kernel`, `limine-update`, `limine-snapper-sync` and
 `mkinitcpio -P` have nothing to act on. Do not install the packages that
 provide them.
 
-## Files on the ESP (reference unit, read 2026-11-24)
+## Files on the ESP (reference unit, read 2026-12-07)
 
 | File | Contents | SHA256 |
 | --- | --- | --- |
-| `KERNEL` | Mainline `7.4.0-rc4-ll-portal-clean+` | `818aa6e2ed8bcdc6231db10311ff924ff6d60341b959ad38651d9c0a625bdb0b` |
+| `KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` | `5b444e0ac0c852f37871226eb7200dff1bbf8df91e00934c37fb68934ad51214` |
 | `KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route | `3c6b2569a964ec8c04b5bc96950df3921d58b016b77d40fd72fa597c10986763` |
 | `KERNEL.bak` | Earlier ROCKNIX 7.2.0 baseline | `e8b2e3cb289c7db5ef6a430bcb598c78a0b3ea685566138e6fbc7af641409f07` |
 | `RECOVERY.img` | RAM installer and recovery image | `129125049bba685380ced3c186c2f75eb8942954c7f09c9b18646f1875d1a259` |
@@ -37,19 +37,21 @@ new image as `KERNEL.new`. Do not leave extra images on it.
 
 ## Kernel
 
-- Release `7.4.0-rc4-ll-portal-clean+`, built from `TechLuddite/linux`, branch
-  `portal/v7.4-rc4-clean-q6apm-v8`, commit `44d4158f1758`.
+- Release `7.4.0-rc4-npu-ll-portal-clean+`, built from `TechLuddite/linux`, branch
+  `portal/v7.4-rc4-clean-q6apm-v8-fan`, commit `901f3ffb03ec`.
 - Modules in `/usr/lib/modules/<release>`. The older trees
-  (`7.4.0-rc1-ll-portal-clean+`, `7.4.0-rc1-portal-clean+`,
-  `7.4.0-rc1-portal+`, `7.2.0`) are kept for rollback. Do not delete them to
-  save space.
+  (`7.4.0-rc4-ll-portal-clean+`, `7.4.0-rc1-ll-portal-clean+`,
+  `7.4.0-rc1-portal-clean+`, `7.4.0-rc1-portal+`, `7.2.0`) are kept for
+  rollback. Do not delete them to save space.
 - Command line on the reference unit:
   `rdinit=/init console=tty0 loglevel=4 panic=30 clk_ignore_unused pd_ignore_unused allow_mismatched_32bit_el0 fw_devlink.strict=1 pcie_ports=compat irqaffinity=0-2 mem_sleep_default=s2idle`
 - Sleep is s2idle. Deep sleep is not available.
 - Mainline-only userspace: the firmware link
   `/usr/lib/firmware/qcom/sm8550/ayntec -> ayn`,
   `/etc/udev/rules.d/61-odin2-gamepad-mainline.rules`,
-  `/etc/udev/rules.d/62-odin2-tsens-no-wake.rules` and the drop-in
+  `/etc/udev/rules.d/62-odin2-tsens-no-wake.rules`,
+  `/etc/udev/rules.d/70-qualcomm-hexagon-npu.rules`,
+  `odin-zram-swap.service`, and the drop-in
   `/etc/systemd/system/odin-rear-paddles.service.d/10-skip-mainline-clean.conf`.
   They are inert on the 7.2.0 kernel. Leave them in place.
 

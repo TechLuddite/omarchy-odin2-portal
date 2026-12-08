@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Live terminal telemetry HUD for the AYN Odin 2 Portal.
 
 Displays CPU utilization/clocks/thermals (A510 vs Big 3-7), Adreno 740 Turnip
@@ -132,7 +133,14 @@ def get_gpu():
 
 
 def get_npu():
-    state = read_txt("/sys/class/remoteproc/remoteproc1/state", "unknown")
+    state = "unknown"
+    for rp in sorted(glob.glob("/sys/class/remoteproc/remoteproc*")):
+        name = read_txt(os.path.join(rp, "name"), "")
+        if "cdsp" in name.lower():
+            state = read_txt(os.path.join(rp, "state"), "unknown")
+            break
+    if state == "unknown":
+        state = read_txt("/sys/class/remoteproc/remoteproc1/state", "unknown")
     cdsp_rw = os.access("/dev/fastrpc-cdsp", os.R_OK | os.W_OK)
     heap_rw = os.access("/dev/dma_heap/system", os.R_OK | os.W_OK)
     return state, cdsp_rw, heap_rw
@@ -289,7 +297,7 @@ def main():
             lines.append(f"  Adreno 740 Turnip: {gpu_sensors}")
 
         cdsp_sensors = " ".join(f"{k.replace('-thermal','')}:{v:4.1f}C" for k, v in sorted(cdsp_t.items()))
-        npu_ready = "ready" if (npu_state == "running" and cdsp_rw and heap_rw) else f"state={npu_state}"
+        npu_ready = "cdsp+heap ok" if (npu_state == "running" and cdsp_rw and heap_rw) else f"state={npu_state}"
         lines.append(f"\033[1mNPU:\033[0m     Hexagon v73 CDSP ({npu_ready})  max {temp_color(nmax)}{nmax:4.1f}C\033[0m pk {peak_npu:4.1f}C  CMA {cma_free:5.1f}/{cma_tot:5.1f} MiB")
         if cdsp_sensors:
             lines.append(f"  CDSP sensors: {cdsp_sensors}")
@@ -328,4 +336,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        pass

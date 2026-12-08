@@ -420,11 +420,12 @@ Done with the device owner's go-ahead and USB connected.
 
 `/boot/KERNEL` is now `7.4.0-rc4-npu-ll-portal-clean+`, built from the same
 `TechLuddite/linux` branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`)
-with five config changes in `native/kernel/portal-7.4-rc4.config`
+with five explicit config changes in `native/kernel/portal-7.4-rc4.config`
 (`4b74145f…`): `CONFIG_LOCALVERSION="-npu-ll-portal-clean"`,
 `CONFIG_DMABUF_HEAPS=y`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`,
-`CONFIG_DMABUF_HEAPS_CMA=y`, and `CONFIG_CMA_SIZE_MBYTES=128`. Boot image
-SHA256 is
+`CONFIG_DMABUF_HEAPS_CMA=y`, and `CONFIG_CMA_SIZE_MBYTES=128` (plus derived
+`CONFIG_TEE_DMABUF_HEAPS=y` and `CONFIG_OPTEE_STATIC_PROTMEM_POOL=y`). Boot
+image SHA256 is
 `5b444e0ac0c852f37871226eb7200dff1bbf8df91e00934c37fb68934ad51214`.
 
 - Packing: `Image` (`5d9d7ac6…`), `Image.gz` (`b9e8ee0f…`), unchanged H8 Portal

@@ -26,9 +26,9 @@ Related pages:
 
 | Upstream | Fork | State |
 | --- | --- | --- |
-| `omacom/omarchy` | `TechLuddite/omarchy` | Local integration branch `portal-integration` at upstream `af101a6fa` (2026-11-22), the revision in the Portal's `omarchy-dev` `4.0.0.r8160.gaf101a6-1`. |
+| `omacom/omarchy` | `TechLuddite/omarchy` | Local integration branch `portal-integration` at upstream `af101a6fa` (2026-11-22); reference Portal runs `omarchy-dev 4.6.0.r8961.ga31cf3f-1` (2026-12-06). |
 | `omacom/omarchy-pkgs` | `TechLuddite/omarchy-pkgs` | Branch `portal-integration`: upstream `4ec454cb` merged with the Neovim contribution as `4e3aef82` (2026-11-08). Contribution branch `fix/nvim-repackage-build-tree` at `2f82c5c8`, upstream draft PR 2116 ([C026](upstream-prs/026-nvim-repackage-build-tree.md)). |
-| `omacom/omarchy-local-ai` | `TechLuddite/omarchy-local-ai` | Branch `portal/qualcomm-sm8550-turnip` at `c1603cc` on upstream `master` `7026cdfbdb21` (2026-12-08), [fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1) open for review ([C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md)). |
+| `omacom/omarchy-local-ai` | `TechLuddite/omarchy-local-ai` | `master` mirrors upstream `7026cdfbdb21` (2026-12-08); branch `portal/qualcomm-sm8550-turnip` at `6492b8e` merged into `portal-integration` via [fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1) ([C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md)). |
 
 ## Plugins and upstream forks
 
@@ -48,7 +48,7 @@ Related pages:
 
 | Branch | Content |
 | --- | --- |
-| `portal/v7.4-rc4-clean-q6apm-v8-fan` | Installed Portal kernel (since 2026-12-06, rebuilt with DMA-BUF heaps and 128 MiB CMA on 2026-12-07). `portal/v7.4-rc4-clean-q6apm-v8` plus the H8 Portal DTB fan detachment (`901f3ffb03ec`, [fork PR #1](https://github.com/TechLuddite/linux/pull/1), [C038](upstream-prs/038-kernel-portal-fan-thermal-zones.md)). |
+| `portal/v7.4-rc4-clean-q6apm-v8-fan` | Installed Portal kernel (since 2026-12-06, rebuilt with DMA-BUF heaps and 128 MiB CMA on 2026-12-07). `portal/v7.4-rc4-clean-q6apm-v8` plus the H8 Portal DTB fan detachment (`901f3ffb03ec`, reviewed in closed [fork PR #1](https://github.com/TechLuddite/linux/pull/1) so `44d4158f1758` stays pinned for rollback, [C038](upstream-prs/038-kernel-portal-fan-thermal-zones.md)). |
 | `portal/v7.4-rc4-clean-q6apm-v8` | Previous Portal kernel (`44d4158f1758`, 2026-11-23). Mainline 7.4-rc4 plus draft drivers and two-patch q6apm fix. |
 | `portal/v7.4-rc1-clean` | Earlier 7.4-rc1 Portal kernel. Mainline plus the draft drivers and fixes. Head `529a84ea8` includes the q6apm ack fix. |
 | `portal/v7.4-rc1-q6apm-ack` | The first revision of the q6apm ack fix alone ([C034](upstream-prs/034-kernel-q6apm-dai-ack.md)). |

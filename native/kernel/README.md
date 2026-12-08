@@ -28,18 +28,19 @@ Repository `TechLuddite/linux`, branch `portal/v7.4-rc4-clean-q6apm-v8-fan`,
 commit `901f3ffb03ec`. It is `v7.4-rc4` plus the carried commits described in
 the mainline kernel record (including the H8 Portal DTB fan detachment).
 
-## Build (as run on 2026-11-23)
+## Build (rebuilt 2026-12-07 on the same flow as 2026-11-23)
 
 On the Portal, as the desktop user. `gcc (GCC) 16.1.1 20260430` was the
 compiler. The build needs `bc`, which is not a package on the Portal, so a
 `bc` binary must be on `PATH`.
 
 ```sh
-git clone --branch portal/v7.4-rc4-clean-q6apm-v8 --depth 1 \
+git clone --branch portal/v7.4-rc4-clean-q6apm-v8-fan --depth 1 \
   https://github.com/TechLuddite/linux.git ~/Projects/linux-rc4
-mkdir -p ~/.cache/k74/rc4-build
-cp native/kernel/portal-7.4-rc4.config ~/.cache/k74/rc4-build/.config
 cd ~/Projects/linux-rc4
+git rev-parse --verify 901f3ffb03ec
+mkdir -p ~/.cache/k74/rc4-build
+cp /path/to/omarchy-odin2-portal/native/kernel/portal-7.4-rc4.config ~/.cache/k74/rc4-build/.config
 make O=~/.cache/k74/rc4-build olddefconfig
 make O=~/.cache/k74/rc4-build -j8 Image modules dtbs
 make O=~/.cache/k74/rc4-build INSTALL_MOD_PATH=~/.cache/k74/modroot-rc4 modules_install
@@ -91,8 +92,10 @@ connected.
 1. Copy the module tree to `/usr/lib/modules/<release>` and run
    `depmod <release>`. Keep the older trees for rollback.
 2. Make sure the mainline rootfs additions are present: the firmware link
-   `/usr/lib/firmware/qcom/sm8550/ayntec -> ayn`, the two files in this
-   directory, and `native/odin-native-mapper` for the paddle relay.
+   `/usr/lib/firmware/qcom/sm8550/ayntec -> ayn`, the udev rules and drop-in in
+   this directory (`61-odin2-gamepad-mainline.rules`,
+   `70-qualcomm-hexagon-npu.rules`, `10-skip-mainline-clean.conf`), and
+   `native/odin-native-mapper` for the paddle relay.
 3. Test from RAM before writing anything:
    `systemctl reboot --reboot-argument=bootloader`, then on the PC
    `fastboot boot KERNEL.new.img`. Nothing is flashed. A normal reboot

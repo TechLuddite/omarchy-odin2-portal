@@ -113,13 +113,14 @@
       "repository": "TechLuddite/omarchy-local-ai",
       "default_branch": "master",
       "upstream": "omacom/omarchy-local-ai",
-      "purpose": "Qualcomm SM8550/Adreno 740 and X2 Elite Turnip GPU detection fork (C037). Fork PR #1 open.",
+      "purpose": "Qualcomm SM8550/Adreno 740 and X2 Elite Turnip GPU detection fork (C037). PR #1 merged into portal-integration; master mirrors upstream.",
       "upstream_head": "7026cdfbdb21",
       "checked_on": "2026-12-08",
       "public_fork_mirror_head": "7026cdfbdb21",
       "fork_mirror_branch": "master",
       "branch": "portal/qualcomm-sm8550-turnip",
-      "local_head": "c1603cc"
+      "local_head": "6492b8ed11a3",
+      "integration_branch": "portal-integration"
     }
   ],
   "candidates": [
@@ -262,8 +263,9 @@
         "docs/upstream-prs/patches/005-emacs-scoped-setup.patch"
       ],
       "evidence": "Upstream main 83227d75 still runs omarchy-theme-set in bin/omarchy-emacs-setup line 84, read 2026-11-12. Candidate patch on TechLuddite/omarchy-emacs scoped-setup-render 1426023. Synthetic mock-home test only. The full setup script is untested. Confirmed on the Portal 2026-11-12: the patched setup ran with an Emacs daemon running, omarchy-theme-set was not called, the regenerated omarchy-colors.el was byte-identical to the Omarchy render, theme name and background were unchanged, and the running Emacs reloaded.",
-      "freshness": "Upstream source, PRs #9 and #11 and open issues read 2026-11-12.",
-      "next_action": "Await a reply to the 2026-11-12 comment on PR 11 (https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) before opening a PR."
+      "freshness": "Rechecked 2026-12-08: PR #11 remains open with no new reply since 2026-11-12.",
+      "next_action": "Await a reply to the 2026-11-12 comment on PR 11 (https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) before opening a PR.",
+      "last_checked_on": "2026-12-08"
     },
     {
       "id": "C006",
@@ -491,7 +493,7 @@
         "docs/upstream-prs/patches/017-keyboard-log-redaction.patch"
       ],
       "evidence": "Upstream scripts/check.sh passes on x86-64 with the patch, including a new log-redaction QtTest that fails all five cases on the original source. No aarch64 or on-device run.",
-      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
+      "freshness": "PR metadata checked 2026-12-08: open with unchanged head and no new comments.",
       "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
       "last_checked_on": "2026-12-08"
     },
@@ -652,7 +654,7 @@
       ],
       "patch_exports": [],
       "evidence": "Confirmed on the Portal 2026-11-06: omakade-guide-button logs BTN_MODE in Game mode and nothing in OS mode. Documentation-only change, no code or test change.",
-      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
+      "freshness": "PR metadata checked 2026-12-08: open with unchanged head and no new comments.",
       "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
       "last_checked_on": "2026-12-08"
     },
@@ -689,7 +691,7 @@
         }
       ],
       "patch_exports": [],
-      "evidence": "First native Portal image build queued the Snapdragon laptop hardware steps. omarchy-hw-platform prints aarch64-qualcomm on the live Portal (ayn,odin2portal qcom,qcs8550 qcom,sm8550), which has no /sys/firmware/efi. Patched detector prints aarch64 there. hw-platform test fails on quattro and passes with the change.",
+      "evidence": "Pre-fix observation on 2026-11-06: omarchy-hw-platform printed aarch64-qualcomm on the live Portal (no /sys/firmware/efi). Post-fix and post-merge (2026-12-07 on omarchy-dev 4.6.0.r8961.ga31cf3f-1): /usr/share/omarchy/bin/omarchy-hw-platform prints aarch64 and omarchy-hw-aarch64-qualcomm exits 1.",
       "freshness": "Merged upstream on 2026-11-29T00:04:55Z; verified on live Portal omarchy-dev 4.6.0.r8961.ga31cf3f-1 on 2026-12-07.",
       "next_action": "None. Merged upstream.",
       "last_checked_on": "2026-12-08"
@@ -810,17 +812,17 @@
           "repository": "TechLuddite/omarchy-local-ai",
           "number": 1,
           "title": "Detect Qualcomm SM8550/Adreno 740 and X2 Elite Turnip GPUs",
-          "state": "OPEN",
+          "state": "MERGED",
           "draft": false,
-          "merged": false,
-          "merged_at": null,
+          "merged": true,
+          "merged_at": "2026-12-08",
           "checked_on": "2026-12-08"
         }
       ],
       "patch_exports": [],
-      "evidence": "Branch portal/qualcomm-sm8550-turnip (c1603cc on master 7026cdfbdb21) passes ./omarchy-local-ai validate . (37 recipes, 24 runtimes) and ./tests/engine-test.sh (691 engine checks and 20 unit tests). Read-only machine_profile() on the live Portal returned qualcomm-adreno-740 with memory_gib 11.36 matching Mesa 26.3.1 Turnip.",
+      "evidence": "Branch portal/qualcomm-sm8550-turnip (6492b8e on master 7026cdfbdb21) passes ./omarchy-local-ai validate . (37 recipes, 24 runtimes) and ./tests/engine-test.sh (691 engine checks and 20 unit tests), including verified /dev/dri character-device checks. Read-only machine_profile() on the live Portal returned qualcomm-adreno-740 with memory_gib 11.36 matching Mesa 26.3.1 Turnip.",
       "freshness": "Upstream master 7026cdfbdb21 and overlapping PR #203 checked 2026-12-08. PR #203 received omarchybot Recommend: Hold on 2026-12-08 over its RAM_CLASSES 48 regression and empty render-node guard; fork branch c1603cc leaves RAM_CLASSES unchanged and enforces a live msm/msm_dpu render node.",
-      "next_action": "Review TechLuddite/omarchy-local-ai PR #1, then coordinate with upstream PR #203 or pair with an ARM64 Turnip runtime once C036 is resolved.",
+      "next_action": "Merged into TechLuddite/omarchy-local-ai portal-integration via PR #1 while keeping master a clean upstream mirror. Coordinate with upstream PR #203 or pair with an ARM64 Turnip runtime once C036 is resolved.",
       "last_checked_on": "2026-12-08"
     },
     {
@@ -835,7 +837,7 @@
           "repository": "TechLuddite/linux",
           "number": 1,
           "title": "arm64: dts: qcom: odin2portal: detach pwm-fan from thermal zones (H8)",
-          "state": "OPEN",
+          "state": "CLOSED",
           "draft": false,
           "merged": false,
           "merged_at": null,
@@ -845,7 +847,7 @@
       "patch_exports": [],
       "evidence": "Commit 901f3ffb03ec on TechLuddite/linux portal/v7.4-rc4-clean-q6apm-v8-fan verified via fastboot boot and installed on the Portal (7.4.0-rc4-npu-ll-portal-clean+). Allows odin2-portal-hardware max mode to hold PWM 255 (6370 to 6397 RPM) under sustained inference load without clamping at PWM 175.",
       "freshness": "Tested on 2026-12-06 and 2026-12-07 on mainline 7.4-rc4.",
-      "next_action": "Review TechLuddite/linux PR #1 and decide whether to keep as a Portal userspace-policy carry patch or propose upstream.",
+      "next_action": "Reviewed in TechLuddite/linux PR #1 and closed without merging into portal/v7.4-rc4-clean-q6apm-v8 so 44d4158f1758 stays pinned for rollback. Keep on portal/v7.4-rc4-clean-q6apm-v8-fan (901f3ffb03ec).",
       "last_checked_on": "2026-12-08"
     },
     {
@@ -857,7 +859,7 @@
       "catalog_status": "research_only",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "Observed on 2026-12-07 on the reference Portal running 7.4.0-rc4-npu-ll-portal-clean+ with ggml-hexagon and cbdiag: SM8550 uses default_soc_data (dma_addr_bits_cdsp = 32, 4 GiB/bank), and SIGABRT mid-invoke (-ERESTARTSYS) leaks fastrpc_map IOVA on compute-cb@1 until reboot whereas clean exits free all IOVA.",
+      "evidence": "Observed on 2026-12-07 on the reference Portal running 7.4.0-rc4-npu-ll-portal-clean+ with ggml-hexagon and cbdiag: SM8550 uses default_soc_data (dma_addr_bits_cdsp = 32, 4 GiB/bank), and SIGABRT mid-invoke (-ERESTARTSYS) leaves compute-cb@1 with leaked IOVA until reboot (teardown path hypothesis pending minimal reproducer), whereas clean exits free all IOVA.",
       "freshness": "Observed on mainline 7.4-rc4 on 2026-12-07.",
       "next_action": "Build a minimal standalone reproducer for fastrpc_device_release() under -ERESTARTSYS and check whether SM8550 CDSP firmware supports wider dma_addr_bits_cdsp.",
       "last_checked_on": "2026-12-08"

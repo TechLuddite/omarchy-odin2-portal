@@ -47,8 +47,8 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | Sent to the lists 2026-11-20 (two patches), awaiting review |
 | [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | [PR #19944](https://github.com/omacom/omarchy/pull/19944) closed as a duplicate of upstream PR 19545 |
 | [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | [Issue 16976](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976) open |
-| [C037](037-omarchy-local-ai-qualcomm-sm8550.md) | Detect Qualcomm SM8550/Adreno 740 Turnip GPUs | omarchy-local-ai | Patch on fork ([fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1), `c1603cc`), overlaps held upstream PR #203 |
-| [C038](038-kernel-portal-fan-thermal-zones.md) | Portal device tree `pwm-fan` detachment from thermal zones (`H8`) | Linux | Patch on fork ([fork PR #1](https://github.com/TechLuddite/linux/pull/1), `901f3ffb03ec`), not sent |
+| [C037](037-omarchy-local-ai-qualcomm-sm8550.md) | Detect Qualcomm SM8550/Adreno 740 Turnip GPUs | omarchy-local-ai | Merged into fork `portal-integration` ([fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1), `6492b8e`), overlaps held upstream PR #203 |
+| [C038](038-kernel-portal-fan-thermal-zones.md) | Portal device tree `pwm-fan` detachment from thermal zones (`H8`) | Linux | Patch on fork (`901f3ffb03ec`, [fork PR #1](https://github.com/TechLuddite/linux/pull/1) closed to preserve rollback pin), not sent |
 | [C039](039-kernel-sm8550-fastrpc-iova-limit.md) | SM8550 FastRPC 32-bit CDSP IOVA limit and abort-path leak | Linux | Research |
 
 State meanings: "Needs refresh" means the local evidence is older than the
@@ -288,13 +288,16 @@ Confirmed through live GitHub and GitLab queries on 2026-12-08:
     `RAM_CLASSES` broke video recommendations on 48 GB Strix Point machines and
     `_qualcomm_render_node` did not reject missing render nodes. Created fork
     `TechLuddite/omarchy-local-ai`, rebased `portal/qualcomm-sm8550-turnip`
-    onto `7026cdfbdb21` (`c1603cc`) with `RAM_CLASSES` left unchanged (691/691
-    engine checks and 20/20 unit tests passing), and opened
-    [TechLuddite/omarchy-local-ai PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1).
+    onto `7026cdfbdb21` (`6492b8e`) with `RAM_CLASSES` unchanged and
+    `/dev/dri/renderD*` character-device verification (691/691 engine checks
+    and 20/20 unit tests passing), and merged
+    [TechLuddite/omarchy-local-ai PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1)
+    into `portal-integration` while keeping `master` a pristine upstream mirror.
   - [C038](038-kernel-portal-fan-thermal-zones.md): cataloged the `H8` Portal
-    DTB `pwm-fan` thermal-zone detachment (`901f3ffb03ec`) and opened
-    [TechLuddite/linux PR #1](https://github.com/TechLuddite/linux/pull/1)
-    against `portal/v7.4-rc4-clean-q6apm-v8`.
+    DTB `pwm-fan` thermal-zone detachment (`901f3ffb03ec`); reviewed in
+    [TechLuddite/linux PR #1](https://github.com/TechLuddite/linux/pull/1) and
+    closed without merging into `portal/v7.4-rc4-clean-q6apm-v8` so
+    `44d4158f1758` stays pinned as the pre-H8 rollback source.
   - [C039](039-kernel-sm8550-fastrpc-iova-limit.md): cataloged the mainline
     `drivers/misc/fastrpc.c` 32-bit CDSP IOVA limit and `SIGABRT` teardown leak
     observed during Hexagon v73 `HTP0` bring-up.

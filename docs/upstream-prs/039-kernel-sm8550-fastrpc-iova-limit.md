@@ -18,9 +18,10 @@ During Hexagon v73 CDSP `HTP0` bring-up (`ggml-hexagon` with `qualcomm/fastrpc`
    model offload.
 2. **Abort-path IOVA leak on `compute-cb@N`:** When a FastRPC client overflows
    the 4 GiB IOVA window and terminates via `SIGABRT` mid-session (with
-   `-ERESTARTSYS` / `-512` during invoke teardown), `fastrpc_device_release()`
-   leaves that session's `fastrpc_map` IOVA entries pinned on the affected
-   `compute-cb@N` until reboot. Clean exits release all IOVA mappings cleanly.
+   `-ERESTARTSYS` / `-512` during invoke teardown), the affected `compute-cb@N`
+   context bank retains leaked IOVA mappings until reboot (suspected
+   `fastrpc_device_release()` teardown path, pending a minimal reproducer).
+   Clean exits release all IOVA mappings cleanly.
 
 ## Evidence, 2026-12-07
 

@@ -913,9 +913,10 @@
       "name": "omarchy-local-ai",
       "repo": "omacom/omarchy-local-ai",
       "url": "https://github.com/omacom/omarchy-local-ai",
-      "ref": "7e11ee3ef3b551a5d0369d75d3150327906f3d25",
-      "inspected_on": "2026-12-07",
-      "purpose": "Inspected for ARM64 Qualcomm Turnip GPU detection and 16 GB RAM class support; local prototype branch portal/qualcomm-sm8550-turnip at dbbe4b217ae2 (C037). No source is redistributed in this repository.",
+      "ref": "7026cdfbdb21",
+      "scout_inspected_ref": "7e11ee3ef3b551a5d0369d75d3150327906f3d25",
+      "inspected_on": "2026-12-08",
+      "purpose": "Inspected for ARM64 Qualcomm Turnip GPU detection; fork TechLuddite/omarchy-local-ai branch portal/qualcomm-sm8550-turnip at 6492b8e merged into portal-integration via PR #1 with RAM_CLASSES unchanged (C037). No source is redistributed in this repository.",
       "license": "MIT"
     }
   ]

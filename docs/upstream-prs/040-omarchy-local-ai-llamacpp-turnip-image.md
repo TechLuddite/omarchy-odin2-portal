@@ -3,8 +3,8 @@
 Target: [omacom/omarchy-local-ai](https://github.com/omacom/omarchy-local-ai).
 Status: `submitted` on 2026-12-08 as
 [omacom/omarchy-local-ai PR #232](https://github.com/omacom/omarchy-local-ai/pull/232),
-commit `d97c175` on `TechLuddite/omarchy-local-ai:feat/llamacpp-turnip-image`,
-base `master` at `7026cdfbdb21`.
+head `a10556d` on `TechLuddite/omarchy-local-ai:feat/llamacpp-turnip-image`
+(Greptile `5/5` `SUCCESS`, `MERGEABLE`), base `master` at `7026cdfbdb21`.
 
 ## Problem
 
@@ -13,7 +13,7 @@ base `master` at `7026cdfbdb21`.
 (`images/llamacpp`) carries AMD RADV and Intel ANV on x86-64 Arch Linux, while
 its ARM64 `llamacpp-cuda` image targets NVIDIA GB10/N1x CUDA only.
 
-## Change (`d97c175`, Stage 1 image pipeline only)
+## Change (`d97c175` + `a10556d`, Stage 1 image pipeline only)
 
 - `images/llamacpp-turnip/Containerfile`: builds official upstream
   `ggml-org/llama.cpp` `v1.1.1` (`1579b02545274244eb159d204218d8dfab37baf0`,

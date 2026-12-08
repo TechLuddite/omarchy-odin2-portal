@@ -103,8 +103,16 @@ host-matched Mesa release or wait until Mesa issue 16976 is resolved.
 
 ## Next steps before upstream submission
 
-- Review [TechLuddite/omarchy-local-ai PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1).
-- Coordinate with upstream PR #203 (non-UEFI `aarch64` gate, 75% Turnip heap
-  share, empty render-node guard) once PR #203 addresses `omarchybot`'s hold,
-  or pair this detection branch with a Turnip ARM64 runtime and recipe once
-  Mesa issue 16976 (C036) is settled.
+- Stage 1 image PR [omacom/omarchy-local-ai#232](https://github.com/omacom/omarchy-local-ai/pull/232)
+  ([C040](040-omarchy-local-ai-llamacpp-turnip-image.md)) is open (`a10556d`,
+  Greptile `5/5`, `MERGEABLE`, zero overlap with PR `#203`).
+- Stage 2 WIP branch `TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-stage2-wip`
+  stages `runtimes/llamacpp-turnip.toml`, `recipes/gemma-4-e4b-llamacpp-turnip.toml`
+  (fits 16 GB devices within `RESERVE_GIB = 8`, selected by `use best text` on
+  the live Portal), `recipes/qwen4-35b-a3b-llamacpp-turnip.toml` (24+ GB
+  Qualcomm devices), `best.toml`, and `docs/engine.md`, passing `validate .`,
+  `691` engine checks, `20` unit tests, and real Podman Quadlet `--dryrun` on
+  the Portal.
+- Once PR `#232` merges and publishes `ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip@sha256:...`,
+  re-pin that digest, re-run full `tools/bench` on the Portal, and open the
+  Stage 2 upstream PR cleanly.

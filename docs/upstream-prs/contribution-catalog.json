@@ -863,6 +863,31 @@
       "freshness": "Observed on mainline 7.4-rc4 on 2026-12-07.",
       "next_action": "Build a minimal standalone reproducer for fastrpc_device_release() under -ERESTARTSYS and check whether SM8550 CDSP firmware supports wider dma_addr_bits_cdsp.",
       "last_checked_on": "2026-12-08"
+    },
+    {
+      "id": "C040",
+      "title": "Add llamacpp-turnip ARM64 Vulkan container image for Qualcomm Adreno GPUs",
+      "target": "omacom/omarchy-local-ai",
+      "record": "docs/upstream-prs/040-omarchy-local-ai-llamacpp-turnip-image.md",
+      "recorded_historical_status": "submitted 2026-12-08",
+      "catalog_status": "submitted_open",
+      "public_prs": [
+        {
+          "repository": "omacom/omarchy-local-ai",
+          "number": 232,
+          "title": "Add llamacpp-turnip ARM64 Vulkan image for Qualcomm Adreno GPUs",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "patch_exports": [],
+      "evidence": "Built natively on the AYN Odin 2 Portal (SM8550, Adreno 740, mainline 7.4-rc4, host Mesa 26.3.1, rootless Podman 6.2.1 + crun 1.31) from images/llamacpp-turnip/Containerfile (113 MB scratch image, llama.cpp v1.1.1 1579b025 + Mesa 26.3.1 Turnip). Verified Vulkan0 enumeration, API key auth (401/200), Qwen3.5-4B-Q4_0 and LFM2.5-8B-A1B-Q4_0 (15.46 tok/s) inference under read-only cap-drop ALL constraints, clean SIGTERM exit (236 to 370 ms), zero Adreno GPU faults in dmesg, and 687/687 engine checks plus 20/20 unit tests.",
+      "freshness": "Submitted 2026-12-08 from TechLuddite/omarchy-local-ai feat/llamacpp-turnip-image (d97c175) on master 7026cdfbdb21.",
+      "next_action": "Await Omacom CI build and merge of PR #232 to publish ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip digest, then follow up with Stage 2 (C037) runtime, review, and Portal tools/bench measurements.",
+      "last_checked_on": "2026-12-08"
     }
   ],
   "additional_app_and_seefix_records": [
@@ -1089,7 +1114,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-08T16:48:40Z",
+  "last_refreshed_at": "2026-12-08T18:15:00Z",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

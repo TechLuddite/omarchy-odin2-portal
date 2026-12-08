@@ -50,6 +50,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C037](037-omarchy-local-ai-qualcomm-sm8550.md) | Detect Qualcomm SM8550/Adreno 740 Turnip GPUs | omarchy-local-ai | Merged into fork `portal-integration` ([fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1), `6492b8e`), overlaps held upstream PR #203 |
 | [C038](038-kernel-portal-fan-thermal-zones.md) | Portal device tree `pwm-fan` detachment from thermal zones (`H8`) | Linux | Patch on fork (`901f3ffb03ec`, [fork PR #1](https://github.com/TechLuddite/linux/pull/1) closed to preserve rollback pin), not sent |
 | [C039](039-kernel-sm8550-fastrpc-iova-limit.md) | SM8550 FastRPC 32-bit CDSP IOVA limit and abort-path leak | Linux | Research |
+| [C040](040-omarchy-local-ai-llamacpp-turnip-image.md) | Add `llamacpp-turnip` ARM64 Vulkan image for Qualcomm Adreno GPUs | omarchy-local-ai | [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) open |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.
@@ -301,6 +302,13 @@ Confirmed through live GitHub and GitLab queries on 2026-12-08:
   - [C039](039-kernel-sm8550-fastrpc-iova-limit.md): cataloged the mainline
     `drivers/misc/fastrpc.c` 32-bit CDSP IOVA limit and `SIGABRT` teardown leak
     observed during Hexagon v73 `HTP0` bring-up.
+  - [C040](040-omarchy-local-ai-llamacpp-turnip-image.md): built and verified
+    `images/llamacpp-turnip/Containerfile` (`llama.cpp v1.1.1` + Mesa `26.3.1`
+    Turnip on `FROM scratch`, `113 MB`) in rootless Podman `6.2.1` on the
+    Portal (`Vulkan0: Turnip Adreno 740`, `15.46 tok/s` on `LFM2.5-8B-A1B-Q4_0`,
+    zero GPU faults in `dmesg`) and submitted Stage 1 upstream as
+    [omacom/omarchy-local-ai PR #232](https://github.com/omacom/omarchy-local-ai/pull/232)
+    with zero overlap with PR #203.
 
 ## Readiness audit, 2026-11-12
 

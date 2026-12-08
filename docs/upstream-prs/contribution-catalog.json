@@ -113,13 +113,13 @@
       "repository": "TechLuddite/omarchy-local-ai",
       "default_branch": "master",
       "upstream": "omacom/omarchy-local-ai",
-      "purpose": "Qualcomm SM8550/Adreno 740 and X2 Elite Turnip GPU detection fork (C037). PR #1 merged into portal-integration; master mirrors upstream.",
+      "purpose": "Qualcomm SM8550/Adreno 740 and X2 Elite Turnip GPU support fork (C037, C040). Fork PRs #1, #2, #3 merged into portal-integration; master mirrors upstream; upstream PR #232 and Draft PR #233 open.",
       "upstream_head": "7026cdfbdb21",
       "checked_on": "2026-12-08",
       "public_fork_mirror_head": "7026cdfbdb21",
       "fork_mirror_branch": "master",
-      "branch": "portal/qualcomm-sm8550-turnip",
-      "local_head": "6492b8ed11a3",
+      "branch": "portal-integration",
+      "local_head": "186af8d073f7",
       "integration_branch": "portal-integration"
     }
   ],
@@ -1124,7 +1124,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-08T19:15:00Z",
+  "last_refreshed_at": "2026-12-08T20:32:00Z",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

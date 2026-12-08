@@ -13,6 +13,13 @@ and upstream `main` `08baab5` are unchanged. GitHub reports a clean merge.
 Await upstream review. This metadata check did not rerun the earlier tests or
 physical checks.
 
+## Upstream check, 2026-12-08
+
+Confirmed: [PR #1](https://github.com/SimonSchubert/omarchy-mobile/pull/1) was
+closed without merge on `2026-11-29T08:42:25Z` with zero comments or reviews.
+Keep the Portal Bluetooth adaptation locally unless a fresh upstream thread
+reopens the panel state work.
+
 ## Problem and scope
 
 The panel labels a trusted-only record `Paired`, offers only Connect for that

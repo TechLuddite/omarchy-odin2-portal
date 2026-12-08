@@ -65,3 +65,12 @@ upstream review and preserve the Portal update guard until the fix lands.
 The Portal image still needs the laptop steps kept off. A builder-only fallback
 would drop the `qualcomm/` entries from the deferred queue, but the migrations
 would still reach an updated Portal, so the upstream fix is the complete one.
+
+## Upstream merge check, 2026-12-07
+
+Confirmed: [omacom/omarchy PR 17977](https://github.com/omacom/omarchy/pull/17977)
+is **merged**. On the reference Portal running `omarchy-dev 4.6.0.r8961.ga31cf3f-1`,
+`/usr/share/omarchy/bin/omarchy-hw-platform` prints `aarch64` and
+`omarchy-hw-aarch64-qualcomm` exits 1. Downstream Qualcomm GPU and NPU work
+(`omacom/omarchy#21464` and `omacom/omarchy-local-ai#203`) must account for
+non-UEFI Snapdragon devices reporting `aarch64` (see [C037](037-omarchy-local-ai-qualcomm-sm8550.md)).

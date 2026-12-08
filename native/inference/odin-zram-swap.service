@@ -1,0 +1,13 @@
+[Unit]
+Description=Odin 2 Portal 8 GiB zstd zram swap
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStopSec=30
+ExecStart=/usr/local/bin/odin-zram-swap start
+ExecStop=/usr/local/bin/odin-zram-swap stop
+
+[Install]
+WantedBy=multi-user.target

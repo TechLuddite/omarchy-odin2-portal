@@ -196,6 +196,36 @@
       "disposition": "retain-portal-integration"
     },
     {
+      "path": "native/inference/README.md",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/inference/install-llama-router.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/inference/odin-llama-router.service.in",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/inference/odin-zram-swap.service",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/inference/odin-zram-swap.sh",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/inference/portal-metrics-hud.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
       "path": "native/init",
       "current_owner": "W4",
       "disposition": "retain-portal-integration"
@@ -252,6 +282,11 @@
     },
     {
       "path": "native/install-theme-passwordless.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/kernel/70-qualcomm-hexagon-npu.rules",
       "current_owner": "W4",
       "disposition": "retain-portal-integration"
     },

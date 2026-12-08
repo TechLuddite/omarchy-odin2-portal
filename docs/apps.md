@@ -1,16 +1,25 @@
 # Where each app on the reference unit comes from
 
-State of the reference AYN Odin 2 Portal on 2026-11-25. The rule is one source
-per app, the one stock Omarchy uses: pacman packages for desktop apps, mise
-for the agent CLIs it declares and for `gh`. Backlog item G12 tracks what is
-left.
+State of the reference AYN Odin 2 Portal on 2026-12-06 (app migration table from
+2026-11-25). The rule is one source per app, the one stock Omarchy uses: pacman
+packages for desktop apps, mise for the agent CLIs it declares and for `gh`.
+Backlog item G12 tracks what is left.
 
 ## pacman
 
-No package is pinned: `IgnorePkg` is unset. The reviewed update of 2026-11-25
-(bank `/var/lib/odin-portal-update/20261125T080953Z/`, 36 archives) brought
-Omarchy to `4.0.0.r8308`, and `pacman -Qu` listed nothing afterwards. The
-update's staging databases were copied to `/var/lib/pacman/sync` after the
+No package is pinned: `IgnorePkg` is unset. The reviewed update of 2026-12-06
+(bank `/var/lib/odin-portal-update/20261207T050300Z/`, 145 archives, 135
+upgrades plus 10 new dependencies including `greetd` and `sway`) brought
+Omarchy from `4.0.0.r8308` to `omarchy-dev 4.6.0.r8961.ga31cf3f-1`,
+`omarchy-settings-dev 4.6.0.r8961.ga31cf3f-1`, `hyprland 0.57.2-14` and
+`quickshell 0.3.2.r7.g2b4501a-16`, and `pacman -Qu` listed nothing afterwards.
+`mesa` (`1:26.3.1-3`), kernel, `systemd`, `mkinitcpio` and `voxtype-bin` were
+unchanged, `alsa-ucm-conf-1.2.16.1.r45.gd260eed-13` contained no AYN or Odin
+files, `greetd.service` remained disabled, and all new migrations stay held.
+Excluding `/var/lib/odin-update-recovery` (33 GiB from 2026-10-19) in the
+bank's `backup.sh` kept `system.tar.zst` to 7.0 GiB (down from 41 GiB in the
+previous bank `/var/lib/odin-portal-update/20261125T080953Z/`, 36 archives).
+The update's staging databases were copied to `/var/lib/pacman/sync` after the
 transaction, so the sync databases match the installed set and a single
 `pacman -S <package>` resolves against the same snapshot.
 

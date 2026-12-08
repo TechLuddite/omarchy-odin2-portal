@@ -890,6 +890,34 @@
       "ref": "mesa-26.3.1 (fec8830e9c9)",
       "purpose": "Inspected for the A740 SP_DBG_ECO_CNTL change (3283fdb9bf2). Carry revert on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b. No Mesa source is redistributed in this repository",
       "license": "MIT and others, see upstream"
+    },
+    {
+      "name": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "ref": "bfc7585f888b552474a0e9a5a5be441ed2b378e4",
+      "inspected_on": "2026-12-06",
+      "purpose": "Built natively on the Portal with Turnip Vulkan (-DGGML_VULKAN=ON) and Arm KleidiAI (-DGGML_CPU_KLEIDIAI=ON) for local inference benchmarks and odin-llama-router.service, and cross-compiled with GGML_HEXAGON=ON for Hexagon v73 CDSP verification. No llama.cpp source is redistributed in this repository.",
+      "license": "MIT (with fetched Arm KleidiAI under Apache-2.0)"
+    },
+    {
+      "name": "qualcomm-fastrpc",
+      "repo": "qualcomm/fastrpc",
+      "url": "https://github.com/qualcomm/fastrpc",
+      "ref": "cee3789f0dad7238908acf3c6fded7d17a71ba6a",
+      "inspected_on": "2026-12-06",
+      "purpose": "Built natively on the Portal to provide libcdsprpc.so, cdsprpcd, and fastrpc_test for Hexagon v73 CDSP FastRPC verification. No source is redistributed in this repository.",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "omarchy-local-ai",
+      "repo": "omacom/omarchy-local-ai",
+      "url": "https://github.com/omacom/omarchy-local-ai",
+      "ref": "7026cdfbdb21",
+      "scout_inspected_ref": "7e11ee3ef3b551a5d0369d75d3150327906f3d25",
+      "inspected_on": "2026-12-08",
+      "purpose": "Inspected for ARM64 Qualcomm Turnip GPU detection; fork TechLuddite/omarchy-local-ai branch portal/qualcomm-sm8550-turnip at 6492b8e merged into portal-integration via PR #1 with RAM_CLASSES unchanged (C037). No source is redistributed in this repository.",
+      "license": "MIT"
     }
   ]
 }

@@ -4,10 +4,12 @@ This page records the mainline Linux 7.4-rc1 candidates for the Portal, their
 RAM boot tests on 2026-11-07 and the follow-up changes. Installation and
 rollback are in [boot-recovery.md](boot-recovery.md).
 
-## Current state (2026-11-23)
+## Current state (2026-12-07)
 
-The Portal runs `7.4.0-rc4-ll-portal-clean+`, built from `TechLuddite/linux`
-branch `portal/v7.4-rc4-clean-q6apm-v8` (`44d4158f1758`) with the config in
+The Portal runs `7.4.0-rc4-npu-ll-portal-clean+`, built from `TechLuddite/linux`
+branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`) with DMA-BUF heaps
+(`CONFIG_DMABUF_HEAPS=y`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`,
+`CONFIG_DMABUF_HEAPS_CMA=y`) and 128 MiB CMA (`CONFIG_CMA_SIZE_MBYTES=128`) in
 [native/kernel/](../native/kernel/README.md), which also holds the build and
 install procedure. The sections below are the dated record, oldest first.
 Candidate A and the 7.4-rc1 builds are history.
@@ -183,4 +185,28 @@ The only config differences are two options new in mainline,
 exited 0 with no warnings. The build needs `bc`, which is not a package on
 the Portal: put `~/.local/bin` on `PATH`, where the copy used by the earlier
 builds lives. The device tree is byte-identical to the previous build's.
+Installation and rollback are in [boot-recovery.md](boot-recovery.md).
+
+## Userspace fan control DTB update, 2026-12-06 (H8)
+
+Inspection of live sysfs and the decompiled Portal DTB showed that
+`qcs8550-ayntec-common.dtsi` bound `pwm-fan` across four thermal zones
+(`cpu0-thermal`, `cpu3-bottom-thermal`, `cpu7-bottom-thermal` and
+`gpuss-0-thermal`) with `cooling-levels` capped at 175/255 (~69% duty), and
+that its `gpuss-0-thermal` `map0` overwrote `sm8550.dtsi`'s GPU passive
+throttling entry (`<&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>`).
+
+Branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`) adds a Portal-only
+overlay in `arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts` that
+deletes the active trips and `pwm-fan` cooling maps from all four zones, keeps
+the SoC passive (90 / 95 C CPU, 85 C GPU), hot (90 C GPU) and critical (110 C)
+trips intact, and restores `gpuss-0-thermal` `map0` to GPU passive throttling.
+`pwm-fan` retains its probe-time fail-safe PWM default until
+`odin2-portal-hardware.service` claims `pwm1`.
+
+Only `qcs8550-ayntec-odin2portal.dtb` was rebuilt (`8d61c6c5…`) and repacked
+with the existing `Image.gz`, modules, ramdisk and command line. Both RAM boot
+and internal UFS boot passed 27 of 27 `portal-state` checks with 0 `pwm-fan`
+thermal bindings, `gpuss-0-thermal` bound to `devfreq-3d00000.gpu`, and helper
+Auto/Manual/Max control confirmed on hardware up to PWM 255 (~6367 RPM).
 Installation and rollback are in [boot-recovery.md](boot-recovery.md).

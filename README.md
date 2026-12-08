@@ -208,6 +208,7 @@ on the live device. They have not been run in order on a fresh install.
 | `native/install-steam-arm64.py`, `native/install-steam-guest.sh` | Native ARM64 Steam and the FEX x86 guest runtime | desktop user, then root |
 | `native/install-primary-apps.sh` | The 20 primary desktop apps from signed ARM packages | desktop user |
 | `native/install-maintenance-ssh.sh` | Key-only SSH over Wi-Fi with mDNS | root |
+| `native/inference/install-llama-router.py` | Native `llama-server` OpenAI router (`odin-llama-router.service`, Turnip Vulkan + KleidiAI, pinned to `cpu3-7`), see [docs/inference.md](docs/inference.md) | desktop user |
 
 `native/touch/` is the desktop touch-gesture plugin (edge swipes and keyboard
 dismissal), adapted from Simon Schubert's moarchy gestures. It is installed as
@@ -266,6 +267,7 @@ Before a public release:
 | `native/ui/` | Controls UI built on Omarchy's shell components |
 | `native/touch/` | Desktop touch-gesture plugin |
 | `native/skill/` | The `this-device` agent skill for agents running on the Portal, with its installer |
+| `native/inference/` | Native `llama-server` OpenAI router unit, preset generator and build notes |
 | `plugins/controller-control/` | Pinned Controller Control fork (submodule) |
 | `docs/` | Current documentation |
 | `docs/upstream-prs/` | Upstream contribution catalog and patch exports |

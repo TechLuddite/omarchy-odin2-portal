@@ -1,13 +1,15 @@
 # C037: Detect Qualcomm SM8550/Adreno 740 Turnip GPUs in `omarchy-local-ai`
 
 Target: [omacom/omarchy-local-ai](https://github.com/omacom/omarchy-local-ai).
-Status: `patch_on_fork_not_submitted`, branch `portal/qualcomm-sm8550-turnip` at
-`6492b8e` on top of upstream `master` `7026cdfbdb21`, merged into
-`TechLuddite/omarchy-local-ai` `portal-integration` via
-[fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1) (keeping
-`master` a clean fast-forward mirror per B1). Not submitted upstream yet.
-Overlaps with open upstream [PR #203](https://github.com/omacom/omarchy-local-ai/pull/203)
-("Detect Qualcomm Snapdragon X2 Elite (qcom,glymur) and add 48 GB RAM class").
+Status: `submitted` (draft) on 2026-12-08 as
+[omacom/omarchy-local-ai Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233),
+branch `TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-runtime` (`e59bee7`
+linearly on `master` `7026cdfbdb21`, companion to Stage 1
+[PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) / [C040](040-omarchy-local-ai-llamacpp-turnip-image.md)).
+Also merged into fork `portal-integration` via
+[fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1).
+Overlaps with held upstream [PR #203](https://github.com/omacom/omarchy-local-ai/pull/203)
+on `agent_local.py` without riding it.
 
 ## Problem
 
@@ -101,18 +103,21 @@ commit `3283fdb9bf2` (`SP_DBG_ECO_CNTL` in 26.3.1) triggered 11 of 11 GPU hang
 recoveries. Any containerized Turnip runtime on Adreno 740 should either pin a
 host-matched Mesa release or wait until Mesa issue 16976 is resolved.
 
-## Next steps before upstream submission
+## Next steps before marking ready
 
 - Stage 1 image PR [omacom/omarchy-local-ai#232](https://github.com/omacom/omarchy-local-ai/pull/232)
   ([C040](040-omarchy-local-ai-llamacpp-turnip-image.md)) is open (`a10556d`,
-  Greptile `5/5`, `MERGEABLE`, zero overlap with PR `#203`).
-- Stage 2 WIP branch `TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-stage2-wip`
-  stages `runtimes/llamacpp-turnip.toml`, `recipes/gemma-4-e4b-llamacpp-turnip.toml`
-  (fits 16 GB devices within `RESERVE_GIB = 8`, selected by `use best text` on
-  the live Portal), `recipes/qwen4-35b-a3b-llamacpp-turnip.toml` (24+ GB
-  Qualcomm devices), `best.toml`, and `docs/engine.md`, passing `validate .`,
-  `691` engine checks, `20` unit tests, and real Podman Quadlet `--dryrun` on
-  the Portal.
+  Greptile `5/5`, `MERGEABLE`, zero overlap with PR `#203`) and cross-links
+  Draft PR `#233`.
+- Stage 2 Draft PR [omacom/omarchy-local-ai#233](https://github.com/omacom/omarchy-local-ai/pull/233)
+  (`TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-runtime`, `9fbecbf` +
+  `e59bee7`) pairs `qualcomm_gpus()` with `runtimes/llamacpp-turnip.toml`,
+  `recipes/gemma-4-e4b-llamacpp-turnip.toml` (fits 16 GB devices within
+  `RESERVE_GIB = 8`, selected by `use best text` on the live Portal),
+  `recipes/qwen4-35b-a3b-llamacpp-turnip.toml` (24+ GB Qualcomm devices),
+  `best.toml`, and `docs/engine.md`, passing `validate .`, `691` engine checks,
+  `20` unit tests, and real Podman Quadlet `--dryrun` on the Portal.
 - Once PR `#232` merges and publishes `ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip@sha256:...`,
-  re-pin that digest, re-run full `tools/bench` on the Portal, and open the
-  Stage 2 upstream PR cleanly.
+  re-pin that digest, replace the WIP review file, re-run full `tools/bench`
+  on the Portal, verify `validate . --online`, and mark PR `#233` ready for
+  review.

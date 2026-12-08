@@ -806,7 +806,7 @@
       "target": "omacom/omarchy-local-ai",
       "record": "docs/upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md",
       "recorded_historical_status": "prototype 2026-12-07",
-      "catalog_status": "patch_on_fork_not_submitted",
+      "catalog_status": "submitted_open",
       "public_prs": [
         {
           "repository": "TechLuddite/omarchy-local-ai",
@@ -817,12 +817,22 @@
           "merged": true,
           "merged_at": "2026-12-08",
           "checked_on": "2026-12-08"
+        },
+        {
+          "repository": "omacom/omarchy-local-ai",
+          "number": 233,
+          "title": "Add Qualcomm Turnip GPU detection, llamacpp-turnip runtime, and Adreno 740 recipes",
+          "state": "OPEN",
+          "draft": true,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-08"
         }
       ],
       "patch_exports": [],
       "evidence": "Branch portal/qualcomm-sm8550-turnip (6492b8e on master 7026cdfbdb21) passes ./omarchy-local-ai validate . (37 recipes, 24 runtimes) and ./tests/engine-test.sh (691 engine checks and 20 unit tests), including verified /dev/dri character-device checks. Read-only machine_profile() on the live Portal returned qualcomm-adreno-740 with memory_gib 11.36 matching Mesa 26.3.1 Turnip.",
-      "freshness": "Upstream master 7026cdfbdb21 and overlapping PR #203 checked 2026-12-08. PR #203 received omarchybot Recommend: Hold on 2026-12-08 over its RAM_CLASSES 48 regression and empty render-node guard; fork branch c1603cc leaves RAM_CLASSES unchanged and enforces a live msm/msm_dpu render node.",
-      "next_action": "Merged into TechLuddite/omarchy-local-ai portal-integration via PR #1 while keeping master a clean upstream mirror. Coordinate with upstream PR #203 or pair with an ARM64 Turnip runtime once C036 is resolved.",
+      "freshness": "Submitted as Draft PR #233 on 2026-12-08 from TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-runtime (e59bee7 on master 7026cdfbdb21), cross-linked from Stage 1 PR #232.",
+      "next_action": "Blocked on PR #232 merging and publishing ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip@sha256:...; re-pin official digest, run full tools/bench, verify validate --online, and mark #233 ready.",
       "last_checked_on": "2026-12-08"
     },
     {
@@ -885,7 +895,7 @@
       ],
       "patch_exports": [],
       "evidence": "Built natively on the AYN Odin 2 Portal (SM8550, Adreno 740, mainline 7.4-rc4, host Mesa 26.3.1, rootless Podman 6.2.1 + crun 1.31) from images/llamacpp-turnip/Containerfile (113 MB scratch image, llama.cpp v1.1.1 1579b025 + Mesa 26.3.1 Turnip). Verified Vulkan0 enumeration, API key auth (401/200), Qwen3.5-4B-Q4_0 and LFM2.5-8B-A1B-Q4_0 (15.46 tok/s) inference under read-only cap-drop ALL constraints, clean SIGTERM exit (236 to 370 ms), zero Adreno GPU faults in dmesg, and 687/687 engine checks plus 20/20 unit tests.",
-      "freshness": "Submitted 2026-12-08 from TechLuddite/omarchy-local-ai feat/llamacpp-turnip-image (d97c175) on master 7026cdfbdb21.",
+      "freshness": "Head updated to a10556d on 2026-12-08 (Greptile 5/5 SUCCESS, MERGEABLE), cross-linked to Stage 2 Draft PR #233.",
       "next_action": "Await Omacom CI build and merge of PR #232 to publish ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip digest, then follow up with Stage 2 (C037) runtime, review, and Portal tools/bench measurements.",
       "last_checked_on": "2026-12-08"
     }
@@ -1114,7 +1124,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-08T18:15:00Z",
+  "last_refreshed_at": "2026-12-08T19:15:00Z",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

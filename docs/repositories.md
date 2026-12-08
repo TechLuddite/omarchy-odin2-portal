@@ -28,7 +28,7 @@ Related pages:
 | --- | --- | --- |
 | `omacom/omarchy` | `TechLuddite/omarchy` | Local integration branch `portal-integration` at upstream `af101a6fa` (2026-11-22); reference Portal runs `omarchy-dev 4.6.0.r8961.ga31cf3f-1` (2026-12-06). |
 | `omacom/omarchy-pkgs` | `TechLuddite/omarchy-pkgs` | Branch `portal-integration`: upstream `4ec454cb` merged with the Neovim contribution as `4e3aef82` (2026-11-08). Contribution branch `fix/nvim-repackage-build-tree` at `2f82c5c8`, upstream draft PR 2116 ([C026](upstream-prs/026-nvim-repackage-build-tree.md)). |
-| `omacom/omarchy-local-ai` | `TechLuddite/omarchy-local-ai` | `master` mirrors upstream `7026cdfbdb21` (2026-12-08); branch `feat/llamacpp-turnip-image` (`d97c175`) open as upstream [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) ([C040](upstream-prs/040-omarchy-local-ai-llamacpp-turnip-image.md)); branch `portal/qualcomm-sm8550-turnip` (`6492b8ed11a3`) merged into `portal-integration` via [fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1) ([C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md)). |
+| `omacom/omarchy-local-ai` | `TechLuddite/omarchy-local-ai` | `master` mirrors upstream `7026cdfbdb21` (2026-12-08); branch `feat/llamacpp-turnip-image` (`a10556d`) open as upstream [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) ([C040](upstream-prs/040-omarchy-local-ai-llamacpp-turnip-image.md)); branch `feat/qualcomm-turnip-runtime` (`e59bee7`) open as upstream [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) ([C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md)). |
 
 ## Plugins and upstream forks
 

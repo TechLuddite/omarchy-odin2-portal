@@ -288,12 +288,12 @@ Confirmed through live GitHub and GitLab queries on 2026-12-08:
     **Recommend: Hold** on overlapping PR #203 because adding `48` to
     `RAM_CLASSES` broke video recommendations on 48 GB Strix Point machines and
     `_qualcomm_render_node` did not reject missing render nodes. Created fork
-    `TechLuddite/omarchy-local-ai`, rebased `portal/qualcomm-sm8550-turnip`
-    onto `7026cdfbdb21` (`6492b8e`) with `RAM_CLASSES` unchanged and
-    `/dev/dri/renderD*` character-device verification (691/691 engine checks
-    and 20/20 unit tests passing), and merged
-    [TechLuddite/omarchy-local-ai PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1)
-    into `portal-integration` while keeping `master` a pristine upstream mirror.
+    `TechLuddite/omarchy-local-ai`, integrated Stage 1 and Stage 2 onto
+    `portal-integration` (`186af8d073f7`, fork PRs #1, #2, and #3) while keeping
+    `master` a pristine upstream mirror, and submitted Stage 2 companion
+    [omacom/omarchy-local-ai Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233)
+    (`feat/qualcomm-turnip-runtime` `e59bee7`, `691` engine checks and `20` unit
+    tests passing, blocked on `#232` publishing the GHCR digest).
   - [C038](038-kernel-portal-fan-thermal-zones.md): cataloged the `H8` Portal
     DTB `pwm-fan` thermal-zone detachment (`901f3ffb03ec`); reviewed in
     [TechLuddite/linux PR #1](https://github.com/TechLuddite/linux/pull/1) and
@@ -305,10 +305,11 @@ Confirmed through live GitHub and GitLab queries on 2026-12-08:
   - [C040](040-omarchy-local-ai-llamacpp-turnip-image.md): built and verified
     `images/llamacpp-turnip/Containerfile` (`llama.cpp v1.1.1` + Mesa `26.3.1`
     Turnip on `FROM scratch`, `113 MB`) in rootless Podman `6.2.1` on the
-    Portal (`Vulkan0: Turnip Adreno 740`, `15.46 tok/s` on `LFM2.5-8B-A1B-Q4_0`,
+    Portal (`Vulkan0: Turnip Adreno 740`, `LFM2.5-8B-A1B-Q4_0` `15.46 tok/s`,
+    `gemma-4-E4B-it-Q4_K_M` `6.91 tok/s`, `Qwen4-35B-A3B-UD-IQ1_S` `5.55 tok/s`,
     zero GPU faults in `dmesg`) and submitted Stage 1 upstream as
     [omacom/omarchy-local-ai PR #232](https://github.com/omacom/omarchy-local-ai/pull/232)
-    with zero overlap with PR #203.
+    (`a10556d`, Greptile `5/5`, `MERGEABLE`, zero overlap with PR #203).
 
 ## Readiness audit, 2026-11-12
 

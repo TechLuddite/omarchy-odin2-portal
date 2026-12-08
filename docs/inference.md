@@ -220,9 +220,9 @@ Verified live on 2026-12-07 on the reference Portal (`7.4.0-rc4-npu-ll-portal-cl
    `gemma-4-E4B`) require either partial offload or widening
    `dma_addr_bits_cdsp` past 32 bits if supported by the SM8550 CDSP firmware.
 
-## Upstream `omarchy-local-ai` status (`C037`)
+## Upstream `omarchy-local-ai` status (`C037` and `C040`)
 
-Checked on 2026-12-08 against `omacom/omarchy-local-ai` `master`
+Checked and submitted on 2026-12-08 against `omacom/omarchy-local-ai` `master`
 (`7026cdfbdb21`):
 
 - Upstream `omacom/omarchy#17977` ([C029](upstream-prs/029-qualcomm-platform-needs-uefi.md))
@@ -235,17 +235,41 @@ Checked on 2026-12-08 against `omacom/omarchy-local-ai` `master`
   not reject a missing `msm` render node, and received an `omarchybot` hold on
   2026-12-08 because adding `48` to `RAM_CLASSES` broke video recommendations
   on 48 GB Strix Point machines.
-- Fork branch `portal/qualcomm-sm8550-turnip` (`6492b8e` on
-  `TechLuddite/omarchy-local-ai`, merged into `portal-integration` via
-  [fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1),
-  tracked in [C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md))
-  extends `agent_local.py` and `tests/engine-test.sh` to detect both UEFI
-  (`aarch64-qualcomm`) and non-UEFI (`aarch64`) Qualcomm Turnip GPUs with a
-  75% memory share estimate and a verified `/dev/dri/renderD*` character-device
-  check while keeping `RAM_CLASSES` unchanged and `master` a clean upstream
-  mirror. All 691 engine checks and 20 unittest tests pass, and running
-  `machine_profile()` read-only on the Portal returns `qualcomm-adreno-740`
-  and `memory_gib = 11.36` (matching Mesa 26.3.1 Turnip).
-- Any future containerized Turnip `llamacpp` image for Adreno 740 must account
-  for [C036](upstream-prs/036-mesa-a740-mixed-version-hang.md) (Mesa issue
-  16976) so host and container Mesa releases do not mismatch across `26.3.1`.
+- **Stage 1 image PR ([omacom/omarchy-local-ai#232](https://github.com/omacom/omarchy-local-ai/pull/232), [C040](upstream-prs/040-omarchy-local-ai-llamacpp-turnip-image.md)):**
+  Adds a self-contained `images/llamacpp-turnip/Containerfile` (`llama.cpp`
+  `v1.1.1` `1579b025` + KleidiAI + all eight ARMv8/v9 CPU backends + Fedora
+  Rawhide Mesa `26.3.1` Turnip `libvulkan_freedreno.so` on `FROM scratch`,
+  `113 MB`, `XDG_CACHE_HOME=/tmp`) and its `ubuntu-24.04-arm` workflow entry
+  (`TechLuddite/omarchy-local-ai:feat/llamacpp-turnip-image`, `a10556d`,
+  Greptile `5/5`, `MERGEABLE`, zero overlap with PR `#203`). Using Mesa
+  `26.3.1` inside the container matches Omarchy's host Mesa and avoids the
+  [C036](upstream-prs/036-mesa-a740-mixed-version-hang.md) mixed-Mesa Adreno
+  740 GPU hang (Ubuntu `26.04`, Debian `sid`, and Fedora `44`/`45` all ship
+  pre-`26.3.1` Mesa).
+- **Stage 2 Draft PR ([omacom/omarchy-local-ai#233](https://github.com/omacom/omarchy-local-ai/pull/233), [C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md)):**
+  Cross-linked companion Draft PR (`TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-runtime`,
+  `9fbecbf` + `e59bee7`, blocked on `#232` publishing the official GHCR digest)
+  adds `qualcomm_gpus()` (both `aarch64-qualcomm` and `aarch64`, verified
+  `/dev/dri/renderD*` `stat.S_ISCHR()`, 75% Turnip estimate, `RAM_CLASSES`
+  unchanged), `runtimes/llamacpp-turnip.toml` (`tmpfs = "/tmp"`,
+  `--device Vulkan0`), `recipes/gemma-4-e4b-llamacpp-turnip.toml` (fits 16 GB
+  devices within `RESERVE_GIB = 8`), `recipes/qwen4-35b-a3b-llamacpp-turnip.toml`
+  (24+ GB Qualcomm devices), `best.toml` (`qualcomm-adreno-740`, `ram_class = 32`),
+  and `docs/engine.md`. Both stages are integrated on
+  `TechLuddite/omarchy-local-ai:portal-integration` (`186af8d073f7`, fork PRs
+  `#1`, `#2`, and `#3`), while `master` stays a clean mirror of upstream.
+- **Rootless Podman verification on the Portal (2026-12-08):** Installed
+  `podman 6.2.1-1` and `crun 1.31-1` (12 non-protected packages, `crun rootless=true`),
+  built `llamacpp-turnip` natively, and verified hardened `--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --device /dev/dri/renderD128 --group-add keep-groups`
+  execution on `Vulkan0: Turnip Adreno (TM) 740` with zero Adreno hangs or
+  faults in `dmesg`:
+  - `Qwen3.5-4B-Q4_0`: `/health` 200, API key auth 401/200, `236 ms` `SIGTERM`.
+  - `LFM2.5-8B-A1B-Q4_0` (`8K` ctx): `15.46 tok/s` decode (`160` tok), `370 ms` `SIGTERM`.
+  - `gemma-4-E4B-it-Q4_K_M` (`32K` ctx, `q8_0` KV): `12.4 s` load, `6.4 GiB`
+    model footprint (`6.43 GiB` RAM available), `6.91 tok/s` decode (`160` tok).
+  - `Qwen4-35B-A3B-UD-IQ1_S` (`--lazy-mode on`, `32K` ctx, `q8_0` KV): `17.7 s`
+    load, `9.4 GiB` GPU heap (`2.99 GiB` RAM available), `5.55 tok/s` decode
+    (`160` tok), `721 ms` `SIGTERM`.
+  - `./omarchy-local-ai use best` resolved `text: gemma-4-e4b-llamacpp-turnip`
+    and `voice: parakeet-kokoro-voice`, and `/usr/lib/podman/quadlet --dryrun --user`
+    passed (`rc: 0`). All 691 engine checks and 20 unittest tests pass.

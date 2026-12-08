@@ -28,14 +28,14 @@ Related pages:
 | --- | --- | --- |
 | `omacom/omarchy` | `TechLuddite/omarchy` | Local integration branch `portal-integration` at upstream `af101a6fa` (2026-11-22), the revision in the Portal's `omarchy-dev` `4.0.0.r8160.gaf101a6-1`. |
 | `omacom/omarchy-pkgs` | `TechLuddite/omarchy-pkgs` | Branch `portal-integration`: upstream `4ec454cb` merged with the Neovim contribution as `4e3aef82` (2026-11-08). Contribution branch `fix/nvim-repackage-build-tree` at `2f82c5c8`, upstream draft PR 2116 ([C026](upstream-prs/026-nvim-repackage-build-tree.md)). |
-| `omacom/omarchy-local-ai` | local checkout only | Local prototype branch `portal/qualcomm-sm8550-turnip` at `dbbe4b217ae2` on upstream `master` `7e11ee3ef3b5` (2026-12-07), not pushed ([C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md)). |
+| `omacom/omarchy-local-ai` | `TechLuddite/omarchy-local-ai` | Branch `portal/qualcomm-sm8550-turnip` at `c1603cc` on upstream `master` `7026cdfbdb21` (2026-12-08), [fork PR #1](https://github.com/TechLuddite/omarchy-local-ai/pull/1) open for review ([C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md)). |
 
 ## Plugins and upstream forks
 
 | Repository | Upstream | State |
 | --- | --- | --- |
 | `TechLuddite/omarchy-gamepad-mapping` (Controller Control fork) | `perminder-klair/omarchy-controller-control` | Submodule `plugins/controller-control`, pinned at `67c2aa53` on branch `portal/upstream-8e22bcb-adapter` (2026-11-08): upstream `master` `8e22bcb` plus the Portal adapter. It matches the plugin installed on the Portal since 2026-10-20. Controller PRs #2 to #11 are merged upstream, and the OS-mode documentation PR #15 is open ([C027](upstream-prs/027-controller-os-mode-grab-note.md)). |
-| `TechLuddite/omarchy-mobile` | `SimonSchubert/omarchy-mobile` | Branch `fix/bluetooth-pairing-state` at `93a14a9`, Bluetooth PR #1 open ([C001](upstream-prs/001-bluetooth-bond-state.md)). |
+| `TechLuddite/omarchy-mobile` | `SimonSchubert/omarchy-mobile` | Branch `fix/bluetooth-pairing-state` at `93a14a9`, Bluetooth PR #1 closed unmerged on 2026-11-29 ([C001](upstream-prs/001-bluetooth-bond-state.md)). |
 | `TechLuddite/moarchy-keyboard` | `SimonSchubert/moarchy-keyboard` | Branch `fix/keep-input-out-of-logs` at `e782bcd`, PR #1 open against upstream `main` `1a4585d` ([C017](upstream-prs/017-keyboard-log-redaction.md)). |
 | `TechLuddite/distribution` | `ROCKNIX/distribution` | Branch `fix/portal-internal-microphone` at `0933683`, microphone PR 3514 merged 2026-11-09 ([C008](upstream-prs/008-portal-microphone.md)). |
 | `TechLuddite/odin2-portal-hardware` | none | Hardware plugin, published 2026-11-07 at `f4b92e9` (0.4.2) and deployed on the Portal. |
@@ -48,7 +48,7 @@ Related pages:
 
 | Branch | Content |
 | --- | --- |
-| `portal/v7.4-rc4-clean-q6apm-v8-fan` | Installed Portal kernel (since 2026-12-06). `portal/v7.4-rc4-clean-q6apm-v8` plus the H8 Portal DTB fan detachment (`901f3ffb03ec`). |
+| `portal/v7.4-rc4-clean-q6apm-v8-fan` | Installed Portal kernel (since 2026-12-06, rebuilt with DMA-BUF heaps and 128 MiB CMA on 2026-12-07). `portal/v7.4-rc4-clean-q6apm-v8` plus the H8 Portal DTB fan detachment (`901f3ffb03ec`, [fork PR #1](https://github.com/TechLuddite/linux/pull/1), [C038](upstream-prs/038-kernel-portal-fan-thermal-zones.md)). |
 | `portal/v7.4-rc4-clean-q6apm-v8` | Previous Portal kernel (`44d4158f1758`, 2026-11-23). Mainline 7.4-rc4 plus draft drivers and two-patch q6apm fix. |
 | `portal/v7.4-rc1-clean` | Earlier 7.4-rc1 Portal kernel. Mainline plus the draft drivers and fixes. Head `529a84ea8` includes the q6apm ack fix. |
 | `portal/v7.4-rc1-q6apm-ack` | The first revision of the q6apm ack fix alone ([C034](upstream-prs/034-kernel-q6apm-dai-ack.md)). |

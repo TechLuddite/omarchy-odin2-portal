@@ -107,6 +107,19 @@
       "fork_mirror_branch": "main",
       "branch": "portal/26.3.1-a740-eco-revert",
       "local_head": "0b4b65a092b4"
+    },
+    {
+      "code": "W3-LOCAL-AI",
+      "repository": "TechLuddite/omarchy-local-ai",
+      "default_branch": "master",
+      "upstream": "omacom/omarchy-local-ai",
+      "purpose": "Qualcomm SM8550/Adreno 740 and X2 Elite Turnip GPU detection fork (C037). Fork PR #1 open.",
+      "upstream_head": "7026cdfbdb21",
+      "checked_on": "2026-12-08",
+      "public_fork_mirror_head": "7026cdfbdb21",
+      "fork_mirror_branch": "master",
+      "branch": "portal/qualcomm-sm8550-turnip",
+      "local_head": "c1603cc"
     }
   ],
   "candidates": [
@@ -116,26 +129,26 @@
       "target": "SimonSchubert/omarchy-mobile",
       "record": "docs/upstream-prs/001-bluetooth-bond-state.md",
       "recorded_historical_status": "submitted",
-      "catalog_status": "submitted_open",
+      "catalog_status": "submitted_closed_unmerged",
       "public_prs": [
         {
           "repository": "SimonSchubert/omarchy-mobile",
           "number": 1,
           "title": "Distinguish Bluetooth trust, pairing and saved bonds",
-          "state": "OPEN",
+          "state": "CLOSED",
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-11-12"
+          "checked_on": "2026-12-08"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/001-bluetooth-bond-state.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
-      "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
-      "last_checked_on": "2026-11-12"
+      "freshness": "PR metadata checked 2026-12-08.",
+      "next_action": "Closed unmerged on 2026-11-29T08:42:25Z with zero comments. Keep local Portal adaptation.",
+      "last_checked_on": "2026-12-08"
     },
     {
       "id": "C002",
@@ -471,7 +484,7 @@
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-11-12"
+          "checked_on": "2026-12-08"
         }
       ],
       "patch_exports": [
@@ -480,7 +493,7 @@
       "evidence": "Upstream scripts/check.sh passes on x86-64 with the patch, including a new log-redaction QtTest that fails all five cases on the original source. No aarch64 or on-device run.",
       "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
       "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
-      "last_checked_on": "2026-11-12"
+      "last_checked_on": "2026-12-08"
     },
     {
       "id": "C018",
@@ -604,19 +617,19 @@
           "number": 2116,
           "title": "Fix Neovim repackaging to use its saved build tree",
           "state": "OPEN",
-          "draft": true,
+          "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-11-12"
+          "checked_on": "2026-12-08"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/026-nvim-repackage-build-tree.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
-      "next_action": "Await upstream workflow approval and review. Tests and Build changed packages report action_required. A merge against current upstream is clean, but no tests were rerun.",
-      "last_checked_on": "2026-11-12"
+      "freshness": "PR metadata checked 2026-12-08.",
+      "next_action": "Await upstream review. Moved out of draft and scored 5/5 in Greptile on 2026-12-05.",
+      "last_checked_on": "2026-12-08"
     },
     {
       "id": "C027",
@@ -634,14 +647,14 @@
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-11-12"
+          "checked_on": "2026-12-08"
         }
       ],
       "patch_exports": [],
       "evidence": "Confirmed on the Portal 2026-11-06: omakade-guide-button logs BTN_MODE in Game mode and nothing in OS mode. Documentation-only change, no code or test change.",
       "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
       "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
-      "last_checked_on": "2026-11-12"
+      "last_checked_on": "2026-12-08"
     },
     {
       "id": "C028",
@@ -662,24 +675,24 @@
       "target": "omacom/omarchy",
       "record": "docs/upstream-prs/029-qualcomm-platform-needs-uefi.md",
       "recorded_historical_status": "PR submitted 2026-11-06",
-      "catalog_status": "submitted_open",
+      "catalog_status": "submitted_merged",
       "public_prs": [
         {
           "repository": "omacom/omarchy",
           "number": 17977,
           "title": "Call a Snapdragon device a laptop only when it boots through UEFI",
-          "state": "OPEN",
+          "state": "MERGED",
           "draft": false,
-          "merged": false,
-          "merged_at": null,
-          "checked_on": "2026-11-12"
+          "merged": true,
+          "merged_at": "2026-11-29T00:04:55Z",
+          "checked_on": "2026-12-08"
         }
       ],
       "patch_exports": [],
       "evidence": "First native Portal image build queued the Snapdragon laptop hardware steps. omarchy-hw-platform prints aarch64-qualcomm on the live Portal (ayn,odin2portal qcom,qcs8550 qcom,sm8550), which has no /sys/firmware/efi. Patched detector prints aarch64 there. hw-platform test fails on quattro and passes with the change.",
-      "freshness": "PR and repository metadata checked 2026-11-12. See readiness_refresh for scope and limits.",
-      "next_action": "Await upstream review. Three reported checks pass and a merge against current upstream is clean. Preserve the Portal update guard until the fix lands.",
-      "last_checked_on": "2026-11-12"
+      "freshness": "Merged upstream on 2026-11-29T00:04:55Z; verified on live Portal omarchy-dev 4.6.0.r8961.ga31cf3f-1 on 2026-12-07.",
+      "next_action": "None. Merged upstream.",
+      "last_checked_on": "2026-12-08"
     },
     {
       "id": "C030",
@@ -767,8 +780,9 @@
       ],
       "patch_exports": [],
       "evidence": "Portal first-run.log shows 175 failed runs of the enable-user-units step between 2026-10-12 and 2026-11-22 with two units masked. Stub systemctl test 2026-11-22: upstream script exits 1, patched script exits 0 with the five unmasked units enabled and started. Not tested on a fresh install or in a real session.",
-      "freshness": "Commit c902c6500 on local branch fix/first-run-masked-units, based on upstream quattro c79f6930f, 2026-11-22. Three searches of omacom/omarchy found no matching issue or pull request.",
-      "next_action": "PR 19944 was closed on 2026-11-23 as a duplicate of upstream PR 19545. Follow PR 19545. When it merges, drop the omarchy-done workaround note from native/portal-update/README.md. Related upstream issue 12515 is a different cause."
+      "freshness": "Rechecked 2026-12-08: upstream replacement PR #19545 remains OPEN (conflict resolved in 760d788c2643 on 2026-11-27, updated 2026-12-07, 7 comments, 2 reviews).",
+      "next_action": "PR 19944 was closed on 2026-11-23 as a duplicate of upstream PR 19545. Follow PR 19545. When it merges, drop the omarchy-done workaround note from native/portal-update/README.md. Related upstream issue 12515 is a different cause.",
+      "last_checked_on": "2026-12-08"
     },
     {
       "id": "C036",
@@ -780,8 +794,73 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "2026-11-22 on the Portal, kernel 7.4-rc1: host Mesa 26.3.1 with guest Turnip 26.2.4 gave a GPU hang recovery on 11 of 11 Proton launches. Host 26.2.6 with guest 26.2.4 ran 62 minutes clean. Host 26.3.1 with commit 3283fdb9bf2 reverted ran 36 minutes clean. Host and guest both 26.3.1 logged no recovery and no translation fault from 2026-11-22 23:00 to 2026-11-23 05:26, three games launched. Two kernel GPU crash dumps kept privately.",
-      "freshness": "Mesa tags mesa-26.2.6 and mesa-26.3.1, staging/26.3 and main fetched 2026-11-22. Web searches found no matching report. Two searches of the upstream issue list on 2026-11-23 (SP_DBG_ECO_CNTL, a740 hang 26.3) returned nothing.",
-      "next_action": "Await upstream response on issue 16976, filed 2026-11-23 (https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976). Crash dumps were not attached. Carry revert kept on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b, not installed."
+      "freshness": "Rechecked 2026-12-08: Mesa issue 16976 remains open (updated 2026-11-26, 3 notes).",
+      "next_action": "Await upstream response on issue 16976, filed 2026-11-23 (https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976). Crash dumps were not attached. Carry revert kept on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b, not installed.",
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "id": "C037",
+      "title": "Detect Qualcomm SM8550/Adreno 740 Turnip GPUs in omarchy-local-ai",
+      "target": "omacom/omarchy-local-ai",
+      "record": "docs/upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md",
+      "recorded_historical_status": "prototype 2026-12-07",
+      "catalog_status": "patch_on_fork_not_submitted",
+      "public_prs": [
+        {
+          "repository": "TechLuddite/omarchy-local-ai",
+          "number": 1,
+          "title": "Detect Qualcomm SM8550/Adreno 740 and X2 Elite Turnip GPUs",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "patch_exports": [],
+      "evidence": "Branch portal/qualcomm-sm8550-turnip (c1603cc on master 7026cdfbdb21) passes ./omarchy-local-ai validate . (37 recipes, 24 runtimes) and ./tests/engine-test.sh (691 engine checks and 20 unit tests). Read-only machine_profile() on the live Portal returned qualcomm-adreno-740 with memory_gib 11.36 matching Mesa 26.3.1 Turnip.",
+      "freshness": "Upstream master 7026cdfbdb21 and overlapping PR #203 checked 2026-12-08. PR #203 received omarchybot Recommend: Hold on 2026-12-08 over its RAM_CLASSES 48 regression and empty render-node guard; fork branch c1603cc leaves RAM_CLASSES unchanged and enforces a live msm/msm_dpu render node.",
+      "next_action": "Review TechLuddite/omarchy-local-ai PR #1, then coordinate with upstream PR #203 or pair with an ARM64 Turnip runtime once C036 is resolved.",
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "id": "C038",
+      "title": "Detach pwm-fan from kernel thermal zones in Portal device tree (H8)",
+      "target": "Linux Qualcomm device trees",
+      "record": "docs/upstream-prs/038-kernel-portal-fan-thermal-zones.md",
+      "recorded_historical_status": "patch on fork 2026-12-06",
+      "catalog_status": "patch_on_fork_not_submitted",
+      "public_prs": [
+        {
+          "repository": "TechLuddite/linux",
+          "number": 1,
+          "title": "arm64: dts: qcom: odin2portal: detach pwm-fan from thermal zones (H8)",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "patch_exports": [],
+      "evidence": "Commit 901f3ffb03ec on TechLuddite/linux portal/v7.4-rc4-clean-q6apm-v8-fan verified via fastboot boot and installed on the Portal (7.4.0-rc4-npu-ll-portal-clean+). Allows odin2-portal-hardware max mode to hold PWM 255 (6370 to 6397 RPM) under sustained inference load without clamping at PWM 175.",
+      "freshness": "Tested on 2026-12-06 and 2026-12-07 on mainline 7.4-rc4.",
+      "next_action": "Review TechLuddite/linux PR #1 and decide whether to keep as a Portal userspace-policy carry patch or propose upstream.",
+      "last_checked_on": "2026-12-08"
+    },
+    {
+      "id": "C039",
+      "title": "SM8550 FastRPC 32-bit CDSP IOVA limit and abort-path map leak",
+      "target": "Linux Qualcomm FastRPC",
+      "record": "docs/upstream-prs/039-kernel-sm8550-fastrpc-iova-limit.md",
+      "recorded_historical_status": "research_only",
+      "catalog_status": "research_only",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "Observed on 2026-12-07 on the reference Portal running 7.4.0-rc4-npu-ll-portal-clean+ with ggml-hexagon and cbdiag: SM8550 uses default_soc_data (dma_addr_bits_cdsp = 32, 4 GiB/bank), and SIGABRT mid-invoke (-ERESTARTSYS) leaks fastrpc_map IOVA on compute-cb@1 until reboot whereas clean exits free all IOVA.",
+      "freshness": "Observed on mainline 7.4-rc4 on 2026-12-07.",
+      "next_action": "Build a minimal standalone reproducer for fastrpc_device_release() under -ERESTARTSYS and check whether SM8550 CDSP firmware supports wider dma_addr_bits_cdsp.",
+      "last_checked_on": "2026-12-08"
     }
   ],
   "additional_app_and_seefix_records": [
@@ -1008,7 +1087,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-11-12T20:05:15Z",
+  "last_refreshed_at": "2026-12-08T16:48:40Z",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

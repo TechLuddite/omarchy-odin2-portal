@@ -56,8 +56,8 @@ outline:
    transforms are applied. No bulk migration and no update hooks are run.
 
 The last bank on the reference unit is
-`/var/lib/odin-portal-update/20261207T050300Z/` (`omarchy-dev 4.6.0.r8961.ga31cf3f-1`,
-145 archives, 2026-12-06). The audit of the original adoption is
+`/var/lib/odin-portal-update/20261209T061233Z/` (`omarchy-dev 4.6.0.r8981.ge828d50-1`,
+17 archives, 2026-12-08). The audit of the original adoption is
 `/usr/local/share/odin-portal-update/audit.json`.
 
 ## Mesa and Steam

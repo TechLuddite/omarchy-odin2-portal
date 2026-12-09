@@ -26,8 +26,8 @@ Related pages:
 
 | Upstream | Fork | State |
 | --- | --- | --- |
-| `omacom/omarchy` | `TechLuddite/omarchy` | Local integration branch `portal-integration` at upstream `af101a6fa` (2026-11-22); reference Portal runs `omarchy-dev 4.6.0.r8961.ga31cf3f-1` (2026-12-06). |
-| `omacom/omarchy-pkgs` | `TechLuddite/omarchy-pkgs` | Branch `portal-integration`: upstream `4ec454cb` merged with the Neovim contribution as `4e3aef82` (2026-11-08). Contribution branch `fix/nvim-repackage-build-tree` at `2f82c5c8`, upstream draft PR 2116 ([C026](upstream-prs/026-nvim-repackage-build-tree.md)). |
+| `omacom/omarchy` | `TechLuddite/omarchy` | `quattro` and local `portal-integration` fast-forwarded to upstream `e828d50c0073` (2026-12-08); reference Portal runs `omarchy-dev 4.6.0.r8981.ge828d50-1` (2026-12-08). |
+| `omacom/omarchy-pkgs` | `TechLuddite/omarchy-pkgs` | `master` fast-forwarded to upstream `b0ee83d7bce6` (2026-12-09). Local `portal-integration` remains at `4e3aef82`. Contribution branch `fix/nvim-repackage-build-tree` is open as PR 2116 (`ec35d5ae9f`, conflicted after `#4882`/`#4904`, [C026](upstream-prs/026-nvim-repackage-build-tree.md)). |
 | `omacom/omarchy-local-ai` | `TechLuddite/omarchy-local-ai` | `master` mirrors upstream `7026cdfbdb21` (2026-12-08); `portal-integration` (`186af8d073f7`, fork PRs #1, #2, and #3) integrates Stage 1 and Stage 2; `feat/llamacpp-turnip-image` (`a10556d`) open upstream as [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) ([C040](upstream-prs/040-omarchy-local-ai-llamacpp-turnip-image.md)); `feat/qualcomm-turnip-runtime` (`e59bee7`) open upstream as [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) ([C037](upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md)). |
 
 ## Plugins and upstream forks
@@ -35,16 +35,16 @@ Related pages:
 | Repository | Upstream | State |
 | --- | --- | --- |
 | `TechLuddite/omarchy-gamepad-mapping` (Controller Control fork) | `perminder-klair/omarchy-controller-control` | Submodule `plugins/controller-control`, pinned at `67c2aa53` on branch `portal/upstream-8e22bcb-adapter` (2026-11-08): upstream `master` `8e22bcb` plus the Portal adapter. It matches the plugin installed on the Portal since 2026-10-20. Controller PRs #2 to #11 are merged upstream, and the OS-mode documentation PR #15 is open ([C027](upstream-prs/027-controller-os-mode-grab-note.md)). |
-| `TechLuddite/omarchy-mobile` | `SimonSchubert/omarchy-mobile` | Branch `fix/bluetooth-pairing-state` at `93a14a9`, Bluetooth PR #1 closed unmerged on 2026-11-29 ([C001](upstream-prs/001-bluetooth-bond-state.md)). |
+| `TechLuddite/omarchy-mobile` | `SimonSchubert/omarchy-mobile` | Fork returns HTTP 404 on GitHub (checked 2026-12-08); Bluetooth PR #1 closed unmerged on 2026-11-29 ([C001](upstream-prs/001-bluetooth-bond-state.md)). Upstream `main` moved to `f371583166` (narrow-screen screenshots for upstream `omacom/omarchy` PRs). |
 | `TechLuddite/moarchy-keyboard` | `SimonSchubert/moarchy-keyboard` | Branch `fix/keep-input-out-of-logs` at `e782bcd`, PR #1 open against upstream `main` `1a4585d` ([C017](upstream-prs/017-keyboard-log-redaction.md)). |
-| `TechLuddite/distribution` | `ROCKNIX/distribution` | Branch `fix/portal-internal-microphone` at `0933683`, microphone PR 3514 merged 2026-11-09 ([C008](upstream-prs/008-portal-microphone.md)). |
-| `TechLuddite/odin2-portal-hardware` | none | Hardware plugin, published 2026-11-07 at `f4b92e9` (0.4.2) and deployed on the Portal. |
-| `TechLuddite/luddite-voice-osd` | none | Voice OSD 0.1.1 at `c662faf`, deployed on the Portal. See [direct-dictation.md](direct-dictation.md). |
-| `TechLuddite/mesa` | `mesa/mesa` on gitlab.freedesktop.org | Created 2026-11-22. `main` mirrors upstream at `ccce8028776`. Branch `portal/26.3.1-a740-eco-revert` at `0b4b65a092b`: `mesa-26.3.1` with one A740 register commit reverted ([C036](upstream-prs/036-mesa-a740-mixed-version-hang.md)). Not installed on the Portal. |
+| `TechLuddite/distribution` | `ROCKNIX/distribution` | `next` fast-forwarded to upstream `a6baf9f9376e` (2026-12-09). Branch `fix/portal-internal-microphone` at `0933683`, microphone PR 3514 merged 2026-11-09 ([C008](upstream-prs/008-portal-microphone.md)). |
+| `TechLuddite/odin2-portal-hardware` | none | Hardware plugin `main` at `90f777070635` (0.4.2, bounded child readers and CI gate, 2026-11-27), deployed on the Portal in `io.github.techluddite.odin2-portal-hardware.local-0.4.2-90f7770` on 2026-12-08. |
+| `TechLuddite/luddite-voice-osd` | none | Voice OSD `main` at `6eeeac5a1e8e` (2026-11-27, README retirement notice). See [direct-dictation.md](direct-dictation.md). |
+| `TechLuddite/mesa` | `mesa/mesa` on gitlab.freedesktop.org | Created 2026-11-22. `main` fast-forwarded to upstream `65315b54f0d5` (2026-12-09); upstream `26.3` stays at `mesa-26.3.1` (`f367ac0da225`). Branch `portal/26.3.1-a740-eco-revert` at `0b4b65a092b`: `mesa-26.3.1` with one A740 register commit reverted ([C036](upstream-prs/036-mesa-a740-mixed-version-hang.md)). Not installed on the Portal. |
 
 ## Linux kernel fork
 
-`TechLuddite/linux` tracks Linux mainline (`v7.4-rc4`, `b6a9fa34ce41`; earlier `v7.4-rc1`, `6628e7d4c6b2`).
+`TechLuddite/linux` `master` mirrors Linux mainline (`b83b037f934e`, `v7.4-rc6` tagged; installed Portal kernel tracks `v7.4-rc4`, `b6a9fa34ce41`).
 
 | Branch | Content |
 | --- | --- |
@@ -90,6 +90,12 @@ The Portal checkout was clean before the catalog refresh. Bugs has uncommitted
 work and was left untouched. Hardware plugin `main` is now `7bfeb21`, matching
 its public branch. The detailed scoped check is in
 `upstream-prs/upstream-review.json` under `readiness_refresh_20261112`.
+
+## Mirror check, 2026-12-08
+
+Confirmed: the public fork mirrors and local mirror branches were fast-forwarded without force and read back at zero ahead and zero behind their upstreams: Omarchy `quattro` (`e828d50c0073`), packages `master` (`b0ee83d7bce6`), ROCKNIX `next` (`a6baf9f9376e`), Linux `master` (`b83b037f934e`, `v7.4-rc6` tagged), and Mesa `main` (`65315b54f0d5`, with `26.3` still at `mesa-26.3.1`). `omarchy-local-ai` (`7026cdfbdb21`), `omarchy-gamepad-mapping` (`8e22bcba96f5`), `moarchy-keyboard` (`1a4585d986b3`), and `omarchy-emacs` (`83227d75fb62`) already matched their upstreams.
+
+Local checkouts of `TechLuddite/omarchy` `portal-integration` (`e828d50c0073`), `TechLuddite/odin2-portal-hardware` (`90f777070635`), and `TechLuddite/luddite-voice-osd` (`6eeeac5a1e8e`) were fast-forwarded cleanly. `TechLuddite/omarchy-mobile` returned HTTP 404 on GitHub. All contribution branches, kernel rollback pin `44d4158f1758`, and controller submodule pin `67c2aa53` were preserved. On the Portal, reviewed update bank `20261209T061233Z` applied 17 signed packages (`omarchy-dev 4.6.0.r8981.ge828d50-1`, `mesa 1:26.3.1-3.1`, `hyprland 0.57.2-17`) with Steam guest Mesa matching the host, and `odin2-portal-hardware` `90f777070635` was deployed to a fresh plugin directory.
 
 ## Private data
 

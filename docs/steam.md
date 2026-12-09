@@ -29,15 +29,16 @@ are unmeasured. Results depend on the individual game, so test each one.
   icon hashes are in `sources.json`. Adapted glue retains GPL-2.0-or-later. The
   original license is in `licenses/pocknix-GPL-2.0.txt` and is installed at
   `/usr/local/share/licenses/odin-steam-arm64/LICENSE`.
-- The [Valve ARM64 steamrt3c runtime](https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/)
-  is pinned to `3c.0.20260824.257593`, checked against its published
-  [SHA256SUMS](https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/SHA256SUMS).
+- The [Valve ARM64 steamrt3c runtime](https://repo.steampowered.com/steamrt3c/images/3c.0.20261103.268067/)
+  is pinned to `3c.0.20261103.268067` (updated from `3c.0.20260824.257593` on
+  2026-12-08), checked against its published
+  [SHA256SUMS](https://repo.steampowered.com/steamrt3c/images/3c.0.20261103.268067/SHA256SUMS).
   This repository does not redistribute the client or runtime binaries.
 
 | Download | SHA256 |
 |---|---|
 | `bins_linuxarm64_linuxarm64.zip.1aa8d441995b889cdf503b9162d4d459c3c4f553` | `9a83661b1d254596d680d64bb36f777d523cb59495c224307b5313276b586129` |
-| `steam-runtime-steamrt-arm64.tar.xz` | `2f2be461b6a4360828e200e1644e18cd957eedc36a38e5a1e13a39276320b6e2` |
+| `steam-runtime-steamrt-arm64.tar.xz` (`3c.0.20261103.268067`) | `bc4c1319d24edbd228e62fa7cd351e730fcf1c9d568c497dd23609860e965960` |
 
 ## Installation and desktop integration
 
@@ -65,12 +66,17 @@ On-device layout:
 - `~/.steam/`: relative root, steam and SDK links following the upstream recipe.
 - `/usr/local/bin/steam`: `native/steam-arm64`, with client directory first on
   `LD_LIBRARY_PATH`, pressure-vessel tools on `PATH`, correct working directory
-  and the pinned beta channel. It uses the live session's XWayland display.
+  and a channel guard (adapted from Pocknix `a0fa8ea1c3`, 2026-12-08) that
+  preserves stable (`''`), `steamdeck_stable` and `steamdeck_publicbeta` while
+  resetting only unsupported channels. It uses the live session's XWayland display.
 - `/usr/local/share/applications/steam.desktop`: application launcher and
   `steam://` handler. The default MIME association reads `steam.desktop`.
 - `~/.config/hypr/steam-arm64.lua`: `native/steam-arm64-window.lua`, loaded after
-  Omarchy defaults. Only the sign-in window receives a centered 900×560 logical
-  size so both password and QR controls fit at Portal display scaling.
+  Omarchy defaults. Sizes the sign-in window to 900×560, bounds the main window
+  to 86% of monitor size if floated, and caps `Friends List` to 420×86% of
+  monitor height (619px on the Portal's 1280×720 logical display, avoiding
+  stock Omarchy's hardcoded 460×800 overflow; tracked upstream in
+  [omacom/omarchy#20847](https://github.com/omacom/omarchy/pull/20847)).
 
 To reproduce, download the exact artifacts listed above into a staging
 directory and run as the desktop user:
@@ -101,7 +107,15 @@ touching them.
   libraries resolved the failure without putting the full runtime library
   directory ahead of host libraries.
 - `steam-runtime-launcher-service` was not on `PATH`. The wrapper now includes
-  the ARM64 pressure-vessel tools directory (launcher version `0.20260824.0`).
+  the ARM64 pressure-vessel tools directory (updated on 2026-12-08 to
+  `3c.0.20261103.268067`, launcher version `0.20261103.0`, backed up under
+  `~/.local/state/steamrt3c-update/20261209T064507Z/backup`).
+- Unconditionally writing `steamdeck_publicbeta` to `package/beta` on every
+  launch caused an update loop when an account was set to stable (`''`): Steam
+  downloaded `steam_client_linuxarm64` (`1794536281`) and displayed a restart
+  banner on every launch, then the next wrapper run overwrote `package/beta`
+  before the update could apply. Replacing the unconditional write with Pocknix's
+  channel guard (`a0fa8ea1c3`) fixes the loop.
 - The default 466×294 sign-in window clipped the QR area. The user-owned
   window rule sizes it to 900×560.
 - Steam GPU enumeration reports Turnip Adreno 740, Mesa 26.2.4.

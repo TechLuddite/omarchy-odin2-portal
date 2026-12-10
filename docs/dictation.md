@@ -213,6 +213,37 @@ upstream credits in [the project ledger](../CREDITS.md).
   `HTP0` (`threads 6, hvx 4, hmx 1, vtcm 8 MB`, `vmem 3137380352`) accelerated
   the FastConformer encoder `7.5x` over 5 ARM cores and offloaded `705.8 MiB` of
   weights plus `64.3 MB` of compute buffers (`2.3 MB` left on CPU) with clean
-  exits across 12 back-to-back runs. Live `voxtype.service` remains on stock
-  ONNX CPU while Hexagon worker integration is tracked on
-  `TechLuddite/voxtype:feat/hexagon-npu` ([C042](upstream-prs/042-voxtype-aarch64-vulkan-and-hexagon.md)).
+  exits across 12 back-to-back runs.
+- **Sustained battery power draw and thermals (`qcom-battmgr-bat` `|I * V|` at
+  4 Hz, `Discharging`, `Performance` `2,956 MHz`, `14.89 s` speech clip
+  `dots-15s.wav`):**
+
+  | Workload | Runs | Steady Avg | Delta vs Idle | Clip Time | Total Energy / Clip | CPU7 / CDSP Temp |
+  | --- | ---: | ---: | ---: | ---: | ---: | --- |
+  | Idle baseline (pre `3.89 W` / post `3.83 W`) | n/a | `3.86 W` | `0.00 W` | n/a | n/a | `40.8°C` / `39.2°C` |
+  | **Hexagon `HTP0` (`parakeet-ultra-Q8_0.gguf`)** | `55` | **`9.90 W`** | **`+6.04 W`** | **`367.3 ms` (`41x` RT)** | **`3.64 J` (`2.22 J` delta)** | **`56.3°C` / `46.3°C`** |
+  | Stock `voxtype 1.3.2` ONNX CPU (`parakeet-tdt-0.6b-v3-int8`) | `8` | `9.64 W` | `+5.78 W` | `750 ms` (`19.9x` RT) | `7.23 J` (`4.34 J` delta) | `62.6°C` / `50.3°C` |
+  | GGUF CPU 5 cores (`parakeet-ultra-Q8_0.gguf`) | `12` | `12.74 W` | `+8.88 W` | `2,178 ms` (`7x` RT) | `27.75 J` (`19.34 J` delta) | `74.1°C` / `53.1°C` |
+
+  Hexagon `HTP0` used `7.6x` less total energy (`8.7x` less compute energy above
+  idle) and ran `17.8°C` cooler on CPU than GGUF CPU, and used `~2.0x` less
+  energy than stock ONNX CPU.
+- **Live `voxtype.service` Hexagon `HTP0` deployment:** Installed the
+  cross-compiled `aarch64` `voxtype-gguf-worker` (`transcribe.cpp 0.5.2`,
+  `--features hexagon`, SHA-256
+  `f3963c348063cacc7c6f74d5aeccf4c3ab1c22e5f63c20a303d7a5c8053421b6`) and
+  `libggml-htp-v73.so` (SHA-256
+  `d176aff111ae6b52beb441b7f00f93c0178a39b1bd688b9b32a85804fcd634ec`) under
+  `~/.local/lib/voxtype-hexagon/`, downloaded `parakeet-ultra-Q8_0.gguf`
+  (SHA-256 `007a59761e9258779f189df396b50d12b83bb5b79e66df4b955c230d2f2a0a59`)
+  into `~/.local/share/voxtype/models/`, added user drop-in
+  `~/.config/systemd/user/voxtype.service.d/hexagon.conf`
+  (`VOXTYPE_GGUF_WORKER`, `LD_LIBRARY_PATH`, `ADSP_LIBRARY_PATH`,
+  `GGML_HEXAGON_HOSTBUF=0`), and switched `[parakeet]` in
+  `~/.config/voxtype/config.toml` to `parakeet-ultra-Q8_0.gguf`
+  (`gguf_backend = "auto"`, `threads = 5`; backup at
+  `~/.local/state/voxtype-hexagon-deploy/20261210T113932Z/config.toml`).
+  Verified `voxtype.service` loads resident on `HTP0` in `0.20 s` with all 8
+  word replacement rules active. Upstream worker and graceful-EOF shutdown fixes
+  are tracked on `TechLuddite/voxtype#1` (`feat/hexagon-npu`, `4a0acd36`,
+  [C042](upstream-prs/042-voxtype-aarch64-vulkan-and-hexagon.md)).

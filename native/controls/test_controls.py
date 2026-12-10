@@ -321,11 +321,39 @@ class BrokerBoundaries(unittest.TestCase):
         self.assertTrue(self.controls.mode_wait_release)
 
     @patch("daemon.subprocess.run")
-    def test_keyboard_actions_route_to_stock_keyboard(self, run):
+    def test_keyboard_actions_route_to_luddite_osk(self, run):
         self.controls.action("keyboard-show")
         self.controls.launch.assert_not_called()
-        self.assertTrue(run.call_args.args[0][0].endswith("/.local/bin/odin-stock-keyboard"))
-        self.assertEqual(run.call_args.args[0][-1], "show")
+        self.assertEqual(run.call_args.args[0], ["omarchy-shell", "luddite-osk", "show"])
+
+    def test_game_mode_back_button_toggles_osk_without_grab(self):
+        from types import SimpleNamespace
+        fake_pad = Mock()
+        fake_pad.active_keys.return_value = []
+        fake_pad.read.side_effect = [
+            [SimpleNamespace(type=E.EV_KEY, code=E.BTN_BACK, value=1),
+             SimpleNamespace(type=E.EV_KEY, code=E.BTN_BACK, value=2)],
+            [SimpleNamespace(type=E.EV_KEY, code=E.BTN_BACK, value=0)],
+            [SimpleNamespace(type=E.EV_KEY, code=E.BTN_BACK, value=1)],
+        ]
+        self.controls.native_mapper = Mock(enabled=True)
+        self.controls.native_mapper.state.return_value = {"mode": "os"}
+        with patch.object(self.controls, "find_pad", return_value=fake_pad) as find_pad:
+            self.controls.read_game_back_button()
+            find_pad.assert_not_called()
+            self.controls.native_mapper.state.return_value = {"mode": "game"}
+            self.controls.game_back_mode_checked = 0.0
+            self.controls.read_game_back_button()
+            self.controls.read_game_back_button()
+            self.controls.read_game_back_button()
+            fake_pad.grab.assert_not_called()
+            self.assertEqual(self.controls.launch.call_count, 2)
+            self.controls.launch.assert_called_with(["omarchy-shell", "luddite-osk", "toggle"])
+            self.controls.native_mapper.state.return_value = {"mode": "os"}
+            self.controls.game_back_mode_checked = 0.0
+            self.controls.read_game_back_button()
+            fake_pad.close.assert_called_once()
+            self.assertIsNone(self.controls.game_back_pad)
 
     def test_invalid_ipc_frames_rejected(self):
         for payload in ([], None, 4, "status"):

@@ -63,6 +63,10 @@ class Controls:
         self.notice = "OS Mode: mouse + keyboard"
         self.combo_consumed = False
         self.resyncing = False
+        self.game_back_pad = None
+        self.game_back_held = False
+        self.game_back_mode_checked = 0.0
+        self.game_back_in_game = False
 
     def publish_mode(self, force=False):
         if self.native_mapper.enabled:
@@ -99,6 +103,12 @@ class Controls:
         if self.native_mapper.enabled:
             self.native_mapper.set_mode(mode)
             self.os_mode = self.desktop = mode == 'os'
+            self.game_back_in_game = mode == 'game'
+            self.game_back_mode_checked = time.monotonic()
+            if not self.game_back_in_game and self.game_back_pad is not None:
+                self.game_back_pad.close()
+                self.game_back_pad = None
+                self.game_back_held = False
             if not self.test_pad:
                 self.launch(['odin-mode-toast', mode])
             return
@@ -156,9 +166,42 @@ class Controls:
                     # The dictation helper retains frontend/processing/readiness gates.
                     self.launch([str(Path.home() / '.local/bin/odin-dictation'), 'toggle'])
 
+    def read_game_back_button(self):
+        """Watch dedicated BTN_BACK non-exclusively in Game Mode to toggle Luddite-OSK."""
+        now = time.monotonic()
+        if now - self.game_back_mode_checked >= 0.25:
+            self.game_back_in_game = self.mode == 'game'
+            self.game_back_mode_checked = now
+        if not self.game_back_in_game:
+            if self.game_back_pad is not None:
+                self.game_back_pad.close()
+                self.game_back_pad = None
+                self.game_back_held = False
+            return
+        if self.game_back_pad is None:
+            self.game_back_pad = self.find_pad()
+            if self.game_back_pad is None:
+                return
+            self.game_back_held = E.BTN_BACK in self.game_back_pad.active_keys()
+        try:
+            pending = list(self.game_back_pad.read())
+        except BlockingIOError:
+            return
+        for event in pending:
+            if event.type == E.EV_SYN and event.code == E.SYN_DROPPED:
+                self.game_back_held = E.BTN_BACK in self.game_back_pad.active_keys()
+            elif event.type == E.EV_KEY and event.code == E.BTN_BACK:
+                if event.value == 1 and not self.game_back_held:
+                    self.game_back_held = True
+                    self.launch(['omarchy-shell', 'luddite-osk', 'toggle'])
+                elif event.value == 0:
+                    self.game_back_held = False
+
     def launch(self, command):
+        env = dict(os.environ)
+        env.setdefault("OMARCHY_PATH", "/usr/share/omarchy")
         subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         start_new_session=True)
+                         start_new_session=True, env=env)
 
     def sync_grab(self):
         if self.native_mapper.enabled:
@@ -294,9 +337,11 @@ class Controls:
         if action in launches:
             self.launch(launches[action])
         elif action.startswith("keyboard-"):
-            # Simon Schubert's stock OSK is the only keyboard provider.
             operation = action.removeprefix("keyboard-")
-            subprocess.run([str(Path.home() / ".local/bin/odin-stock-keyboard"), "show" if operation == "stock" else operation], check=True, timeout=8, capture_output=True)
+            sub = "show" if operation == "stock" else operation
+            env = dict(os.environ)
+            env.setdefault("OMARCHY_PATH", "/usr/share/omarchy")
+            subprocess.run(["omarchy-shell", "luddite-osk", sub], check=True, timeout=8, capture_output=True, env=env)
         elif action == "gamepad-mode-toggle":
             self.cycle_mode()
         elif action.startswith("desktop-"):
@@ -456,8 +501,15 @@ class Controls:
                         self.paddles = None
                         self.paddle_gesture.reset()
                     if self.native_mapper.enabled:
-                        # Keep GPIO gestures and IPC services, but never open
-                        # the main pad or run the broker's pointer/mapping path.
+                        # Keep GPIO gestures, passive Game Mode Back-button OSK
+                        # toggle, and IPC services without grabbing the main pad.
+                        try:
+                            self.read_game_back_button()
+                        except OSError:
+                            if self.game_back_pad is not None:
+                                self.game_back_pad.close()
+                            self.game_back_pad = None
+                            self.game_back_held = False
                         continue
                     if self.pad is None:
                         self.pad = self.find_pad()
@@ -577,6 +629,8 @@ class Controls:
             self.release()
             if self.pad:
                 self.pad.close()
+            if self.game_back_pad:
+                self.game_back_pad.close()
             if self.paddles:
                 self.paddles.close()
             self.ui.close()

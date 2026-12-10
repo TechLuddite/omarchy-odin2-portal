@@ -52,6 +52,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C039](039-kernel-sm8550-fastrpc-iova-limit.md) | SM8550 FastRPC 32-bit CDSP IOVA limit and abort-path leak | Linux | Research |
 | [C040](040-omarchy-local-ai-llamacpp-turnip-image.md) | Add `llamacpp-turnip` ARM64 Vulkan image for Qualcomm Adreno GPUs | omarchy-local-ai | [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) open |
 | [C041](041-superwhisper-adreno740-turnip-asr.md) | Superwhisper Adreno 740 Turnip Vulkan ASR corruption and 1-thread CPU fallback | Superwhisper (proprietary) | Research (cataloged 2026-12-10; closed-source vendor report) |
+| [C042](042-voxtype-aarch64-vulkan-and-hexagon.md) | Voxtype `aarch64` Vulkan GGUF worker and Qualcomm Hexagon v73 CDSP NPU offload | Voxtype | Prototype on fork (`feat/hexagon-npu`, `232f621e`; `HTP0` verified `39x` RT on Portal); Vulkan PR candidate ready, Hexagon waits for `#1188` |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.

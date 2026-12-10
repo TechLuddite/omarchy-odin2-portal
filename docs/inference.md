@@ -273,3 +273,32 @@ Checked and submitted on 2026-12-08 against `omacom/omarchy-local-ai` `master`
   - `./omarchy-local-ai use best` resolved `text: gemma-4-e4b-llamacpp-turnip`
     and `voice: parakeet-kokoro-voice`, and `/usr/lib/podman/quadlet --dryrun --user`
     passed (`rc: 0`). All 691 engine checks and 20 unittest tests pass.
+
+## Local `pi` agent tuning and Hexagon ASR (2026-12-10)
+
+- **`pi` 1.8.0 local model context sizing:** The default `pi` base prompt
+  (`28,182` chars, `~12,029` `pi`-estimated tokens) exceeded `8192`-token router
+  slots on turn 1 and `16384`-token slots after a skill read on turn 2, while
+  `compaction.reserveTokens = 16384` clamped `max_completion_tokens` to `1`.
+  Updated `~/.config/odin-inference/models.ini` (`ctx-size = 32768` for Qwen4
+  and Inkling 2, `24576` for 4B to 8B models, `cache-type-k/v = q8_0`,
+  `threads = 5`), `~/.pi/agent/models.json` (`maxTokensField: "max_tokens"`,
+  `thinkingTokenBudgetField: "thinking_budget_tokens"`), and
+  `~/.pi/agent/settings.json` (`compaction.modelOverrides` for `odin-local/*`;
+  backup in `~/.local/state/pi-local-fix/20261210T084537Z/`). Verified
+  `pi -p --model odin-local/lfm2.5-8b-a1b` completes cleanly.
+- **CPU-only `inkling-2-mini-cpu` and thread count findings:** Setting
+  `threads-batch = 8` on Snapdragon 8 Gen 2 doubled prefill latency on
+  `lfm2.5-8b-a1b` (`34 s` to `69.8 s`) due to Cortex-A510 little-core barrier
+  stalls; keep `threads = 5`. Running `inkling-2-mini` with `n-gpu-layers = 0`
+  without `device = none` at `ctx-size = 32768` still allocated `3.8 GiB` of
+  Turnip Vulkan shared RAM (`4.4 GiB` total) and caused swap thrashing; setting
+  `device = none` (`inkling-2-mini-cpu`) dropped shared RAM to `456 MiB`
+  (`7.6 GiB` free).
+- **Hexagon v73 CDSP speech-to-text offload:** Unmodified `transcribe.cpp 0.6.0`
+  (`ggml 1.1.0`, `-DGGML_HEXAGON=ON`, `libggml-htp-v73.so`,
+  `GGML_HEXAGON_HOSTBUF=0`) transcribed `14.889 s` of live speech in `382.1 ms`
+  (`39x` RT) on `parakeet-ultra-Q8_0.gguf` (`7.5x` faster encoder than 5-core
+  GGUF CPU and `1.96x` faster than stock `voxtype 1.3.2` ONNX CPU). Full table
+  in [dictation.md](dictation.md) and upstream tracking in
+  [C042](upstream-prs/042-voxtype-aarch64-vulkan-and-hexagon.md).

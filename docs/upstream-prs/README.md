@@ -51,6 +51,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C038](038-kernel-portal-fan-thermal-zones.md) | Portal device tree `pwm-fan` detachment from thermal zones (`H8`) | Linux | Patch on fork (`901f3ffb03ec`, [fork PR #1](https://github.com/TechLuddite/linux/pull/1) closed to preserve rollback pin), not sent |
 | [C039](039-kernel-sm8550-fastrpc-iova-limit.md) | SM8550 FastRPC 32-bit CDSP IOVA limit and abort-path leak | Linux | Research |
 | [C040](040-omarchy-local-ai-llamacpp-turnip-image.md) | Add `llamacpp-turnip` ARM64 Vulkan image for Qualcomm Adreno GPUs | omarchy-local-ai | [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) open |
+| [C041](041-superwhisper-adreno740-turnip-asr.md) | Superwhisper Adreno 740 Turnip Vulkan ASR corruption and 1-thread CPU fallback | Superwhisper (proprietary) | Research (cataloged 2026-12-10; closed-source vendor report) |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.

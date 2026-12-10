@@ -9,17 +9,17 @@
       "code": "W1",
       "repository": "TechLuddite/omarchy",
       "purpose": "Core contribution owner",
-      "local_head": "cbd0029fddcfcae0b73cf1c01a1c6031eae98f99",
+      "local_head": "e828d50c0073",
       "branch": "portal-integration",
-      "upstream_head": "ac6cb9c712848741f994d7ecbaccdbab90b526e8",
-      "public_fork_mirror_head": "ac6cb9c712848741f994d7ecbaccdbab90b526e8",
+      "upstream_head": "e828d50c0073",
+      "public_fork_mirror_head": "e828d50c0073",
       "fork_mirror_ahead": 0,
       "fork_mirror_behind": 0,
-      "checked_on": "2026-11-12",
+      "checked_on": "2026-12-08",
       "default_branch": "quattro",
       "fork_mirror_branch": "quattro",
       "local_branch_ahead": 0,
-      "local_branch_behind": 206
+      "local_branch_behind": 0
     },
     {
       "code": "W2",
@@ -27,15 +27,13 @@
       "purpose": "Package contribution owner",
       "local_head": "4e3aef82e50ce6d35631e727ea868096ba5ba1a4",
       "branch": "portal-integration",
-      "upstream_head": "4641589d5bedfa67ae2f577e9dd81e1470dd1973",
-      "public_fork_mirror_head": "4641589d5bedfa67ae2f577e9dd81e1470dd1973",
+      "upstream_head": "b0ee83d7bce6",
+      "public_fork_mirror_head": "b0ee83d7bce6",
       "fork_mirror_ahead": 0,
       "fork_mirror_behind": 0,
-      "checked_on": "2026-11-12",
+      "checked_on": "2026-12-09",
       "default_branch": "master",
-      "fork_mirror_branch": "master",
-      "local_branch_ahead": 2,
-      "local_branch_behind": 452
+      "fork_mirror_branch": "master"
     },
     {
       "code": "W3-CONTROLLER",
@@ -57,23 +55,21 @@
     {
       "code": "W3-MOBILE",
       "repository": "TechLuddite/omarchy-mobile",
-      "purpose": "Bluetooth contribution. PR 1 is open",
+      "purpose": "Bluetooth contribution. PR 1 closed unmerged on 2026-11-29; fork returns HTTP 404 on GitHub (checked 2026-12-08)",
       "local_head": "93a14a9e4858c6f09a1e5a4fcd442914549bf7bd",
       "branch": "fix/bluetooth-pairing-state",
-      "upstream_head": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
-      "checked_on": "2026-11-12",
+      "upstream_head": "f371583166",
+      "checked_on": "2026-12-08",
       "default_branch": "main",
-      "public_fork_mirror_head": "08baab5c38573d0e65f74c362cdfd2a5a25e8399",
-      "fork_mirror_branch": "main",
-      "fork_mirror_ahead": 0,
-      "fork_mirror_behind": 0
+      "fork_mirror_branch": "main"
     },
     {
       "code": "W3-VOICE",
       "repository": "TechLuddite/luddite-voice-osd",
-      "purpose": "Published Voice OSD source, separate from the older Voice Windows record",
-      "local_head": "c662faf64b9ca7cf597dcf65a1b46a5453c6b08d",
-      "branch": "main"
+      "purpose": "Published Voice OSD source (README retirement notice added 2026-11-27), separate from the older Voice Windows record",
+      "local_head": "6eeeac5a1e8e",
+      "branch": "main",
+      "checked_on": "2026-12-08"
     },
     {
       "code": "X-SEEFIX",
@@ -88,9 +84,9 @@
       "default_branch": "next",
       "upstream": "ROCKNIX/distribution",
       "purpose": "Portal microphone contribution fork. Upstream PR 3514 is merged.",
-      "upstream_head": "bb80e85f983296aab3d3b714c25487c860f60a68",
-      "checked_on": "2026-11-12",
-      "public_fork_mirror_head": "bb80e85f983296aab3d3b714c25487c860f60a68",
+      "upstream_head": "a6baf9f9376e",
+      "checked_on": "2026-12-09",
+      "public_fork_mirror_head": "a6baf9f9376e",
       "fork_mirror_branch": "next",
       "fork_mirror_ahead": 0,
       "fork_mirror_behind": 0
@@ -101,9 +97,9 @@
       "default_branch": "main",
       "upstream": "mesa/mesa (gitlab.freedesktop.org)",
       "purpose": "Mesa fork for the A740 mixed-release hang (C036). Carries one revert branch.",
-      "upstream_head": "ccce8028776e",
-      "checked_on": "2026-11-22",
-      "public_fork_mirror_head": "ccce8028776e",
+      "upstream_head": "65315b54f0d5",
+      "checked_on": "2026-12-09",
+      "public_fork_mirror_head": "65315b54f0d5",
       "fork_mirror_branch": "main",
       "branch": "portal/26.3.1-a740-eco-revert",
       "local_head": "0b4b65a092b4"
@@ -291,7 +287,7 @@
         {
           "id": "C006-PIN",
           "scope": "Pin LazyVim starter immutably",
-          "status": "local recipe implementation, no independent current branch"
+          "status": "resolved upstream in omacom/omarchy-pkgs 8b982ff65a (2026-11-28)"
         },
         {
           "id": "C006-META",
@@ -629,8 +625,8 @@
         "docs/upstream-prs/patches/026-nvim-repackage-build-tree.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "PR metadata checked 2026-12-08.",
-      "next_action": "Await upstream review. Moved out of draft and scored 5/5 in Greptile on 2026-12-05.",
+      "freshness": "PR metadata and upstream master b0ee83d7bce6 checked 2026-12-08.",
+      "next_action": "Rebase PR #2116 (ec35d5ae9f) onto master b0ee83d7bce6 after upstream #4882/#4904 created a merge conflict in PKGBUILD and test.sh; package() still uses $XDG_CONFIG_HOME/$XDG_DATA_HOME.",
       "last_checked_on": "2026-12-08"
     },
     {
@@ -782,7 +778,7 @@
       ],
       "patch_exports": [],
       "evidence": "Portal first-run.log shows 175 failed runs of the enable-user-units step between 2026-10-12 and 2026-11-22 with two units masked. Stub systemctl test 2026-11-22: upstream script exits 1, patched script exits 0 with the five unmasked units enabled and started. Not tested on a fresh install or in a real session.",
-      "freshness": "Rechecked 2026-12-08: upstream replacement PR #19545 remains OPEN (conflict resolved in 760d788c2643 on 2026-11-27, updated 2026-12-07, 7 comments, 2 reviews).",
+      "freshness": "Rechecked 2026-12-08: upstream replacement PR #19545 remains OPEN but is now mergeable=dirty after 4 commits updated enable-user-units.sh (updated 2026-12-07, 7 comments, 2 reviews).",
       "next_action": "PR 19944 was closed on 2026-11-23 as a duplicate of upstream PR 19545. Follow PR 19545. When it merges, drop the omarchy-done workaround note from native/portal-update/README.md. Related upstream issue 12515 is a different cause.",
       "last_checked_on": "2026-12-08"
     },
@@ -831,7 +827,7 @@
       ],
       "patch_exports": [],
       "evidence": "Branch portal/qualcomm-sm8550-turnip (6492b8e on master 7026cdfbdb21) passes ./omarchy-local-ai validate . (37 recipes, 24 runtimes) and ./tests/engine-test.sh (691 engine checks and 20 unit tests), including verified /dev/dri character-device checks. Read-only machine_profile() on the live Portal returned qualcomm-adreno-740 with memory_gib 11.36 matching Mesa 26.3.1 Turnip.",
-      "freshness": "Submitted as Draft PR #233 on 2026-12-08 from TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-runtime (e59bee7 on master 7026cdfbdb21), cross-linked from Stage 1 PR #232.",
+      "freshness": "Submitted as Draft PR #233 on 2026-12-08 from TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-runtime (e59bee7 on master 7026cdfbdb21), cross-linked from Stage 1 PR #232. Competing PR #203 closed unmerged on 2026-12-08T19:40:10Z.",
       "next_action": "Blocked on PR #232 merging and publishing ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip@sha256:...; re-pin official digest, run full tools/bench, verify validate --online, and mark #233 ready.",
       "last_checked_on": "2026-12-08"
     },
@@ -1124,7 +1120,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-08T20:32:00Z",
+  "last_refreshed_at": "2026-12-09T06:24:00Z",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

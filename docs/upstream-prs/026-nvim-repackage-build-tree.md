@@ -77,6 +77,18 @@ The successful Auto-merge approved package PRs run does not establish a passing
 test or build. Await upstream workflow approval and review. The remaining
 unsubmitted package cards still need separate source and overlap checks.
 
+## Upstream check, 2026-12-08
+
+Confirmed against `omacom/omarchy-pkgs` `master` (`b0ee83d7bce6`): PR 2116 moved
+out of draft (`draft: false`, head `ec35d5ae9f`) and scored `5/5` in Greptile on
+`2026-12-05`. Upstream `package()` in `pkgbuilds/omarchy-nvim/PKGBUILD` still
+reads `$XDG_CONFIG_HOME/nvim` and `$XDG_DATA_HOME/nvim`, so the defect remains
+live. However, upstream commits `3e46068bb7` (`#4882`, `2026-12-05`, adding
+`pkgbuilds/omarchy-nvim/test.sh` and `arch=('x86_64' 'aarch64')`) and
+`ce86c3a4d0` (`#4904`, `2026-12-06`, `pkgrel=8`) touched both files modified by
+PR 2116, leaving the PR at `mergeable=False` (`dirty`). Refresh and rebase onto
+current `master` before requesting merge.
+
 ## Upstream overlap and limits
 
 PR searches for `nvim XDG` and `nvim repackage` returned no matches. Open PR

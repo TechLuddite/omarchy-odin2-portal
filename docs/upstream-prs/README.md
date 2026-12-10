@@ -18,7 +18,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C003](003-controller-touch-editor.md) | Ordinary-window mapper with searchable live shortcuts | Controller Control | Covered by merged work |
 | [C004](004-chromium-host-paths.md) | Resolve Chromium native-message helper paths | Owner unconfirmed | Local adaptation, no supported upstream reproducer |
 | [C005](005-emacs-scoped-setup.md) | Avoid a full theme switch during Emacs setup | omarchy-emacs | Patch on fork, [comment on PR #11](https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) |
-| [C006](006-nvim-build-pin.md) | Pin the LazyVim starter, preserve the build home | Omarchy packages | Needs refresh |
+| [C006](006-nvim-build-pin.md) | Pin the LazyVim starter, preserve the build home | Omarchy packages | `C006-PIN` resolved upstream (`8b982ff65a`), `C006-HOME`/`C006-META` need refresh |
 | [C007](007-mobile-dialog-size.md) | Keep file and render dialogs within handheld bounds | omarchy-mobile | Needs refresh |
 | [C008](008-portal-microphone.md) | Portal onboard microphone through DMIC3/SWR_MIC7 | ROCKNIX | [PR #3514](https://github.com/ROCKNIX/distribution/pull/3514) merged |
 | [C009](009-arm-recipes-overlap.md) | Existing ARM recipes, avoid duplicate PRs | Omarchy packages | Existing upstream work |
@@ -36,7 +36,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C021](021-qt-color-overlap.md) | Qt 6.12 palette compatibility | Omarchy | Existing upstream work |
 | [C022](022-portal-rear-paddles.md) | Expose the Portal rear paddles in the board device tree | ROCKNIX | Needs refresh |
 | [C023](023-package-license-files.md) | Install the MIT notices in Try and Omazed packages | Omarchy packages | Needs refresh |
-| [C026](026-nvim-repackage-build-tree.md) | Neovim package-only source isolation | Omarchy packages | [PR #2116](https://github.com/omacom/omarchy-pkgs/pull/2116) open (ready, Greptile 5/5) |
+| [C026](026-nvim-repackage-build-tree.md) | Neovim package-only source isolation | Omarchy packages | [PR #2116](https://github.com/omacom/omarchy-pkgs/pull/2116) open (Greptile 5/5, merge conflict after `#4882`/`#4904`) |
 | [C027](027-controller-os-mode-grab-note.md) | Document that OS mode hides the controller from other readers | Controller Control | [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) open |
 | [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) open |
 | [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) merged |
@@ -47,10 +47,12 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C034](034-kernel-q6apm-dai-ack.md) | q6apm-dai playback DSP wedge after a stream stop | Linux | Sent to the lists 2026-11-20 (two patches), awaiting review |
 | [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | [PR #19944](https://github.com/omacom/omarchy/pull/19944) closed as a duplicate of upstream PR 19545 |
 | [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | [Issue 16976](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976) open |
-| [C037](037-omarchy-local-ai-qualcomm-sm8550.md) | Detect Qualcomm SM8550/Adreno 740 Turnip GPUs, runtime and recipes | omarchy-local-ai | [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) open (blocked on #232 digest), merged on fork |
+| [C037](037-omarchy-local-ai-qualcomm-sm8550.md) | Detect Qualcomm SM8550/Adreno 740 Turnip GPUs, runtime and recipes | omarchy-local-ai | [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) open (blocked on #232 digest, competing #203 closed unmerged), merged on fork |
 | [C038](038-kernel-portal-fan-thermal-zones.md) | Portal device tree `pwm-fan` detachment from thermal zones (`H8`) | Linux | Patch on fork (`901f3ffb03ec`, [fork PR #1](https://github.com/TechLuddite/linux/pull/1) closed to preserve rollback pin), not sent |
 | [C039](039-kernel-sm8550-fastrpc-iova-limit.md) | SM8550 FastRPC 32-bit CDSP IOVA limit and abort-path leak | Linux | Research |
 | [C040](040-omarchy-local-ai-llamacpp-turnip-image.md) | Add `llamacpp-turnip` ARM64 Vulkan image for Qualcomm Adreno GPUs | omarchy-local-ai | [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) open |
+| [C041](041-superwhisper-adreno740-turnip-asr.md) | Superwhisper Adreno 740 Turnip Vulkan ASR corruption and 1-thread CPU fallback | Superwhisper (proprietary) | Research (cataloged 2026-12-10; closed-source vendor report) |
+| [C042](042-voxtype-aarch64-vulkan-and-hexagon.md) | Voxtype `aarch64` Vulkan GGUF worker and Qualcomm Hexagon v73 CDSP NPU offload | Voxtype | Prototype on fork (`feat/hexagon-npu`, `232f621e`; `HTP0` verified `39x` RT on Portal); Vulkan PR candidate ready, Hexagon waits for `#1188` |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.
@@ -310,6 +312,16 @@ Confirmed through live GitHub and GitLab queries on 2026-12-08:
     zero GPU faults in `dmesg`) and submitted Stage 1 upstream as
     [omacom/omarchy-local-ai PR #232](https://github.com/omacom/omarchy-local-ai/pull/232)
     (`a10556d`, Greptile `5/5`, `MERGEABLE`, zero overlap with PR #203).
+
+- **Broad fork sync and overlap sweep (2026-12-08/2026-12-09):**
+  - Fast-forwarded fork mirrors without force: `TechLuddite/omarchy` (`quattro` and `portal-integration` to `e828d50c0073`), `TechLuddite/omarchy-pkgs` (`master` to `b0ee83d7bce6`), `TechLuddite/distribution` (`next` to `a6baf9f9376e`), `TechLuddite/linux` (`master` to `b83b037f934e`, `v7.4-rc6` tagged), and `TechLuddite/mesa` (`main` to `65315b54f0d5`).
+  - [C006](006-nvim-build-pin.md) scope `C006-PIN` is resolved upstream by `omacom/omarchy-pkgs` commit `8b982ff65a` (`2026-11-28`, pinning `_starter_commit=803bc181d7c0d6d5eeba9274d9be49b287294d99`). `C006-HOME` and `C006-META` remain unaddressed.
+  - [C026](026-nvim-repackage-build-tree.md) (`omacom/omarchy-pkgs#2116`, head `ec35d5ae9f`) remains a live upstream defect (`package()` still reads `$XDG_CONFIG_HOME/nvim` and `$XDG_DATA_HOME/nvim`) but is now `mergeable=False` (`dirty`) after upstream commits `3e46068bb7` (`#4882`, adding `pkgbuilds/omarchy-nvim/test.sh` and `arch=('x86_64' 'aarch64')`) and `ce86c3a4d0` (`#4904`, `pkgrel=8`) touched both PR files.
+  - Competing [omacom/omarchy-local-ai PR #203](https://github.com/omacom/omarchy-local-ai/pull/203) closed unmerged on `2026-12-08T19:40:10Z` after the `omarchybot` hold, leaving [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) ([C040](040-omarchy-local-ai-llamacpp-turnip-image.md)) and [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) ([C037](037-omarchy-local-ai-qualcomm-sm8550.md)) as the sole open Qualcomm Turnip PRs.
+  - Upstream [omacom/omarchy PR #19545](https://github.com/omacom/omarchy/pull/19545) (replacement for [C035](035-omarchy-first-run-masked-units.md)) is now `mergeable=dirty` after four commits updated `enable-user-units.sh`. `AppLibrary.qml` ([C020](020-app-icon-fallback.md)) received 11 commits since `2026-10-20` and requires a fresh check against `e828d50c0073`.
+  - `ROCKNIX/distribution` commit `caef20a647` (`2026-12-01`) dropped 136 lines of unused thermal-zone fan trip points from `qcs8550-ayn-common.dtsi`, aligning with [C038](038-kernel-portal-fan-thermal-zones.md); `qcs8550-ayn-odin2portal.dts` still lacks rear paddles ([C022](022-portal-rear-paddles.md)). Commit `90f1257977` (`2026-11-17`) added SM8550 deep-sleep patches worth reviewing for Portal suspend.
+  - `tobi-try` (`1.10.1-3`) and `omazed` (`2.3.0-1`) still install no `LICENSE` file ([C023](023-package-license-files.md)). `tcballard/omarchy-plugin-orb` merged PR `#18` (`0.4.0`, `2026-11-23`) with desktop right-click fixes; Issue `#17` ([C028](028-orb-dock-right-click.md)) remains open with zero replies. Linux mainline (`v7.4-rc6`) has zero commits since `v7.4-rc4` touching `C030`, `C032`, `C034`, `C038`, or `C039` files.
+  - Stock Omarchy's hardcoded `Friends List` window size (`460x800` in `default/hypr/apps/steam.lua:6`, overflowing the Portal's `1280x720` logical display) is already addressed by open upstream [omacom/omarchy PR #20847](https://github.com/omacom/omarchy/pull/20847) (`Cap oversized floating app window sizes to the monitor`, `mergeable_state=clean`, adding `o.capped_size(width, height)` in `default/hypr/helpers.lua`); no duplicate PR opened.
 
 ## Readiness audit, 2026-11-12
 

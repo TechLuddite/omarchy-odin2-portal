@@ -173,7 +173,7 @@
           "scope": "Original Odin 2 rear-GPIO research lead only; Portal GPIO57/58 separately correlated with user presses on October 14. No DTS code copied."
         }
       ],
-      "purpose": "Existing board/build research plus Luke Johnson's Thor DMIC3/SWR_MIC7 route used as a Portal microphone lead; fan/UI sources remain research-only; native ARM64 Steam layout/bootstrap and desktop wrapper adapted, with upstream icon installed; read-only FEX guest rootfs and Turnip overlay integration adapted for game launch",
+      "purpose": "Existing board/build research plus Luke Johnson's Thor DMIC3/SWR_MIC7 route used as a Portal microphone lead; fan/UI sources remain research-only; native ARM64 Steam layout/bootstrap and desktop wrapper adapted, with upstream icon installed (Steam channel guard updated from shuuri-labs/pocknix-os a0fa8ea1c3 on 2026-12-08); read-only FEX guest rootfs and Turnip overlay integration adapted for game launch",
       "license": "GPL-2.0-or-later for adapted Steam glue; retained LICENSE.md"
     },
     {
@@ -516,19 +516,20 @@
     },
     {
       "name": "Valve ARM64 Steam Runtime steamrt3c",
-      "url": "https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/",
-      "ref": "3c.0.20260824.257593",
-      "inspected_on": "2026-10-13",
+      "url": "https://repo.steampowered.com/steamrt3c/images/3c.0.20261103.268067/",
+      "ref": "3c.0.20261103.268067",
+      "inspected_on": "2026-12-08",
+      "previous_ref": "3c.0.20260824.257593",
       "license": "Mixed component licenses; preserve Valve runtime notices in the extracted tree",
       "files": [
         {
           "name": "steam-runtime-steamrt-arm64.tar.xz",
-          "url": "https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/steam-runtime-steamrt-arm64.tar.xz",
-          "sha256": "2f2be461b6a4360828e200e1644e18cd957eedc36a38e5a1e13a39276320b6e2",
-          "hash_source": "https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/SHA256SUMS"
+          "url": "https://repo.steampowered.com/steamrt3c/images/3c.0.20261103.268067/steam-runtime-steamrt-arm64.tar.xz",
+          "sha256": "bc4c1319d24edbd228e62fa7cd351e730fcf1c9d568c497dd23609860e965960",
+          "hash_source": "https://repo.steampowered.com/steamrt3c/images/3c.0.20261103.268067/SHA256SUMS"
         }
       ],
-      "purpose": "Hash-verified native ARM64 Steam runtime installed beside the client; libibus link follows Pocknix, legacy GTK2/GDK2 links resolve missing ALARM libraries, pressure-vessel launcher service supplies native runtime tools"
+      "purpose": "Hash-verified native ARM64 Steam runtime installed beside the client (updated from 3c.0.20260824.257593 on 2026-12-08; pressure-vessel 0.20261103.0); libibus link follows Pocknix, legacy GTK2/GDK2 links resolve missing ALARM libraries, pressure-vessel launcher service supplies native runtime tools"
     },
     {
       "name": "FEX-Emu RootFS",
@@ -549,9 +550,10 @@
       "ref": "37265b109a4bba9e10241972dfcb3d1fdb8f3f9a",
       "version": "FEX-2607-76-g37265b1",
       "steam_app_id": 3127680,
-      "buildid": "24136555",
+      "buildid": "27157181",
+      "initial_buildid": "24136555",
       "license": "FEX MIT; preserve installed component notices",
-      "purpose": "Downloaded automatically by Steam; native AArch64 translation engine and graphics thunks used for Linux x86 game launches"
+      "purpose": "Downloaded and auto-updated by Steam (buildid 27157181 observed on 2026-12-08); native AArch64 translation engine and graphics thunks used for Linux x86 game launches"
     },
     {
       "name": "FEX guest Turnip overlay",

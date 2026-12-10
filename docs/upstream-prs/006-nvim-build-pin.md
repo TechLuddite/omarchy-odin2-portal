@@ -10,7 +10,7 @@ October 15, 2026. The package-only part is submitted separately as
 | Scope | Content | State |
 |---|---|---|
 | C006-HOME | Preserve the build caller's HOME | Local isolation patch, not submitted |
-| C006-PIN | Pin the LazyVim starter immutably | Local recipe implementation, no separate draft |
+| C006-PIN | Pin the LazyVim starter immutably | Resolved upstream in `omacom/omarchy-pkgs` `8b982ff65a` (`2026-11-28`, `_starter_commit=803bc181d7c0d6d5eeba9274d9be49b287294d99`) |
 | C006-META | Describe the bundled Neovim license notices | Local metadata patch, not submitted |
 | C026 | Package-only XDG source selection | Submitted as draft PR 2116 |
 
@@ -59,6 +59,17 @@ package-only XDG behavior unchanged.
 - Test clean makepkg, package-only/repackage behavior and isolated plugin paths.
 - Define how cached plugin revisions are locked. An immutable starter alone does
   not pin every plugin.
+
+## Upstream check, 2026-12-08
+
+Confirmed against `omacom/omarchy-pkgs` `master` (`b0ee83d7bce6`): commit
+`8b982ff65a` (`2026-11-28`, "omarchy-nvim: pin LazyVim starter commit and fix
+namcap $startdir errors") pinned `_starter_commit=803bc181d7c0d6d5eeba9274d9be49b287294d99`
+with explicit `sha256sums`, resolving `C006-PIN`. `build()` still exports
+`HOME="$srcdir/build-home"` (`C006-HOME` open) and `license=('MIT')` omits the
+bundled non-MIT plugin notices (`C006-META` open). `package()` still reads
+`$XDG_CONFIG_HOME/nvim` and `$XDG_DATA_HOME/nvim` (tracked in
+[C026](026-nvim-repackage-build-tree.md)).
 
 ## Credits
 

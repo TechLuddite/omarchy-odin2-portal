@@ -92,3 +92,32 @@ Test evidence is kept outside the repository. No passwords, input events,
 screenshots or audio were captured. The graphical theme test on the device is
 accepted separately from the automated checks. Preserve any theme selected
 afterward rather than restoring the earlier test selection.
+
+## 2026-12-09: Omarchy 4.6 splash theme rule and `wheel` ordering
+
+After updating to `omarchy-dev 4.6.0.r8981.ge828d50-1`, theme switches invoked
+`omarchy-theme-set-splash` -> `/usr/bin/omarchy-theme-set-splash-colors`, which
+prompted via `pkexec` and reported `Theme retint failed: omarchy-theme-set-splash`
+when dismissed.
+
+### Cause
+
+`omarchy-dev` ships `/etc/sudoers.d/omarchy-theme-splash` (plus `omarchy-bluetooth`,
+`omarchy-dns`, `omarchy-locale-generate`, `omarchy-theme-browser`, and
+`omarchy-tzupdate`) with narrow `%wheel ALL=(root) NOPASSWD:` rules. On the
+Portal, the initial install placed `%wheel ALL=(ALL:ALL) ALL` in
+`/etc/sudoers.d/wheel`. Because sudoers evaluates drop-ins in lexicographic
+order and applies the last matching rule, `wheel` sorted after every `omarchy-*`
+file and overrode all of their `NOPASSWD` grants.
+
+### Fix and verification
+
+- Backed up `/etc/sudoers.d/wheel` to `/root/.local/state/sudoers-order-fix/20261209T090700Z/wheel`
+  and moved it atomically to `/etc/sudoers.d/00-wheel` (`0440 root:root`),
+  validated with `visudo -c`.
+- Confirmed `sudo -n -l -l /usr/bin/omarchy-theme-set-splash-colors ...` matches
+  `/etc/sudoers.d/omarchy-theme-splash` with `Options: !authenticate`.
+- Confirmed `OMARCHY_PATH=/usr/share/omarchy /usr/bin/omarchy-theme-set-splash </dev/null`
+  exited `0` without prompting and updated `/var/lib/omarchy/login/colors` and
+  `/var/lib/omarchy/login/shutdown.png`.
+- Confirmed ordinary `sudo -n true` still requires a password.

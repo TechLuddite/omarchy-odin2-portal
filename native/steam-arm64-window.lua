@@ -13,3 +13,10 @@ o.window({ class = "^steam$", title = "^Steam$" }, {
   center = true,
   size = { "(monitor_w*0.86)", "(monitor_h*0.86)" },
 })
+
+-- Stock Omarchy hardcodes Friends List to 460x800, exceeding the Portal's
+-- 1280x720 logical display (690px usable height under the 30px bar).
+o.window({ class = "^steam$", title = "Friends List" }, {
+  center = true,
+  size = { 420, "(monitor_h*0.86)" },
+})

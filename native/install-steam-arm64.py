@@ -19,8 +19,8 @@ import tarfile
 import zipfile
 
 CLIENT_SHA256 = "9a83661b1d254596d680d64bb36f777d523cb59495c224307b5313276b586129"
-RUNTIME_SHA256 = "2f2be461b6a4360828e200e1644e18cd957eedc36a38e5a1e13a39276320b6e2"
-CHANNEL = "steamdeck_publicbeta"
+RUNTIME_SHA256 = "bc4c1319d24edbd228e62fa7cd351e730fcf1c9d568c497dd23609860e965960"
+CHANNEL = "steamdeck_stable"
 
 
 def verify(path, expected):

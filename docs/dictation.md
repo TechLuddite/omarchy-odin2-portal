@@ -182,3 +182,37 @@ upstream credits in [the project ledger](../CREDITS.md).
   kept for rollback.
 - The direct dictation controls and the Luddite Voice OSD plugin 0.1.1 were
   not changed.
+
+## Record, 2026-12-10
+
+- `voxtype-bin 1.3.2` is installed as `/usr/bin/voxtype -> /usr/lib/voxtype/voxtype-onnx`
+  with `parakeet-tdt-0.6b-v3-int8` on CPU. Added `"glyph" = "Gliff"` to
+  `[text].replacements` in `~/.config/voxtype/config.toml` and restarted
+  `voxtype.service`.
+- Superwhisper `1:1.4.1-1` was benchmarked head-to-head against stock Voxtype on
+  a 16.174 s 16 kHz mono WAV and removed the same day: Adreno 740 Turnip Vulkan
+  failed self-check and emitted repeated corrupted `"tamb "` output in `1.87 s`,
+  while 1-thread CPU fallback took `5.63 s` vs `0.77 s` (`21.0x` RT) for stock
+  Voxtype ONNX CPU. Recorded in [C041](upstream-prs/041-superwhisper-adreno740-turnip-asr.md).
+- **Qualcomm Hexagon v73 CDSP NPU (`HTP0`) ASR benchmark:** Unmodified
+  `handy-computer/transcribe.cpp 0.6.0` (`ggml 1.1.0`, `-DGGML_HEXAGON=ON`,
+  `libggml-htp-v73.so`) cross-compiled cleanly for `aarch64` Linux with
+  `ghcr.io/snapdragon-toolchain/arm64-linux:v0.8` and ran on `odin2` with
+  `LD_LIBRARY_PATH=$HOME/.local/fastrpc/lib`, `ADSP_LIBRARY_PATH` pointing to
+  `libggml-htp-v73.so`, and `GGML_HEXAGON_HOSTBUF=0` on a `14.889 s` 16 kHz mono
+  speech WAV captured acoustically from room playback:
+
+  | Engine / Model | Backend | Load | Encode | Decode | Total | Speed |
+  | --- | --- | ---: | ---: | ---: | ---: | ---: |
+  | `voxtype 1.3.2` ONNX (`parakeet-tdt-0.6b-v3-int8`) | CPU | `2,300 ms` | n/a | n/a | `750 ms` | `19.9x` RT |
+  | `transcribe-cli 0.6.0` (`parakeet-ultra-Q8_0.gguf`) | **Hexagon `HTP0`** | **`262.6 ms`** | **`251.8 ms`** | `120.6 ms` | **`382.1 ms`** | **`39x` RT** |
+  | `transcribe-cli 0.6.0` (`parakeet-ultra-Q4_K_M.gguf`) | **Hexagon `HTP0`** | **`148.9 ms`** | **`252.5 ms`** | `125.6 ms` | **`387.8 ms`** | **`38x` RT** |
+  | `transcribe-cli 0.6.0` (`parakeet-ultra-Q8_0.gguf`) | CPU (`-t 5`) | `98.2 ms` | `1,886.6 ms` | `125.8 ms` | `2,023.5 ms` | `7x` RT |
+  | `transcribe-cli 0.6.0` (`parakeet-ultra-Q4_K_M.gguf`) | CPU (`-t 5`) | `89.7 ms` | `1,880.2 ms` | `126.0 ms` | `2,015.7 ms` | `7x` RT |
+
+  `HTP0` (`threads 6, hvx 4, hmx 1, vtcm 8 MB`, `vmem 3137380352`) accelerated
+  the FastConformer encoder `7.5x` over 5 ARM cores and offloaded `705.8 MiB` of
+  weights plus `64.3 MB` of compute buffers (`2.3 MB` left on CPU) with clean
+  exits across 12 back-to-back runs. Live `voxtype.service` remains on stock
+  ONNX CPU while Hexagon worker integration is tracked on
+  `TechLuddite/voxtype:feat/hexagon-npu` ([C042](upstream-prs/042-voxtype-aarch64-vulkan-and-hexagon.md)).

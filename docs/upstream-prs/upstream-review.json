@@ -1210,5 +1210,131 @@
     },
     "mail_route": "git send-email over the provider's SMTP with OAuth2. The provider replaces Message-IDs. git send-email 2.56.0 corrects thread headers, b4 0.15.2 does not. The kernel.org web endpoint's verification mail did not arrive.",
     "outreach": "No reply to the Batch 1 emails of 2026-11-18 by 2026-11-20. C032 waits for a reply or 2026-11-25. LED series waits for replies or 2026-12-02."
+  },
+  "readiness_check_20261211": {
+    "checked_on": "2026-12-11",
+    "status": "observed",
+    "human_reviewed": false,
+    "scope": "Complete upstream contribution review across 12 tracked GitHub repositories and Linux mainline, all open PRs/issues, never-submitted backlog, retirement candidates, and 7 uncataloged upstream bugs discovered in local Portal code.",
+    "upstream_heads": {
+      "omacom/omarchy quattro": "dfd243718edfdef9ed68b83b43bc81b75a2f04ec",
+      "omacom/omarchy-pkgs master": "62c1ec046efebdf40c9670cee6d783b270f2906c",
+      "SimonSchubert/omarchy-mobile main": "f37158316617192348419ab640747f3b1b4b8180",
+      "scottjones/omarchy-emacs main": "83227d75fb6233a11544af319277ba68f9b4ed49",
+      "perminder-klair/omarchy-controller-control master": "8e22bcba96f5554a141e6e8a1c9f688504ecd25a",
+      "ROCKNIX/distribution next": "b7ef96ea817590338a0acba54b03c9034e632650",
+      "peteonrails/voxtype dev": "2b5eca094089a4e02d8e496922467d1eb2e09194",
+      "omacom/omarchy-local-ai master": "08e6a0ca8b79a728e4573a06d23ac9c1239c088c",
+      "libsdl-org/SDL main": "4578269dbafef4b8bad41f42297d8516e5d1b223",
+      "ammen99/wf-recorder master": "c5de47440e8e81c92befb696cb69819cdb3bfe8a",
+      "tcballard/omarchy-plugin-orb main": "9db04a1976b1d0dffbfc31cf35ac0f14106558e1",
+      "SimonSchubert/moarchy-keyboard main": "1a4585d986b350b3fad533abfb1750f6873681fd",
+      "torvalds/linux master": "b83b037f934e",
+      "linux-leds for-leds-next-new": "c92d6666ffac"
+    },
+    "pr_and_issue_states": {
+      "C005": "scottjones/omarchy-emacs PR #15 ('Render only the Emacs colors during setup') open since 2026-11-29 with 0 comments; PR #11 open; repo idle since August 2026.",
+      "C010": "ROCKNIX/distribution next still lacks IP_NF_NAT and NFT_CT.",
+      "C011": "ammen99/wf-recorder open PRs #354 and #347 touch whole-output capture; no fullscreen black-capture fix.",
+      "C017": "SimonSchubert/moarchy-keyboard PR #1 open with 0 comments.",
+      "C019": "perminder-klair/omarchy-controller-control still live; repo idle since 2026-10-20.",
+      "C020": "Partially fixed upstream by omacom/omarchy PR #20751; re-test needed on quattro dfd243718edfdef9ed68b83b43bc81b75a2f04ec.",
+      "C022": "ROCKNIX/distribution Portal DTS still lacks rear paddles while InputPlumber already supports Portal + gpio-keys-paddles.",
+      "C023": "omacom/omarchy-pkgs tobi-try (1.10.1-3) and omazed (2.3.0-1) still missing LICENSE files with zero competing PRs.",
+      "C026": "omacom/omarchy-pkgs PR #2116 conflicting against omarchy-nvim 2026.9.21-8 after #4886 deleted test.sh and #4904 bumped pkgrel=8.",
+      "C027": "perminder-klair/omarchy-controller-control PR #15 open.",
+      "C028": "tcballard/omarchy-plugin-orb Issue #17 open with 0 comments.",
+      "C033": "libsdl-org/SDL SDL_gamepad_db.h has 0 Odin 2 / Portal entries.",
+      "C035": "Upstream replacement omacom/omarchy PR #19545 is conflicting.",
+      "C037": "omacom/omarchy-local-ai Draft PR #233 open and mergeable.",
+      "C038": "Resolved in ROCKNIX/distribution by PR #3708 (caef20a647, 2026-12-02); mainline Linux gpuss-0-thermal map0 split fix remains on fork.",
+      "C040": "omacom/omarchy-local-ai PR #232 open and mergeable (Greptile 5/5).",
+      "C042": "peteonrails/voxtype PR #1188 open and mergeable; zero competing PRs for EOF shutdown, aarch64 Vulkan worker, or Hexagon NPU.",
+      "omacom/omarchy#20847": "Open and mergeable (caps oversized floating app window sizes)."
+    },
+    "kernel_checks": {
+      "C030": "4066a097f71d applies clean to for-leds-next-new c92d6666ffac",
+      "C031": "c1fc0ad9cc02 applies clean to linux master b83b037f934e",
+      "C032": "0bb1ac263643 applies clean to linux master b83b037f934e",
+      "C034": "a4bcae0a337e applies clean to linux master b83b037f934e",
+      "C039": "drivers/misc/fastrpc.c unchanged on linux master b83b037f934e"
+    },
+    "retirement_candidates": [
+      {
+        "id": "C004",
+        "reason": "Local adaptation with no supported upstream reproducer."
+      },
+      {
+        "id": "C007",
+        "reason": "SimonSchubert/omarchy-mobile has 0 open PRs/issues and is retired on the Portal."
+      },
+      {
+        "id": "C013",
+        "reason": "SimonSchubert/omarchy-mobile is retired on the Portal."
+      },
+      {
+        "id": "C015",
+        "reason": "SimonSchubert/omarchy-mobile is retired on the Portal."
+      },
+      {
+        "id": "C016",
+        "reason": "SimonSchubert/omarchy-mobile is retired on the Portal."
+      }
+    ],
+    "uncataloged_discoveries": [
+      {
+        "target": "omacom/omarchy",
+        "paths": [
+          "Model.js:113",
+          "Panel.qml:193,285"
+        ],
+        "summary": "Core Omarchy Bluetooth trusted-only bug (re-homed from retired C001)."
+      },
+      {
+        "target": "omacom/omarchy",
+        "paths": [
+          "bin/omarchy-powerprofiles-list:11-17"
+        ],
+        "summary": "power-profiles-daemon placeholder driver guard (backlog H12)."
+      },
+      {
+        "target": "ggml-org/llama.cpp",
+        "paths": [
+          "ggml/src/ggml-cpu/CMakeLists.txt:153-173"
+        ],
+        "summary": "GGML_NATIVE=ON ARM/GCC 16 CMake probe bug producing invalid -mcpu=native+dotprod concatenation on big.LITTLE cores."
+      },
+      {
+        "target": "torvalds/linux",
+        "paths": [
+          "arch/arm64/boot/dts/qcom/sm8550.dtsi:3202-3245"
+        ],
+        "summary": "SM8550 ADSP FastRPC node missing memory-region and qcom,vmids (present in hamoa.dtsi; blocks ADSP sensor bring-up)."
+      },
+      {
+        "target": "torvalds/linux",
+        "paths": [
+          "drivers/clk/qcom/gcc-sm8550.c",
+          "sound/soc/codecs/lpass-macro",
+          "drivers/soundwire/qcom.c",
+          "sound/soc/codecs/wcd938x.c"
+        ],
+        "summary": "SM8550 deep-sleep 3 missing patches (gcc-sm8550.c pcie_0_gdsc, lpass-macro, drivers/soundwire/qcom.c) and WCD938x 8 DMIC DAPM input routes."
+      },
+      {
+        "target": "omacom/omarchy-pkgs",
+        "paths": [
+          "pkgbuilds/bitwarden/PKGBUILD:25-31"
+        ],
+        "summary": "bitwarden ARM64 Wayland launch issue."
+      },
+      {
+        "target": "ROCKNIX/distribution",
+        "paths": [
+          "1000-add-qcom-haptics-driver.patch:5721"
+        ],
+        "summary": "HV Haptics -Wformat missing ', rc' format argument."
+      }
+    ]
   }
 }

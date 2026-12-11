@@ -1,6 +1,6 @@
 # Boot recovery investigation, 2026-10-12
 
-## Current state (2026-12-06)
+## Current state (2026-12-11)
 
 This page is a dated record, oldest first. The state it ends in:
 
@@ -9,11 +9,12 @@ This page is a dated record, oldest first. The state it ends in:
 | Bootloader | ROCKNIX ABL 1.1.8 in both slots, slot A active, bootable and successful |
 | `vbmeta_a` | Empty native image, flags 3. Slot B's AVB metadata is still stock |
 | ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` |
-| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` (H8 fan DTB + DMA-BUF heaps + 128 MiB CMA), SHA256 `5b444e0a…1214` |
+| Root | `sda18` (`OMARCHY_ROOT`), Btrfs (`/@`, `/@home`, `/@pkg`, `/@log`, `@/.snapshots`, `compress=zstd:1`, Snapper `NUMBER_LIMIT=5`) |
+| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` (H8 fan DTB + DMA-BUF heaps + 128 MiB CMA + Btrfs/ext4 `/init`), SHA256 `4d45131b…cb75` |
 | `/boot/KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route, `3c6b2569…6763` |
 | `/boot/KERNEL.bak` | Earlier proven ROCKNIX 7.2.0 baseline, `e8b2e3cb…9f07` |
 | `/boot/RECOVERY.img` | RAM installer, `12912504…a259` |
-| Rollback | `fastboot boot` a saved image over USB, then write it as `KERNEL.new`, verify and rename. Details in the last section |
+| Rollback | `fastboot boot` a saved image over USB (optionally with `rootflags=subvol=/@/.snapshots/<N>/snapshot`), then write it as `KERNEL.new`, verify and rename. Details in the last section |
 | Not tested | Slot B boot, restoring the base image |
 
 How to build and install the kernel is in
@@ -449,3 +450,59 @@ image SHA256 is
   8 GiB `zstd` zram active and back-to-back zero-crash `HTP0` runs verified.
 - Rollback: `fastboot boot` the saved `0ecb2fa2…` (`7.4.0-rc4-ll-portal-clean+`)
   image, then write as `KERNEL.new`, verify and rename over `/boot/KERNEL`.
+
+### Root filesystem Btrfs migration and Snapper setup (2026-12-11)
+
+Done with the device owner's go-ahead and USB connected.
+
+`/dev/sda18` (`PARTLABEL=OMARCHY_ROOT`, `LABEL=OMARCHY_ROOT`, new Btrfs UUID
+`ed17983d-7f31-4160-9f44-49191b2089a1`) was converted in place from `ext4` to
+Btrfs with Omarchy's standard subvolume layout (`/@`, `/@home`, `/@pkg`,
+`/@log`, plus `@/.snapshots` for Snapper) mounted with
+`rw,noatime,compress=zstd:1,ssd,space_cache=v2`. `/boot/KERNEL` is now
+`KERNEL.7.4-rc4-npu-ll-btrfs.img` (SHA256
+`4d45131b72157a644284859547f947d2947799ff4850dd3e70bd6ab12173cb75`), packing
+the unchanged `7.4.0-rc4-npu-ll-portal-clean+` `Image.gz-dtb` (`cc6bfc11…`,
+which already has `CONFIG_BTRFS_FS=y` and `CONFIG_BTRFS_FS_POSIX_ACL=y`) and
+command line with an updated ramdisk `/init` and `7.4-rc4` remoteproc modules
+for `/bootstrap-init`.
+
+- Ramdisk `/init`: mounts `OMARCHY_ROOT` trying `rootflags=` from
+  `/proc/cmdline` if present, then Btrfs `subvol=/@` with
+  `rw,noatime,compress=zstd:1,ssd,space_cache=v2`, then flat Btrfs, then
+  `ext4` fallback, before falling back to `/bootstrap-init` USB recovery.
+- Pre-conversion safety: verified off-device copies of `/boot/KERNEL`
+  (`5b444e0a…`) and `/boot/RECOVERY.img` (`12912504…`), archived older update
+  banks off-device with SHA256 readback, and verified an encrypted off-device
+  `zstd` archive of the OS, `/home`, ROMs, Steam `compatdata`, projects, and
+  AI models before modifying `/dev/sda18`.
+- RAM-boot tests first: `fastboot boot` of `KERNEL.7.4-rc4-npu-ll-btrfs.img`
+  (`4d45131b…`) booted cleanly against the untouched `ext4` root with zero
+  failed units; `fastboot boot` of the companion RAM-only
+  `RECOVERY.7.4-rc4-btrfs.img` (`a79aeab6…`, bundling `btrfs-progs 7.3` and
+  `e2fsprogs 1.47.4` under `/opt/btrfs-tools`) reached pinned USB SSH at
+  `192.168.77.2` with `/dev/sda18` unmounted.
+- Conversion and layout: ran `e2fsck -f -y /dev/sda18` (`1,585,269` files,
+  exit `0`) and `btrfs-convert -L /dev/sda18` (`free-space-tree`,
+  `block-group-tree`, CRC32C data checksums, `xattr` preserved), created
+  `/@`, `/@home`, `/@pkg`, and `/@log` via top-level snapshots and pruning,
+  and updated `/etc/fstab` (backing up the prior `ext4` table to
+  `/etc/fstab.pre-btrfs-ext4`).
+- Boot and post-conversion checks: wrote `4d45131b…` as `/boot/KERNEL.new`,
+  verified SHA256 after `drop_caches`, renamed over `/boot/KERNEL`
+  (`KERNEL.v3`, `KERNEL.bak`, and `RECOVERY.img` unchanged), and booted
+  normally from internal UFS into Btrfs in 28 s with zero failed system or
+  user units, `voxtype.service`, `odin-controls.service`,
+  `odin-llama-router.service`, `odin2-portal-hardware.service`, ROMs, and
+  Steam payloads intact. Deleted `ext2_saved` after boot verification and ran
+  `btrfs balance start -dusage=25 -musage=50 /` (885 chunks compacted,
+  `461.5 GiB` free / `402.6 GiB` unallocated).
+- Snapper: installed `snapper 0.13.2-2` through the reviewed Portal update
+  launcher (`apply-update.py` under `systemd-run`), configured `/etc/snapper/configs/root`
+  from `/usr/share/omarchy/default/snapper/root` (`NUMBER_LIMIT="5"`,
+  `TIMELINE_CREATE="no"`, `snapper-cleanup.timer` enabled), and created
+  baseline snapshot `#1` (`@/.snapshots/1/snapshot`).
+- Rollback: to boot a specific Snapper snapshot from a PC over USB without
+  writing `/boot`, pack or pass `rootflags=subvol=/@/.snapshots/<N>/snapshot`
+  on the command line with `fastboot boot`; for offline filesystem repair,
+  `fastboot boot` the saved `RECOVERY.7.4-rc4-btrfs.img` (`a79aeab6…`).

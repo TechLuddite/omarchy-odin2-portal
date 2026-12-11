@@ -119,9 +119,9 @@ def check_guards():
         add("pacman guard", "ok", str(hook))
     else:
         add("pacman guard", "fail", "missing", "protected packages can be changed by a plain pacman call")
-    absent = [tool for tool in ("snapper", "limine", "fwupdmgr") if not shutil.which(tool)]
+    absent = [tool for tool in ("limine", "fwupdmgr") if not shutil.which(tool)]
     add("not installed", "info", ", ".join(absent) or "none",
-        "the omarchy skill's snapshot, kernel and firmware commands do not apply")
+        "the omarchy skill's kernel and firmware commands do not apply")
 
 
 def check_files(ref):

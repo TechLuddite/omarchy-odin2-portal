@@ -253,15 +253,26 @@
       "target": "scottjones/omarchy-emacs",
       "record": "docs/upstream-prs/005-emacs-scoped-setup.md",
       "recorded_historical_status": "coordinate_existing_pr",
-      "catalog_status": "patch_on_fork_not_submitted",
-      "public_prs": [],
+      "catalog_status": "submitted_open",
+      "public_prs": [
+        {
+          "repository": "scottjones/omarchy-emacs",
+          "number": 15,
+          "title": "Render only the Emacs colors during setup",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-11"
+        }
+      ],
       "patch_exports": [
         "docs/upstream-prs/patches/005-emacs-scoped-setup.patch"
       ],
       "evidence": "Upstream main 83227d75 still runs omarchy-theme-set in bin/omarchy-emacs-setup line 84, read 2026-11-12. Candidate patch on TechLuddite/omarchy-emacs scoped-setup-render 1426023. Synthetic mock-home test only. The full setup script is untested. Confirmed on the Portal 2026-11-12: the patched setup ran with an Emacs daemon running, omarchy-theme-set was not called, the regenerated omarchy-colors.el was byte-identical to the Omarchy render, theme name and background were unchanged, and the running Emacs reloaded.",
-      "freshness": "Rechecked 2026-12-08: PR #11 remains open with no new reply since 2026-11-12.",
-      "next_action": "Await a reply to the 2026-11-12 comment on PR 11 (https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) before opening a PR.",
-      "last_checked_on": "2026-12-08"
+      "freshness": "Rechecked 2026-12-11 against upstream main 83227d75fb6233a11544af319277ba68f9b4ed49: PR #15 (opened 2026-11-29) and PR #11 (commented 2026-11-12) remain open with zero new comments; repo idle since August 2026.",
+      "next_action": "Await maintainer response on PR #15 (https://github.com/scottjones/omarchy-emacs/pull/15) or the 2026-11-12 comment on PR #11 (https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032).",
+      "last_checked_on": "2026-12-11"
     },
     {
       "id": "C006",
@@ -544,12 +555,13 @@
       "target": "omacom/omarchy",
       "record": "docs/upstream-prs/020-app-icon-fallback.md",
       "recorded_historical_status": "needs_generalization",
-      "catalog_status": "catalogued_requires_upstream_refresh",
+      "catalog_status": "partially_resolved_retest_needed",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Rechecked 2026-12-11 against omacom/omarchy quattro dfd243718edfdef9ed68b83b43bc81b75a2f04ec: partially fixed upstream by omacom/omarchy PR #20751.",
+      "next_action": "Re-test icon fallback behavior on current quattro (dfd243718edfdef9ed68b83b43bc81b75a2f04ec) after PR #20751 to determine whether any gap remains.",
+      "last_checked_on": "2026-12-11"
     },
     {
       "id": "C021",
@@ -618,16 +630,16 @@
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-12-08"
+          "checked_on": "2026-12-11"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/026-nvim-repackage-build-tree.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "PR metadata and upstream master b0ee83d7bce6 checked 2026-12-08.",
-      "next_action": "Rebase PR #2116 (ec35d5ae9f) onto master b0ee83d7bce6 after upstream #4882/#4904 created a merge conflict in PKGBUILD and test.sh; package() still uses $XDG_CONFIG_HOME/$XDG_DATA_HOME.",
-      "last_checked_on": "2026-12-08"
+      "freshness": "PR metadata and upstream master 62c1ec046efebdf40c9670cee6d783b270f2906c (omarchy-nvim 2026.9.21-8) checked 2026-12-11.",
+      "next_action": "Rebase PR #2116 (ec35d5ae9f, Greptile 5/5) onto master 62c1ec046efebdf40c9670cee6d783b270f2906c after upstream #4886 deleted test.sh and #4904 bumped pkgrel=8; package() still uses $XDG_CONFIG_HOME/$XDG_DATA_HOME.",
+      "last_checked_on": "2026-12-11"
     },
     {
       "id": "C027",
@@ -837,7 +849,7 @@
       "target": "Linux Qualcomm device trees",
       "record": "docs/upstream-prs/038-kernel-portal-fan-thermal-zones.md",
       "recorded_historical_status": "patch on fork 2026-12-06",
-      "catalog_status": "patch_on_fork_not_submitted",
+      "catalog_status": "partially_resolved_mainline_patch_on_fork",
       "public_prs": [
         {
           "repository": "TechLuddite/linux",
@@ -852,9 +864,9 @@
       ],
       "patch_exports": [],
       "evidence": "Commit 901f3ffb03ec on TechLuddite/linux portal/v7.4-rc4-clean-q6apm-v8-fan verified via fastboot boot and installed on the Portal (7.4.0-rc4-npu-ll-portal-clean+). Allows odin2-portal-hardware max mode to hold PWM 255 (6370 to 6397 RPM) under sustained inference load without clamping at PWM 175.",
-      "freshness": "Tested on 2026-12-06 and 2026-12-07 on mainline 7.4-rc4.",
-      "next_action": "Reviewed in TechLuddite/linux PR #1 and closed without merging into portal/v7.4-rc4-clean-q6apm-v8 so 44d4158f1758 stays pinned for rollback. Keep on portal/v7.4-rc4-clean-q6apm-v8-fan (901f3ffb03ec).",
-      "last_checked_on": "2026-12-08"
+      "freshness": "Rechecked 2026-12-11: resolved in ROCKNIX/distribution by PR #3708 (caef20a647, 2026-12-02); mainline Linux gpuss-0-thermal map0 split fix remains unsubmitted on fork (901f3ffb03ec).",
+      "next_action": "ROCKNIX side resolved by PR #3708. Keep mainline gpuss-0-thermal map0 split fix on portal/v7.4-rc4-clean-q6apm-v8-fan (901f3ffb03ec) for upstream Linux submission while keeping 44d4158f1758 pinned for rollback.",
+      "last_checked_on": "2026-12-11"
     },
     {
       "id": "C039",
@@ -894,6 +906,45 @@
       "freshness": "Head updated to a10556d on 2026-12-08 (Greptile 5/5 SUCCESS, MERGEABLE), cross-linked to Stage 2 Draft PR #233.",
       "next_action": "Await Omacom CI build and merge of PR #232 to publish ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip digest, then follow up with Stage 2 (C037) runtime, review, and Portal tools/bench measurements.",
       "last_checked_on": "2026-12-08"
+    },
+    {
+      "id": "C041",
+      "title": "Superwhisper Adreno 740 Turnip Vulkan ASR corruption and 1-thread CPU fallback",
+      "target": "Superwhisper (proprietary)",
+      "record": "docs/upstream-prs/041-superwhisper-adreno740-turnip-asr.md",
+      "recorded_historical_status": "research_only",
+      "catalog_status": "research_only",
+      "public_prs": [],
+      "patch_exports": [],
+      "evidence": "Measured on 2026-12-10 on the Portal (SM8550, Adreno 740, Mesa Turnip vulkan-freedreno 1:26.3.1-3.1, aarch64) with superwhisper-bin 1:1.4.1-1 on a 16.174 s 16 kHz mono WAV: forced Vulkan0 failed gpu_self_check and emitted corrupted repeated tokens ('tamb ') in 1.87 s; auto mode fell back to 1-thread CPU (5.63 s, 2.9x RT vs 0.77 s / 21.0x RT for voxtype 1.3.2 ONNX CPU).",
+      "freshness": "Cataloged 2026-12-10; proprietary binary (LicenseRef-proprietary), uninstalled from Portal after benchmark.",
+      "next_action": "Report the Turnip Adreno 740 gpu_self_check failure and 1-thread CPU fallback reproducer via superwhisper report or vendor support channel rather than a code PR.",
+      "last_checked_on": "2026-12-11"
+    },
+    {
+      "id": "C042",
+      "title": "Voxtype aarch64 Vulkan GGUF worker, graceful EOF worker shutdown, and Qualcomm Hexagon v73 CDSP NPU offload",
+      "target": "peteonrails/voxtype",
+      "record": "docs/upstream-prs/042-voxtype-aarch64-vulkan-and-hexagon.md",
+      "recorded_historical_status": "prototype 2026-12-10",
+      "catalog_status": "patch_on_fork_not_submitted",
+      "public_prs": [
+        {
+          "repository": "TechLuddite/voxtype",
+          "number": 1,
+          "title": "feat: Qualcomm Hexagon v73 CDSP NPU offload and graceful EOF worker shutdown",
+          "state": "OPEN",
+          "draft": true,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-11"
+        }
+      ],
+      "patch_exports": [],
+      "evidence": "Verified on 2026-12-10 on Portal hardware (SM8550, Hexagon v73 CDSP) with TechLuddite/voxtype#1 (feat/hexagon-npu 4a0acd36 on upstream/dev 2b5eca094089): parakeet-ultra-Q8_0.gguf ran at 39x to 41x RT (382.1 ms for 14.889 s clip; 3.64 J/clip on HTP0 vs 27.75 J/clip on 5-core GGUF CPU and 7.23 J/clip on ONNX CPU); graceful EOF stdin teardown fixed CDSP IOVA leaks (17/17 gguf_subprocess, 27/27 worker, 2,915 lib tests pass); Dockerfile.aarch64-onnx and variant_check.rs omit aarch64 Vulkan worker builds.",
+      "freshness": "Rechecked 2026-12-11 against peteonrails/voxtype dev 2b5eca094089a4e02d8e496922467d1eb2e09194: PR #1188 (transcribe-cpp 0.5.2+) is open and mergeable; zero competing PRs for EOF shutdown, aarch64 Vulkan worker, or Hexagon NPU.",
+      "next_action": "Prepare standalone upstream PRs for graceful EOF worker shutdown (gguf_subprocess.rs) and aarch64 Vulkan GGUF worker (Dockerfile.aarch64-onnx + variant_check.rs); wait for upstream PR #1188 before rebasing and submitting Hexagon NPU support.",
+      "last_checked_on": "2026-12-11"
     }
   ],
   "additional_app_and_seefix_records": [
@@ -1120,7 +1171,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-09T06:24:00Z",
+  "last_refreshed_at": "2026-12-11T11:05:56Z",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

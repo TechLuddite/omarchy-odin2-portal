@@ -16,27 +16,27 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C001](001-bluetooth-bond-state.md) | Distinguish Bluetooth trust, pairing and saved bonds | omarchy-mobile | [PR #1](https://github.com/SimonSchubert/omarchy-mobile/pull/1) closed unmerged (2026-11-29) |
 | [C002](002-controller-back.md) | Keep dedicated Back input distinct from Select | Controller Control | Merged |
 | [C003](003-controller-touch-editor.md) | Ordinary-window mapper with searchable live shortcuts | Controller Control | Covered by merged work |
-| [C004](004-chromium-host-paths.md) | Resolve Chromium native-message helper paths | Owner unconfirmed | Local adaptation, no supported upstream reproducer |
-| [C005](005-emacs-scoped-setup.md) | Avoid a full theme switch during Emacs setup | omarchy-emacs | Patch on fork, [comment on PR #11](https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) |
+| [C004](004-chromium-host-paths.md) | Resolve Chromium native-message helper paths | Owner unconfirmed | Local adaptation, no supported upstream reproducer (retirement candidate) |
+| [C005](005-emacs-scoped-setup.md) | Avoid a full theme switch during Emacs setup | omarchy-emacs | [PR #15](https://github.com/scottjones/omarchy-emacs/pull/15) open (2026-11-29, 0 comments), [comment on PR #11](https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) |
 | [C006](006-nvim-build-pin.md) | Pin the LazyVim starter, preserve the build home | Omarchy packages | `C006-PIN` resolved upstream (`8b982ff65a`), `C006-HOME`/`C006-META` need refresh |
-| [C007](007-mobile-dialog-size.md) | Keep file and render dialogs within handheld bounds | omarchy-mobile | Needs refresh |
+| [C007](007-mobile-dialog-size.md) | Keep file and render dialogs within handheld bounds | omarchy-mobile | Needs refresh (retirement candidate; `omarchy-mobile` retired on Portal) |
 | [C008](008-portal-microphone.md) | Portal onboard microphone through DMIC3/SWR_MIC7 | ROCKNIX | [PR #3514](https://github.com/ROCKNIX/distribution/pull/3514) merged |
 | [C009](009-arm-recipes-overlap.md) | Existing ARM recipes, avoid duplicate PRs | Omarchy packages | Existing upstream work |
 | [C010](010-docker-kernel.md) | Docker firewall kernel prerequisites | ROCKNIX | Research |
 | [C011](011-fullscreen-capture.md) | Fullscreen black capture | wf-recorder | Research |
 | [C012](012-theme-license-notices.md) | License notices for cached theme plugins | Omarchy packages | Research |
-| [C013](013-selectable-keyboard-hooks.md) | Let the mobile shell dismiss an alternative keyboard | omarchy-mobile | Needs refresh |
+| [C013](013-selectable-keyboard-hooks.md) | Let the mobile shell dismiss an alternative keyboard | omarchy-mobile | Needs refresh (retirement candidate; `omarchy-mobile` retired on Portal) |
 | [C014](014-gamepad-mode-isolation.md) | Gate desktop gamepad actions while games own input | Controller Control | Covered by merged work |
-| [C015](015-responsive-app-drawer.md) | Derive app-drawer columns from usable width | omarchy-mobile | Needs refresh |
-| [C016](016-overview-window-previews.md) | Bounded per-window previews in the overview | omarchy-mobile | Needs refresh |
+| [C015](015-responsive-app-drawer.md) | Derive app-drawer columns from usable width | omarchy-mobile | Needs refresh (retirement candidate; `omarchy-mobile` retired on Portal) |
+| [C016](016-overview-window-previews.md) | Bounded per-window previews in the overview | omarchy-mobile | Needs refresh (retirement candidate; `omarchy-mobile` retired on Portal) |
 | [C017](017-keyboard-log-redaction.md) | Keep entered text out of keyboard diagnostics | moarchy-keyboard | [PR #1](https://github.com/SimonSchubert/moarchy-keyboard/pull/1) open |
 | [C018](018-controller-key-aliases.md) | Accept more Hyprland/XKB key names in mapper actions | Controller Control | [PR #4](https://github.com/perminder-klair/omarchy-controller-control/pull/4) merged |
 | [C019](019-controller-auxiliary-inputs.md) | Explicit option for auxiliary media-key input | Controller Control | Needs refresh |
-| [C020](020-app-icon-fallback.md) | Keep app icons visible when themed lookup is empty | Omarchy AppLibrary | Needs refresh |
+| [C020](020-app-icon-fallback.md) | Keep app icons visible when themed lookup is empty | Omarchy AppLibrary | Partially fixed by [PR #20751](https://github.com/omacom/omarchy/pull/20751), re-test needed |
 | [C021](021-qt-color-overlap.md) | Qt 6.12 palette compatibility | Omarchy | Existing upstream work |
 | [C022](022-portal-rear-paddles.md) | Expose the Portal rear paddles in the board device tree | ROCKNIX | Needs refresh |
 | [C023](023-package-license-files.md) | Install the MIT notices in Try and Omazed packages | Omarchy packages | Needs refresh |
-| [C026](026-nvim-repackage-build-tree.md) | Neovim package-only source isolation | Omarchy packages | [PR #2116](https://github.com/omacom/omarchy-pkgs/pull/2116) open (Greptile 5/5, merge conflict after `#4882`/`#4904`) |
+| [C026](026-nvim-repackage-build-tree.md) | Neovim package-only source isolation | Omarchy packages | [PR #2116](https://github.com/omacom/omarchy-pkgs/pull/2116) open (Greptile 5/5, conflicting after `#4886` deleted `test.sh` and `#4904` bumped `pkgrel=8`) |
 | [C027](027-controller-os-mode-grab-note.md) | Document that OS mode hides the controller from other readers | Controller Control | [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) open |
 | [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) open |
 | [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) merged |
@@ -48,7 +48,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C035](035-omarchy-first-run-masked-units.md) | Skip masked user units so first-run can complete | Omarchy | [PR #19944](https://github.com/omacom/omarchy/pull/19944) closed as a duplicate of upstream PR 19545 |
 | [C036](036-mesa-a740-mixed-version-hang.md) | A740 GPU hangs when two Mesa releases share the GPU across 26.3.1 | Mesa | [Issue 16976](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976) open |
 | [C037](037-omarchy-local-ai-qualcomm-sm8550.md) | Detect Qualcomm SM8550/Adreno 740 Turnip GPUs, runtime and recipes | omarchy-local-ai | [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) open (blocked on #232 digest, competing #203 closed unmerged), merged on fork |
-| [C038](038-kernel-portal-fan-thermal-zones.md) | Portal device tree `pwm-fan` detachment from thermal zones (`H8`) | Linux | Patch on fork (`901f3ffb03ec`, [fork PR #1](https://github.com/TechLuddite/linux/pull/1) closed to preserve rollback pin), not sent |
+| [C038](038-kernel-portal-fan-thermal-zones.md) | Portal device tree `pwm-fan` detachment from thermal zones (`H8`) | Linux | Resolved in ROCKNIX ([PR #3708](https://github.com/ROCKNIX/distribution/pull/3708), 2026-12-02); mainline `gpuss-0-thermal` `map0` split fix remains on fork (`901f3ffb03ec`, not sent) |
 | [C039](039-kernel-sm8550-fastrpc-iova-limit.md) | SM8550 FastRPC 32-bit CDSP IOVA limit and abort-path leak | Linux | Research |
 | [C040](040-omarchy-local-ai-llamacpp-turnip-image.md) | Add `llamacpp-turnip` ARM64 Vulkan image for Qualcomm Adreno GPUs | omarchy-local-ai | [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) open |
 | [C041](041-superwhisper-adreno740-turnip-asr.md) | Superwhisper Adreno 740 Turnip Vulkan ASR corruption and 1-thread CPU fallback | Superwhisper (proprietary) | Research (cataloged 2026-12-10; closed-source vendor report) |
@@ -322,6 +322,50 @@ Confirmed through live GitHub and GitLab queries on 2026-12-08:
   - `ROCKNIX/distribution` commit `caef20a647` (`2026-12-01`) dropped 136 lines of unused thermal-zone fan trip points from `qcs8550-ayn-common.dtsi`, aligning with [C038](038-kernel-portal-fan-thermal-zones.md); `qcs8550-ayn-odin2portal.dts` still lacks rear paddles ([C022](022-portal-rear-paddles.md)). Commit `90f1257977` (`2026-11-17`) added SM8550 deep-sleep patches worth reviewing for Portal suspend.
   - `tobi-try` (`1.10.1-3`) and `omazed` (`2.3.0-1`) still install no `LICENSE` file ([C023](023-package-license-files.md)). `tcballard/omarchy-plugin-orb` merged PR `#18` (`0.4.0`, `2026-11-23`) with desktop right-click fixes; Issue `#17` ([C028](028-orb-dock-right-click.md)) remains open with zero replies. Linux mainline (`v7.4-rc6`) has zero commits since `v7.4-rc4` touching `C030`, `C032`, `C034`, `C038`, or `C039` files.
   - Stock Omarchy's hardcoded `Friends List` window size (`460x800` in `default/hypr/apps/steam.lua:6`, overflowing the Portal's `1280x720` logical display) is already addressed by open upstream [omacom/omarchy PR #20847](https://github.com/omacom/omarchy/pull/20847) (`Cap oversized floating app window sizes to the monitor`, `mergeable_state=clean`, adding `o.capped_size(width, height)` in `default/hypr/helpers.lua`); no duplicate PR opened.
+
+## Check, 2026-12-11
+
+Full upstream review across all tracked repositories, open PRs/issues, unsubmitted backlog, and local Portal work. Structured record is in `upstream-review.json` under `readiness_check_20261211`.
+
+### Live upstream HEADs checked (2026-12-11)
+
+- `omacom/omarchy` `quattro` `dfd243718edfdef9ed68b83b43bc81b75a2f04ec`: [PR #20751](https://github.com/omacom/omarchy/pull/20751) partially fixed [C020](020-app-icon-fallback.md) (re-test needed); [PR #19545](https://github.com/omacom/omarchy/pull/19545) (C035 replacement) conflicting; [PR #20847](https://github.com/omacom/omarchy/pull/20847) open and mergeable.
+- `omacom/omarchy-pkgs` `master` `62c1ec046efebdf40c9670cee6d783b270f2906c`: `omarchy-nvim` is `2026.9.21-8`; `#4886` deleted `test.sh` and `#4904` bumped `pkgrel=8`, leaving [PR #2116](https://github.com/omacom/omarchy-pkgs/pull/2116) ([C026](026-nvim-repackage-build-tree.md)) conflicting. `tobi-try` (`1.10.1-3`) and `omazed` (`2.3.0-1`) still omit `LICENSE` files ([C023](023-package-license-files.md)) with zero competing PRs.
+- `SimonSchubert/omarchy-mobile` `main` `f37158316617192348419ab640747f3b1b4b8180`: 0 open PRs or issues; retired on the Portal.
+- `scottjones/omarchy-emacs` `main` `83227d75fb6233a11544af319277ba68f9b4ed49`: [PR #15](https://github.com/scottjones/omarchy-emacs/pull/15) ("Render only the Emacs colors during setup", [C005](005-emacs-scoped-setup.md)) open since 2026-11-29 with 0 comments; [PR #11](https://github.com/scottjones/omarchy-emacs/pull/11) open; repository idle since August 2026.
+- `perminder-klair/omarchy-controller-control` `master` `8e22bcba96f5554a141e6e8a1c9f688504ecd25a`: [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) ([C027](027-controller-os-mode-grab-note.md)) open; [C019](019-controller-auxiliary-inputs.md) still live; idle since 2026-10-20.
+- `ROCKNIX/distribution` `next` `b7ef96ea817590338a0acba54b03c9034e632650`: [C022](022-portal-rear-paddles.md) still missing in Portal DTS while InputPlumber already supports Portal + `gpio-keys-paddles`; [C038](038-kernel-portal-fan-thermal-zones.md) resolved in ROCKNIX by [PR #3708](https://github.com/ROCKNIX/distribution/pull/3708) (`caef20a647`, 2026-12-02); [C010](010-docker-kernel.md) still lacks `IP_NF_NAT`/`NFT_CT`.
+- `peteonrails/voxtype` `dev` `2b5eca094089a4e02d8e496922467d1eb2e09194`: [PR #1188](https://github.com/peteonrails/voxtype/pull/1188) open and mergeable; zero competing PRs for [C042](042-voxtype-aarch64-vulkan-and-hexagon.md) graceful EOF worker shutdown, `aarch64` Vulkan worker, or Hexagon NPU offload.
+- `omacom/omarchy-local-ai` `master` `08e6a0ca8b79a728e4573a06d23ac9c1239c088c`: [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) ([C040](040-omarchy-local-ai-llamacpp-turnip-image.md)) open and mergeable (Greptile 5/5); [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) ([C037](037-omarchy-local-ai-qualcomm-sm8550.md)) open and mergeable.
+- `libsdl-org/SDL` `main` `4578269dbafef4b8bad41f42297d8516e5d1b223`: `SDL_gamepad_db.h` still has 0 Odin 2 / Portal entries ([C033](033-sdl-ayn-odin2-mapping.md)).
+- `ammen99/wf-recorder` `master` `c5de47440e8e81c92befb696cb69819cdb3bfe8a`: open `#354` and `#347` touch whole-output capture; no fullscreen black-capture fix ([C011](011-fullscreen-capture.md)).
+- `tcballard/omarchy-plugin-orb` `main` `9db04a1976b1d0dffbfc31cf35ac0f14106558e1`: [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) ([C028](028-orb-dock-right-click.md)) open with 0 comments.
+- `SimonSchubert/moarchy-keyboard` `main` `1a4585d986b350b3fad533abfb1750f6873681fd`: [PR #1](https://github.com/SimonSchubert/moarchy-keyboard/pull/1) ([C017](017-keyboard-log-redaction.md)) open with 0 comments.
+- `torvalds/linux` `master` `b83b037f934e`: [C032](032-kernel-portal-touch-orientation.md) (`0bb1ac263643`), [C031](031-kernel-ayn-odin2-gamepad.md) (`c1fc0ad9cc02`), and [C034](034-kernel-q6apm-dai-ack.md) (`a4bcae0a337e`) apply cleanly; [C030](030-kernel-htr3212-leds.md) (`4066a097f71d`) applies cleanly to `for-leds-next-new` (`c92d6666ffac`); [C039](039-kernel-sm8550-fastrpc-iova-limit.md) is unchanged in `drivers/misc/fastrpc.c`.
+
+### Prioritized backlog and retirement candidates
+
+- **Active PR maintenance:** rebase [C026](026-nvim-repackage-build-tree.md) (`omacom/omarchy-pkgs#2116`) onto `62c1ec046efebdf40c9670cee6d783b270f2906c` (`omarchy-nvim` `2026.9.21-8`, resolving `#4886` and `#4904`).
+- **Ready or near-ready never-submitted candidates:**
+  1. [C042](042-voxtype-aarch64-vulkan-and-hexagon.md) (`peteonrails/voxtype`): standalone graceful EOF worker shutdown PR (`gguf_subprocess.rs`) and `aarch64` Vulkan GGUF worker PR (`Dockerfile.aarch64-onnx` + `variant_check.rs`); Hexagon NPU offload waits on `#1188`.
+  2. [C023](023-package-license-files.md) (`omacom/omarchy-pkgs`): install existing MIT `LICENSE` files in `tobi-try` (`1.10.1-3`) and `omazed` (`2.3.0-1`).
+  3. [C032](032-kernel-portal-touch-orientation.md) (`linux`): single DT touch-orientation fix (`0bb1ac263643`), applies cleanly to `b83b037f934e`.
+  4. [C022](022-portal-rear-paddles.md) (`ROCKNIX/distribution`): Portal `gpio-keys-paddles` DTS addition, unblocked by existing InputPlumber support.
+  5. [C038](038-kernel-portal-fan-thermal-zones.md) (`linux`): mainline `gpuss-0-thermal` `map0` split fix (ROCKNIX half resolved by PR #3708).
+  6. Refresh/decision queue: [C020](020-app-icon-fallback.md) (re-test after PR #20751), [C006](006-nvim-build-pin.md) (`C006-HOME`/`C006-META`), [C019](019-controller-auxiliary-inputs.md), [C030](030-kernel-htr3212-leds.md), [C031](031-kernel-ayn-odin2-gamepad.md), [C033](033-sdl-ayn-odin2-mapping.md), plus research cards ([C010](010-docker-kernel.md), [C011](011-fullscreen-capture.md), [C012](012-theme-license-notices.md), [C039](039-kernel-sm8550-fastrpc-iova-limit.md), [C041](041-superwhisper-adreno740-turnip-asr.md)).
+- **Retirement candidates:** [C004](004-chromium-host-paths.md) (no supported upstream reproducer) and [C007](007-mobile-dialog-size.md), [C013](013-selectable-keyboard-hooks.md), [C015](015-responsive-app-drawer.md), [C016](016-overview-window-previews.md) (`SimonSchubert/omarchy-mobile` is retired on the Portal).
+
+### Uncataloged upstream bugs discovered in local code
+
+Seven additional upstream defects identified during the 2026-12-11 audit have no card numbers yet:
+
+1. **`omacom/omarchy` Bluetooth `trusted`-only bug:** `Model.js:113` and `Panel.qml:193,285` rely on `trusted` rather than distinguishing pairing/saved bond state (re-homed from retired [C001](001-bluetooth-bond-state.md)).
+2. **`omacom/omarchy` `power-profiles-daemon` `placeholder` driver guard:** `bin/omarchy-powerprofiles-list:11-17` does not filter out or guard against the `placeholder` driver (backlog `H12`).
+3. **`ggml-org/llama.cpp` `GGML_NATIVE=ON` ARM/GCC 16 CMake probe bug:** `ggml/src/ggml-cpu/CMakeLists.txt:153-173` produces invalid `-mcpu=native+dotprod` concatenation on big.LITTLE ARM cores.
+4. **`linux` SM8550 ADSP FastRPC missing `memory-region` and `qcom,vmids`:** `arch/arm64/boot/dts/qcom/sm8550.dtsi:3202-3245` omits the ADSP FastRPC properties present on `hamoa.dtsi` (blocks `hexagonrpcd` / ADSP sensor bring-up in backlog `H7`).
+5. **`linux` SM8550 deep-sleep and WCD938x DMIC gaps:** 3 missing SM8550 deep-sleep patches (`gcc-sm8550.c` `pcie_0_gdsc`, `lpass-macro`, `drivers/soundwire/qcom.c`) and missing WCD938x 8 DMIC DAPM input routes (`wcd938x.c`).
+6. **`omacom/omarchy-pkgs` `bitwarden` ARM64 Wayland launch:** `pkgbuilds/bitwarden/PKGBUILD:25-31`.
+7. **`ROCKNIX/distribution` HV Haptics `-Wformat` missing argument:** `1000-add-qcom-haptics-driver.patch:5721` omits the `, rc` format argument.
 
 ## Readiness audit, 2026-11-12
 

@@ -1,8 +1,8 @@
 # C005: Avoid a full desktop theme switch during Emacs setup
 
 Target: [scottjones/omarchy-emacs](https://github.com/scottjones/omarchy-emacs).
-Status: `coordinate_existing_pr`. Priority: 2. Initial evidence October 13,
-reviewed October 15, 2026, source review refreshed 2026-11-12. Not submitted.
+Status: `submitted_open` ([PR #15](https://github.com/scottjones/omarchy-emacs/pull/15), opened 2026-11-29). Priority: 2. Initial evidence October 13,
+reviewed October 15, 2026, source review refreshed 2026-11-12, PR state checked 2026-12-11.
 Candidate patch on fork `TechLuddite/omarchy-emacs` branch
 `scoped-setup-render`, head `1426023ae0a6ea720b7588ece746724cb6688972`, base
 upstream `main` `83227d7`. Export:
@@ -92,5 +92,12 @@ copied. See [source pins](../../sources.json) and [credits](../../CREDITS.md).
 
 The maintainer posted a [comment on PR #11](https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032) proposing the scoped render as
 a superset of that PR, with a link to the fork branch. It asks whether the
-change should go into PR #11 or into a separate PR that credits it. No PR has
-been opened. Next: wait for a reply from kstaikov or the upstream maintainer.
+change should go into PR #11 or into a separate PR that credits it.
+
+## Submission and check, 2026-12-11
+
+[PR #15](https://github.com/scottjones/omarchy-emacs/pull/15) ("Render only the
+Emacs colors during setup") was opened on 2026-11-29 against `scottjones/omarchy-emacs`
+`main` (`83227d75fb6233a11544af319277ba68f9b4ed49`). Checked on 2026-12-11: both
+PR #15 and PR #11 remain open with zero new comments, and the upstream repository
+has been idle since August 2026.

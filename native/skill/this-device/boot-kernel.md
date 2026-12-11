@@ -12,18 +12,21 @@ the person's go-ahead for that step.
 2. It loads the file `KERNEL`: an Android boot image, header version 0, that
    holds the gzip-compressed kernel with the device tree appended, a ramdisk
    and the command line.
-3. The ramdisk mounts the ext4 root (`sda18` on the reference unit).
+3. The ramdisk mounts the Btrfs root (`sda18` on the reference unit) at
+   `subvol=/@` with `rw,noatime,compress=zstd:1,ssd,space_cache=v2` (honoring a
+   `rootflags=` command-line override for snapshot boots, with flat Btrfs and
+   ext4 fallback).
 
 There is no Limine, no UKI, no `mkinitcpio` and no kernel package. The
 commands `omarchy kernel`, `limine-update`, `limine-snapper-sync` and
 `mkinitcpio -P` have nothing to act on. Do not install the packages that
 provide them.
 
-## Files on the ESP (reference unit, read 2026-12-07)
+## Files on the ESP (reference unit, read 2026-12-11)
 
 | File | Contents | SHA256 |
 | --- | --- | --- |
-| `KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` | `5b444e0ac0c852f37871226eb7200dff1bbf8df91e00934c37fb68934ad51214` |
+| `KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` (Btrfs/ext4 ramdisk) | `4d45131b72157a644284859547f947d2947799ff4850dd3e70bd6ab12173cb75` |
 | `KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route | `3c6b2569a964ec8c04b5bc96950df3921d58b016b77d40fd72fa597c10986763` |
 | `KERNEL.bak` | Earlier ROCKNIX 7.2.0 baseline | `e8b2e3cb289c7db5ef6a430bcb598c78a0b3ea685566138e6fbc7af641409f07` |
 | `RECOVERY.img` | RAM installer and recovery image | `129125049bba685380ced3c186c2f75eb8942954c7f09c9b18646f1875d1a259` |

@@ -1,8 +1,13 @@
 # Recovery and rollback
 
 Read this before a risky change, so the way back is known first, and when
-something already went wrong. There are no btrfs snapshots on this device.
-Rollback means restoring the specific files that were changed.
+something already went wrong. The root filesystem is Btrfs (`/@`, `/@home`,
+`/@pkg`, `/@log`) with `snapper -c root` enabled on `/@` (`NUMBER_LIMIT=5`,
+`TIMELINE_CREATE=no`), though there is no Limine boot menu for picking a
+snapshot on-device. For routine edits, rollback still means restoring the
+specific files that were changed; snapshots provide a system-level backstop
+accessible via `snapper` or USB `fastboot boot` with
+`rootflags=subvol=/@/.snapshots/<N>/snapshot`.
 
 ## Order of preference
 

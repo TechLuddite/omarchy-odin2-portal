@@ -114,10 +114,11 @@ Build output is kept outside the repository, never in Git.
 
 ## Root filesystem
 
-btrfs, like every Omarchy install (decided 2026-11-06). The
-first build stopped at Omarchy's `config/snapper.sh`, which assumes a btrfs
-root with snapper. The current reference Portal root is ext4. The Portal
-kernel has btrfs built in (`CONFIG_BTRFS_FS=y`, read 2026-11-06).
+btrfs, like every Omarchy install (decided 2026-11-06; migrated in place on
+the reference Portal on 2026-12-11, see [boot-recovery.md](boot-recovery.md)).
+The first build stopped at Omarchy's `config/snapper.sh`, which assumes a btrfs
+root with snapper. The Portal kernel has btrfs built in (`CONFIG_BTRFS_FS=y`,
+read 2026-11-06).
 
 The layout copies a stock Omarchy desktop install (read 2026-11-06):
 `@`, `@home`, `@log` and `@pkg` at the top level, `.snapshots` nested in `@`,
@@ -222,7 +223,7 @@ on the Portal under `~/Builds/`, outside Git. Inspected without hardware:
 | Q2 | Display rotation (`transform = 1`, scale 1.5) and the touch transform live in the user's Hyprland config, and the user does not exist until first boot. SDDM's greeter needs the same rotation. Where should a Portal image set these so the first session and the greeter come up upright? |
 | Q3 | Omarchy hands off to SDDM. The Portal disabled SDDM on 2026-10-19 and logs in through getty and uwsm. SDDM's touch and rotation behavior on the Portal is untested. |
 | Q4 | Answered by the 2026-11-06 build: the image queues 58 hardware steps for first boot. Each gates on live detection once the manifest is retired, and `omarchy-hw-platform` reports `aarch64-qualcomm` on the Portal (its device tree lists `qcom,sm8550`). The Snapdragon laptop steps would then run: `qualcomm/dtb-uki.sh`, `kernel-params.sh`, `initramfs.sh`, `firmware.sh` and others, none of which fit the ABL boot chain. Must be solved before a hardware install. Upstream fix submitted 2026-11-06 as [C029](upstream-prs/029-qualcomm-platform-needs-uefi.md), omacom/omarchy PR 17977: Snapdragon detection requires UEFI, so the Portal reads as plain `aarch64`. Until it lands, an image from this builder must not go on hardware. |
-| Q5 | Decided 2026-11-06: btrfs root like stock Omarchy (see "Root filesystem"). Open on hardware: the boot image must mount `@` (`rootflags=subvol=@` in the ABL boot image command line, or `@` as the default subvolume), and snapshots and rollback need acceptance. |
+| Q5 | Decided 2026-11-06 and verified on reference Portal hardware 2026-12-11: btrfs root (`/@`, `/@home`, `/@pkg`, `/@log`, `@/.snapshots`, `compress=zstd:1`) booted via dual-mode `/boot/KERNEL` (`4d45131b…`, mounting `subvol=/@` and honoring `rootflags=` snapshot overrides) with Snapper `0.13.2-2` configured (`NUMBER_LIMIT=5`, baseline snapshot `#1`). Live snapshot boot rollback via `fastboot boot` with `rootflags=` still needs a dedicated hardware rehearsal. |
 | Q6 | The update guard in `native/portal-update/` is tied to the 2026-10-19 transaction. The release image needs a general guard that keeps `omarchy-update` away from the kernel and boot chain. |
 | Q7 | ROCKNIX modules and firmware and the AYN UCM files were placed by hand. The build has to stage them reproducibly. |
 

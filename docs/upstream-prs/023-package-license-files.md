@@ -1,8 +1,7 @@
 # C023: Install the existing MIT notices in Try and Omazed packages
 
 Target: [omacom/omarchy-pkgs](https://github.com/omacom/omarchy-pkgs).
-Status: `prepare_patch`. Priority: 2. Reviewed October 15, 2026. No draft and
-not submitted.
+Status: `issue_open` ([omacom/omarchy-pkgs#5465](https://github.com/omacom/omarchy-pkgs/issues/5465), opened 2026-12-11). Priority: 2. Local verified branches (`fix/tobi-try-mit-license` `e0d7c808` and `fix/omazed-mit-license` `f19fdc7e` off `2724feb1`) are held pending maintainer direction on `#5465`, which reports all 24 verified MIT license gaps across `omacom/omarchy-pkgs`.
 
 ## Problem
 

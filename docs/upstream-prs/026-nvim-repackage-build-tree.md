@@ -1,7 +1,7 @@
 # C026: Neovim package-only source isolation
 
 Target: [omacom/omarchy-pkgs](https://github.com/omacom/omarchy-pkgs).
-Status: `submitted` as upstream draft PR 2116 on November 4, 2026. This is the
+Status: `submitted_open` as [PR #2116](https://github.com/omacom/omarchy-pkgs/pull/2116) (opened 2026-11-04; moved out of draft with Greptile 5/5 on 2026-12-05; rebased to `51f9a405` onto `master` `2724feb1` on 2026-12-11 after `#4886` deleted `test.sh` and `#4904` bumped `pkgrel=8`, now `MERGEABLE` at `pkgrel=9`). This is the
 package-only part of [C006](006-nvim-build-pin.md).
 
 ## Problem and source

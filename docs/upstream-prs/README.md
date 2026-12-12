@@ -35,8 +35,8 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C020](020-app-icon-fallback.md) | Keep app icons visible when themed lookup is empty | Omarchy AppLibrary | Partially fixed by [PR #20751](https://github.com/omacom/omarchy/pull/20751), re-test needed |
 | [C021](021-qt-color-overlap.md) | Qt 6.12 palette compatibility | Omarchy | Existing upstream work |
 | [C022](022-portal-rear-paddles.md) | Expose the Portal rear paddles in the board device tree | ROCKNIX | Needs refresh |
-| [C023](023-package-license-files.md) | Install the MIT notices in Try and Omazed packages | Omarchy packages | Needs refresh |
-| [C026](026-nvim-repackage-build-tree.md) | Neovim package-only source isolation | Omarchy packages | [PR #2116](https://github.com/omacom/omarchy-pkgs/pull/2116) open (Greptile 5/5, conflicting after `#4886` deleted `test.sh` and `#4904` bumped `pkgrel=8`) |
+| [C023](023-package-license-files.md) | Install the MIT notices in Try and Omazed packages | Omarchy packages | [Issue #5465](https://github.com/omacom/omarchy-pkgs/issues/5465) open (24 verified MIT license gaps reported 2026-12-11; local branches held pending maintainer direction) |
+| [C026](026-nvim-repackage-build-tree.md) | Neovim package-only source isolation | Omarchy packages | [PR #2116](https://github.com/omacom/omarchy-pkgs/pull/2116) open (Greptile 5/5, rebased to `51f9a405` on `2724feb1`, `MERGEABLE`) |
 | [C027](027-controller-os-mode-grab-note.md) | Document that OS mode hides the controller from other readers | Controller Control | [PR #15](https://github.com/perminder-klair/omarchy-controller-control/pull/15) open |
 | [C028](028-orb-dock-right-click.md) | Orb right-click skips the dock's transparent band | Orb | [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) open |
 | [C029](029-qualcomm-platform-needs-uefi.md) | Snapdragon detection requires UEFI | Omarchy | [PR #17977](https://github.com/omacom/omarchy/pull/17977) merged |
@@ -52,7 +52,7 @@ Card numbers are stable identifiers. C024 and C025 are unused.
 | [C039](039-kernel-sm8550-fastrpc-iova-limit.md) | SM8550 FastRPC 32-bit CDSP IOVA limit and abort-path leak | Linux | Research |
 | [C040](040-omarchy-local-ai-llamacpp-turnip-image.md) | Add `llamacpp-turnip` ARM64 Vulkan image for Qualcomm Adreno GPUs | omarchy-local-ai | [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) open |
 | [C041](041-superwhisper-adreno740-turnip-asr.md) | Superwhisper Adreno 740 Turnip Vulkan ASR corruption and 1-thread CPU fallback | Superwhisper (proprietary) | Research (cataloged 2026-12-10; closed-source vendor report) |
-| [C042](042-voxtype-aarch64-vulkan-and-hexagon.md) | Voxtype `aarch64` Vulkan GGUF worker, graceful EOF worker shutdown, and Qualcomm Hexagon v73 CDSP NPU offload | Voxtype | [Fork Draft PR #1](https://github.com/TechLuddite/voxtype/pull/1) (`feat/hexagon-npu`, `4a0acd36`; live on `odin2` `HTP0` at `39x` to `41x` RT / `3.64 J` per clip); Vulkan & EOF-shutdown PRs ready, Hexagon waits for `#1188` |
+| [C042](042-voxtype-aarch64-vulkan-and-hexagon.md) | Voxtype `aarch64` Vulkan GGUF worker, graceful EOF worker shutdown, and Qualcomm Hexagon v73 CDSP NPU offload | Voxtype | EOF shutdown open as [PR #1228](https://github.com/peteonrails/voxtype/pull/1228) (`50ba9773`); `aarch64` Vulkan worker staged locally (`f2868c8c`, awaiting physical test); Hexagon NPU in [Fork Draft PR #1](https://github.com/TechLuddite/voxtype/pull/1) (`4a0acd36`, waits for `#1188`) |
 
 State meanings: "Needs refresh" means the local evidence is older than the
 current upstream branch and the overlap must be rechecked before a patch.
@@ -345,14 +345,16 @@ Full upstream review across all tracked repositories, open PRs/issues, unsubmitt
 
 ### Prioritized backlog and retirement candidates
 
-- **Active PR maintenance:** rebase [C026](026-nvim-repackage-build-tree.md) (`omacom/omarchy-pkgs#2116`) onto `62c1ec046efebdf40c9670cee6d783b270f2906c` (`omarchy-nvim` `2026.9.21-8`, resolving `#4886` and `#4904`).
+- **Follow-up actions completed later on 2026-12-11:**
+  - [C026](026-nvim-repackage-build-tree.md): rebased [omacom/omarchy-pkgs#2116](https://github.com/omacom/omarchy-pkgs/pull/2116) to `51f9a405` onto `master` `2724feb1` (dropping deleted `test.sh`, `pkgrel=9`, verified with positive/negative `makepkg --repackage` fixture runs); PR is now `MERGEABLE`.
+  - [C023](023-package-license-files.md): audited all 158 MIT PKGBUILDs on `omacom/omarchy-pkgs` `master` `2724feb1` (with independent read-only Fable review filtering 7 false positives and 10 unverified build-system packages) and opened [omacom/omarchy-pkgs#5465](https://github.com/omacom/omarchy-pkgs/issues/5465) covering 24 verified MIT license gaps; local `tobi-try` (`e0d7c808`) and `omazed` (`f19fdc7e`) branches stay held pending maintainer direction.
+  - [C042](042-voxtype-aarch64-vulkan-and-hexagon.md): split and submitted the physically verified EOF teardown fix (`50ba9773`, signed) as [peteonrails/voxtype#1228](https://github.com/peteonrails/voxtype/pull/1228) against `dev`; staged `feat/aarch64-vulkan-gguf-worker` (`f2868c8c`, signed) locally pending physical Portal testing.
 - **Ready or near-ready never-submitted candidates:**
-  1. [C042](042-voxtype-aarch64-vulkan-and-hexagon.md) (`peteonrails/voxtype`): standalone graceful EOF worker shutdown PR (`gguf_subprocess.rs`) and `aarch64` Vulkan GGUF worker PR (`Dockerfile.aarch64-onnx` + `variant_check.rs`); Hexagon NPU offload waits on `#1188`.
-  2. [C023](023-package-license-files.md) (`omacom/omarchy-pkgs`): install existing MIT `LICENSE` files in `tobi-try` (`1.10.1-3`) and `omazed` (`2.3.0-1`).
-  3. [C032](032-kernel-portal-touch-orientation.md) (`linux`): single DT touch-orientation fix (`0bb1ac263643`), applies cleanly to `b83b037f934e`.
-  4. [C022](022-portal-rear-paddles.md) (`ROCKNIX/distribution`): Portal `gpio-keys-paddles` DTS addition, unblocked by existing InputPlumber support.
-  5. [C038](038-kernel-portal-fan-thermal-zones.md) (`linux`): mainline `gpuss-0-thermal` `map0` split fix (ROCKNIX half resolved by PR #3708).
-  6. Refresh/decision queue: [C020](020-app-icon-fallback.md) (re-test after PR #20751), [C006](006-nvim-build-pin.md) (`C006-HOME`/`C006-META`), [C019](019-controller-auxiliary-inputs.md), [C030](030-kernel-htr3212-leds.md), [C031](031-kernel-ayn-odin2-gamepad.md), [C033](033-sdl-ayn-odin2-mapping.md), plus research cards ([C010](010-docker-kernel.md), [C011](011-fullscreen-capture.md), [C012](012-theme-license-notices.md), [C039](039-kernel-sm8550-fastrpc-iova-limit.md), [C041](041-superwhisper-adreno740-turnip-asr.md)).
+  1. [C042](042-voxtype-aarch64-vulkan-and-hexagon.md) (`peteonrails/voxtype`): physically test staged `aarch64` Vulkan GGUF worker (`f2868c8c`); Hexagon NPU offload waits on `#1188`.
+  2. [C032](032-kernel-portal-touch-orientation.md) (`linux`): single DT touch-orientation fix (`0bb1ac263643`), applies cleanly to `b83b037f934e`.
+  3. [C022](022-portal-rear-paddles.md) (`ROCKNIX/distribution`): Portal `gpio-keys-paddles` DTS addition, unblocked by existing InputPlumber support.
+  4. [C038](038-kernel-portal-fan-thermal-zones.md) (`linux`): mainline `gpuss-0-thermal` `map0` split fix (ROCKNIX half resolved by PR #3708).
+  5. Refresh/decision queue: [C020](020-app-icon-fallback.md) (re-test after PR #20751), [C006](006-nvim-build-pin.md) (`C006-HOME`/`C006-META`), [C019](019-controller-auxiliary-inputs.md), [C030](030-kernel-htr3212-leds.md), [C031](031-kernel-ayn-odin2-gamepad.md), [C033](033-sdl-ayn-odin2-mapping.md), plus research cards ([C010](010-docker-kernel.md), [C011](011-fullscreen-capture.md), [C012](012-theme-license-notices.md), [C039](039-kernel-sm8550-fastrpc-iova-limit.md), [C041](041-superwhisper-adreno740-turnip-asr.md)).
 - **Retirement candidates:** [C004](004-chromium-host-paths.md) (no supported upstream reproducer) and [C007](007-mobile-dialog-size.md), [C013](013-selectable-keyboard-hooks.md), [C015](015-responsive-app-drawer.md), [C016](016-overview-window-previews.md) (`SimonSchubert/omarchy-mobile` is retired on the Portal).
 
 ### Uncataloged upstream bugs discovered in local code

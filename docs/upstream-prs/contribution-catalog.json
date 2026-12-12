@@ -595,12 +595,12 @@
       "target": "omacom/omarchy-pkgs",
       "record": "docs/upstream-prs/023-package-license-files.md",
       "recorded_historical_status": "prepare_patch",
-      "catalog_status": "catalogued_requires_upstream_refresh",
+      "catalog_status": "issue_open",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work.",
+      "freshness": "Audited 158 MIT PKGBUILDs on omacom/omarchy-pkgs master 2724feb1 (2026-12-11); 24 verified MIT license gaps reported in Issue #5465.",
+      "next_action": "Wait for maintainer direction on omacom/omarchy-pkgs#5465 before opening PRs from staged local branches fix/tobi-try-mit-license (e0d7c808) and fix/omazed-mit-license (f19fdc7e).",
       "atomic_scopes": [
         {
           "id": "C023-TRY",
@@ -612,7 +612,8 @@
           "scope": "Install existing Omazed notice",
           "status": "historical local recipe, current upstream still lacks LICENSE install"
         }
-      ]
+      ],
+      "last_checked_on": "2026-12-11"
     },
     {
       "id": "C026",
@@ -637,8 +638,8 @@
         "docs/upstream-prs/patches/026-nvim-repackage-build-tree.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "PR metadata and upstream master 62c1ec046efebdf40c9670cee6d783b270f2906c (omarchy-nvim 2026.9.21-8) checked 2026-12-11.",
-      "next_action": "Rebase PR #2116 (ec35d5ae9f, Greptile 5/5) onto master 62c1ec046efebdf40c9670cee6d783b270f2906c after upstream #4886 deleted test.sh and #4904 bumped pkgrel=8; package() still uses $XDG_CONFIG_HOME/$XDG_DATA_HOME.",
+      "freshness": "Rebased to 51f9a405 onto omacom/omarchy-pkgs master 2724feb1 (pkgrel=9, dropped deleted test.sh) on 2026-12-11; GitHub reports MERGEABLE.",
+      "next_action": "Await maintainer merge on omacom/omarchy-pkgs#2116 (MERGEABLE, Greptile 5/5).",
       "last_checked_on": "2026-12-11"
     },
     {
@@ -927,8 +928,18 @@
       "target": "peteonrails/voxtype",
       "record": "docs/upstream-prs/042-voxtype-aarch64-vulkan-and-hexagon.md",
       "recorded_historical_status": "prototype 2026-12-10",
-      "catalog_status": "patch_on_fork_not_submitted",
+      "catalog_status": "submitted_open",
       "public_prs": [
+        {
+          "repository": "peteonrails/voxtype",
+          "number": 1228,
+          "title": "fix(gguf): close worker stdin for clean EOF shutdown before SIGKILL",
+          "state": "OPEN",
+          "draft": false,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-11"
+        },
         {
           "repository": "TechLuddite/voxtype",
           "number": 1,
@@ -942,8 +953,8 @@
       ],
       "patch_exports": [],
       "evidence": "Verified on 2026-12-10 on Portal hardware (SM8550, Hexagon v73 CDSP) with TechLuddite/voxtype#1 (feat/hexagon-npu 4a0acd36 on upstream/dev 2b5eca094089): parakeet-ultra-Q8_0.gguf ran at 39x to 41x RT (382.1 ms for 14.889 s clip; 3.64 J/clip on HTP0 vs 27.75 J/clip on 5-core GGUF CPU and 7.23 J/clip on ONNX CPU); graceful EOF stdin teardown fixed CDSP IOVA leaks (17/17 gguf_subprocess, 27/27 worker, 2,915 lib tests pass); Dockerfile.aarch64-onnx and variant_check.rs omit aarch64 Vulkan worker builds.",
-      "freshness": "Rechecked 2026-12-11 against peteonrails/voxtype dev 2b5eca094089a4e02d8e496922467d1eb2e09194: PR #1188 (transcribe-cpp 0.5.2+) is open and mergeable; zero competing PRs for EOF shutdown, aarch64 Vulkan worker, or Hexagon NPU.",
-      "next_action": "Prepare standalone upstream PRs for graceful EOF worker shutdown (gguf_subprocess.rs) and aarch64 Vulkan GGUF worker (Dockerfile.aarch64-onnx + variant_check.rs); wait for upstream PR #1188 before rebasing and submitting Hexagon NPU support.",
+      "freshness": "Submitted split PR 1 (EOF shutdown, signed 50ba9773) as peteonrails/voxtype#1228 on 2026-12-11; split PR 2 (aarch64 Vulkan worker, signed f2868c8c) staged locally awaiting physical Portal test.",
+      "next_action": "Follow peteonrails/voxtype#1228, run physical Portal test for staged feat/aarch64-vulkan-gguf-worker (f2868c8c), and wait for #1188 before submitting Hexagon NPU.",
       "last_checked_on": "2026-12-11"
     }
   ],
@@ -1171,7 +1182,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-11T11:05:56Z",
+  "last_refreshed_at": "2026-12-11T18:05:00-08:00",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

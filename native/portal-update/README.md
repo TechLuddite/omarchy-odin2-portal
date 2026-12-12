@@ -1,7 +1,7 @@
 # Portal ARM package adoption
 
-This integration is specific to the verified AYN Odin 2 Portal ext4/custom-boot
-installation. It is not the normal mobile installer or a general updater.
+This integration is specific to the verified AYN Odin 2 Portal Btrfs/custom-boot
+installation (migrated in place from ext4 on 2026-12-11). It is not the normal mobile installer or a general updater.
 See execution/recovery evidence.
 
 `adopt-system.py` consumes the root-private, freshly verified preflight bank.

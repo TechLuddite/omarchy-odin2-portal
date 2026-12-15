@@ -29,7 +29,7 @@ MAINLINE_FILES = (
     "etc/systemd/system/odin-rear-paddles.service.d/10-skip-mainline-clean.conf",
 )
 UCM = "usr/share/alsa/ucm2/AYN/Odin2/HiFi.conf"
-ESP_FILES = ("KERNEL", "KERNEL.pre-omaboot", "KERNEL.v3", "KERNEL.bak", "RECOVERY.img")
+ESP_FILES = ("KERNEL", "KERNEL.v3", "KERNEL.bak", "RECOVERY.img")
 
 results = []
 

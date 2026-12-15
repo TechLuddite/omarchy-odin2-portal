@@ -19,7 +19,8 @@ Related pages:
 | Repository | Role |
 | --- | --- |
 | `TechLuddite/omarchy-odin2-portal` (this repository) | Project home: Portal adapters, installation, recovery, deployment, source pins, acceptance records and credits. |
-| `TechLuddite/Bugs` | AI-human status overlay and relay. Replaced the odin-ui status overlay on the Portal on 2026-11-10. |
+| `TechLuddite/omaboot` | Independent MIT-licensed Rust Linux DRM/KMS and `kexec` boot manager (private, planned public). Installed in `/boot/KERNEL` on the Portal on 2026-12-15 for on-device Btrfs Snapper snapshot selection (`overlayfs`), alternate ESP kernel `kexec`, and USB RAM recovery. |
+| `TechLuddite/Bugs` | AI-human status overlay and relay. Replaced the odin-ui status overlay on the Portal on 2026-11-10 (set to manual start on 2026-12-15). |
 | `TechLuddite/omarchy-mobile-odin2` | The earlier project repository. It is not public. |
 
 ## Omarchy core and packages

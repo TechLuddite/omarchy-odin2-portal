@@ -1,6 +1,6 @@
 # Boot recovery investigation, 2026-10-12
 
-## Current state (2026-12-11)
+## Current state (2026-12-15)
 
 This page is a dated record, oldest first. The state it ends in:
 
@@ -8,13 +8,14 @@ This page is a dated record, oldest first. The state it ends in:
 | --- | --- |
 | Bootloader | ROCKNIX ABL 1.1.8 in both slots, slot A active, bootable and successful |
 | `vbmeta_a` | Empty native image, flags 3. Slot B's AVB metadata is still stock |
-| ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` |
+| ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` (`62 MiB` free while `KERNEL.pre-omaboot` is kept) |
 | Root | `sda18` (`OMARCHY_ROOT`), Btrfs (`/@`, `/@home`, `/@pkg`, `/@log`, `@/.snapshots`, `compress=zstd:1`, Snapper `NUMBER_LIMIT=5`) |
-| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` (H8 fan DTB + DMA-BUF heaps + 128 MiB CMA + Btrfs/ext4 `/init`), SHA256 `4d45131b…cb75` |
+| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with Omaboot Architecture A initramfs (`omaboot.timeout=3 omaboot.rotate=90`, bundled `overlay.ko`), SHA256 `14942984…f8ee` |
+| `/boot/KERNEL.pre-omaboot` | Previous mainline `7.4.0-rc4-npu-ll-portal-clean+` Btrfs/ext4 image, `4d45131b…cb75` |
 | `/boot/KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route, `3c6b2569…6763` |
 | `/boot/KERNEL.bak` | Earlier proven ROCKNIX 7.2.0 baseline, `e8b2e3cb…9f07` |
 | `/boot/RECOVERY.img` | RAM installer, `12912504…a259` |
-| Rollback | `fastboot boot` a saved image over USB (optionally with `rootflags=subvol=/@/.snapshots/<N>/snapshot`), then write it as `KERNEL.new`, verify and rename. Details in the last section |
+| Rollback | Select any Snapper snapshot (mounted writable in RAM via `overlayfs`), an alternate ESP kernel image, or USB RAM Recovery directly from Omaboot on-device; or `fastboot boot` a saved image over USB |
 | Not tested | Slot B boot, restoring the base image |
 
 How to build and install the kernel is in
@@ -506,3 +507,38 @@ for `/bootstrap-init`.
   writing `/boot`, pack or pass `rootflags=subvol=/@/.snapshots/<N>/snapshot`
   on the command line with `fastboot boot`; for offline filesystem repair,
   `fastboot boot` the saved `RECOVERY.7.4-rc4-btrfs.img` (`a79aeab6…`).
+
+## Omaboot boot manager install, 2026-12-15
+
+Done with the device owner's go-ahead after full RAM-boot verification over USB.
+
+Omaboot (`TechLuddite/omaboot`, commit `2880b36`, static `aarch64-unknown-linux-musl`
+Rust PID 1 boot manager) was overlaid onto `KERNEL.7.4-rc4-npu-ll-btrfs.img`
+(`4d45131b…`) preserving the unchanged `7.4.0-rc4-npu-ll-portal-clean+` kernel,
+DTB, BusyBox, and `/bootstrap-init` USB recovery, and bundling `overlay.ko` from
+`/usr/lib/modules/7.4.0-rc4-npu-ll-portal-clean+/kernel/fs/overlayfs/` so
+read-only Snapper snapshots boot with a writable RAM `overlayfs` upper layer.
+
+- RAM-boot verification before writing `/boot`:
+  - Normal `/@` boot: verified live on the 1080x1920 OLED (`stride=4352`,
+    `Deg90` landscape rotation to logical 1920x1080, 20 ms frame present),
+    D-pad up/down menu navigation and `A`-button selection on `AYN Odin2 Gamepad`
+    physically confirmed by the device owner, and `switch_root` into `/@`.
+  - Read-only Snapper snapshot `#1` boot: verified `finit_module` load of
+    `/lib/modules/overlay.ko` (170 ms), `overlayfs` mount over read-only
+    `/@/.snapshots/1/snapshot` with RAM `tmpfs` upperdir, RAM `/etc/fstab` root
+    entry comment-out, `systemctl is-system-running` reporting `running` (zero
+    failed units), and writable `/` probe without modifying the on-disk snapshot.
+  - USB RAM recovery boot (`omaboot.recovery=1`): verified handoff to
+    `/bootstrap-init` and SSH access on `192.168.77.2`.
+- Internal UFS install: staged `OMABOOT.7.4-rc4-npu-ll-btrfs.img` (`93,347,840`
+  bytes, SHA256 `14942984c50b239bf8d5da0cdcd9438e6a7b85d87e829274b10cc6efe369f8ee`,
+  `omaboot.timeout=3 omaboot.rotate=90`) to `/boot/KERNEL.new`, verified readback
+  SHA256, renamed the previous `/boot/KERNEL` (`4d45131b…`) to
+  `/boot/KERNEL.pre-omaboot`, renamed `/boot/KERNEL.new` to `/boot/KERNEL`, and
+  recorded the manifest under `~/.local/state/omaboot-install/20261215T2023Z/`.
+  `/boot` has `62 MiB` free while `KERNEL.pre-omaboot` is kept (remove
+  `KERNEL.pre-omaboot` before staging a future `KERNEL.new`).
+- Post-install internal reboot: booted from internal UFS through Omaboot's 3 s
+  countdown (`/run/omaboot/boot.log` preserved across `switch_root`) into `/@`
+  with `systemctl is-system-running` = `running`.

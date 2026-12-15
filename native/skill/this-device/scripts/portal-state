@@ -20,7 +20,8 @@ ROOT = Path(os.environ.get("PORTAL_STATE_ROOT", "/"))  # tests point this at a f
 WRAPPER_MARK = "reviewed Portal transaction"
 WRAPPER_PATHS = ("/usr/local/bin/omarchy", "/usr/local/lib/odin-portal-update/guard-bin/omarchy")
 SYSTEM_UNITS = ("odin2-portal-hardware.service", "odin-steam-guest.service")
-USER_UNITS = ("odin-controls.service", "voxtype.service", "bugs-overlay.service")
+USER_UNITS = ("odin-controls.service", "voxtype.service")
+OPTIONAL_USER_UNITS = ("bugs-overlay.service",)
 MAINLINE_FILES = (
     "usr/lib/firmware/qcom/sm8550/ayntec",
     "etc/udev/rules.d/61-odin2-gamepad-mainline.rules",
@@ -28,7 +29,7 @@ MAINLINE_FILES = (
     "etc/systemd/system/odin-rear-paddles.service.d/10-skip-mainline-clean.conf",
 )
 UCM = "usr/share/alsa/ucm2/AYN/Odin2/HiFi.conf"
-ESP_FILES = ("KERNEL", "KERNEL.v3", "KERNEL.bak", "RECOVERY.img")
+ESP_FILES = ("KERNEL", "KERNEL.pre-omaboot", "KERNEL.v3", "KERNEL.bak", "RECOVERY.img")
 
 results = []
 
@@ -182,6 +183,9 @@ def check_units():
     for unit in USER_UNITS:
         _, state = run("systemctl", "--user", "is-active", unit)
         add(unit, "ok" if state == "active" else "fail", state or "unknown")
+    for unit in OPTIONAL_USER_UNITS:
+        _, state = run("systemctl", "--user", "is-active", unit)
+        add(unit, "info", state or "unknown", "manual start")
     code, failed = run("systemctl", "--user", "--failed", "--no-legend", "--plain")
     names = [line.split()[0] for line in failed.splitlines() if line.strip()] if code == 0 else []
     add("failed user units", "ok" if not names else "fail", str(len(names)), ", ".join(names))

@@ -8,10 +8,9 @@ This page is a dated record, oldest first. The state it ends in:
 | --- | --- |
 | Bootloader | ROCKNIX ABL 1.1.8 in both slots, slot A active, bootable and successful |
 | `vbmeta_a` | Empty native image, flags 3. Slot B's AVB metadata is still stock |
-| ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` (`62 MiB` free while `KERNEL.pre-omaboot` is kept) |
+| ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` (`151 MiB` free) |
 | Root | `sda18` (`OMARCHY_ROOT`), Btrfs (`/@`, `/@home`, `/@pkg`, `/@log`, `@/.snapshots`, `compress=zstd:1`, Snapper `NUMBER_LIMIT=5`) |
-| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with Omaboot Architecture A initramfs (`omaboot.timeout=3 omaboot.rotate=90`, bundled `overlay.ko`), SHA256 `14942984…f8ee` |
-| `/boot/KERNEL.pre-omaboot` | Previous mainline `7.4.0-rc4-npu-ll-portal-clean+` Btrfs/ext4 image, `4d45131b…cb75` |
+| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with quiet auto-themed Omaboot initramfs (`quiet loglevel=0 logo.nologo splash omaboot.timeout=3 omaboot.rotate=90`, bundled `overlay.ko`), SHA256 `5eb0f70a…5fe5` |
 | `/boot/KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route, `3c6b2569…6763` |
 | `/boot/KERNEL.bak` | Earlier proven ROCKNIX 7.2.0 baseline, `e8b2e3cb…9f07` |
 | `/boot/RECOVERY.img` | RAM installer, `12912504…a259` |
@@ -542,3 +541,15 @@ read-only Snapper snapshots boot with a writable RAM `overlayfs` upper layer.
 - Post-install internal reboot: booted from internal UFS through Omaboot's 3 s
   countdown (`/run/omaboot/boot.log` preserved across `switch_root`) into `/@`
   with `systemctl is-system-running` = `running`.
+- Quiet auto-themed update (later on 2026-12-15, `TechLuddite/omaboot` commit
+  `cd8ed6f`): added direct Btrfs `/@home` `colors.toml` theme loading, centered
+  handoff splash across `switch_root`, `--quiet-boot` (`quiet loglevel=0
+  logo.nologo vt.global_cursor_default=0 rd.udev.log_level=3 splash`), and a
+  matching `omaboot` Plymouth theme (`/usr/share/plymouth/themes/omaboot/`,
+  `ImageDir=/var/lib/omaboot-plymouth`, updated passwordless by
+  `~/.config/omarchy/hooks/theme-set.d/80-omaboot-theme.sh`). RAM-booted
+  `OMABOOT.7.4-rc4-npu-ll-btrfs-themed.img` (`5eb0f70a…5fe5`) first, verified
+  live `ristretto` theme discovery at `0.93 s` and `running` systemd state,
+  removed `/boot/KERNEL.pre-omaboot` (copy preserved off-device at `4d45131b…`),
+  atomically installed `5eb0f70a…5fe5` as `/boot/KERNEL` (`151 MiB` free on
+  `/boot`), and verified internal UFS reboot into `/@` (`running`).

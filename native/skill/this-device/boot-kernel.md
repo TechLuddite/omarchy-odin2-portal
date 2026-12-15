@@ -12,13 +12,17 @@ the person's go-ahead for that step.
 2. It loads the file `KERNEL`: an Android boot image, header version 0, that
    holds the gzip-compressed kernel with the device tree appended, a ramdisk
    and the command line.
-3. The ramdisk runs Omaboot (`omaboot.timeout=3 omaboot.rotate=90`), which
-   renders an on-device framebuffer menu navigable via gamepad D-pad/A or
-   hardware volume/power keys. By default it mounts the Btrfs root (`sda18`) at
-   `subvol=/@` (`compress=zstd:1`) and calls `switch_root`; it can also boot
-   any read-only Snapper snapshot via writable RAM `overlayfs` (`overlay.ko`
-   bundled in the initramfs), `kexec` an alternate ESP kernel image, or enter
-   USB RAM recovery (`192.168.77.2`). Boot logs persist across `switch_root` at
+3. The ramdisk runs Omaboot (`quiet loglevel=0 logo.nologo vt.global_cursor_default=0 rd.udev.log_level=3 splash omaboot.timeout=3 omaboot.rotate=90`),
+   which reads the active Omarchy `colors.toml` directly from Btrfs `/@home`
+   and renders a theme-matched framebuffer menu navigable via gamepad D-pad/A
+   or hardware volume/power keys. By default it paints a matching handoff
+   splash, mounts the Btrfs root (`sda18`) at `subvol=/@` (`compress=zstd:1`),
+   and calls `switch_root` into the matching `omaboot` Plymouth theme (kept
+   synced via `~/.config/omarchy/hooks/theme-set.d/80-omaboot-theme.sh` into
+   `/var/lib/omaboot-plymouth/`). It can also boot any read-only Snapper
+   snapshot via writable RAM `overlayfs` (`overlay.ko` bundled in the
+   initramfs), `kexec` an alternate ESP kernel image, or enter USB RAM recovery
+   (`192.168.77.2`). Boot logs persist across `switch_root` at
    `/run/omaboot/boot.log`.
 
 There is no Limine, no UKI, no `mkinitcpio` and no kernel package. The
@@ -30,8 +34,7 @@ provide them.
 
 | File | Contents | SHA256 |
 | --- | --- | --- |
-| `KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with Omaboot (`omaboot.timeout=3 omaboot.rotate=90`, `overlay.ko`) | `14942984c50b239bf8d5da0cdcd9438e6a7b85d87e829274b10cc6efe369f8ee` |
-| `KERNEL.pre-omaboot` | Previous mainline `7.4.0-rc4-npu-ll-portal-clean+` (Btrfs/ext4 ramdisk) | `4d45131b72157a644284859547f947d2947799ff4850dd3e70bd6ab12173cb75` |
+| `KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with quiet auto-themed Omaboot (`omaboot.timeout=3 omaboot.rotate=90`, `overlay.ko`) | `5eb0f70adeddde9c2fdbc4320bff8ac44d99494f81e01f556c87a4caf49c5fe5` |
 | `KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route | `3c6b2569a964ec8c04b5bc96950df3921d58b016b77d40fd72fa597c10986763` |
 | `KERNEL.bak` | Earlier ROCKNIX 7.2.0 baseline | `e8b2e3cb289c7db5ef6a430bcb598c78a0b3ea685566138e6fbc7af641409f07` |
 | `RECOVERY.img` | RAM installer and recovery image | `129125049bba685380ced3c186c2f75eb8942954c7f09c9b18646f1875d1a259` |
@@ -40,10 +43,8 @@ Another unit, or this one after a kernel change, has other hashes for
 `KERNEL`. `portal-state`, run with root, prints the live ones and marks each
 as matching or differing from the reference values in `reference.json`.
 
-The ESP is 511 MiB with `62 MiB` free while `KERNEL.pre-omaboot` is kept
-(`151 MiB` free once removed). Staging a new image as `KERNEL.new` needs about
-90 MiB free; remove `KERNEL.pre-omaboot` (after confirming an off-device copy)
-before staging a future kernel update.
+The ESP is 511 MiB with `151 MiB` free. That space is needed to stage a new
+image as `KERNEL.new`. Do not leave extra images on it.
 
 ## Kernel
 
@@ -54,7 +55,7 @@ before staging a future kernel update.
   `7.4.0-rc1-portal-clean+`, `7.4.0-rc1-portal+`, `7.2.0`) are kept for
   rollback. Do not delete them to save space.
 - Command line on the reference unit:
-  `rdinit=/init console=tty0 loglevel=4 panic=30 clk_ignore_unused pd_ignore_unused allow_mismatched_32bit_el0 fw_devlink.strict=1 pcie_ports=compat irqaffinity=0-2 mem_sleep_default=s2idle omaboot.timeout=3 omaboot.rotate=90`
+  `rdinit=/init console=tty0 panic=30 clk_ignore_unused pd_ignore_unused allow_mismatched_32bit_el0 fw_devlink.strict=1 pcie_ports=compat irqaffinity=0-2 mem_sleep_default=s2idle quiet loglevel=0 logo.nologo vt.global_cursor_default=0 rd.udev.log_level=3 splash omaboot.timeout=3 omaboot.rotate=90`
 - Sleep is s2idle. Deep sleep is not available.
 - Mainline-only userspace: the firmware link
   `/usr/lib/firmware/qcom/sm8550/ayntec -> ayn`,

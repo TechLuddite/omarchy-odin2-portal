@@ -28,7 +28,7 @@ specific files that were changed; snapshots provide a system-level backstop.
 | Voxtype configuration before the last package update | `~/.local/state/voxtype-update/` |
 | System and user archives of the last reviewed update | `/var/lib/odin-portal-update/<UTC stamp>/` (root) |
 | Private recovery copies | `/recovery/base`, `/recovery/native` (root). Do not modify |
-| Boot images | `/boot/KERNEL.pre-omaboot`, `/boot/KERNEL.v3`, `/boot/KERNEL.bak`, `/boot/RECOVERY.img` (root) |
+| Boot images | `/boot/KERNEL.v3`, `/boot/KERNEL.bak`, `/boot/RECOVERY.img` (root) |
 
 Never restore `HOME`, documents, game data, `/boot` or `/recovery` as part of
 a system rollback. Never copy a whole old backup over current settings.

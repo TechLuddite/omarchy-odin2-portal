@@ -19,7 +19,7 @@ through the stock installer. The differences that matter to an agent:
 
 | Stock Omarchy | This device |
 | --- | --- |
-| x86-64, Limine, btrfs with snapper | ARM64, ROCKNIX ABL bootloader, btrfs (`/@`, `/@home`, `/@pkg`, `/@log`) with snapper (no Limine boot menu) |
+| x86-64, Limine, btrfs with snapper | ARM64, ROCKNIX ABL bootloader + Omaboot initramfs boot menu, btrfs (`/@`, `/@home`, `/@pkg`, `/@log`) with snapper |
 | Kernel from a package | Mainline kernel built for the Portal, loaded as an Android boot image from the file `/boot/KERNEL` |
 | `omarchy update` | A reviewed transaction. The stock updater is blocked |
 | Keyboard and mouse | Touch screen, gamepad, rear paddles, on-screen keyboard |
@@ -49,7 +49,7 @@ reads the boot image hashes. It exits 1 when a check fails and names the check.
 | T1 | Always update with `omarchy update` | Never. `omarchy update`, `omarchy migrate`, `omarchy-update` and `omarchy-migrate` are replaced by a wrapper that exits 1. Do not call `/usr/bin/omarchy update` to get past it. See [updates.md](updates.md) |
 | T2 | Never `pacman -Syu` | Still never, and also never `pacman -Sy`. A pacman hook aborts any transaction that touches a protected package. See [updates.md](updates.md) |
 | T3 | `omarchy kernel`, Limine | There is no Limine and no kernel package. Never install `linux*`, `mkinitcpio*` or `limine*`. See [boot-kernel.md](boot-kernel.md) |
-| T4 | `omarchy snapshot create` or `restore` | `snapper -c root` is active on `/@` (`NUMBER_LIMIT=5`, `TIMELINE_CREATE=no`), but there is no Limine snapshot boot menu. Snapshots are created with `snapper -c root create` and booted via USB `fastboot boot` with `rootflags=subvol=/@/.snapshots/<N>/snapshot` or restored offline. Still back up individual files you edit under `~/.local/state/` |
+| T4 | `omarchy snapshot create` or `restore` | `snapper -c root` is active on `/@` (`NUMBER_LIMIT=5`, `TIMELINE_CREATE=no`), and Omaboot in `/boot/KERNEL` provides an on-device menu (3 s countdown) that boots any read-only snapshot via writable RAM `overlayfs` or launches USB RAM recovery. Create snapshots with `snapper -c root create`. Still back up individual files you edit under `~/.local/state/` |
 | T5 | `omarchy update firmware` | `fwupdmgr` is not installed. Firmware is not updated this way |
 | T6 | `omarchy channel set` | Do not change the channel. It changes what the next reviewed update has to cover |
 | T7 | `omarchy setup factory reset`, `omarchy reinstall` | Never without the person asking for exactly that. Recovery after either is not the stock path. See [recovery.md](recovery.md) |
@@ -115,7 +115,7 @@ hardware choices. Never copy an old backup over them wholesale.
 | `odin-steam-guest.service` | system | Mount for the Steam guest tree |
 | `odin-controls.service` | user | Controls broker: modes, mapper, on-screen keyboard state |
 | `voxtype.service` | user | Dictation daemon |
-| `bugs-overlay.service` | user | The Bugs message overlay |
+| `bugs-overlay.service` | user | The Bugs message overlay (disabled at OS start; launch manually when needed) |
 
 `omarchy-migrate-notify.service` and `omarchy-sleep-lock.service` are absent
 or masked on purpose. Do not enable or unmask them.

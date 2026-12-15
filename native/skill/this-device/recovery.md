@@ -3,11 +3,11 @@
 Read this before a risky change, so the way back is known first, and when
 something already went wrong. The root filesystem is Btrfs (`/@`, `/@home`,
 `/@pkg`, `/@log`) with `snapper -c root` enabled on `/@` (`NUMBER_LIMIT=5`,
-`TIMELINE_CREATE=no`), though there is no Limine boot menu for picking a
-snapshot on-device. For routine edits, rollback still means restoring the
-specific files that were changed; snapshots provide a system-level backstop
-accessible via `snapper` or USB `fastboot boot` with
-`rootflags=subvol=/@/.snapshots/<N>/snapshot`.
+`TIMELINE_CREATE=no`), and Omaboot in `/boot/KERNEL` provides an on-device
+boot menu (`3 s` countdown) to pick any read-only snapshot (mounted writable in
+RAM via `overlayfs`), an alternate ESP kernel image, or USB RAM recovery
+(`192.168.77.2`). For routine edits, rollback still means restoring the
+specific files that were changed; snapshots provide a system-level backstop.
 
 ## Order of preference
 
@@ -28,7 +28,7 @@ accessible via `snapper` or USB `fastboot boot` with
 | Voxtype configuration before the last package update | `~/.local/state/voxtype-update/` |
 | System and user archives of the last reviewed update | `/var/lib/odin-portal-update/<UTC stamp>/` (root) |
 | Private recovery copies | `/recovery/base`, `/recovery/native` (root). Do not modify |
-| Boot images | `/boot/KERNEL.v3`, `/boot/KERNEL.bak`, `/boot/RECOVERY.img` (root) |
+| Boot images | `/boot/KERNEL.pre-omaboot`, `/boot/KERNEL.v3`, `/boot/KERNEL.bak`, `/boot/RECOVERY.img` (root) |
 
 Never restore `HOME`, documents, game data, `/boot` or `/recovery` as part of
 a system rollback. Never copy a whole old backup over current settings.

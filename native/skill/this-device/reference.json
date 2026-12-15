@@ -4,7 +4,7 @@
   "kernel": "7.4.0-rc4-npu-ll-portal-clean+",
   "ucm_sha256": "501d382a7d91853ff421dc6111792e63d2ed7b78dbb31c3e5238ee424b5125f8",
   "esp_sha256": {
-    "KERNEL": "5eb0f70adeddde9c2fdbc4320bff8ac44d99494f81e01f556c87a4caf49c5fe5",
+    "KERNEL": "532b88cb3b3cceac6ca540ee548f7b860cd10a5a811f67b12f8d44d199e54082",
     "KERNEL.v3": "3c6b2569a964ec8c04b5bc96950df3921d58b016b77d40fd72fa597c10986763",
     "KERNEL.bak": "e8b2e3cb289c7db5ef6a430bcb598c78a0b3ea685566138e6fbc7af641409f07",
     "RECOVERY.img": "129125049bba685380ced3c186c2f75eb8942954c7f09c9b18646f1875d1a259"

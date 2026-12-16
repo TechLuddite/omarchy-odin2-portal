@@ -10,7 +10,7 @@ This page is a dated record, oldest first. The state it ends in:
 | `vbmeta_a` | Empty native image, flags 3. Slot B's AVB metadata is still stock |
 | ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` (`151 MiB` free) |
 | Root | `sda18` (`OMARCHY_ROOT`), Btrfs (`/@`, `/@home`, `/@pkg`, `/@log`, `@/.snapshots`, `compress=zstd:1`, Snapper `NUMBER_LIMIT=5`) |
-| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with quiet auto-themed Omaboot initramfs (`quiet loglevel=0 logo.nologo systemd.show_status=false splash omaboot.timeout=3 omaboot.rotate=90`, bundled `overlay.ko`), SHA256 `532b88cb…4082` |
+| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with quiet auto-themed Omaboot initramfs (`quiet loglevel=0 logo.nologo systemd.show_status=false splash omaboot.timeout=3 omaboot.rotate=90`, bundled `overlay.ko`), SHA256 `674fff20…689d` |
 | `/boot/KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route, `3c6b2569…6763` |
 | `/boot/KERNEL.bak` | Earlier proven ROCKNIX 7.2.0 baseline, `e8b2e3cb…9f07` |
 | `/boot/RECOVERY.img` | RAM installer, `12912504…a259` |
@@ -542,17 +542,16 @@ read-only Snapper snapshots boot with a writable RAM `overlayfs` upper layer.
   countdown (`/run/omaboot/boot.log` preserved across `switch_root`) into `/@`
   with `systemctl is-system-running` = `running`.
 - Quiet auto-themed update (later on 2026-12-15, `TechLuddite/omaboot` commit
-  `7ab203a`): added direct Btrfs `/@home` `colors.toml` theme loading, centered
-  handoff splash held across `switch_root` in `KD_GRAPHICS` with quiet
-  `/dev/console` suppression, `--quiet-boot` (`quiet loglevel=0 logo.nologo
-  vt.global_cursor_default=0 rd.udev.log_level=3 systemd.show_status=false
-  splash`), a matching `omaboot` Plymouth theme
+  `47230bd`): added direct Btrfs `/@home` `colors.toml` theme loading, centered
+  handoff splash held across `switch_root` in `KD_GRAPHICS` with full
+  `/dev/console` suppression on quiet boots, `--quiet-boot` (`quiet loglevel=0
+  logo.nologo vt.global_cursor_default=0 rd.udev.log_level=3
+  systemd.show_status=false splash`), a matching `omaboot` Plymouth theme
   (`/usr/share/plymouth/themes/omaboot/`, `ImageDir=/var/lib/omaboot-plymouth`,
   updated passwordless by `~/.config/omarchy/hooks/theme-set.d/80-omaboot-theme.sh`),
-  `plymouth-quit.service.d/10-omaboot-retain.conf` (`plymouth quit --retain-splash`),
-  and silent `getty@tty1` autologin (`--noissue --nonewline`, `~/.hushlogin`).
-  RAM-booted `OMABOOT.7.4-rc4-npu-ll-btrfs-themed.img` (`532b88cb…4082`) first,
-  verified live `tokyo-night` theme discovery at `0.95 s` and `running` systemd
-  state, removed `/boot/KERNEL.pre-omaboot` (copy preserved off-device at
-  `4d45131b…`), and atomically installed `532b88cb…4082` as `/boot/KERNEL`
-  (`151 MiB` free on `/boot`).
+  `/usr/local/libexec/omaboot-plymouth-handoff` (non-master `/dev/dri/card0`
+  hold across `plymouth quit --retain-splash` -> `Hyprland` to prevent
+  `drm_lastclose`), and silent `getty@tty1` autologin (`--skip-login --noissue
+  --nonewline`, `~/.hushlogin`). Verified live `tokyo-night` theme discovery and
+  `running` systemd state; installed `674fff20…689d` as `/boot/KERNEL` (`151 MiB`
+  free on `/boot`, prior image preserved off-device at `4d45131b…`).

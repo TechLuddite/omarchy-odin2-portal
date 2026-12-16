@@ -34,7 +34,7 @@ provide them.
 
 | File | Contents | SHA256 |
 | --- | --- | --- |
-| `KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with quiet auto-themed Omaboot (`omaboot.timeout=3 omaboot.rotate=90`, `overlay.ko`) | `532b88cb3b3cceac6ca540ee548f7b860cd10a5a811f67b12f8d44d199e54082` |
+| `KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with quiet auto-themed Omaboot (`omaboot.timeout=3 omaboot.rotate=90`, `overlay.ko`) | `674fff20ebb97db90f5305874c30959b599c2d68d77d0f4a8afd6992e615689d` |
 | `KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route | `3c6b2569a964ec8c04b5bc96950df3921d58b016b77d40fd72fa597c10986763` |
 | `KERNEL.bak` | Earlier ROCKNIX 7.2.0 baseline | `e8b2e3cb289c7db5ef6a430bcb598c78a0b3ea685566138e6fbc7af641409f07` |
 | `RECOVERY.img` | RAM installer and recovery image | `129125049bba685380ced3c186c2f75eb8942954c7f09c9b18646f1875d1a259` |

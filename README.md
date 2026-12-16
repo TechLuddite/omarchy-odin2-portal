@@ -289,6 +289,16 @@ accepts are reviewed WebP screenshots in `docs/media/`.
 [docs/repositories.md](docs/repositories.md) maps the related repositories.
 [AGENTS.md](AGENTS.md) holds the working rules for AI coding agents.
 
+## Boot manager
+
+On-device Btrfs Snapper snapshot selection (`overlayfs`), alternate ESP kernel
+`kexec`, USB RAM recovery, live `colors.toml` auto-theming, and the matching
+Plymouth boot and shutdown splash live in the independent Rust project
+[Omaboot](https://github.com/TechLuddite/omaboot) (staged for `v0.1.0` public
+release, installed on the Portal in `/boot/KERNEL`). See
+[docs/boot-recovery.md](docs/boot-recovery.md) for the Portal install and
+rollback record.
+
 ## Status overlay
 
 The agent status and message overlay that ran on the Portal during this work

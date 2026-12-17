@@ -123,3 +123,37 @@ an agent.
 | B4 | The Omarchy agent plugin lists only Grok. | `~/.claude/.credentials.json` and `~/.codex/auth.json` are absent, so Claude Code and Codex have not been signed in on the device. Whether the plugin lists a harness by its login is not checked. |
 | B5 | Dictation feels slower after the owner changed the Voxtype model. | Confirmed from the Voxtype journal. `[parakeet] model` went from the ONNX directory `parakeet-tdt-0.6b-v3-int8` to `parakeet-tdt-0.6b-v3-Q8_0.gguf` at 00:50 PST. ONNX: 0.27 to 0.31 s for about 40 characters, 0.90 s for 241 characters. GGUF: 0.73 to 0.98 s for about 3 s of audio, 4.54 s for 16.2 s (250 characters). The ONNX directory is still on the device. |
 
+## Video wallpaper loop policy (`owe`), 2026-12-16
+
+Investigating a steady ~10% idle SoC CPU baseline on the Portal showed
+`owe-render` (`owed.service`) using 57.1% of one core (7.14% of the 8-core SoC)
+and ~865 MiB RAM to software-decode `backgrounds/loops/*.mp4` through `mpv` on
+CPU (no CUDA/VDPAU backend), plus `Hyprland` at 11.6% of one core (1.45% SoC)
+compositing continuous frames.
+
+To keep theme-change intro animations (`backgrounds/intros/*.mp4`) while
+stopping continuous background video loops on both AC power and battery,
+`~/.config/owe/config.toml` was configured on the Portal with:
+
+```toml
+[pause]
+fullscreen = true
+occupied_workspace = true
+battery_poster = true
+battery_mode = "poster"
+blocklist = ["Hyprland"]
+```
+
+Verified on the device on 2026-12-16 after `owe reload-config`:
+
+- Switching themes (`kanagawa` then back to `ristretto`) still plays the
+  one-shot `backgrounds/intros/0-launch.mp4`, fades to the static still
+  `0-launch.webp`, and returns `engine: shell` without launching
+  `loops/0-launch.mp4`.
+- Testing `battery_mode = "play"` with `blocklist = ["Hyprland"]` confirmed
+  `paused: true`, `reason: "blocklist"`, and `engine: "shell"`, so loops stay
+  off on AC power as well.
+- 5-second idle SoC CPU dropped from 10.3% (82.6% of one core) to 2.62%
+  (21.0% of one core), with `owe-render` at 0.0% (and exiting after its 60 s
+  park timer) and `Hyprland` down to 2.8% of one core (0.35% SoC).
+

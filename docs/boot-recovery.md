@@ -555,3 +555,9 @@ read-only Snapper snapshots boot with a writable RAM `overlayfs` upper layer.
   --nonewline`, `~/.hushlogin`). Verified live `tokyo-night` theme discovery and
   `running` systemd state; installed `674fff20…689d` as `/boot/KERNEL` (`151 MiB`
   free on `/boot`, prior image preserved off-device at `4d45131b…`).
+- Public `v0.1.0` release (2026-12-15, `TechLuddite/omaboot` commit `e757e16`,
+  tag `v0.1.0`): published with CI, public-tree audit, rendered screenshots,
+  and static `x86_64` and `aarch64` musl release binaries. Confirmed on-camera
+  over two consecutive internal reboots (`matte-black` to `ethereal`) that
+  shutdown splash, Omaboot menu, Plymouth boot splash, and desktop transition
+  all match the active theme with zero console lines.

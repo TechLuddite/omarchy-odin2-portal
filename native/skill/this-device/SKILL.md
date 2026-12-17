@@ -99,6 +99,11 @@ hardware choices. Never copy an old backup over them wholesale.
 - `~/.config/omarchy/shell.json` lists device plugins under `plugins`, among
   them `techluddite.touch-gestures`, `techluddite.odin-ui`,
   `io.github.techluddite.voice-osd` and `io.github.techluddite.bugs`.
+- `~/.config/owe/config.toml` pauses continuous `owe` video loops on both AC
+  power and battery (`blocklist = ["Hyprland"]`, `battery_mode = "poster"`,
+  `occupied_workspace = true`) so only one-shot theme-change intro videos play
+  and idle SoC CPU stays around 2 to 3% instead of ~10%. Keep this file unless
+  the owner asks to re-enable looping video wallpapers.
 - Hyprland runs a Lua configuration. `hyprctl dispatch workspace 9` fails.
   Use `hyprctl dispatch "hl.dsp.focus({workspace=9})"` and
   `hl.dsp.exec_cmd("...")`.

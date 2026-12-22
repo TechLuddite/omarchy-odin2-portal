@@ -47,6 +47,18 @@ for directory in usr/lib usr/lib32; do
         echo "Host Mesa is $host, guest $directory Turnip is ${guest:-unreadable}." >&2
         status=1
     fi
+    # When checking a full merged guest root (not a bare overlay), verify every
+    # DT_NEEDED shared library so a Mesa soname bump (such as libdisplay-info.so.4)
+    # cannot cause pressure-vessel to drop Turnip and fall back to llvmpipe.
+    if [[ -f $guest_root/$directory/libc.so.6 ]] && command -v readelf >/dev/null 2>&1; then
+        while IFS= read -r needed; do
+            [[ -n $needed ]] || continue
+            if [[ ! -e $guest_root/$directory/$needed ]]; then
+                echo "Guest $directory Turnip is missing dependency $needed (pressure-vessel would fall back to software rendering)." >&2
+                status=1
+            fi
+        done < <(readelf -d "$driver" 2>/dev/null | sed -n 's/.*(NEEDED).*Shared library: \[\(.*\)\]/\1/p')
+    fi
 done
 if (( ! found )) && [[ $# -lt 2 && -f $guest_base/ArchLinux.sqsh ]]; then
     echo "The Steam guest is installed but no Turnip driver was found under $guest_root." >&2

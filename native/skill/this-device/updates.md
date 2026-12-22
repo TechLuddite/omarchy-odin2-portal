@@ -54,6 +54,11 @@ outline:
    as "no" and installs nothing.
 5. New Omarchy migrations stay held. Each one is reviewed and only reviewed
    transforms are applied. No bulk migration and no update hooks are run.
+   After an `omarchy-dev` update, run
+   `/usr/share/omarchy/bin/omarchy-agent-skills-link` as the desktop user so
+   newly added stock agent skills stay linked alongside `this-device`, and
+   check `/usr/share/omarchy/applications/` for new non-web-app `.desktop`
+   launchers.
 
 The last bank on the reference unit is
 `/var/lib/odin-portal-update/20261222T023656Z/` (`omarchy-dev 4.6.0.r9543.g4d9abe8-1`,

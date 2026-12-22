@@ -15,15 +15,15 @@ set -euo pipefail
 backup=$(realpath -m "$2")
 [[ ! -e $backup/usr ]] || { echo "$backup already holds a backup; give a new directory" >&2; exit 1; }
 source_directory=$(cd "$(dirname "$0")" && pwd)
-guest_mesa=26.3.1
+guest_mesa=26.3.2
 host_mesa=$(pacman -Q mesa | cut -d' ' -f2)
 host_mesa=${host_mesa#*:}
 host_mesa=${host_mesa%%-*}
 [[ $host_mesa == "$guest_mesa" ]] || { echo "Host Mesa is $host_mesa, this script pins guest Turnip $guest_mesa; update the pins first" >&2; exit 1; }
 cd "$1"
 sha256sum --check <<'HASHES'
-82c4752bb702300fbc5321fbb73a30b066ab803f8a7439b94dda2dcbb145b046  vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst
-22df62fba212bf34558440b9ec99fe6f9708c3ad6e3d79b58066d39786a7ec24  lib32-vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst
+50828b9a1a0dd203c2623c3403f920210385a88dc82b2df31cbd3f3dff7792a6  vulkan-freedreno-1:26.3.2-2-x86_64.pkg.tar.zst
+5f5e19372e119794958960e74b24712a86760b21f0dd1ef960393f7562cf1c75  lib32-vulkan-freedreno-1:26.3.2-2-x86_64.pkg.tar.zst
 HASHES
 overlay=/usr/local/share/odin-steam/guest/overlay
 [[ -f $overlay/usr/lib/libvulkan_freedreno.so && -f $overlay/usr/lib32/libvulkan_freedreno.so ]] || { echo 'The overlay lacks the 64-bit or the 32-bit Turnip driver. An install made before 2026-11-23 has no 32-bit files: add them as docs/steam.md describes, or reinstall the guest.' >&2; exit 1; }
@@ -31,8 +31,8 @@ if pgrep -x steam >/dev/null; then echo 'Close Steam first' >&2; exit 1; fi
 
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
-tar --zstd -xf vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst -C "$stage" usr/lib/libvulkan_freedreno.so usr/share/licenses
-tar --zstd -xf lib32-vulkan-freedreno-26.3.1-2-x86_64.pkg.tar.zst -C "$stage" usr/lib32/libvulkan_freedreno.so usr/share/licenses
+tar --force-local --zstd -xf ./vulkan-freedreno-1:26.3.2-2-x86_64.pkg.tar.zst -C "$stage" usr/lib/libvulkan_freedreno.so usr/share/licenses
+tar --force-local --zstd -xf ./lib32-vulkan-freedreno-1:26.3.2-2-x86_64.pkg.tar.zst -C "$stage" usr/lib32/libvulkan_freedreno.so usr/share/licenses
 
 install -d "$backup/usr/lib" "$backup/usr/lib32"
 cp -a "$overlay/usr/lib/libvulkan_freedreno.so" "$backup/usr/lib/"

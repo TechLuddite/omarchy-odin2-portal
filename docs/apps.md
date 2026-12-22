@@ -119,7 +119,7 @@ an agent.
 | --- | --- | --- |
 | B1 | The Obsidian window does not fit the screen perfectly. | Not examined. |
 | B2 | The LocalSend window does not fit the screen perfectly. | Not examined. |
-| B3 | Herdr is missing from the app menu. | The `herdr` package installs `/usr/bin/herdr` and no desktop entry. The earlier user entry was removed with the hand-unpacked copy. A copy is in `~/.local/state/app-migration/20261125T082335Z/applications/herdr.desktop`. |
+| B3 | Herdr is missing from the app menu. | Resolved 2026-12-21: copied `/usr/share/omarchy/applications/Herdr.desktop` into `~/.local/share/applications/Herdr.desktop` and ran `omarchy-theme-set-icons`. |
 | B4 | The Omarchy agent plugin lists only Grok. | `~/.claude/.credentials.json` and `~/.codex/auth.json` are absent, so Claude Code and Codex have not been signed in on the device. Whether the plugin lists a harness by its login is not checked. |
 | B5 | Dictation feels slower after the owner changed the Voxtype model. | Confirmed from the Voxtype journal. `[parakeet] model` went from the ONNX directory `parakeet-tdt-0.6b-v3-int8` to `parakeet-tdt-0.6b-v3-Q8_0.gguf` at 00:50 PST. ONNX: 0.27 to 0.31 s for about 40 characters, 0.90 s for 241 characters. GGUF: 0.73 to 0.98 s for about 3 s of audio, 4.54 s for 16.2 s (250 characters). The ONNX directory is still on the device. |
 
@@ -156,4 +156,30 @@ Verified on the device on 2026-12-16 after `owe reload-config`:
 - 5-second idle SoC CPU dropped from 10.3% (82.6% of one core) to 2.62%
   (21.0% of one core), with `owe-render` at 0.0% (and exiting after its 60 s
   park timer) and `Hyprland` down to 2.8% of one core (0.35% SoC).
+
+## Stock Omarchy apps, launchers, and skills catch-up, 2026-12-21
+
+Because Portal updates upgrade installed packages and hold bulk migrations,
+newly added stock Omarchy apps, `.desktop` launchers, and agent skill links
+were caught up selectively on 2026-12-21:
+
+- Installed 26 signed packages through a reviewed `odin-portal-update.service`
+  bank (`package-exit: 0`, `visudo -c` clean): `fantasi`, `flowtunes`,
+  `omarchy-local-ai`, `omarchy-tiny-background`, `omarchy-tiny-launcher`,
+  `omarchy-tiny-status`, `omarchy-hyprland-titlebars`, `omarchy-screensaver`,
+  `monologue`, `hype`, `plain`, `signed`, `disktree-bin`,
+  `gpu-screen-recorder`, `playwright-cli`, `bluez-tools` (`bt-agent`), `iw`,
+  `tzupdate`, `uv`, `qrencode`, `graphicsmagick`, `zbar`, `exfatprogs`,
+  `ffmpegthumbnailer`, `gst-plugin-pipewire`, and
+  `hyprland-preview-share-picker`.
+- Skipped `wireless-regdb` because `/usr/lib/firmware/regulatory.db` and
+  `/usr/lib/firmware/regulatory.db.p7s` are already present as unowned Portal
+  firmware files.
+- Copied non-web-app stock launchers into `~/.local/share/applications/`
+  (`Game Vibes.desktop`, `Activity Monitor.desktop`, `Herdr.desktop`,
+  `omarchy-agent.desktop`, `omarchy-terminal.desktop`) and refreshed themed
+  icons via `omarchy-theme-set-icons`.
+- Ran `/usr/share/omarchy/bin/omarchy-agent-skills-link` to link
+  `omarchy-browser`, `omarchy-computer`, and `omarchy-phone` alongside
+  `this-device`.
 

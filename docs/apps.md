@@ -182,4 +182,9 @@ were caught up selectively on 2026-12-21:
 - Ran `/usr/share/omarchy/bin/omarchy-agent-skills-link` to link
   `omarchy-browser`, `omarchy-computer`, and `omarchy-phone` alongside
   `this-device`.
+- Disabled unused `seatd.service` (`preset: disabled`, backup under
+  `~/.local/state/seatd-disable/`), which had been enabled since 2026-10-12 and
+  failed under `systemd 262.3-1` (`ProtectSystem=strict` blocking
+  `/run/seatd.sock`). Hyprland uses `systemd-logind` via `libseat`, and
+  `portal-state` returned to `0 failed of 27 checks`.
 

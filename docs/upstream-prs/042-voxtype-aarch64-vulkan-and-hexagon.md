@@ -4,7 +4,7 @@ Target: [peteonrails/voxtype](https://github.com/peteonrails/voxtype)
 Status: `partial_submitted` (2026-12-11):
 - Split PR 1 (graceful EOF worker shutdown, signed `50ba9773` on `fix/gguf-worker-eof-shutdown`): submitted upstream as [peteonrails/voxtype#1228](https://github.com/peteonrails/voxtype/pull/1228) against `dev`.
 - Split PR 2 (`aarch64` Vulkan GGUF worker, signed `f2868c8c` on `feat/aarch64-vulkan-gguf-worker`): verified locally (`fmt`/`clippy`/`cargo test`/packaging tests), held for physical Portal testing before upstream submission.
-- Split PR 3 (Qualcomm Hexagon v73 CDSP NPU offload, [TechLuddite/voxtype#1](https://github.com/TechLuddite/voxtype/pull/1) Draft PR `feat/hexagon-npu` at `4a0acd36`): waits for upstream `#1188` (`transcribe.cpp 0.5.2+`).
+- Split PR 3 (Qualcomm Hexagon v73 CDSP NPU offload): submitted upstream on 2026-12-21 as [peteonrails/voxtype#1250](https://github.com/peteonrails/voxtype/pull/1250) (Draft PR from signed `215d732f` on `feat/hexagon-npu-upstream`, excluding the duplicate `#1228` commit and adding `docs/CONFIGURATION.md`), waiting for upstream `#1188` (`transcribe.cpp 0.5.2+`) before rebasing and marking ready. Fork Draft PR [TechLuddite/voxtype#1](https://github.com/TechLuddite/voxtype/pull/1) (`feat/hexagon-npu` at `4a0acd36`) stays as the original combined prototype.
 
 ## Summary
 

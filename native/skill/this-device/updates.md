@@ -61,10 +61,12 @@ outline:
    launchers.
 
 The last bank on the reference unit is
-`/var/lib/odin-portal-update/20261222T023656Z/` (`omarchy-dev 4.6.0.r9543.g4d9abe8-1`,
-`mesa 1:26.3.2-4`, 190 archives, 2026-12-21, paired with Steam guest Turnip
-`26.3.2-2`). The audit of the original adoption is
-`/usr/local/share/odin-portal-update/audit.json`.
+`/var/lib/odin-portal-update/20261223T215228Z/` (`omarchy-dev 4.6.0.r9575.ga94a472-1`,
+`hyprland 0.57.2-27`, `omakade 2.0.1-1`, 31 archives including the 5 migrated
+agent/CLI packages, 2026-12-23; host `mesa 1:26.3.2-4` and
+`vulkan-mesa-implicit-layers 1:26.3.2-2` held together alongside Steam guest
+Turnip `26.3.2-2` until `omacom/omarchy-pkgs#6321` lands). The audit of the
+original adoption is `/usr/local/share/odin-portal-update/audit.json`.
 
 ## Mesa and Steam
 
@@ -84,13 +86,12 @@ package exists: Ollama, the Bitwarden CLI (`bw`) and LM Studio. They live in
 them, and `portal-state` lists them as "apps outside pacman".
 `ollama-models` holds model data and stays.
 
-Everything else follows stock Omarchy. Desktop apps are packages. Claude Code,
-Codex, OpenCode and `gh` are mise tools declared in
-`/etc/mise/conf.d/omarchy-tools.toml`, and Pi is the package
-`pi-coding-agent`. Calling a mise shim for a declared tool that is not
-installed downloads it, so check with `type -a <command>` before running an
-agent CLI for the first time. Do not unpack another copy of an app that has a
-package.
+Everything else follows stock Omarchy. Desktop apps and coding agents
+(`claude-code`, `openai-codex`, `opencode`, `crush-bin`, `pi-coding-agent`, and
+`github-cli`) are pacman packages as of 2026-12-23, matching Omarchy's empty
+`/etc/mise/conf.d/omarchy-tools.toml`, while `mise` manages only the `node`
+runtime declared in `~/.config/mise/config.toml` and `grok` updates under
+`~/.grok/bin`. Do not unpack another copy of an app that has a package.
 
 Electron apps here need `--ozone-platform=wayland --enable-wayland-ime` for
 the on-screen keyboard. VS Code reads them from `~/.config/code-flags.conf`.

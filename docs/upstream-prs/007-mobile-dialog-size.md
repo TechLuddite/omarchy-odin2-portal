@@ -1,7 +1,7 @@
 # C007: Keep desktop file/render dialogs within handheld display bounds
 
 Target: [SimonSchubert/omarchy-mobile](https://github.com/SimonSchubert/omarchy-mobile).
-Status: `needs_generalization`. Priority: 3. Initial evidence October 13,
+Status: **Retired** (2026-12-23, maintainer approved; `omarchy-mobile` retired on the Portal). Priority: 3. Initial evidence October 13,
 reviewed October 15, 2026. Not submitted.
 
 ## Problem

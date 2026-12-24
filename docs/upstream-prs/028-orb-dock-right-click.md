@@ -92,6 +92,13 @@ with the keyboard hidden. The code suggests it does.
 
 I can test a change on the Portal with and without the keyboard.
 
+## Upstream check, 2026-12-23
+
+Confirmed on `tcballard/omarchy-plugin-orb` `main` (`9db04a1976b1`, `v0.4.0`):
+
+- [Issue #17](https://github.com/tcballard/omarchy-plugin-orb/issues/17) remains `OPEN` with zero comments.
+- Orb `v0.4.0` (PR `#18`, merged `2026-11-23`) added desktop right-click fixes under the full-screen bar and on named workspaces and was deployed to the Portal (`io.github.tcballard.orb.local-0.4.0`) on 2026-12-23. Because the Portal runs with `"dock": {"visibility": "off"}` in `~/.config/omarchy/shell.json`, the dock band no longer affects the reference Portal.
+
 ## Open
 
 - Confirm the bottom band without the on-screen keyboard on the device, or keep

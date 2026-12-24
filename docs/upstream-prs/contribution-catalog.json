@@ -239,13 +239,13 @@
       "target": "SimonSchubert/omarchy-mobile",
       "record": "docs/upstream-prs/004-chromium-host-paths.md",
       "recorded_historical_status": "research_only",
-      "catalog_status": "local_integration_no_upstream_reproducer",
+      "catalog_status": "retired",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Static source and focused open-queue review on 2026-11-12. See upstream-review.json candidate_refresh_20261112.C004.",
-      "next_action": "Keep the Portal adaptation. Do not prepare an upstream patch until a supported-layout reproduction and provisioning owner are established.",
-      "last_checked_on": "2026-11-12"
+      "freshness": "Retired on 2026-12-23 (maintainer approved): omarchy-mobile is retired on the Portal.",
+      "next_action": "None. Retired.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C005",
@@ -260,19 +260,19 @@
           "number": 15,
           "title": "Render only the Emacs colors during setup",
           "state": "OPEN",
-          "draft": false,
+          "draft": true,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-12-11"
+          "checked_on": "2026-12-23"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/005-emacs-scoped-setup.patch"
       ],
       "evidence": "Upstream main 83227d75 still runs omarchy-theme-set in bin/omarchy-emacs-setup line 84, read 2026-11-12. Candidate patch on TechLuddite/omarchy-emacs scoped-setup-render 1426023. Synthetic mock-home test only. The full setup script is untested. Confirmed on the Portal 2026-11-12: the patched setup ran with an Emacs daemon running, omarchy-theme-set was not called, the regenerated omarchy-colors.el was byte-identical to the Omarchy render, theme name and background were unchanged, and the running Emacs reloaded.",
-      "freshness": "Rechecked 2026-12-11 against upstream main 83227d75fb6233a11544af319277ba68f9b4ed49: PR #15 (opened 2026-11-29) and PR #11 (commented 2026-11-12) remain open with zero new comments; repo idle since August 2026.",
+      "freshness": "Rechecked 2026-12-23 against upstream main 83227d75fb62: Draft PR #15 (opened 2026-11-29) and PR #11 remain open and MERGEABLE with zero new comments; repo idle since August 2026.",
       "next_action": "Await maintainer response on PR #15 (https://github.com/scottjones/omarchy-emacs/pull/15) or the 2026-11-12 comment on PR #11 (https://github.com/scottjones/omarchy-emacs/pull/11#issuecomment-6836125032).",
-      "last_checked_on": "2026-12-11"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C006",
@@ -314,12 +314,13 @@
       "target": "SimonSchubert/omarchy-mobile",
       "record": "docs/upstream-prs/007-mobile-dialog-size.md",
       "recorded_historical_status": "needs_generalization",
-      "catalog_status": "catalogued_requires_upstream_refresh",
+      "catalog_status": "retired",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Retired on 2026-12-23 (maintainer approved): omarchy-mobile is retired on the Portal.",
+      "next_action": "None. Retired.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C008",
@@ -371,8 +372,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Rechecked 2026-12-23 against ROCKNIX/distribution next 6e1b1bf4d3a4: CONFIG_NFT_CT remains unset. Portal moved off ROCKNIX kernel to mainline Linux on 2026-11-07.",
+      "next_action": "Refresh upstream state before further work.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C011",
@@ -384,8 +386,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Rechecked 2026-12-23 against ammen99/wf-recorder master 808f22e215e6: no fullscreen black-capture fix merged.",
+      "next_action": "Refresh upstream state before further work.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C012",
@@ -406,12 +409,13 @@
       "target": "SimonSchubert/omarchy-mobile",
       "record": "docs/upstream-prs/013-selectable-keyboard-hooks.md",
       "recorded_historical_status": "needs_generalization",
-      "catalog_status": "catalogued_requires_upstream_refresh",
+      "catalog_status": "retired",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Retired on 2026-12-23 (maintainer approved): omarchy-mobile is retired on the Portal.",
+      "next_action": "None. Retired.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C014",
@@ -457,12 +461,13 @@
       "target": "SimonSchubert/omarchy-mobile",
       "record": "docs/upstream-prs/015-responsive-app-drawer.md",
       "recorded_historical_status": "needs_generalization",
-      "catalog_status": "catalogued_requires_upstream_refresh",
+      "catalog_status": "retired",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Retired on 2026-12-23 (maintainer approved): omarchy-mobile is retired on the Portal.",
+      "next_action": "None. Retired.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C016",
@@ -470,12 +475,13 @@
       "target": "SimonSchubert/omarchy-mobile",
       "record": "docs/upstream-prs/016-overview-window-previews.md",
       "recorded_historical_status": "needs_generalization",
-      "catalog_status": "catalogued_requires_upstream_refresh",
+      "catalog_status": "retired",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Retired on 2026-12-23 (maintainer approved): omarchy-mobile is retired on the Portal.",
+      "next_action": "None. Retired.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C017",
@@ -493,16 +499,16 @@
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-12-08"
+          "checked_on": "2026-12-23"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/017-keyboard-log-redaction.patch"
       ],
       "evidence": "Upstream scripts/check.sh passes on x86-64 with the patch, including a new log-redaction QtTest that fails all five cases on the original source. No aarch64 or on-device run.",
-      "freshness": "PR metadata checked 2026-12-08: open with unchanged head and no new comments.",
+      "freshness": "Rechecked 2026-12-23 against SimonSchubert/moarchy-keyboard main 1a4585d986b3: PR #1 remains OPEN and MERGEABLE with 0 comments (repo idle since 2026-09-16). Portal replaced moarchy-keyboard with Luddite-OSK on 2026-12-15.",
       "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
-      "last_checked_on": "2026-12-08"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C018",
@@ -555,13 +561,13 @@
       "target": "omacom/omarchy",
       "record": "docs/upstream-prs/020-app-icon-fallback.md",
       "recorded_historical_status": "needs_generalization",
-      "catalog_status": "partially_resolved_retest_needed",
+      "catalog_status": "resolved_upstream",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Rechecked 2026-12-11 against omacom/omarchy quattro dfd243718edfdef9ed68b83b43bc81b75a2f04ec: partially fixed upstream by omacom/omarchy PR #20751.",
-      "next_action": "Re-test icon fallback behavior on current quattro (dfd243718edfdef9ed68b83b43bc81b75a2f04ec) after PR #20751 to determine whether any gap remains.",
-      "last_checked_on": "2026-12-11"
+      "freshness": "Verified resolved on 2026-12-23 on omacom/omarchy quattro d5d5415288a3 and live Portal omarchy-dev 4.6.0.r9575.ga94a472-1 via merged PR #20751 (2026-11-29).",
+      "next_action": "None. AppLibrary.qml now indexes */mimetypes/application-x-executable.png, themed Papercraft and Arcade application-x-executable.svg.tpl icons ship under /usr/share/omarchy/icons/, and iconSource() checks indexedUrl('application-x-executable') before Quickshell.iconPath.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C021",
@@ -569,12 +575,13 @@
       "target": "omacom/omarchy",
       "record": "docs/upstream-prs/021-qt-color-overlap.md",
       "recorded_historical_status": "coordinate_existing_pr",
-      "catalog_status": "coordinate_existing_work",
+      "catalog_status": "resolved_upstream",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Verified on 2026-12-23 on omacom/omarchy quattro d5d5415288a3 and live Portal omarchy-dev 4.6.0.r9575.ga94a472-1 (Qt 6.12): #14553 and #14845 merged, #15265 closed 2026-10-18, #14597 open only for cloned built-in plugins.",
+      "next_action": "None. Stock Omarchy runs clean on Qt 6.12 without fix-qt-color.py and omarchy-mobile is retired on the Portal.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C022",
@@ -586,8 +593,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Refresh upstream and overlap before preparing a new contribution.",
-      "next_action": "Refresh upstream state before further work."
+      "freshness": "Rechecked 2026-12-23 against ROCKNIX/distribution next 6e1b1bf4d3a4: projects/ROCKNIX/devices/SM8550/linux/dts/qcom/qcs8550-ayn-odin2portal.dts still lacks rear paddles (GPIO57/58).",
+      "next_action": "Refresh upstream state before further work.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C023",
@@ -599,7 +607,7 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Audited 158 MIT PKGBUILDs on omacom/omarchy-pkgs master 2724feb1 (2026-12-11); 24 verified MIT license gaps reported in Issue #5465.",
+      "freshness": "Rechecked 2026-12-23 against omacom/omarchy-pkgs master dba5718a514a: Issue #5465 remains OPEN with 0 comments; tobi-try (1.10.1-3) and omazed (2.3.1-1) still install no LICENSE file.",
       "next_action": "Wait for maintainer direction on omacom/omarchy-pkgs#5465 before opening PRs from staged local branches fix/tobi-try-mit-license (e0d7c808) and fix/omazed-mit-license (f19fdc7e).",
       "atomic_scopes": [
         {
@@ -613,7 +621,7 @@
           "status": "historical local recipe, current upstream still lacks LICENSE install"
         }
       ],
-      "last_checked_on": "2026-12-11"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C026",
@@ -631,16 +639,16 @@
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-12-11"
+          "checked_on": "2026-12-23"
         }
       ],
       "patch_exports": [
         "docs/upstream-prs/patches/026-nvim-repackage-build-tree.patch"
       ],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Rebased to 51f9a405 onto omacom/omarchy-pkgs master 2724feb1 (pkgrel=9, dropped deleted test.sh) on 2026-12-11; GitHub reports MERGEABLE.",
+      "freshness": "Rechecked 2026-12-23 against omacom/omarchy-pkgs master dba5718a514a: PR #2116 (51f9a405) remains OPEN and MERGEABLE; omarchy-nvim package() still reads $XDG_CONFIG_HOME/nvim and $XDG_DATA_HOME/nvim.",
       "next_action": "Await maintainer merge on omacom/omarchy-pkgs#2116 (MERGEABLE, Greptile 5/5).",
-      "last_checked_on": "2026-12-11"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C027",
@@ -658,14 +666,14 @@
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-12-08"
+          "checked_on": "2026-12-23"
         }
       ],
       "patch_exports": [],
       "evidence": "Confirmed on the Portal 2026-11-06: omakade-guide-button logs BTN_MODE in Game mode and nothing in OS mode. Documentation-only change, no code or test change.",
-      "freshness": "PR metadata checked 2026-12-08: open with unchanged head and no new comments.",
+      "freshness": "Rechecked 2026-12-23 against perminder-klair/omarchy-controller-control master 8e22bcba96f5: PR #15 remains OPEN and MERGEABLE with 0 comments.",
       "next_action": "Await upstream review. Contribution head and upstream base are unchanged.",
-      "last_checked_on": "2026-12-08"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C028",
@@ -677,8 +685,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "Confirmed on the Portal 2026-11-06 with hyprctl layers: omarchy-dock is a mapped 1280x245 band that moves to y 275-520 with the OSK shown, and Orb's desktop-click.lua passes any click inside it. The dead area is confirmed on the device.",
-      "freshness": "Orb main d3d20152 (v0.3.0) has the same desktop-click.lua as installed 0.2.0 14b6c348; no matching issue or PR on 2026-11-06. Rechecked unchanged on 2026-11-12 before filing.",
-      "next_action": "Await upstream response on issue 17, filed 2026-11-12 (https://github.com/tcballard/omarchy-plugin-orb/issues/17). The bottom band without the on-screen keyboard remains unchecked and the issue says so."
+      "freshness": "Rechecked 2026-12-23 against tcballard/omarchy-plugin-orb main 9db04a1976b1 (v0.4.0): Issue #17 remains OPEN with 0 comments. Portal updated to Orb 0.4.0 and runs with dock visibility off.",
+      "next_action": "Await upstream response on issue 17, filed 2026-11-12 (https://github.com/tcballard/omarchy-plugin-orb/issues/17). The bottom band without the on-screen keyboard remains unchecked and the issue says so.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C029",
@@ -741,8 +750,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07. Postable patch on TechLuddite/linux upstream/portal-touch-orientation-v2 0bb1ac263 with Fixes 0398b1a6d1fa.",
-      "freshness": "Prepared 2026-11-12 on Linux v7.4-rc1 base. Applies to next-20261105. Rechecked 2026-11-15 against v7.4-rc3, next-20261113 and the subsystem tree: applies cleanly, no overlapping posting.",
-      "next_action": "Maintainer review and Signed-off-by, then send on its own as a v7.4-rc fix, separately from the later Portal device tree series."
+      "freshness": "Rechecked 2026-12-23 against torvalds/linux master 86d355d34e65: arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts lines 80-81 still set touchscreen-swapped-x-y and touchscreen-inverted-y.",
+      "next_action": "Maintainer review and Signed-off-by, then send on its own as a v7.4-rc fix, separately from the later Portal device tree series.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C033",
@@ -754,8 +764,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "Kernel reports BTN_NORTH/BTN_WEST correctly. The X/Y swap was in Steam's stored SDL mapping, fixed locally.",
-      "freshness": "SDL 3.4.18 and sdl2-compat 2.32.74 checked on the Portal.",
-      "next_action": "Settle the C031 input IDs, then propose a mapping."
+      "freshness": "Rechecked 2026-12-23 against libsdl-org/SDL main 1c9049e0e89b: src/joystick/SDL_gamepad_db.h still has 0 Odin 2 entries.",
+      "next_action": "Settle the C031 input IDs, then propose a mapping.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C034",
@@ -763,12 +774,13 @@
       "target": "Linux ASoC Qualcomm",
       "record": "docs/upstream-prs/034-kernel-q6apm-dai-ack.md",
       "recorded_historical_status": "draft",
-      "catalog_status": "submitted_open",
+      "catalog_status": "submitted_merged",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "First revision 529a84ea8: direct ioctl reproducer wedges the unpatched module and not the patched one, and the patched module on the Portal 2026-11-09 kept sound working through repeated pauses and restarts. v2 on TechLuddite/linux upstream/q6apm-dai-ack-v3 e50f5b39f removes a cap with a signedness bug. v2 has not been run on hardware. Portal test 2026-11-15: module built from v3 passed four reproducer runs with no DSP timeout. A reset on a running stream stalls that stream until its next prepare. upstream/q6apm-dai-ack-v4 056875d1d carries the same code with a tested changelog. Full fix 2026-11-15: upstream/q6apm-dai-ack-v8 75de3b25f, two patches. Ten-case reproducer passed on the Portal with patches 1 and 2, the unpatched driver fails its first drop round, three agent reviews applied.",
-      "freshness": "v2 prepared 2026-11-12 on Linux v7.4-rc1 base. Applies to next-20261105. Rechecked 2026-11-15 against v7.4-rc3, next-20261113 and the subsystem tree: applies cleanly, no overlapping posting.",
-      "next_action": "Sent 2026-11-20 as [PATCH 0/2], 1/2 and 2/2 from upstream/q6apm-dai-ack-v8-signed a4bcae0a3. Thread: https://lore.kernel.org/all/LV5PR84MB40268B01B9F458296BE453ACA7782@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/ . Await review replies. Stable trees before the push-pull change will need backports of patch 1."
+      "freshness": "Confirmed merged on 2026-12-23 in torvalds/linux master (Linux 7.5 merge window): commits a81d29df131f (Cc: stable) and 164041af6c, merged by Mark Brown in 0fe506c81cc4 (2026-11-26T20:06:44Z).",
+      "next_action": "None. Both patches are merged in mainline Linux for 7.5, with patch 1 marked Cc: stable@vger.kernel.org.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C035",
@@ -791,9 +803,9 @@
       ],
       "patch_exports": [],
       "evidence": "Portal first-run.log shows 175 failed runs of the enable-user-units step between 2026-10-12 and 2026-11-22 with two units masked. Stub systemctl test 2026-11-22: upstream script exits 1, patched script exits 0 with the five unmasked units enabled and started. Not tested on a fresh install or in a real session.",
-      "freshness": "Rechecked 2026-12-08: upstream replacement PR #19545 remains OPEN but is now mergeable=dirty after 4 commits updated enable-user-units.sh (updated 2026-12-07, 7 comments, 2 reviews).",
+      "freshness": "Rechecked 2026-12-23 against omacom/omarchy quattro d5d5415288a3: upstream replacement PR #19545 remains OPEN and CONFLICTING (DIRTY), and enable-user-units.sh still does not skip masked units.",
       "next_action": "PR 19944 was closed on 2026-11-23 as a duplicate of upstream PR 19545. Follow PR 19545. When it merges, drop the omarchy-done workaround note from native/portal-update/README.md. Related upstream issue 12515 is a different cause.",
-      "last_checked_on": "2026-12-08"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C036",
@@ -805,9 +817,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "2026-11-22 on the Portal, kernel 7.4-rc1: host Mesa 26.3.1 with guest Turnip 26.2.4 gave a GPU hang recovery on 11 of 11 Proton launches. Host 26.2.6 with guest 26.2.4 ran 62 minutes clean. Host 26.3.1 with commit 3283fdb9bf2 reverted ran 36 minutes clean. Host and guest both 26.3.1 logged no recovery and no translation fault from 2026-11-22 23:00 to 2026-11-23 05:26, three games launched. Two kernel GPU crash dumps kept privately.",
-      "freshness": "Rechecked 2026-12-08: Mesa issue 16976 remains open (updated 2026-11-26, 3 notes).",
+      "freshness": "Rechecked 2026-12-23: Mesa GitLab issue 16976 remains OPEN (3 notes, last updated 2026-11-26); no SP_DBG_ECO_CNTL change in tu_cmd_buffer.cc.",
       "next_action": "Await upstream response on issue 16976, filed 2026-11-23 (https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16976). Crash dumps were not attached. Carry revert kept on TechLuddite/mesa portal/26.3.1-a740-eco-revert 0b4b65a092b, not installed.",
-      "last_checked_on": "2026-12-08"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C037",
@@ -815,7 +827,7 @@
       "target": "omacom/omarchy-local-ai",
       "record": "docs/upstream-prs/037-omarchy-local-ai-qualcomm-sm8550.md",
       "recorded_historical_status": "prototype 2026-12-07",
-      "catalog_status": "submitted_open",
+      "catalog_status": "submitted_closed_unmerged",
       "public_prs": [
         {
           "repository": "TechLuddite/omarchy-local-ai",
@@ -831,18 +843,18 @@
           "repository": "omacom/omarchy-local-ai",
           "number": 233,
           "title": "Add Qualcomm Turnip GPU detection, llamacpp-turnip runtime, and Adreno 740 recipes",
-          "state": "OPEN",
+          "state": "CLOSED",
           "draft": true,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-12-08"
+          "checked_on": "2026-12-23"
         }
       ],
       "patch_exports": [],
       "evidence": "Branch portal/qualcomm-sm8550-turnip (6492b8e on master 7026cdfbdb21) passes ./omarchy-local-ai validate . (37 recipes, 24 runtimes) and ./tests/engine-test.sh (691 engine checks and 20 unit tests), including verified /dev/dri character-device checks. Read-only machine_profile() on the live Portal returned qualcomm-adreno-740 with memory_gib 11.36 matching Mesa 26.3.1 Turnip.",
-      "freshness": "Submitted as Draft PR #233 on 2026-12-08 from TechLuddite/omarchy-local-ai:feat/qualcomm-turnip-runtime (e59bee7 on master 7026cdfbdb21), cross-linked from Stage 1 PR #232. Competing PR #203 closed unmerged on 2026-12-08T19:40:10Z.",
-      "next_action": "Blocked on PR #232 merging and publishing ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip@sha256:...; re-pin official digest, run full tools/bench, verify validate --online, and mark #233 ready.",
-      "last_checked_on": "2026-12-08"
+      "freshness": "Closed unmerged by dhh on 2026-12-24T05:22:27Z: handheld-only ~50-token measurements, unpublished image, and WIP status were too early for the catalog; dhh welcomed a new PR with tools/bench results from a Snapdragon X2 Elite laptop.",
+      "next_action": "Keep Qualcomm Turnip runtime on fork TechLuddite/omarchy-local-ai (portal-integration); reopen upstream only with Snapdragon X2 Elite laptop tools/bench results and a pinned-Mesa image.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C038",
@@ -865,9 +877,9 @@
       ],
       "patch_exports": [],
       "evidence": "Commit 901f3ffb03ec on TechLuddite/linux portal/v7.4-rc4-clean-q6apm-v8-fan verified via fastboot boot and installed on the Portal (7.4.0-rc4-npu-ll-portal-clean+). Allows odin2-portal-hardware max mode to hold PWM 255 (6370 to 6397 RPM) under sustained inference load without clamping at PWM 175.",
-      "freshness": "Rechecked 2026-12-11: resolved in ROCKNIX/distribution by PR #3708 (caef20a647, 2026-12-02); mainline Linux gpuss-0-thermal map0 split fix remains unsubmitted on fork (901f3ffb03ec).",
+      "freshness": "Rechecked 2026-12-23 against torvalds/linux master 86d355d34e65: ROCKNIX half resolved by PR #3708; mainline qcs8550-ayntec-common.dtsi lines 329-653 still attach pwm_fan to thermal zones.",
       "next_action": "ROCKNIX side resolved by PR #3708. Keep mainline gpuss-0-thermal map0 split fix on portal/v7.4-rc4-clean-q6apm-v8-fan (901f3ffb03ec) for upstream Linux submission while keeping 44d4158f1758 pinned for rollback.",
-      "last_checked_on": "2026-12-11"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C039",
@@ -875,13 +887,13 @@
       "target": "Linux Qualcomm FastRPC",
       "record": "docs/upstream-prs/039-kernel-sm8550-fastrpc-iova-limit.md",
       "recorded_historical_status": "research_only",
-      "catalog_status": "research_only",
+      "catalog_status": "partially_resolved_upstream_research",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "Observed on 2026-12-07 on the reference Portal running 7.4.0-rc4-npu-ll-portal-clean+ with ggml-hexagon and cbdiag: SM8550 uses default_soc_data (dma_addr_bits_cdsp = 32, 4 GiB/bank), and SIGABRT mid-invoke (-ERESTARTSYS) leaves compute-cb@1 with leaked IOVA until reboot (teardown path hypothesis pending minimal reproducer), whereas clean exits free all IOVA.",
-      "freshness": "Observed on mainline 7.4-rc4 on 2026-12-07.",
-      "next_action": "Build a minimal standalone reproducer for fastrpc_device_release() under -ERESTARTSYS and check whether SM8550 CDSP firmware supports wider dma_addr_bits_cdsp.",
-      "last_checked_on": "2026-12-08"
+      "freshness": "Rechecked 2026-12-23 against torvalds/linux v7.4 final and master 86d355d34e65: abort-path -ERESTARTSYS leak resolved upstream in v7.4 by 28b1f55cba43 (2026-11-27, Cc: stable) and companion fastrpc fixes; SM8550 32-bit CDSP IOVA limit (default_soc_data dma_addr_bits_cdsp = 32) remains open.",
+      "next_action": "Re-verify the abort-path fix 28b1f55cba43 once the Portal kernel rebases from v7.4-rc4 to v7.4 final or newer, and check whether SM8550 CDSP firmware supports wider dma_addr_bits_cdsp (>32 bits).",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C040",
@@ -889,24 +901,24 @@
       "target": "omacom/omarchy-local-ai",
       "record": "docs/upstream-prs/040-omarchy-local-ai-llamacpp-turnip-image.md",
       "recorded_historical_status": "submitted 2026-12-08",
-      "catalog_status": "submitted_open",
+      "catalog_status": "submitted_closed_unmerged",
       "public_prs": [
         {
           "repository": "omacom/omarchy-local-ai",
           "number": 232,
           "title": "Add llamacpp-turnip ARM64 Vulkan image for Qualcomm Adreno GPUs",
-          "state": "OPEN",
+          "state": "CLOSED",
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-12-08"
+          "checked_on": "2026-12-23"
         }
       ],
       "patch_exports": [],
       "evidence": "Built natively on the AYN Odin 2 Portal (SM8550, Adreno 740, mainline 7.4-rc4, host Mesa 26.3.1, rootless Podman 6.2.1 + crun 1.31) from images/llamacpp-turnip/Containerfile (113 MB scratch image, llama.cpp v1.1.1 1579b025 + Mesa 26.3.1 Turnip). Verified Vulkan0 enumeration, API key auth (401/200), Qwen3.5-4B-Q4_0 and LFM2.5-8B-A1B-Q4_0 (15.46 tok/s) inference under read-only cap-drop ALL constraints, clean SIGTERM exit (236 to 370 ms), zero Adreno GPU faults in dmesg, and 687/687 engine checks plus 20/20 unit tests.",
-      "freshness": "Head updated to a10556d on 2026-12-08 (Greptile 5/5 SUCCESS, MERGEABLE), cross-linked to Stage 2 Draft PR #233.",
-      "next_action": "Await Omacom CI build and merge of PR #232 to publish ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip digest, then follow up with Stage 2 (C037) runtime, review, and Portal tools/bench measurements.",
-      "last_checked_on": "2026-12-08"
+      "freshness": "Closed unmerged by dhh on 2026-12-24T05:22:29Z alongside #233; dhh noted that any future submission with Snapdragon X2 laptop benchmarks must pin the Mesa version explicitly rather than floating Fedora Rawhide.",
+      "next_action": "Keep llamacpp-turnip Containerfile on fork TechLuddite/omarchy-local-ai; pin Mesa explicitly if returning with Snapdragon X2 laptop measurements.",
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C041",
@@ -918,9 +930,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "Measured on 2026-12-10 on the Portal (SM8550, Adreno 740, Mesa Turnip vulkan-freedreno 1:26.3.1-3.1, aarch64) with superwhisper-bin 1:1.4.1-1 on a 16.174 s 16 kHz mono WAV: forced Vulkan0 failed gpu_self_check and emitted corrupted repeated tokens ('tamb ') in 1.87 s; auto mode fell back to 1-thread CPU (5.63 s, 2.9x RT vs 0.77 s / 21.0x RT for voxtype 1.3.2 ONNX CPU).",
-      "freshness": "Cataloged 2026-12-10; proprietary binary (LicenseRef-proprietary), uninstalled from Portal after benchmark.",
+      "freshness": "Rechecked 2026-12-23: proprietary vendor issue unchanged; omacom/omarchy commit f36fc3107 (#24141) deferred the Superwhisper migration while its service is in transition.",
       "next_action": "Report the Turnip Adreno 740 gpu_self_check failure and 1-thread CPU fallback reproducer via superwhisper report or vendor support channel rather than a code PR.",
-      "last_checked_on": "2026-12-11"
+      "last_checked_on": "2026-12-23"
     },
     {
       "id": "C042",
@@ -938,7 +950,7 @@
           "draft": false,
           "merged": false,
           "merged_at": null,
-          "checked_on": "2026-12-11"
+          "checked_on": "2026-12-23"
         },
         {
           "repository": "TechLuddite/voxtype",
@@ -949,13 +961,23 @@
           "merged": false,
           "merged_at": null,
           "checked_on": "2026-12-11"
+        },
+        {
+          "repository": "peteonrails/voxtype",
+          "number": 1250,
+          "title": "feat: add Qualcomm Hexagon NPU backend for GGUF worker",
+          "state": "OPEN",
+          "draft": true,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-23"
         }
       ],
       "patch_exports": [],
       "evidence": "Verified on 2026-12-10 on Portal hardware (SM8550, Hexagon v73 CDSP) with TechLuddite/voxtype#1 (feat/hexagon-npu 4a0acd36 on upstream/dev 2b5eca094089): parakeet-ultra-Q8_0.gguf ran at 39x to 41x RT (382.1 ms for 14.889 s clip; 3.64 J/clip on HTP0 vs 27.75 J/clip on 5-core GGUF CPU and 7.23 J/clip on ONNX CPU); graceful EOF stdin teardown fixed CDSP IOVA leaks (17/17 gguf_subprocess, 27/27 worker, 2,915 lib tests pass); Dockerfile.aarch64-onnx and variant_check.rs omit aarch64 Vulkan worker builds.",
-      "freshness": "Submitted split PR 1 (EOF shutdown, signed 50ba9773) as peteonrails/voxtype#1228 on 2026-12-11; split PR 2 (aarch64 Vulkan worker, signed f2868c8c) staged locally awaiting physical Portal test.",
-      "next_action": "Follow peteonrails/voxtype#1228, run physical Portal test for staged feat/aarch64-vulkan-gguf-worker (f2868c8c), and wait for #1188 before submitting Hexagon NPU.",
-      "last_checked_on": "2026-12-11"
+      "freshness": "Rechecked 2026-12-23 against peteonrails/voxtype dev 2b5eca094089 and rc/1.4.0 0d81800abf38 (+426 commits): PR #1228 and Draft PR #1250 remain OPEN and MERGEABLE against dev (0 comments; #1188 remains open). Upstream rc/1.4.0 merged in-process native-engine (voxasr), making voxtype-gguf-worker legacy by default while Dockerfile.aarch64-onnx still builds a CPU-only worker.",
+      "next_action": "Evaluate PR #1228, Draft PR #1250, and staged feat/aarch64-vulkan-gguf-worker (f2868c8c) against rc/1.4.0 native-engine (voxasr) before doing additional work on the legacy worker path.",
+      "last_checked_on": "2026-12-23"
     }
   ],
   "additional_app_and_seefix_records": [
@@ -1182,7 +1204,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-11T18:05:00-08:00",
+  "last_refreshed_at": "2026-12-23T22:02:00-08:00",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

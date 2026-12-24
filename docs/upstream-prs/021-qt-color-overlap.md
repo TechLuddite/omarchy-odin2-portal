@@ -37,6 +37,13 @@ of the existing work. Any separate patch must demonstrate a remaining gap on its
 intended branch and Qt versions. The core default branch was `quattro` at
 `8a787b6a8bec830b04543bf14c760ee0a10591f6`.
 
+## Upstream check, 2026-12-23 (resolved for Portal)
+
+Confirmed on `omacom/omarchy` `quattro` (`d5d5415288a3`) and the live Portal (`omarchy-dev 4.6.0.r9575.ga94a472-1`, Qt 6.12):
+
+- `#14553` and `#14845` merged in October 2026, `#15265` (`4.0.4` backport) closed `2026-10-18`, and `#14597` remains open upstream only for cloned built-in plugins.
+- The Portal retired `omarchy-mobile` and runs stock Omarchy on Qt 6.12 cleanly without `fix-qt-color.py`. No upstream contribution is needed.
+
 ## Credits
 
 Omarchy and mobile contributors, the linked PR authors and Qt/Quickshell

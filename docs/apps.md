@@ -188,3 +188,35 @@ were caught up selectively on 2026-12-21:
   `/run/seatd.sock`). Hyprland uses `systemd-logind` via `libseat`, and
   `portal-state` returned to `0 failed of 27 checks`.
 
+## Agent CLI package migration and app updates, 2026-12-23
+
+Because stock Omarchy emptied `/etc/mise/conf.d/omarchy-tools.toml` (held
+migration `1795441383.sh`), the Portal's mise copies of `claude`, `codex`,
+`opencode`, `crush`, and `gh` were orphaned and frozen. In reviewed bank
+`/var/lib/odin-portal-update/20261223T215228Z/` (31 signed archives, Snapper
+root snapshot `#3`, `package-exit: 0`, `visudo -c` clean):
+
+- Upgraded 26 packages (`omarchy-dev 4.6.0.r9575.ga94a472-1`,
+  `omarchy-settings-dev 4.6.0.r9575.ga94a472-1`, `hyprland 0.57.2-27`,
+  `omarchy-hyprland-titlebars 0.7.4-16`, `omakade 2.0.1-1`, `obsidian 1.16.2-1`,
+  `omarchy-local-ai 0.27.0-1`, `pi-coding-agent 1.11.0-1`,
+  `alsa-ucm-conf 1.2.16.1.r45.gd260eed-16`, `pam 1.7.4-1`, `git 2.98.0-1`, and
+  the `2026.12.23.1-1` theme media packages) while holding
+  `vulkan-mesa-implicit-layers` at `1:26.3.2-2` until `omacom/omarchy-pkgs#6321`
+  (`mesa 26.3.3-2`) lands.
+- Migrated the 5 orphaned mise CLI tools to signed pacman packages
+  (`claude-code 2.1.357-1`, `openai-codex 0.180.0-1`, `opencode 2.6.7-2`,
+  `crush-bin 1.1.0-1`, `github-cli 2.108.0-1`), ran `mise uninstall --all` on
+  their orphaned copies and `mise reshim`, leaving only `node 26.15.1` in
+  `~/.config/mise/config.toml`.
+- Re-linked stock Omarchy agent skills via
+  `OMARCHY_PATH=/usr/share/omarchy /usr/share/omarchy/bin/omarchy-agent-skills-link`.
+- Updated `grok` to `1.0.116`, updated user Flatpaks
+  (`org.freedesktop.Platform.GL.default 26.2.8`, `org.gnome.Platform 51`,
+  `Pinta 3.1.2`), and deployed Luddite Scout-verified `tcballard/omarchy-plugin-orb`
+  `0.4.0` (`9db04a1976b1`) into fresh directory
+  `~/.config/omarchy/plugins/io.github.tcballard.orb.local-0.4.0` (prior `0.2.0`
+  backed up under `~/.local/state/orb-deploy/20261223T215516Z/`).
+- Rebooted cleanly and confirmed `portal-state` passed `0 failed of 27 checks`
+  with Steam guest Mesa matching the host (`26.3.2`).
+

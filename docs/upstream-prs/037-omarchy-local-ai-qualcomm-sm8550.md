@@ -121,3 +121,11 @@ host-matched Mesa release or wait until Mesa issue 16976 is resolved.
   re-pin that digest, replace the WIP review file, re-run full `tools/bench`
   on the Portal, verify `validate . --online`, and mark PR `#233` ready for
   review.
+
+## Upstream check, 2026-12-23
+
+Confirmed on `omacom/omarchy-local-ai` `master` (`44cb429c088c`):
+
+- **Closed unmerged by `dhh` on `2026-12-24T05:22:27Z`:** `dhh` closed [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) (`077e21e`, also conflicting after 49 upstream commits) along with [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) ([C040](040-omarchy-local-ai-llamacpp-turnip-image.md)).
+- Feedback: measurements came from one gaming handheld with ~50-token prompts, the runtime image was unpublished, and the PR was marked WIP, making it too early to carry in the catalog. `dhh` noted that Snapdragon X2 Elite detection is a good starting point and that a new PR with `tools/bench` results from a Snapdragon X2 Elite laptop would be welcome.
+- Keep Qualcomm Turnip integration on fork `TechLuddite/omarchy-local-ai` (`portal-integration`) for Portal use; reopen upstream only if Snapdragon X2 Elite laptop `tools/bench` measurements become available (paired with a pinned-Mesa image per `#232`).

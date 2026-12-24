@@ -1,7 +1,7 @@
 # C013: Allow the mobile shell to dismiss a selected alternative keyboard
 
 Target: [SimonSchubert/omarchy-mobile](https://github.com/SimonSchubert/omarchy-mobile).
-Status: `needs_generalization`, deferred. Priority: 3. Source reviewed: `main`
+Status: **Retired** (2026-12-23, maintainer approved; `omarchy-mobile` retired on the Portal). Priority: 3. Source reviewed: `main`
 at `08baab5c38573d0e65f74c362cdfd2a5a25e8399`, October 13, 2026. Not submitted.
 
 The Portal returned to the stock on-screen keyboard after a crash in the

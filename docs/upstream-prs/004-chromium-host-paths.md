@@ -1,9 +1,10 @@
 # C004: Resolve Chromium native-message helper paths from installed executables
 
 Target: [SimonSchubert/omarchy-mobile](https://github.com/SimonSchubert/omarchy-mobile).
-Status: `local_integration_no_upstream_reproducer`. Priority: 3. Initial
+Status: **Retired** (2026-12-23, maintainer approved). Priority: 3. Initial
 evidence October 13, reviewed October 15, 2026 and refreshed 2026-11-12.
-Not submitted. The upstream owner remains unconfirmed.
+Not submitted. Retired because `omarchy-mobile` is retired on the Portal and
+no supported upstream reproducer exists.
 
 ## Current disposition, 2026-11-12
 

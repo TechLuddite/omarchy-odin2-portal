@@ -1,24 +1,19 @@
 # C034: q6apm-dai playback DSP wedge after a stream stop
 
 Target: Linux ASoC Qualcomm (`sound/soc/qcom/qdsp6/q6apm-dai.c`).
-Status: Submitted 2026-11-20 as a two-patch series with a cover letter, awaiting
-review (see "Submission, 2026-11-20" below). The posted commits are fork
-`TechLuddite/linux` branch `upstream/q6apm-dai-ack-v8-signed`, head `a4bcae0a3`,
-the same tree as `upstream/q6apm-dai-ack-v8` (`75de3b25f`) with the maintainer's
-Signed-off-by, two patches on Linux v7.4-rc1 (see "Full fix" below). Earlier single-patch
-candidates: v4 `056875d1d` (same code as v3, tested changelog), and v3, `upstream/q6apm-dai-ack-v3`, head
-`e50f5b39f60c5c9e9333d759f30511a49536b7ca`, one commit on Linux v7.4-rc1
-`6628e7d4c6b2`, prepared 2026-11-12 and run on the Portal on 2026-11-15 (see the Portal test
-below). v3
-computes the pending frames as a signed value, queues nothing when `queue_ptr`
-is ahead of `appl_ptr`, and queues at most one ring of periods per call. It
-follows a second-model review of v2 (`upstream/q6apm-dai-ack-v2`, `fd8314867`),
-which found that prepare sets the running state before ALSA resets `appl_ptr`
-and without the stream lock. Known and left out of this fix: a re-prepare frees
-the fragments while the state stays running, which predates the patch. The
-first revision is `529a84ea8da99535a191157d8987591d67affbd3` on
-`portal/v7.4-rc1-q6apm-ack`, drafted 2026-11-09. That commit is also the head
-of `portal/v7.4-rc1-clean`, so it is what the Portal runs. Author Perry Dale.
+Status: **Merged upstream in mainline Linux** (`torvalds/linux` `master`, Linux 7.5 merge window) as `a81d29df131f` ("ASoC: qcom: q6apm-dai: queue playback buffers only while the graph runs", `Cc: stable@vger.kernel.org`) and `164041af6c` ("ASoC: qcom: q6apm-dai: keep a playback stream running across a PCM reset"), merged by Mark Brown in `0fe506c81cc4` (`2026-11-26T20:06:44Z`, confirmed 2026-12-23). Originally submitted 2026-11-20 from `TechLuddite/linux` branch `upstream/q6apm-dai-ack-v8-signed` (`a4bcae0a3`, author Perry Dale).
+
+## Upstream merge confirmed, 2026-12-23
+
+Confirmed on `torvalds/linux` `master` (`86d355d34e65`, Linux 7.5 merge window):
+
+- `a81d29df131f`: `ASoC: qcom: q6apm-dai: queue playback buffers only while the graph runs` (`Cc: stable@vger.kernel.org`, `Signed-off-by: Perry Dale`, `Signed-off-by: Mark Brown`).
+- `164041af6c`: `ASoC: qcom: q6apm-dai: keep a playback stream running across a PCM reset` (`Signed-off-by: Perry Dale`, `Signed-off-by: Mark Brown`).
+- `0fe506c81cc4`: Mark Brown's merge commit (`2026-11-26T20:06:44Z`).
+
+Both patches are in `torvalds/linux` `master` for Linux 7.5 (not in `v7.4` final). Patch 1 carries `Cc: stable@vger.kernel.org` for stable backport tracking. No further upstream submission is needed for this series.
+
+Earlier local revision history before submission: `upstream/q6apm-dai-ack-v8` (`75de3b25f`), v4 (`056875d1d`), v3 (`e50f5b39f60c5c9e9333d759f30511a49536b7ca`, run on Portal 2026-11-15), v2 (`fd8314867`), and first revision `529a84ea8da99535a191157d8987591d67affbd3` (2026-11-09).
 
 ## Patch
 

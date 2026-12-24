@@ -53,10 +53,10 @@ Touches zero files from open PR #203 (`agent_local.py`, `tests/engine-test.sh`).
 - `./omarchy-local-ai validate .` (`37` recipes, `24` runtimes) and
   `./tests/engine-test.sh` (`687` engine checks, `20` unit tests) passed.
 
-## Next steps
+## Upstream check, 2026-12-23 (closed unmerged)
 
-Await Omacom CI build and merge of PR #232 so `images.yml` publishes
-`ghcr.io/omacom/omarchy-local-ai/llamacpp-turnip@sha256:...`, then submit
-Stage 2 ([C037](037-omarchy-local-ai-qualcomm-sm8550.md)) pinning that digest
-with `qualcomm_gpus()`, `runtimes/llamacpp-turnip.toml`, review record, and
-Portal `tools/bench` measurements.
+Confirmed on `omacom/omarchy-local-ai`:
+
+- **Closed unmerged by `dhh` on `2026-12-24T05:22:29Z`:** `dhh` closed [PR #232](https://github.com/omacom/omarchy-local-ai/pull/232) (`47b8f66`) together with its only consumer [Draft PR #233](https://github.com/omacom/omarchy-local-ai/pull/233) ([C037](037-omarchy-local-ai-qualcomm-sm8550.md)) because Qualcomm hardware support was not measured far enough yet.
+- Feedback for any future return with Snapdragon X2 laptop measurements: pin the Mesa version explicitly rather than installing whatever Fedora Rawhide carries on the build date (the image relies on Mesa `26.3.1` compatibility).
+- Keep the `llamacpp-turnip` image recipe on `TechLuddite/omarchy-local-ai` for local Portal builds.

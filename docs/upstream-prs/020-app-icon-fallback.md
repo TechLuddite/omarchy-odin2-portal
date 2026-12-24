@@ -45,6 +45,16 @@ Test no or missing theme, absent fallback, MIME/category names, explicit files,
 app/action name collisions and live installs on stock Omarchy. Recheck upstream
 scope first.
 
+## Upstream check, 2026-12-23 (resolved upstream)
+
+Confirmed on `omacom/omarchy` `quattro` (`d5d5415288a3`) and on the live Portal running `omarchy-dev 4.6.0.r9575.ga94a472-1`:
+
+- [omacom/omarchy PR #20751](https://github.com/omacom/omarchy/pull/20751) (merged `2026-11-29`) directly resolved the `AppLibrary.qml` fallback gap:
+  - `shell/services/AppLibrary.qml` (line 234) now indexes `*/mimetypes/application-x-executable.png` alongside app and device icons.
+  - Omarchy ships themed `/usr/share/omarchy/icons/arcade/application-x-executable.svg.tpl` and `/usr/share/omarchy/icons/papercraft/application-x-executable.svg.tpl` fallback icons.
+  - `AppLibrary.iconSource()` (line 110) resolves `indexedUrl("application-x-executable") || Quickshell.iconPath("application-x-executable", true)` when candidate icon lookups are empty.
+- No further upstream PR is needed for C020.
+
 ## Credits
 
 Omarchy, Simon Schubert/mobile, Quickshell/Qt and KDE Breeze contributors. No

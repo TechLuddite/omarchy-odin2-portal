@@ -93,6 +93,10 @@ for aarch64 or run the on-device `tests/` scripts. I can run them on an AYN
 Odin 2 Portal, where moarchy-keyboard is the on-screen keyboard and currently
 runs under a wrapper that turns those three categories off.
 
+## Upstream check, 2026-12-23
+
+Confirmed on `SimonSchubert/moarchy-keyboard` `main` (`1a4585d986b3`): [PR #1](https://github.com/SimonSchubert/moarchy-keyboard/pull/1) remains `OPEN` and `MERGEABLE` with zero comments (repository idle since 2026-09-16). On the Portal, `moarchy-keyboard` was replaced by `io.github.techluddite.luddite-osk` on 2026-12-15, so C017 is no longer active on the reference device even though PR #1 remains valid upstream.
+
 ## Open
 
 - Upstream review of PR #1.

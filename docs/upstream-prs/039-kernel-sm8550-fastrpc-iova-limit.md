@@ -36,11 +36,14 @@ During Hexagon v73 CDSP `HTP0` bring-up (`ggml-hexagon` with `qualcomm/fastrpc`
     immediately reused `compute-cb@1` across back-to-back `llama-bench` and
     `llama-cli` runs with zero IOVA leak.
 
+## Upstream check, 2026-12-23
+
+Confirmed on `torvalds/linux` `v7.4` final and `master` (`86d355d34e65`):
+
+- **Abort-path leak (`-ERESTARTSYS`) resolved upstream in Linux `v7.4`:** Commit `28b1f55cba43` ("misc: fastrpc: fix context leak and hang on signal-interrupted invoke", `2026-11-27`, `Cc: stable@kernel.org`, co-developed by Srinivas Kandagatla and Anandu Krishnan E, merged by Greg Kroah-Hartman) along with companion fixes `f116b72023`, `5cb8f2410b`, `e8ac43ce9e`, and `d2aa638ce2` landed in `v7.4` final after the Portal's `v7.4-rc4` kernel build (`2026-11-23`). `fastrpc_device_release()` now drains `fl->interrupted` and frees parked contexts cleanly when DSP teardown succeeds. Re-verify on the Portal when the kernel rebases to `v7.4` final or `v7.5`.
+- **32-bit CDSP IOVA limit still open:** `drivers/misc/fastrpc.c` still matches SM8550 through `default_soc_data` (`dma_addr_bits_cdsp = 32`, while `kaanapali_soc_data` uses `34`).
+
 ## Next steps
 
-1. Build a minimal standalone `fastrpc_mmap` + `SIGABRT` reproducer against
-   mainline `drivers/misc/fastrpc.c` and inspect `fastrpc_device_release()` and
-   `fastrpc_free_map()` teardown under `-ERESTARTSYS` before drafting a kernel
-   patch.
-2. Check whether SM8550 CDSP firmware (`CDSP.HT.2.8-00906-KAILUA-1`) supports
-   wider `dma_addr_bits_cdsp` (>32 bits) in `soc_data` on mainline Linux.
+1. Verify `28b1f55cba43` resolves the `SIGABRT` / `-ERESTARTSYS` `compute-cb@1` leak once the Portal moves from `v7.4-rc4` to `v7.4` final or newer.
+2. Check whether SM8550 CDSP firmware (`CDSP.HT.2.8-00906-KAILUA-1`) supports wider `dma_addr_bits_cdsp` (>32 bits) in `soc_data` on mainline Linux.

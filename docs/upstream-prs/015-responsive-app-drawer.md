@@ -1,7 +1,7 @@
 # C015: Derive app-drawer columns from usable width
 
 Target: [SimonSchubert/omarchy-mobile](https://github.com/SimonSchubert/omarchy-mobile).
-Status: `needs_generalization`. Priority: 2. Reviewed October 15, 2026. No
+Status: **Retired** (2026-12-23, maintainer approved; `omarchy-mobile` retired on the Portal). Priority: 2. Reviewed October 15, 2026. No
 generic draft and not submitted.
 
 ## Problem

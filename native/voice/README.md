@@ -21,9 +21,10 @@ Smart Turn v3.2.
     (or returns `503 {"error": "server busy"}` when masked).
   - `POST /v1/audio/speech`, `/v1/audio/vad`, `/v1/audio/turn`, `GET /health`,
     `GET /props`, `GET /v1/models` -> pass through to `voice-lite`.
-- Passing `--mask-cpu-stt` to `install-voice-stt-proxy.py` adds
-  `Tmpfs=/models/voice/stt:ro,size=1M` to the Quadlet drop-in so `voice-lite`
-  skips loading its duplicate ~1 GiB CPU Parakeet model.
+- Passing `--mask-cpu-stt` to `install-voice-stt-proxy.py` bind-mounts an empty
+  read-only directory (`~/.local/share/odin-voice-stt-proxy/empty`) over
+  `/models/voice/stt` in the Quadlet drop-in so `voice-lite` skips loading its
+  duplicate ~1 GiB CPU Parakeet model.
 
 ## Prerequisites
 

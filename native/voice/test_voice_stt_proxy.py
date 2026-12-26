@@ -174,10 +174,10 @@ class LoopbackGuardsTests(unittest.TestCase):
 
         dropin_fallback = installer.render_quadlet_dropin(mask_cpu_stt=False)
         self.assertIn("PublishPort=127.0.0.1:11438:8086", dropin_fallback)
-        self.assertNotIn("Tmpfs=/models/voice/stt", dropin_fallback)
+        self.assertNotIn("/models/voice/stt", dropin_fallback)
 
         dropin_masked = installer.render_quadlet_dropin(mask_cpu_stt=True)
-        self.assertIn("Tmpfs=/models/voice/stt:ro,size=1M", dropin_masked)
+        self.assertIn("Volume=%h/.local/share/odin-voice-stt-proxy/empty:/models/voice/stt:ro", dropin_masked)
 
 
 class ProxyIntegrationTests(unittest.TestCase):

@@ -48,8 +48,8 @@ def render_quadlet_dropin(*, mask_cpu_stt: bool) -> str:
         "PublishPort=127.0.0.1:11438:8086",
     ]
     if mask_cpu_stt:
-        # Mask duplicate CPU Parakeet weights so voice-lite serves Kokoro/VAD/Turn only (~1 GiB RAM saved).
-        lines.append("Tmpfs=/models/voice/stt:ro,size=1M")
+        # Bind an empty read-only dir over /models/voice/stt so voice-lite serves Kokoro/VAD/Turn only (~1 GiB RAM saved).
+        lines.append("Volume=%h/.local/share/odin-voice-stt-proxy/empty:/models/voice/stt:ro")
     return "\n".join(lines) + "\n"
 
 
@@ -118,6 +118,9 @@ def install(*, mask_cpu_stt: bool) -> int:
         atomic_write(hexagon_dropin, ensure_legacy_runtime_line(hexagon_dropin.read_text(encoding="utf-8")), 0o644)
         atomic_write(proxy_bin, proxy_src.read_bytes(), 0o755)
         atomic_write(proxy_unit_dest, unit_src.read_bytes(), 0o644)
+        if mask_cpu_stt:
+            empty_dir = home / ".local/share/odin-voice-stt-proxy/empty"
+            empty_dir.mkdir(parents=True, exist_ok=True, mode=0o755)
         atomic_write(quadlet_dropin, render_quadlet_dropin(mask_cpu_stt=mask_cpu_stt), 0o644)
 
         for key, value in (

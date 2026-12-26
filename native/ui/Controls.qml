@@ -33,9 +33,10 @@ Surface {
     spacing: Theme.Style.spacing.sm
     Repeater {
       model: [ ["Terminal", "terminal"], ["Browser", "browser"], ["Files", "files"],
-        ["Keyboard", "keyboard-show"], ["Voice", "voice-toggle"],
+        ["Keyboard", "keyboard-show"], ["Omavoice", "voice-toggle"],
+        ["Dictation", "dictation-toggle"],
         ["Previous space", "workspace-previous"], ["Next space", "workspace-next"],
-        ["Right-click", "right-click"], ["Speech mode", "voice-mode"] ]
+        ["Right-click", "right-click"] ]
       Ui.Button {
         required property var modelData
         width: (parent.width - parent.spacing * (parent.columns - 1)) / parent.columns
@@ -54,9 +55,12 @@ Surface {
     width: parent.width
     font.pixelSize: Theme.Style.font.bodySmall
     text: "Hold left rear paddle, tap right: Game ↔ OS\n"
+      + "Right rear paddle (OS Mode): toggle dictation\n"
+      + "Back button (Game Mode): toggle on-screen keyboard\n"
       + "OS Mode combines saved mappings and pointer controls.\n"
-      + "Left stick: pointer · right stick: scroll\nA: left-click/drag · B: right-click\nL2: Esc · R2: Enter\nHome: dictation · L1/R1: previous/next desktop\n"
-      + "D-pad and other buttons: saved Gamepad Mapping bindings\n"
-      + "Saved bindings override pointer button defaults."
+      + "Left stick: pointer · right stick: scroll\n"
+      + "A: left-click/drag · B: right-click · L2: Esc · R2: Enter\n"
+      + "L1/R1: previous/next desktop\n"
+      + "Saved Gamepad Mapping bindings override pointer defaults."
   }
 }

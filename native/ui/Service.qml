@@ -12,7 +12,7 @@ Item {
   property bool toastVisible: false
   readonly property var labels: ({game: "Game Mode", os: "OS Mode"})
   readonly property var descriptions: ({game: "Gamepad passes through to games", os: "Mouse + keyboard"})
-  readonly property var panels: ({controls: controls, voice: voice, microphone: microphone,
+  readonly property var panels: ({controls: controls, microphone: microphone,
     "microphone-alsa": alsa, "microphone-processed": processed})
   function open(channel) {
     var panel = panels[channel]
@@ -21,16 +21,16 @@ Item {
     return "ok"
   }
   Controls { id: controls; availableWidth: root.availableWidth; availableHeight: root.availableHeight }
-  Diagnostic { id: voice; channel: "voice"; availableWidth: root.availableWidth; availableHeight: root.availableHeight }
   Diagnostic { id: microphone; channel: "microphone"; availableWidth: root.availableWidth; availableHeight: root.availableHeight }
   Diagnostic { id: alsa; channel: "microphone-alsa"; availableWidth: root.availableWidth; availableHeight: root.availableHeight }
   Diagnostic { id: processed; channel: "microphone-processed"; availableWidth: root.availableWidth; availableHeight: root.availableHeight }
-  // Compact dictation now belongs to the published Luddite Voice OSD plugin.
+  // Voice assistant now belongs to native Omavoice (omarchy-voice).
+  // Dictation OSD belongs to Voxtype's built-in Quickshell OSD (or Luddite Voice OSD until Voxtype 1.4.1+ lands).
   // The agent status overlay and composer live in the separate Bugs plugin.
   Timer {
     interval: 750
     repeat: true
-    running: controls.shown || voice.shown || microphone.shown || alsa.shown || processed.shown
+    running: controls.shown || microphone.shown || alsa.shown || processed.shown
     triggeredOnStart: true
     onTriggered: if (!monitors.running) monitors.running = true
   }

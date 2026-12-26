@@ -42,18 +42,21 @@ phase idle, popup hidden and no pending action or error.
 ## Installing
 
 [native/install-direct-dictation.py](../native/install-direct-dictation.py)
-runs as the desktop user in its session. It installs `odin-dictation` and the
-Hyprland bindings, plus the older Odin Interfaces display
-(`native/controls/dictation.py`, `native/ui/Dictation.qml`, a `voxtype-osd`
-wrapper). It refuses a busy daemon or changed existing assets and backs up
-files under `~/.local/state/odin-direct-dictation/backups/`.
+runs as the desktop user in its session. Updated on 2026-12-26: it installs
+`odin-dictation` and `~/.config/hypr/odin-dictation.lua`, removes the retired
+`voxtype-osd` / `dictation.py` / `Dictation.qml` files, and enables Voxtype's
+built-in Quickshell OSD (`osd.enabled = true`, `osd.frontend = "quickshell"`,
+and `osd.style = "luddite"` when `voxtype info styles` advertises it, shipped in
+Voxtype `v1.4.1`).
 
-Caution: the installer source sets `osd.enabled` to `true` (and turns the
-recording start/stop notifications off). Running it on the current Portal
-would re-enable the retired supervisor display alongside Voice OSD. After any
-rerun, set `osd.enabled` back to `false` while Voxtype is idle and restart
-Voxtype, or adapt the installer first. The Voice OSD migration itself has no
-installer script in this repository.
+[native/odin-dictation](../native/odin-dictation) routes through `Luddite Voice
+OSD` while that plugin is loaded on `voxtype-bin 1.3.2`, and falls through to
+`voxtype record` gated on `[osd] enabled = true` once migrated to Voxtype
+`v1.4.1+`'s built-in Quickshell `luddite` OSD. When upgrading the Portal from
+`voxtype-bin 1.3.2` to `1.4.1+`, add `Environment="VOXTYPE_RUNTIME=legacy"` to
+`~/.config/systemd/user/voxtype.service.d/hexagon.conf` before restarting
+`voxtype.service` so the resident Hexagon `HTP0` `voxtype-gguf-worker` stays
+active (~40x RT) instead of switching to in-process `voxasr` CPU.
 
 ## Accepted
 

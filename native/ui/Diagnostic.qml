@@ -3,11 +3,10 @@ import qs.Commons as Theme
 import qs.Ui as Ui
 Surface {
   id: root
-  property string channel: "voice"
+  property string channel: "microphone"
   property alias backend: backend
-  readonly property bool voice: channel === "voice"
   shown: backend.opened
-  namespace: voice ? "odin-voice" : "odin-microphone-check"
+  namespace: "odin-microphone-check"
   Backend { id: backend; channel: root.channel }
   Row {
     width: parent.width
@@ -23,8 +22,7 @@ Surface {
   }
   Label {
     width: parent.width
-    text: root.voice ? "Stops after 12 seconds. Speech stays on this Portal.\nDictation inserts words into the focused app."
-                     : "Tap Start, then speak while Recording is shown. Stops after 20 seconds.\nInput: " + (backend.meta.input || "")
+    text: "Tap Start, then speak while Recording is shown. Stops after 20 seconds.\nInput: " + (backend.meta.input || "")
   }
   Ui.BorderSurface {
     width: parent.width
@@ -40,28 +38,11 @@ Surface {
     }
   }
   Label { width: parent.width; text: backend.field("meter", "text", "Input level") + " " + backend.field("level", "label", ""); font.pixelSize: Theme.Style.font.caption }
-  Row {
-    visible: root.voice
-    spacing: Theme.Style.spacing.sm
-    Repeater {
-      model: [["Commands", "commands"], ["Dictation", "dictation"]]
-      Ui.Button {
-        required property var modelData
-        text: modelData[0]
-        selected: backend.meta.mode === modelData[1]
-        enabled: backend.meta.busy !== true
-        bordered: true
-        focusable: true
-        foreground: Theme.Color.popups.text
-        onClicked: backend.send(modelData[1])
-      }
-    }
-  }
   Flow {
     width: parent.width
     spacing: Theme.Style.spacing.sm
     Repeater {
-      model: root.voice ? [["listen", "Listen"], ["stop", "Stop"]] : [["start", "Start recording"], ["stop", "Stop and transcribe"], ["play", "Play recording"]]
+      model: [["start", "Start recording"], ["stop", "Stop and transcribe"], ["play", "Play recording"]]
       Ui.Button {
         required property var modelData
         text: backend.field(modelData[0], "label", modelData[1])
@@ -76,6 +57,6 @@ Surface {
     }
   }
   Label { width: parent.width; text: backend.field("play_status", "label", ""); visible: text !== "" }
-  Label { width: parent.width; text: backend.field("result", root.voice ? "label" : "text", ""); font.pixelSize: Theme.Style.font.bodySmall }
+  Label { width: parent.width; text: backend.field("result", "text", ""); font.pixelSize: Theme.Style.font.bodySmall }
   Label { width: parent.width; text: backend.field("saved", "label", ""); visible: text !== ""; font.pixelSize: Theme.Style.font.caption }
 }

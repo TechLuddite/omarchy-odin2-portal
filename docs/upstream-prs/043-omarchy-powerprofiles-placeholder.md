@@ -1,7 +1,7 @@
 # C043: Ignore placeholder-only `power-profiles-daemon` profiles
 
 Target: [omacom/omarchy](https://github.com/omacom/omarchy) (`quattro`)
-Status: Submitted 2026-12-25 as [omacom/omarchy#24739](https://github.com/omacom/omarchy/pull/24739) (`OPEN`, `MERGEABLE`, ready for review, before/after Portal Power panel screenshots attached) from `TechLuddite/omarchy` branch `fix/powerprofiles-ignore-placeholder` (`ba37a01c033c116d82d8afc36a7050041be3547b`, based on `quattro` `b3c771c0d`). All 6 Omarchy CI checks (`i18n-check`, `test (noncomp-1)`, `test (noncomp-2)`, `test (comp)`, `test (exclusive)`, `verify-lockfile`) passed.
+Status: Submitted 2026-12-25 as [omacom/omarchy#24739](https://github.com/omacom/omarchy/pull/24739) (`OPEN`, `MERGEABLE`, ready for review, before/after Portal Power panel screenshots attached) from `TechLuddite/omarchy` branch `fix/powerprofiles-ignore-placeholder` (head `b4bb939499da1344c78913c0a8963b8d46e975a1` over `ba37a01c0`, based on `quattro` `b3c771c0d`).
 
 ## Problem
 
@@ -41,3 +41,8 @@ Automated tests run at `ba37a01c0`:
 Live hardware verification (2026-12-25):
 - Desktop (`CpuDriver: intel_pstate` + `PlatformDriver: placeholder`): patched `bin/omarchy-powerprofiles-list` still outputs `power-saver`, `balanced`, and `performance`.
 - Reference Portal (`odin2`, mainline Linux, `PlatformDriver: placeholder` only): patched `bin/omarchy-powerprofiles-list` outputs empty. Temporary shell overlay confirmed the Power panel hides `POWER PROFILE` and its separator cleanly below `BATTERY SAVER` (`Charge to only 80%`) with balanced padding and no clipping. Stock Portal shell was restored with `omarchy-restart-shell` and verified with `omarchy-shell shell ping`.
+
+## Review follow-up, 2026-12-25
+
+- Independent contributor verification (`a-polle` on `#24739`): tested `ba37a01c0` across five Intel machines (`Macmini5,2` and `Macmini6,1` placeholder-only filtered to empty, Huawei MateBook 14 and `Macmini8,1` mixed `intel_pstate` plus `placeholder` kept all three profiles, `MacBookAir5,1` with `power-profiles-daemon` masked returned empty output), plus `powerprofiles-set-test.sh`, `power-test.sh`, and `./test/headless` with no QML warnings or errors.
+- Greptile Review (`4/5`, 1 P2 finding): flagged that a failed `powerprofilesctl list` lookup during `omarchy-powerprofiles-monitor` startup returned `0` via `tac` and `mapfile`, preventing retries. Fixed in `b4bb93949` by setting `pipefail` and buffering `powerprofilesctl list` in `bin/omarchy-powerprofiles-list`, checking exit status in `bin/omarchy-powerprofiles-set`, gating `profilesLoaded = true` on `exitCode === 0` in `Panel.qml`, and adding failure-propagation checks in `powerprofiles-set-test.sh`. Re-verified on all 5 Omarchy test suites plus live desktop (`exit=0`, 3 profiles) and live Portal (`exit=0`, empty).

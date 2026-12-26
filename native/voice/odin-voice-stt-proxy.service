@@ -1,0 +1,16 @@
+[Unit]
+Description=Odin 2 Portal Omavoice STT proxy (Hexagon NPU via Voxtype API + voice-lite TTS/VAD/Turn)
+PartOf=graphical-session.target
+After=voxtype.service omarchy-agent-local-model-parakeet-kokoro-voice.service
+Wants=voxtype.service omarchy-agent-local-model-parakeet-kokoro-voice.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/odin-voice-stt-proxy --host 127.0.0.1 --port 11436 --voice-lite http://127.0.0.1:11438 --voxtype-api http://127.0.0.1:8573 --api-key-file %h/.config/omarchy/agent-local/key --voxtype-key-file %h/.config/voxtype/api-key
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=graphical-session.target

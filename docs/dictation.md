@@ -247,3 +247,29 @@ upstream credits in [the project ledger](../CREDITS.md).
   word replacement rules active. Upstream worker and graceful-EOF shutdown fixes
   are tracked on `TechLuddite/voxtype#1` (`feat/hexagon-npu`, `4a0acd36`,
   [C042](upstream-prs/042-voxtype-aarch64-vulkan-and-hexagon.md)).
+
+## Record, 2026-12-26
+
+- Upgraded the Portal to PGP-verified `voxtype-bin 1.4.1-1` (`VOXTYPE_VARIANTS=onnx`
+  built from AUR `voxtype-bin 1.4.1-1`, pre-upgrade Snapper root snapshot `#4`,
+  config backup `~/.local/state/voxtype-1.4.1-upgrade/20261226T200938Z/`).
+  `/usr/bin/voxtype` remains linked to `/usr/lib/voxtype/voxtype-onnx`.
+- Added `Environment="VOXTYPE_RUNTIME=legacy"` to
+  `~/.config/systemd/user/voxtype.service.d/hexagon.conf` so `voxtype 1.4.1`
+  retains the resident 40x Hexagon `HTP0` `voxtype-gguf-worker`
+  (`parakeet-ultra-Q8_0.gguf`, `705.8 MiB` in `HTP0`, loads in `0.20 s`).
+- Switched from the retired `io.github.techluddite.voice-osd` plugin (disabled
+  in `~/.config/omarchy/shell.json`) to Voxtype `1.4.1`'s built-in Quickshell
+  `luddite` OSD (`[osd] enabled = true, frontend = "quickshell", style = "luddite"`).
+- Deployed `native/voice/install-voice-stt-proxy.py --mask-cpu-stt` (backup
+  `~/.local/state/odin-voice-stt-proxy/20261226T201100Z/`): enabled Voxtype's
+  loopback `[api]` (`127.0.0.1:8573`, `0600` Bearer key), moved `voice-lite` to
+  `127.0.0.1:11438` with an empty read-only bind mount over `/models/voice/stt`,
+  and started `odin-voice-stt-proxy.service` on `127.0.0.1:11436`.
+- Verified live on `odin2` (synthetic round-trip, no microphone opened):
+  `voice-lite` container RAM dropped from `2.155 GB` to `447.9 MB` (`~1.71 GB`
+  saved, `0.787 s` load), `omarchy-voice doctor` reports `READY`, and a `3.30 s`
+  Kokoro-synthesized WAV (`"Hello from the Odin Portal Hexagon NPU."`) routed
+  through `127.0.0.1:11436/v1/audio/transcriptions` -> Voxtype `[api]` ->
+  Hexagon `HTP0` transcribed verbatim in `0.25 s` (`271.32 ms` end-to-end HTTP,
+  `"stt_backend": "voxtype-hexagon"`).

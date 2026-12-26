@@ -733,6 +733,31 @@
       "disposition": "retain-portal-integration"
     },
     {
+      "path": "native/voice/README.md",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/voice/install-voice-stt-proxy.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/voice/odin-voice-stt-proxy",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/voice/odin-voice-stt-proxy.service",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
+      "path": "native/voice/test_voice_stt_proxy.py",
+      "current_owner": "W4",
+      "disposition": "retain-portal-integration"
+    },
+    {
       "path": "plugins/controller-control",
       "current_owner": "W3",
       "disposition": "retain-pinned-submodule",

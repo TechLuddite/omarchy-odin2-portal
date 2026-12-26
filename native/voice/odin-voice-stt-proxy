@@ -1,0 +1,506 @@
+#!/usr/bin/env python3
+"""Loopback Omavoice proxy routing STT to Voxtype's Hexagon NPU [api].
+
+Sits on Omavoice's voice-lite port (127.0.0.1:11436) while a Quadlet drop-in
+moves voice-lite (Kokoro TTS + Silero VAD + Smart Turn) to 127.0.0.1:11438.
+
+- POST /v1/audio/transcriptions -> wraps raw PCM as WAV multipart and forwards
+  to Voxtype v1.4.1+ [api] (127.0.0.1:8573, backed by the resident 40x Hexagon
+  HTP0 Parakeet worker). Falls back to voice-lite if Voxtype returns 503
+  (active dictation/meeting) or is unreachable.
+- GET /props -> proxies voice-lite /props and advertises STT availability even
+  when voice-lite's duplicate CPU Parakeet is masked to save ~1 GiB RAM.
+- All other routes (/v1/audio/speech, /v1/audio/vad, /v1/audio/turn, /health,
+  /v1/models) -> direct keep-alive pass-through to voice-lite.
+"""
+from __future__ import annotations
+
+import argparse
+import hmac
+import http.client
+import http.server
+import io
+import ipaddress
+import json
+from pathlib import Path
+import re
+import signal
+import socket
+import sys
+import threading
+import time
+import urllib.parse
+import uuid
+import wave
+
+DEFAULT_SAMPLE_RATE = 16000
+MAX_AUDIO_BYTES = 16 << 20
+MAX_JSON_BYTES = 1 << 20
+MAX_CONNECTIONS = 32
+HEADER_TIMEOUT_SECS = 5.0
+BODY_TIMEOUT_SECS = 30.0
+UPSTREAM_TIMEOUT_SECS = 30.0
+VAD_TIMEOUT_SECS = 5.0
+
+
+def is_loopback_host(host: str) -> bool:
+    cleaned = (host or "").strip().strip("[]").lower()
+    if cleaned == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(cleaned).is_loopback
+    except ValueError:
+        return False
+
+
+def parse_loopback_url(url: str, label: str) -> tuple[str, int, str]:
+    parsed = urllib.parse.urlsplit(url.strip().rstrip("/"))
+    if parsed.scheme != "http" or not parsed.hostname or parsed.port is None:
+        raise ValueError(f"{label} must be an http:// loopback URL with an explicit port")
+    if not is_loopback_host(parsed.hostname):
+        raise ValueError(f"{label} must point to a loopback address, got {parsed.hostname!r}")
+    return parsed.hostname, parsed.port, parsed.path.rstrip("/")
+
+
+def read_key(path: str, *, required: bool) -> str:
+    if not path:
+        if required:
+            raise ValueError("API key file is required")
+        return ""
+    file_path = Path(path).expanduser()
+    try:
+        value = file_path.read_text(encoding="utf-8").strip()
+    except OSError as exc:
+        if required:
+            raise ValueError(f"Cannot read API key file {file_path}: {exc}") from exc
+        return ""
+    if required and not value:
+        raise ValueError(f"API key file {file_path} is empty")
+    return value
+
+
+def extract_multipart_file(body: bytes, content_type: str) -> bytes | None:
+    match = re.search(r'boundary=(?:"([^"]+)"|([^;\s]+))', content_type, re.IGNORECASE)
+    if not match:
+        return None
+    boundary = (match.group(1) or match.group(2)).encode("latin-1")
+    delimiter = b"--" + boundary
+    for part in body.split(delimiter)[1:]:
+        if part.startswith(b"--"):
+            break
+        if part.startswith(b"\r\n"):
+            part = part[2:]
+        header_blob, sep, content = part.partition(b"\r\n\r\n")
+        if not sep:
+            continue
+        if content.endswith(b"\r\n"):
+            content = content[:-2]
+        headers_text = header_blob.decode("latin-1", errors="replace")
+        if re.search(r'Content-Disposition:[^\r\n]*\bname="file"', headers_text, re.IGNORECASE):
+            return content
+    return None
+
+
+def pcm_s16_to_wav(pcm: bytes, sample_rate: int = DEFAULT_SAMPLE_RATE) -> bytes:
+    if len(pcm) >= 12 and pcm[:4] == b"RIFF" and pcm[8:12] == b"WAVE":
+        return pcm
+    even = len(pcm) - (len(pcm) % 2)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(max(8000, min(48000, int(sample_rate))))
+        wf.writeframes(pcm[:even])
+    return buf.getvalue()
+
+
+def build_multipart_wav(wav_bytes: bytes, *, model: str = "whisper-1", language: str = "") -> tuple[bytes, str]:
+    boundary = f"odin-voice-{uuid.uuid4().hex}"
+    parts: list[bytes] = []
+
+    def add_field(name: str, value: str) -> None:
+        parts.append(
+            f"--{boundary}\r\n"
+            f'Content-Disposition: form-data; name="{name}"\r\n\r\n'
+            f"{value}\r\n".encode("utf-8")
+        )
+
+    add_field("model", model)
+    add_field("response_format", "json")
+    if language:
+        add_field("language", language)
+
+    parts.append(
+        (
+            f"--{boundary}\r\n"
+            f'Content-Disposition: form-data; name="file"; filename="audio.wav"\r\n'
+            f"Content-Type: audio/wav\r\n\r\n"
+        ).encode("utf-8")
+        + wav_bytes
+        + b"\r\n"
+    )
+    parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+    return b"".join(parts), f"multipart/form-data; boundary={boundary}"
+
+
+def http_request(
+    host: str,
+    port: int,
+    method: str,
+    path: str,
+    *,
+    body: bytes | None = None,
+    headers: dict[str, str] | None = None,
+    timeout: float = UPSTREAM_TIMEOUT_SECS,
+) -> tuple[int, dict[str, str], bytes]:
+    conn = http.client.HTTPConnection(host, port, timeout=timeout)
+    try:
+        conn.connect()
+        if conn.sock is not None:
+            try:
+                conn.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            except OSError:
+                pass
+        req_headers = {"Host": f"{host}:{port}", "Connection": "close"}
+        if headers:
+            req_headers.update(headers)
+        conn.request(method, path, body=body, headers=req_headers)
+        resp = conn.getresponse()
+        data = resp.read()
+        resp_headers = {k.lower(): v for k, v in resp.getheaders()}
+        return resp.status, resp_headers, data
+    finally:
+        conn.close()
+
+
+class ProxyConfig:
+    def __init__(
+        self,
+        *,
+        voice_lite: tuple[str, int, str],
+        voxtype_api: tuple[str, int, str],
+        voice_key: str,
+        voxtype_key: str = "",
+        voxtype_model: str = "whisper-1",
+    ) -> None:
+        self.voice_lite = voice_lite
+        self.voxtype_api = voxtype_api
+        self.voice_key = voice_key
+        self.expected_auth = f"Bearer {voice_key}".encode("utf-8")
+        self.voxtype_key = voxtype_key
+        self.voxtype_model = voxtype_model
+
+
+def make_handler(config: ProxyConfig):
+    class Handler(http.server.BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+        disable_nagle_algorithm = True
+        timeout = HEADER_TIMEOUT_SECS
+
+        def log_message(self, fmt, *args):
+            pass
+
+        def _authorized(self) -> bool:
+            header = str(self.headers.get("Authorization") or "").encode("utf-8")
+            return hmac.compare_digest(header, config.expected_auth)
+
+        def _send(
+            self,
+            code: int,
+            body: bytes,
+            content_type: str = "application/json",
+            extra_headers: dict[str, str] | None = None,
+        ) -> None:
+            keep_alive = code < 400 and str(self.headers.get("Connection") or "").lower() != "close"
+            self.send_response(code)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Connection", "keep-alive" if keep_alive else "close")
+            if extra_headers:
+                for key, value in extra_headers.items():
+                    self.send_header(key, value)
+            self.end_headers()
+            if body:
+                self.wfile.write(body)
+            if not keep_alive:
+                self.close_connection = True
+
+        def _send_json(self, code: int, payload: dict) -> None:
+            self._send(code, json.dumps(payload).encode("utf-8"), "application/json")
+
+        def _read_body(self, limit: int) -> bytes | None:
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return None
+            if length < 0 or length > limit:
+                return None
+            if length == 0:
+                return b""
+            deadline = time.monotonic() + BODY_TIMEOUT_SECS
+            chunks: list[bytes] = []
+            remaining = length
+            try:
+                while remaining > 0:
+                    left = deadline - time.monotonic()
+                    if left <= 0:
+                        raise TimeoutError("request body deadline exceeded")
+                    self.connection.settimeout(min(left, HEADER_TIMEOUT_SECS))
+                    chunk = self.rfile.read(min(remaining, 65536))
+                    if not chunk:
+                        return None
+                    chunks.append(chunk)
+                    remaining -= len(chunk)
+            finally:
+                try:
+                    self.connection.settimeout(HEADER_TIMEOUT_SECS)
+                except OSError:
+                    pass
+            return b"".join(chunks)
+
+        def _forward_voice_lite(
+            self,
+            method: str,
+            raw_path: str,
+            body: bytes | None = None,
+            *,
+            extra_headers: dict[str, str] | None = None,
+            timeout: float = UPSTREAM_TIMEOUT_SECS,
+        ) -> tuple[int, dict[str, str], bytes]:
+            host, port, prefix = config.voice_lite
+            headers = {"Authorization": f"Bearer {config.voice_key}"}
+            if extra_headers:
+                headers.update(extra_headers)
+            return http_request(host, port, method, f"{prefix}{raw_path}", body=body, headers=headers, timeout=timeout)
+
+        def _proxy_passthrough(self, method: str, body: bytes | None = None, *, timeout: float = UPSTREAM_TIMEOUT_SECS) -> None:
+            forward_headers: dict[str, str] = {}
+            for name in ("Content-Type", "X-Voice-Session"):
+                value = self.headers.get(name)
+                if value:
+                    forward_headers[name] = value
+            try:
+                status, resp_headers, data = self._forward_voice_lite(
+                    method, self.path, body=body, extra_headers=forward_headers, timeout=timeout
+                )
+            except (http.client.HTTPException, OSError) as exc:
+                return self._send_json(502, {"error": f"voice-lite unavailable: {exc}"})
+            extra = {}
+            for header in ("x-sample-rate", "x-elapsed-ms"):
+                if header in resp_headers:
+                    extra[header.title()] = resp_headers[header]
+            self._send(status, data, resp_headers.get("content-type", "application/json"), extra)
+
+        def do_GET(self):
+            if not self._authorized():
+                return self._send_json(401, {"error": "unauthorized"})
+            path = urllib.parse.urlsplit(self.path).path
+            if path == "/props":
+                try:
+                    status, resp_headers, data = self._forward_voice_lite("GET", self.path, timeout=5.0)
+                except (http.client.HTTPException, OSError) as exc:
+                    return self._send_json(502, {"error": f"voice-lite unavailable: {exc}"})
+                if status == 200:
+                    try:
+                        props = json.loads(data.decode("utf-8"))
+                        if isinstance(props, dict):
+                            models = props.setdefault("models", {})
+                            if isinstance(models, dict) and not models.get("stt"):
+                                models["stt"] = ["voxtype-hexagon-api"]
+                            props["stt_proxy"] = "voxtype-api"
+                            return self._send_json(200, props)
+                    except ValueError:
+                        pass
+                return self._send(status, data, resp_headers.get("content-type", "application/json"))
+            if path in ("/health", "/v1/models"):
+                return self._proxy_passthrough("GET", timeout=5.0)
+            return self._send_json(404, {"error": "not found"})
+
+        def do_POST(self):
+            if not self._authorized():
+                return self._send_json(401, {"error": "unauthorized"})
+            parsed = urllib.parse.urlsplit(self.path)
+            path = parsed.path
+            if path == "/v1/audio/transcriptions":
+                return self._handle_transcriptions(parsed.query)
+            if path == "/v1/audio/speech":
+                body = self._read_body(MAX_JSON_BYTES)
+                if body is None:
+                    return self._send_json(400, {"error": "invalid body"})
+                return self._proxy_passthrough("POST", body=body, timeout=UPSTREAM_TIMEOUT_SECS)
+            if path in ("/v1/audio/vad", "/v1/audio/turn"):
+                body = self._read_body(MAX_AUDIO_BYTES)
+                if body is None:
+                    return self._send_json(400, {"error": "invalid body"})
+                return self._proxy_passthrough("POST", body=body, timeout=VAD_TIMEOUT_SECS)
+            return self._send_json(404, {"error": "not found"})
+
+        def _handle_transcriptions(self, raw_query: str) -> None:
+            try:
+                raw = self._read_body(MAX_AUDIO_BYTES)
+            except TimeoutError:
+                return self._send_json(408, {"error": "request timeout"})
+            if raw is None:
+                return self._send_json(400, {"error": "invalid or oversized audio body"})
+            query = urllib.parse.parse_qs(raw_query)
+            try:
+                sample_rate = int((query.get("sample_rate") or [DEFAULT_SAMPLE_RATE])[0])
+            except ValueError:
+                return self._send_json(400, {"error": "invalid sample_rate"})
+            language = str((query.get("language") or [""])[0]).strip()
+
+            ctype = str(self.headers.get("Content-Type") or "")
+            audio_payload = raw
+            if "multipart/form-data" in ctype.lower():
+                extracted = extract_multipart_file(raw, ctype)
+                if extracted is None:
+                    return self._send_json(400, {"error": "missing 'file' part in multipart upload"})
+                audio_payload = extracted
+            if not audio_payload:
+                return self._send_json(200, {"text": "", "elapsed_ms": 0.0, "stt_backend": "voxtype-hexagon"})
+
+            wav_bytes = pcm_s16_to_wav(audio_payload, sample_rate=sample_rate)
+            multipart_body, multipart_ctype = build_multipart_wav(
+                wav_bytes, model=config.voxtype_model, language=language
+            )
+
+            vox_headers = {"Content-Type": multipart_ctype}
+            if config.voxtype_key:
+                vox_headers["Authorization"] = f"Bearer {config.voxtype_key}"
+            vox_host, vox_port, vox_prefix = config.voxtype_api
+            vox_path = f"{vox_prefix}/v1/audio/transcriptions" if not vox_prefix.endswith("/v1") else f"{vox_prefix}/audio/transcriptions"
+
+            t0 = time.monotonic()
+            try:
+                status, _, data = http_request(
+                    vox_host,
+                    vox_port,
+                    "POST",
+                    vox_path,
+                    body=multipart_body,
+                    headers=vox_headers,
+                    timeout=UPSTREAM_TIMEOUT_SECS,
+                )
+            except (http.client.HTTPException, OSError):
+                status, data = 503, b""
+
+            if status == 200:
+                elapsed_ms = round((time.monotonic() - t0) * 1000.0, 2)
+                try:
+                    payload = json.loads(data.decode("utf-8", errors="replace"))
+                    text = str(payload.get("text", "")).strip()
+                    result = {"text": text, "elapsed_ms": elapsed_ms, "stt_backend": "voxtype-hexagon"}
+                    if isinstance(payload.get("language"), str) and payload["language"]:
+                        result["language"] = payload["language"]
+                    return self._send_json(200, result)
+                except ValueError:
+                    return self._send_json(200, {"text": data.decode("utf-8", errors="replace").strip(), "elapsed_ms": elapsed_ms, "stt_backend": "voxtype-hexagon"})
+
+            # Fallback to voice-lite CPU STT when Voxtype is busy (503) or unreachable.
+            if status in (429, 500, 502, 503, 504):
+                fallback_headers = {"Content-Type": ctype or "application/octet-stream"}
+                try:
+                    fb_status, fb_headers, fb_data = self._forward_voice_lite(
+                        "POST", self.path, body=raw, extra_headers=fallback_headers, timeout=UPSTREAM_TIMEOUT_SECS
+                    )
+                except (http.client.HTTPException, OSError):
+                    return self._send_json(503, {"error": "server busy"})
+                if fb_status == 503:
+                    # Normalize "stt model not loaded" to Omavoice's recognized VoiceServerBusy payload.
+                    return self._send_json(503, {"error": "server busy"})
+                return self._send(fb_status, fb_data, fb_headers.get("content-type", "application/json"))
+
+            # Propagate client validation errors (400/413/415) directly.
+            return self._send(status, data, "application/json")
+
+    return Handler
+
+
+class ProxyHTTPServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+    request_queue_size = MAX_CONNECTIONS
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._slots = threading.BoundedSemaphore(MAX_CONNECTIONS)
+
+    def process_request(self, request, client_address):
+        if not self._slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self._slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._slots.release()
+
+
+def run_health_check(url: str, key_file: str) -> int:
+    try:
+        host, port, prefix = parse_loopback_url(url, "health-check URL")
+        key = read_key(key_file, required=True)
+        path = prefix or "/health"
+        status, _, _ = http_request(host, port, "GET", path, headers={"Authorization": f"Bearer {key}"}, timeout=5.0)
+        return 0 if status == 200 else 1
+    except (ValueError, http.client.HTTPException, OSError):
+        return 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=11436)
+    parser.add_argument("--voice-lite", default="http://127.0.0.1:11438")
+    parser.add_argument("--voxtype-api", default="http://127.0.0.1:8573")
+    parser.add_argument("--api-key-file", default=str(Path.home() / ".config/omarchy/agent-local/key"))
+    parser.add_argument("--voxtype-key-file", default=str(Path.home() / ".config/voxtype/api-key"))
+    parser.add_argument("--voxtype-model", default="whisper-1")
+    parser.add_argument("--health-check", nargs="?", const="http://127.0.0.1:11436/health", default=None)
+    args = parser.parse_args(argv)
+
+    if args.health_check is not None:
+        return run_health_check(args.health_check, args.api_key_file)
+
+    if not is_loopback_host(args.host):
+        raise SystemExit(f"Refusing non-loopback listen host: {args.host!r}")
+
+    voice_lite = parse_loopback_url(args.voice_lite, "--voice-lite")
+    voxtype_api = parse_loopback_url(args.voxtype_api, "--voxtype-api")
+    voice_key = read_key(args.api_key_file, required=True)
+    voxtype_key = read_key(args.voxtype_key_file, required=False)
+
+    cfg = ProxyConfig(
+        voice_lite=voice_lite,
+        voxtype_api=voxtype_api,
+        voice_key=voice_key,
+        voxtype_key=voxtype_key,
+        voxtype_model=args.voxtype_model,
+    )
+    server = ProxyHTTPServer((args.host, args.port), make_handler(cfg))
+
+    def stop(*_):
+        threading.Thread(target=server.shutdown, daemon=True).start()
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    print(
+        f"odin-voice-stt-proxy: listening on http://{args.host}:{args.port} "
+        f"(stt=http://{voxtype_api[0]}:{voxtype_api[1]}, voice-lite=http://{voice_lite[0]}:{voice_lite[1]})",
+        flush=True,
+    )
+    try:
+        server.serve_forever()
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

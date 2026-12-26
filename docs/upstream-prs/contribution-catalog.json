@@ -752,8 +752,8 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07 and running daily since. Rebased onto v7.4 as TechLuddite/linux upstream/portal-touch-orientation-v3 (74305cdf6e0e) with Fixes 0398b1a6d1fa and Cc: stable@vger.kernel.org; DTB compiled cleanly with dtc and decompiled back, checkpatch --strict reported 0 warnings and only missing Signed-off-by, and git send-email --dry-run passed.",
-      "freshness": "Submitted 2026-12-25 (2026-12-26 01:07 UTC) from TechLuddite/linux upstream/portal-touch-orientation-v3-signed (95bed82c618c on v7.4) with Fixes 0398b1a6d1fa and Cc: stable@vger.kernel.org. Verified live on linux-arm-msm: https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/.",
-      "next_action": "Await maintainer review on https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/.",
+      "freshness": "Submitted 2026-12-25 (2026-12-26 01:07 UTC) from TechLuddite/linux upstream/portal-touch-orientation-v3-signed (95bed82c618c on v7.4) with Fixes 0398b1a6d1fa and Cc: stable@vger.kernel.org. Verified live on linux-arm-msm: https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/. Aaron Kling replied 2026-12-26 02:44 UTC explaining AOSP inputflinger vs drm_hwcomposer, asking maintainers for the expected DT standard, and noting any change should be consistent across all QCS8550 AYN and Retroid Pocket boards.",
+      "next_action": "Await DT/Qualcomm maintainer ruling on https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/ before expanding to other AYN/Retroid QCS8550 boards or replying.",
       "last_checked_on": "2026-12-25"
     },
     {
@@ -864,7 +864,7 @@
       "target": "Linux Qualcomm device trees",
       "record": "docs/upstream-prs/038-kernel-portal-fan-thermal-zones.md",
       "recorded_historical_status": "patch on fork 2026-12-06",
-      "catalog_status": "partially_resolved_mainline_patch_on_fork",
+      "catalog_status": "submitted_open",
       "public_prs": [
         {
           "repository": "TechLuddite/linux",
@@ -878,9 +878,9 @@
         }
       ],
       "patch_exports": [],
-      "evidence": "Mainline GPU cooling-map fix c5d3d3592101 on TechLuddite/linux upstream/ayntec-gpuss-cooling-map-v1 (v7.4, Fixes: 60df2a3676cd, Cc: stable) renames qcs8550-ayntec-common.dtsi gpuss-0-thermal fan maps to map-active0..7; verified by before/after dtc compile+decompile across all 5 boards (odin2mini, odin2portal, thor, retroidpocket-nova, retroidpocket-rp6: 8->9 maps, 0->1 <&gpu> binding in map0), checkpatch --strict (0 warnings, only missing Signed-off-by), and git send-email --dry-run. Portal carry patch 901f3ffb03ec on portal/v7.4-rc4-clean-q6apm-v8-fan remains installed on the Portal.",
-      "freshness": "Staged and verified 2026-12-25 on TechLuddite/linux upstream/ayntec-gpuss-cooling-map-v1 (c5d3d3592101 on v7.4); zero lore overlap and gpuss-0-thermal untouched in master and qcom/for-next.",
-      "next_action": "Maintainer adds Signed-off-by and sends c5d3d3592101 via git send-email --suppress-cc=bodycc to linux-arm-msm, devicetree, and linux-kernel. Keep pwm-fan detachment (901f3ffb03ec) as a local Portal carry patch.",
+      "evidence": "Mainline GPU cooling-map fix 70bb5b44c60a (signed copy of c5d3d3592101) on TechLuddite/linux upstream/ayntec-gpuss-cooling-map-v1-signed (v7.4, Fixes: 60df2a3676cd, Cc: stable) renames qcs8550-ayntec-common.dtsi gpuss-0-thermal fan maps to map-active0..7; verified by before/after dtc compile+decompile across all 5 boards (odin2mini, odin2portal, thor, retroidpocket-nova, retroidpocket-rp6: 8->9 maps, 0->1 <&gpu> binding in map0) and checkpatch --strict. Portal carry patch 901f3ffb03ec on portal/v7.4-rc4-clean-q6apm-v8-fan remains installed on the Portal.",
+      "freshness": "Submitted 2026-12-25 (2026-12-26 07:17 UTC) from TechLuddite/linux upstream/ayntec-gpuss-cooling-map-v1-signed (70bb5b44c60a on v7.4). Verified live on linux-arm-msm: https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026C30959A93567A65D3C80A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/.",
+      "next_action": "Await maintainer review on https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026C30959A93567A65D3C80A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/. Keep pwm-fan detachment (901f3ffb03ec) as a local Portal carry patch.",
       "last_checked_on": "2026-12-25"
     },
     {
@@ -1231,7 +1231,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-25T20:24:00-08:00",
+  "last_refreshed_at": "2026-12-25T23:20:00-08:00",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

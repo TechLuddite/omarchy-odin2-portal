@@ -1,7 +1,7 @@
 # C038: Portal device tree `pwm-fan` detachment from kernel thermal zones (`H8`)
 
 Target: Linux Qualcomm device trees (`arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi` upstream; `qcs8550-ayntec-odin2portal.dts` local carry).
-Status: Mainline GPU cooling-map fix staged and verified on 2026-12-25 as `TechLuddite/linux` branch `upstream/ayntec-gpuss-cooling-map-v1` (`c5d3d3592101` on `v7.4`, unsigned, ready for maintainer `Signed-off-by` and `git send-email`). Portal `pwm-fan` detachment (`901f3ffb03ec` on `portal/v7.4-rc4-clean-q6apm-v8-fan`, reviewed in closed [fork PR #1](https://github.com/TechLuddite/linux/pull/1) so `44d4158f1758` stays pinned for rollback) remains a local Portal carry patch; ROCKNIX half resolved by [PR #3708](https://github.com/ROCKNIX/distribution/pull/3708).
+Status: Mainline GPU cooling-map fix **submitted** `2026-12-25` (`2026-12-26 07:17 UTC`) via `git send-email` to `linux-arm-msm`, `devicetree`, and `linux-kernel` from `TechLuddite/linux` branch `upstream/ayntec-gpuss-cooling-map-v1-signed` (`70bb5b44c60a`, signed copy of `c5d3d3592101` on `v7.4`, `Fixes: 60df2a3676cd`, `Cc: stable@vger.kernel.org`). Live thread: <https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026C30959A93567A65D3C80A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/>. Portal `pwm-fan` detachment (`901f3ffb03ec` on `portal/v7.4-rc4-clean-q6apm-v8-fan`, reviewed in closed [fork PR #1](https://github.com/TechLuddite/linux/pull/1) so `44d4158f1758` stays pinned for rollback) remains a local Portal carry patch; ROCKNIX half resolved by [PR #3708](https://github.com/ROCKNIX/distribution/pull/3708).
 
 ## Problem
 
@@ -44,6 +44,11 @@ Split the genuine upstream bug out of the Portal carry patch onto `TechLuddite/l
   - Overlap check on `lore.kernel.org/all/` (`2026-12-25`), `master`, `qcom/arm64-for-7.5`, and `qcom/for-next`: zero competing patches, applies cleanly (`gpuss-0-thermal` untouched between `v7.4` and `qcom/for-next`).
   - `git send-email --dry-run --suppress-cc=bodycc`: `Result: OK`.
 
+## Submission, 2026-12-25 (`70bb5b44c60a`)
+
+- Maintainer added `Signed-off-by: Perry Dale <techluddite@outlook.com>` on `TechLuddite/linux` branch `upstream/ayntec-gpuss-cooling-map-v1-signed` (`70bb5b44c60a`) and sent via `git send-email --suppress-cc=bodycc` at `2026-12-26 07:17 UTC`.
+- Verified live on `linux-arm-msm` with literal tabs intact, `stable@vger.kernel.org` kept in the patch tag only, and all `To:`/`Cc:` recipients intact: <https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026C30959A93567A65D3C80A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/>.
+
 ## Next steps
 
-Maintainer adds `Signed-off-by` to a signed copy of `upstream/ayntec-gpuss-cooling-map-v1` (`c5d3d3592101`) and sends to `linux-arm-msm`, `devicetree`, and `linux-kernel` (with `To:` Bjorn Andersson and Konrad Dybcio, `Cc:` Abel Vesa, Rob Herring, Krzysztof Kozlowski, Conor Dooley, Teguh Sobirin, and Aaron Kling). Keep `pwm-fan` detachment as a Portal carry patch.
+Await maintainer review on the `linux-arm-msm` thread. Keep `pwm-fan` detachment (`901f3ffb03ec`) as a Portal carry patch.

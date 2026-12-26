@@ -136,4 +136,4 @@ Hyprland touch calibration.
   `git send-email --suppress-cc=bodycc` at `2026-12-26 01:07 UTC`.
 - Verified live on `linux-arm-msm` with literal tabs intact and `stable@vger.kernel.org` kept in the patch tag only:
   <https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/>.
-- Awaiting maintainer review.
+- **Reply from Aaron Kling (`2026-12-26 02:44 UTC`, Message-ID `CALHNRZ_hCwY8NghvQPmmfau+jHMVbL82Hqu5Gej9jdT+qcNOXw@mail.gmail.com`):** Explained that the DT was developed against AOSP (`drm_hwcomposer` reads panel `rotation` while `inputflinger` only uses input UAPI), asked the maintainers what the expected kernel DT standard is (touch relying on panel config vs standalone), and noted that if changed it should be applied consistently across all QCS8550 AYN and Retroid Pocket devices he submitted. Awaiting DT/Qualcomm maintainer guidance.

@@ -986,7 +986,7 @@
       "title": "Ignore placeholder-only power-profiles-daemon profiles",
       "target": "omacom/omarchy",
       "record": "docs/upstream-prs/043-omarchy-powerprofiles-placeholder.md",
-      "recorded_historical_status": "draft PR submitted 2026-12-25",
+      "recorded_historical_status": "submitted 2026-12-25",
       "catalog_status": "submitted_open",
       "public_prs": [
         {
@@ -994,7 +994,7 @@
           "number": 24739,
           "title": "Ignore placeholder-only power-profiles-daemon profiles",
           "state": "OPEN",
-          "draft": true,
+          "draft": false,
           "merged": false,
           "merged_at": null,
           "checked_on": "2026-12-25"
@@ -1002,8 +1002,8 @@
       ],
       "patch_exports": [],
       "evidence": "Commit ba37a01c0 on TechLuddite/omarchy fix/powerprofiles-ignore-placeholder (based on quattro b3c771c0d) passes powerprofiles-set-test.sh (20/20), power-test.sh (58/58), power-present-test.sh (3/3), battery-test.sh (43/43), ./test/cli, qmllint-test.sh (165 QML files), and qml-text-format-test.sh. Live hardware verified on desktop (CpuDriver: intel_pstate + PlatformDriver: placeholder still lists all 3 profiles) and on Portal (PlatformDriver: placeholder only outputs empty and hides the Power panel profile picker cleanly below Battery Saver).",
-      "freshness": "Submitted 2026-12-25 as Draft PR omacom/omarchy#24739; overlap checked against #23267 and #23807.",
-      "next_action": "Attach before/after Portal Power panel screenshots to omacom/omarchy#24739 and mark ready for review.",
+      "freshness": "Submitted 2026-12-25 as omacom/omarchy#24739 (OPEN, MERGEABLE, ready for review, 6/6 CI checks passing, before/after Portal screenshots attached); overlap checked against #23267 and #23807.",
+      "next_action": "Await upstream review on omacom/omarchy#24739.",
       "last_checked_on": "2026-12-25"
     }
   ],
@@ -1231,7 +1231,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-25T17:35:00-08:00",
+  "last_refreshed_at": "2026-12-25T18:49:00-08:00",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

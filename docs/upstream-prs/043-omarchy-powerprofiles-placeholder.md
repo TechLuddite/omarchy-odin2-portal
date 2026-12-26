@@ -1,7 +1,7 @@
 # C043: Ignore placeholder-only `power-profiles-daemon` profiles
 
 Target: [omacom/omarchy](https://github.com/omacom/omarchy) (`quattro`)
-Status: Draft PR submitted 2026-12-25 as [omacom/omarchy#24739](https://github.com/omacom/omarchy/pull/24739) from `TechLuddite/omarchy` branch `fix/powerprofiles-ignore-placeholder` (`ba37a01c033c116d82d8afc36a7050041be3547b`, based on `quattro` `b3c771c0d`). Pending upload of before/after Portal Power panel screenshots into the PR's `## Screenshots` section before marking ready for review.
+Status: Submitted 2026-12-25 as [omacom/omarchy#24739](https://github.com/omacom/omarchy/pull/24739) (`OPEN`, `MERGEABLE`, ready for review, before/after Portal Power panel screenshots attached) from `TechLuddite/omarchy` branch `fix/powerprofiles-ignore-placeholder` (`ba37a01c033c116d82d8afc36a7050041be3547b`, based on `quattro` `b3c771c0d`). All 6 Omarchy CI checks (`i18n-check`, `test (noncomp-1)`, `test (noncomp-2)`, `test (comp)`, `test (exclusive)`, `verify-lockfile`) passed.
 
 ## Problem
 

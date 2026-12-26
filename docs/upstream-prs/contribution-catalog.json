@@ -1001,9 +1001,9 @@
         }
       ],
       "patch_exports": [],
-      "evidence": "Head b4bb93949 (over ba37a01c0) on TechLuddite/omarchy fix/powerprofiles-ignore-placeholder (based on quattro b3c771c0d) passes powerprofiles-set-test.sh, power-test.sh, power-present-test.sh, battery-test.sh, ./test/cli, qmllint-test.sh (165 QML files), and qml-text-format-test.sh. Live hardware verified on desktop (CpuDriver: intel_pstate + PlatformDriver: placeholder still lists all 3 profiles, exit 0), on Portal (PlatformDriver: placeholder only outputs empty, exit 0, and hides the Power panel profile picker cleanly below Battery Saver), and independently by a-polle across 5 Intel machines (Macmini5,2, Macmini6,1, MateBook 14, Macmini8,1, MacBookAir5,1).",
-      "freshness": "Submitted 2026-12-25 as omacom/omarchy#24739 (OPEN, MERGEABLE, ready for review, before/after Portal screenshots attached); pushed follow-up b4bb93949 resolving Greptile P2 daemon-failure propagation finding.",
-      "next_action": "Await upstream review on omacom/omarchy#24739.",
+      "evidence": "Head 16d96dd31 (omarchybot polish commits 88076dcd7 and 16d96dd31 over b4bb93949 and ba37a01c0) on TechLuddite/omarchy fix/powerprofiles-ignore-placeholder (based on quattro b3c771c0d) passes CLI, shell suite, and all 7 CI checks. Live hardware verified on desktop (CpuDriver: intel_pstate + PlatformDriver: placeholder still lists all 3 profiles, exit 0), on Portal (PlatformDriver: placeholder only outputs empty, exit 0, and hides the Power panel profile picker cleanly below Battery Saver), independently by a-polle across 5 Intel machines (Macmini5,2, Macmini6,1, MateBook 14, Macmini8,1, MacBookAir5,1), and on ISO workers by omarchybot.",
+      "freshness": "Submitted 2026-12-25 as omacom/omarchy#24739 (OPEN, MERGEABLE, 7/7 CI checks passing, before/after Portal screenshots attached); omarchybot posted Recommend: Merge at 2026-12-26 04:04 UTC.",
+      "next_action": "Await maintainer merge on omacom/omarchy#24739 (omarchybot Recommend: Merge).",
       "last_checked_on": "2026-12-25"
     }
   ],
@@ -1231,7 +1231,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-25T23:20:00-08:00",
+  "last_refreshed_at": "2026-12-25T23:49:00-08:00",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

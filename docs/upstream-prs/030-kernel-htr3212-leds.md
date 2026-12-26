@@ -153,3 +153,12 @@ Sources: shallow fetches of v7.4-rc3
   adds a chipdef field and id table entries, so this series needs another
   small rebase if it lands first.
 - Confirmed: nothing on lore mentions HTR3212.
+
+## Lore check, 2026-12-25
+
+Checked on `lore.kernel.org/all/` via browser:
+
+- Confirmed: Jun Yan resumed work with two active `v2` series: init ordering and chip definitions (`2026-12-19`) and DT schema conversion (`2026-12-22`, reviewed by Krzysztof Kozlowski on `2026-12-23`).
+- Confirmed: Flavio Amieiro posted `v6` of the `IS31FL3206` series.
+- Confirmed: still no posting mentioning `HTR3212`.
+- Plan: hold C030 until Jun Yan's `is31fl32xx` series settle, then rebase a minimal HTR3212 addition on top.

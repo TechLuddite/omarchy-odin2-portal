@@ -1,0 +1,43 @@
+# C043: Ignore placeholder-only `power-profiles-daemon` profiles
+
+Target: [omacom/omarchy](https://github.com/omacom/omarchy) (`quattro`)
+Status: Draft PR submitted 2026-12-25 as [omacom/omarchy#24739](https://github.com/omacom/omarchy/pull/24739) from `TechLuddite/omarchy` branch `fix/powerprofiles-ignore-placeholder` (`ba37a01c033c116d82d8afc36a7050041be3547b`, based on `quattro` `b3c771c0d`). Pending upload of before/after Portal Power panel screenshots into the PR's `## Screenshots` section before marking ready for review.
+
+## Problem
+
+On systems without a real ACPI `platform_profile` or CPU frequency scaling driver (such as ARM64 handhelds running mainline Linux, Portal backlog `H12`), `power-profiles-daemon` still exposes `balanced` and `power-saver` backed only by the no-op `placeholder` driver (`PlatformDriver: placeholder`).
+
+Previously:
+- `bin/omarchy-powerprofiles-list` returned those placeholder-only profiles.
+- `bin/omarchy-powerprofiles-set` failed when automatic restore ran against an empty profile list.
+- `shell/plugins/panels/power/Panel.qml` showed a non-functional `POWER PROFILE` picker and re-ran `omarchy-powerprofiles-list` every 5 seconds while open when the list was empty.
+
+## Scope and changes
+
+- `bin/omarchy-powerprofiles-list`: parse each `powerprofilesctl list` block and drop profiles that declare at least one driver (`CpuDriver`, `PlatformDriver`, or `Driver`) where every listed driver is `placeholder`. Profiles pairing a real `CpuDriver` (such as `intel_pstate` or `amd_pstate`) with `PlatformDriver: placeholder` are preserved, as are minimal outputs with no driver lines.
+- `bin/omarchy-powerprofiles-set`: exit `0` without calling `powerprofilesctl set` on automatic restore (empty argument) when no real profiles exist. Explicit profile selection still exits `1`.
+- `shell/plugins/panels/power/Model.js`: omit the `"profile"` focus row in `moveFocus()` when `profileCount === 0`, and return `{ focusRow: "", profileIndex: 0 }` if no rows are visible.
+- `shell/plugins/panels/power/Panel.qml`: add `profilesLoaded` (reset on panel open) so the 5-second refresh timer does not re-spawn `omarchy-powerprofiles-list` when genuinely empty, hide the `POWER PROFILE` separator and section when `root.profiles.length === 0`, and clear focus off `"profile"` when no profiles exist.
+- `test/shell.d/powerprofiles-set-test.sh` and `test/shell.d/power-test.sh`: regression tests for placeholder-only filtering, mixed real-CPU and placeholder-platform preservation, empty automatic restore, and keyboard focus navigation with zero profiles.
+
+## Overlap check, 2026-12-25
+
+Checked `omacom/omarchy` open PRs against `quattro` `b3c771c0d`:
+- `#23267` adds a `busctl` fast path to `omarchy-powerprofiles-list` and `-set` without filtering `placeholder` drivers.
+- `#23807` handles `omarchy-powerprofiles-list` failures without filtering `placeholder` drivers.
+- No competing PR filters `placeholder`-only profiles or hides the Power panel picker when none exist.
+
+## Verification, 2026-12-25
+
+Automated tests run at `ba37a01c0`:
+- `bash test/shell.d/powerprofiles-set-test.sh`: 20 passed, 0 failed.
+- `bash test/shell.d/power-test.sh`: 58 passed, 0 failed.
+- `bash test/shell.d/power-present-test.sh`: 3 passed, 0 failed.
+- `bash test/shell.d/battery-test.sh`: 43 passed, 0 failed.
+- `./test/cli`: passed.
+- `bash test/shell.d/qmllint-test.sh`: 165 QML files checked, 0 errors.
+- `bash test/shell.d/qml-text-format-test.sh`: passed.
+
+Live hardware verification (2026-12-25):
+- Desktop (`CpuDriver: intel_pstate` + `PlatformDriver: placeholder`): patched `bin/omarchy-powerprofiles-list` still outputs `power-saver`, `balanced`, and `performance`.
+- Reference Portal (`odin2`, mainline Linux, `PlatformDriver: placeholder` only): patched `bin/omarchy-powerprofiles-list` outputs empty. Temporary shell overlay confirmed the Power panel hides `POWER PROFILE` and its separator cleanly below `BATTERY SAVER` (`Charge to only 80%`) with balanced padding and no clipping. Stock Portal shell was restored with `omarchy-restart-shell` and verified with `omarchy-shell shell ping`.

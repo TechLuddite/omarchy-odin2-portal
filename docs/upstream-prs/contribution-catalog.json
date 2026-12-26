@@ -720,12 +720,13 @@
       "target": "Linux LED subsystem",
       "record": "docs/upstream-prs/030-kernel-htr3212-leds.md",
       "recorded_historical_status": "draft",
-      "catalog_status": "draft_not_submitted_outreach_pending",
+      "catalog_status": "draft_held_on_upstream_series",
       "public_prs": [],
       "patch_exports": [],
       "evidence": "Seven-patch series on TechLuddite/linux upstream/htr3212-v3 b720225ea. RAM-boot test on the Portal 2026-11-07: all 24 channels register, colour correct, LEDs off across s2idle with patch 7. Audit 2026-11-12: Jun Yan's v8 series of 2026-06-07 overlaps patches 1, 2 and 5, and the branch conflicts with next-20261105. Refresh 2026-11-15: rebased as upstream/htr3212-v4 4066a097f on the LED tree for-leds-next 4e88404a72e5, one id table hunk resolved, not compiled or run.",
-      "freshness": "v4 rebased 2026-11-15 on for-leds-next 4e88404a72e5. Lore checked 2026-11-15.",
-      "next_action": "Send the K4 note to Jun Yan, then decide between the seven-patch series and a reduced series against the text binding. Compile and retest v4 on the Portal."
+      "freshness": "Lore checked 2026-12-25: Jun Yan posted active v2 series on 2026-12-19 (init ordering/chip definitions) and 2026-12-22 (DT schema conversion, reviewed by Krzysztof Kozlowski 2026-12-23), plus Flavio Amieiro v6 IS31FL3206; no HTR3212 posting.",
+      "next_action": "Hold C030 until Jun Yan's v2 is31fl32xx series settle, then rebase a minimal HTR3212 addition on top and test on Portal.",
+      "last_checked_on": "2026-12-25"
     },
     {
       "id": "C031",
@@ -737,8 +738,9 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "New driver on TechLuddite/linux upstream/ayn-odin2-gamepad-v5 c1fc0ad9c. RAM-boot test on the Portal 2026-11-07 of the v4 code: all 16 buttons, 6 axes and both grips work. v5 has not been booted. Audit 2026-11-12 found no memory-safety or locking defect.",
-      "freshness": "Drafted on Linux v7.4-rc1 base. Audited 2026-11-12. Merges cleanly onto next-20261105. Rechecked 2026-11-15 against v7.4-rc3, next-20261113 and the subsystem tree: applies cleanly, no overlapping posting.",
-      "next_action": "Open with the maintainer: face-button codes by label (v5) or by position (gamepad.rst, v3). Then fix the stale hardware-test sentence, the overlong changelog line and the MODULE_AUTHOR credit, and settle the Back button code, grip placement and input IDs."
+      "freshness": "Lore checked 2026-12-25: Aaron Kling posted [PATCH] arm64: dts: qcom: qcs8550-ayntec-common: Enable macro keys (2026-12-24 08:07 UTC, Message-ID 20261224-qcs8550-ayn-macro-keys-v1-1-675775c75940@gmail.com) adding key-m1 (gpio57, KEY_F22) and key-m2 (gpio58, KEY_F23) under gpio-keys, settling grip placement. Still no UART gamepad driver posted.",
+      "next_action": "Drop rear grips from the UART gamepad driver (covered by Aaron Kling's gpio-keys patch), settle face-button codes by label (v5) vs position (gamepad.rst, v3), update the stale hardware-test sentence, overlong changelog line, MODULE_AUTHOR credit, Back button code and input IDs.",
+      "last_checked_on": "2026-12-25"
     },
     {
       "id": "C032",
@@ -978,6 +980,31 @@
       "freshness": "Updated 2026-12-25: Split PR 1 (peteonrails/voxtype#1228, EOF worker shutdown) was pulled into Voxtype v1.4.1 via #1253 (merged 2026-12-25T22:10:34Z) and closed. Draft PR #1250 (Hexagon NPU) remains open awaiting #1188, and v1.4.0+ shifted default GGUF execution to in-process native-engine (voxasr).",
       "next_action": "Evaluate Draft PR #1250 and staged feat/aarch64-vulkan-gguf-worker (f2868c8c) against Voxtype v1.4.1 native-engine (voxasr).",
       "last_checked_on": "2026-12-25"
+    },
+    {
+      "id": "C043",
+      "title": "Ignore placeholder-only power-profiles-daemon profiles",
+      "target": "omacom/omarchy",
+      "record": "docs/upstream-prs/043-omarchy-powerprofiles-placeholder.md",
+      "recorded_historical_status": "draft PR submitted 2026-12-25",
+      "catalog_status": "submitted_open",
+      "public_prs": [
+        {
+          "repository": "omacom/omarchy",
+          "number": 24739,
+          "title": "Ignore placeholder-only power-profiles-daemon profiles",
+          "state": "OPEN",
+          "draft": true,
+          "merged": false,
+          "merged_at": null,
+          "checked_on": "2026-12-25"
+        }
+      ],
+      "patch_exports": [],
+      "evidence": "Commit ba37a01c0 on TechLuddite/omarchy fix/powerprofiles-ignore-placeholder (based on quattro b3c771c0d) passes powerprofiles-set-test.sh (20/20), power-test.sh (58/58), power-present-test.sh (3/3), battery-test.sh (43/43), ./test/cli, qmllint-test.sh (165 QML files), and qml-text-format-test.sh. Live hardware verified on desktop (CpuDriver: intel_pstate + PlatformDriver: placeholder still lists all 3 profiles) and on Portal (PlatformDriver: placeholder only outputs empty and hides the Power panel profile picker cleanly below Battery Saver).",
+      "freshness": "Submitted 2026-12-25 as Draft PR omacom/omarchy#24739; overlap checked against #23267 and #23807.",
+      "next_action": "Attach before/after Portal Power panel screenshots to omacom/omarchy#24739 and mark ready for review.",
+      "last_checked_on": "2026-12-25"
     }
   ],
   "additional_app_and_seefix_records": [
@@ -1204,7 +1231,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-25T17:10:00-08:00",
+  "last_refreshed_at": "2026-12-25T17:35:00-08:00",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

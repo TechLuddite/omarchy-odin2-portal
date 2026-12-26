@@ -129,3 +129,11 @@ it and contributed the original Odin 2 paddle support in #3050.
   Odin 2 or rsinput gamepad driver or binding.
 - Confirmed: Aaron Kling's aw88166 series of 2026-09-25 has no v2 and no
   applied notice.
+
+## Lore check, 2026-12-25
+
+Checked on `lore.kernel.org/all/` via browser:
+
+- Confirmed: Aaron Kling posted `[PATCH] arm64: dts: qcom: qcs8550-ayntec-common: Enable macro keys` on `2026-12-24 08:07 UTC` (Message-ID `20261224-qcs8550-ayn-macro-keys-v1-1-675775c75940@gmail.com`). It adds `key-m1` (`gpio57`, `KEY_F22`) and `key-m2` (`gpio58`, `KEY_F23`) under `gpio-keys` in `qcs8550-ayntec-common.dtsi` (kept on Odin 2 and Portal, deleted on Mini and Thor).
+- Confirmed: this settles the grip-placement open question in favor of upstream `gpio-keys` rather than folding rear grips into the UART gamepad driver.
+- Confirmed: still no posting for an AYN Odin 2 UART gamepad driver or `rsinput` replacement.

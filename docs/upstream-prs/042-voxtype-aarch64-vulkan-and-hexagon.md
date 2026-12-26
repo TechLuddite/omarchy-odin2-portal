@@ -36,3 +36,8 @@ Confirmed on `peteonrails/voxtype` `dev` (`2b5eca094089`) and `rc/1.4.0` (`0d818
 
 - [PR #1228](https://github.com/peteonrails/voxtype/pull/1228) (EOF worker shutdown) and [Draft PR #1250](https://github.com/peteonrails/voxtype/pull/1250) (Hexagon NPU) remain `OPEN` and `MERGEABLE` against `dev` with zero comments. Upstream `#1188` (`transcribe.cpp 0.5.2`) remains `OPEN` with a comment (`2026-12-10`) noting GigaAM v4 load breakage on `0.5.2`.
 - **Architecture shift on `rc/1.4.0`:** Upstream merged `native-engine` (`voxasr`, `fbcc9d205` and `057960a57`), which handles GGUF models in-process by default and puts `voxtype-gguf-worker` behind `VOXTYPE_RUNTIME=legacy`. `rc/1.4.0` still carries `src/transcribe/gguf_subprocess.rs` and `Dockerfile.aarch64-onnx` line 101 still ships a CPU-only worker (`aarch64 has no Vulkan worker`). Re-evaluate both `#1228` and staged `feat/aarch64-vulkan-gguf-worker` (`f2868c8c`) against `rc/1.4.0`'s `native-engine` path before investing further work in the legacy worker path.
+
+## Upstream update, 2026-12-25
+
+- **Split PR 1 ([peteonrails/voxtype#1228](https://github.com/peteonrails/voxtype/pull/1228), EOF worker shutdown) landed in Voxtype `v1.4.1`:** Pete Jackson pulled the fix into `v1.4.1` via [PR #1253](https://github.com/peteonrails/voxtype/pull/1253) (merged `2026-12-25T22:10:34Z`) and closed `#1228` at `2026-12-25T22:31:03Z`.
+- Split PR 2 (`feat/aarch64-vulkan-gguf-worker`, staged locally) and Split PR 3 ([Draft PR #1250](https://github.com/peteonrails/voxtype/pull/1250), Hexagon NPU, waiting on `#1188`) remain open for re-evaluation against `v1.4.1` and `native-engine` (`voxasr`).

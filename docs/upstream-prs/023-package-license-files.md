@@ -47,6 +47,10 @@ branch-specific artifact checks. This is separate from the
 [Neovim metadata](006-nvim-build-pin.md) and the author notice gaps in
 [C012](012-theme-license-notices.md).
 
+## Upstream check, 2026-12-25
+
+Confirmed on [omacom/omarchy-pkgs#5465](https://github.com/omacom/omarchy-pkgs/issues/5465): `omarchybot` posted **Status: Confirmed** (`2026-12-25T12:00:54Z`) verifying all 24 recipes (covering 26 edge package names, including `opencl-aurora` in the Mesa split) leave `/usr/share/licenses/<pkgname>` empty or absent, and asked maintainers whether contributors can start with per-package fixes (option 2), suggesting `omarchy-fish` as a starting point and noting matching `pkgrel` bumps for `omarchy`, `omarchy-settings`, and `omarchy-boot-systemd`. Local branches `fix/tobi-try-mit-license` (`e0d7c808`) and `fix/omazed-mit-license` (`f19fdc7e`) stay held pending maintainer response.
+
 ## Credits
 
 Tobias Lütke/Try, APS6/Omazed and Omarchy packaging contributors. The existing

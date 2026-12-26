@@ -607,7 +607,7 @@
       "public_prs": [],
       "patch_exports": [],
       "evidence": "See the linked card. This catalog does not rerun tests.",
-      "freshness": "Rechecked 2026-12-23 against omacom/omarchy-pkgs master dba5718a514a: Issue #5465 remains OPEN with 0 comments; tobi-try (1.10.1-3) and omazed (2.3.1-1) still install no LICENSE file.",
+      "freshness": "Rechecked 2026-12-25 on omacom/omarchy-pkgs#5465: omarchybot posted Status: Confirmed (2026-12-25T12:00:54Z) across all 24 recipes (26 edge package names) and asked maintainers whether contributors can start with per-package fixes (option 2).",
       "next_action": "Wait for maintainer direction on omacom/omarchy-pkgs#5465 before opening PRs from staged local branches fix/tobi-try-mit-license (e0d7c808) and fix/omazed-mit-license (f19fdc7e).",
       "atomic_scopes": [
         {
@@ -621,7 +621,7 @@
           "status": "historical local recipe, current upstream still lacks LICENSE install"
         }
       ],
-      "last_checked_on": "2026-12-23"
+      "last_checked_on": "2026-12-25"
     },
     {
       "id": "C026",
@@ -746,13 +746,13 @@
       "target": "Linux Qualcomm device trees",
       "record": "docs/upstream-prs/032-kernel-portal-touch-orientation.md",
       "recorded_historical_status": "draft",
-      "catalog_status": "patch_on_fork_not_submitted",
+      "catalog_status": "submitted_open",
       "public_prs": [],
       "patch_exports": [],
-      "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07. Postable patch on TechLuddite/linux upstream/portal-touch-orientation-v2 0bb1ac263 with Fixes 0398b1a6d1fa.",
-      "freshness": "Rechecked 2026-12-23 against torvalds/linux master 86d355d34e65: arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts lines 80-81 still set touchscreen-swapped-x-y and touchscreen-inverted-y.",
-      "next_action": "Maintainer review and Signed-off-by, then send on its own as a v7.4-rc fix, separately from the later Portal device tree series.",
-      "last_checked_on": "2026-12-23"
+      "evidence": "Removing touchscreen-swapped-x-y and touchscreen-inverted-y from the Portal touchscreen node makes touch land correctly with Hyprland transform 1, confirmed on the device 2026-11-07 and running daily since. Rebased onto v7.4 as TechLuddite/linux upstream/portal-touch-orientation-v3 (74305cdf6e0e) with Fixes 0398b1a6d1fa and Cc: stable@vger.kernel.org; DTB compiled cleanly with dtc and decompiled back, checkpatch --strict reported 0 warnings and only missing Signed-off-by, and git send-email --dry-run passed.",
+      "freshness": "Submitted 2026-12-25 (2026-12-26 01:07 UTC) from TechLuddite/linux upstream/portal-touch-orientation-v3-signed (95bed82c618c on v7.4) with Fixes 0398b1a6d1fa and Cc: stable@vger.kernel.org. Verified live on linux-arm-msm: https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/.",
+      "next_action": "Await maintainer review on https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/.",
+      "last_checked_on": "2026-12-25"
     },
     {
       "id": "C033",
@@ -946,11 +946,11 @@
           "repository": "peteonrails/voxtype",
           "number": 1228,
           "title": "fix(gguf): close worker stdin for clean EOF shutdown before SIGKILL",
-          "state": "OPEN",
+          "state": "CLOSED",
           "draft": false,
-          "merged": false,
-          "merged_at": null,
-          "checked_on": "2026-12-23"
+          "merged": true,
+          "merged_at": "2026-12-25T22:10:34Z",
+          "checked_on": "2026-12-25"
         },
         {
           "repository": "TechLuddite/voxtype",
@@ -975,9 +975,9 @@
       ],
       "patch_exports": [],
       "evidence": "Verified on 2026-12-10 on Portal hardware (SM8550, Hexagon v73 CDSP) with TechLuddite/voxtype#1 (feat/hexagon-npu 4a0acd36 on upstream/dev 2b5eca094089): parakeet-ultra-Q8_0.gguf ran at 39x to 41x RT (382.1 ms for 14.889 s clip; 3.64 J/clip on HTP0 vs 27.75 J/clip on 5-core GGUF CPU and 7.23 J/clip on ONNX CPU); graceful EOF stdin teardown fixed CDSP IOVA leaks (17/17 gguf_subprocess, 27/27 worker, 2,915 lib tests pass); Dockerfile.aarch64-onnx and variant_check.rs omit aarch64 Vulkan worker builds.",
-      "freshness": "Rechecked 2026-12-23 against peteonrails/voxtype dev 2b5eca094089 and rc/1.4.0 0d81800abf38 (+426 commits): PR #1228 and Draft PR #1250 remain OPEN and MERGEABLE against dev (0 comments; #1188 remains open). Upstream rc/1.4.0 merged in-process native-engine (voxasr), making voxtype-gguf-worker legacy by default while Dockerfile.aarch64-onnx still builds a CPU-only worker.",
-      "next_action": "Evaluate PR #1228, Draft PR #1250, and staged feat/aarch64-vulkan-gguf-worker (f2868c8c) against rc/1.4.0 native-engine (voxasr) before doing additional work on the legacy worker path.",
-      "last_checked_on": "2026-12-23"
+      "freshness": "Updated 2026-12-25: Split PR 1 (peteonrails/voxtype#1228, EOF worker shutdown) was pulled into Voxtype v1.4.1 via #1253 (merged 2026-12-25T22:10:34Z) and closed. Draft PR #1250 (Hexagon NPU) remains open awaiting #1188, and v1.4.0+ shifted default GGUF execution to in-process native-engine (voxasr).",
+      "next_action": "Evaluate Draft PR #1250 and staged feat/aarch64-vulkan-gguf-worker (f2868c8c) against Voxtype v1.4.1 native-engine (voxasr).",
+      "last_checked_on": "2026-12-25"
     }
   ],
   "additional_app_and_seefix_records": [
@@ -1204,7 +1204,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-23T22:02:00-08:00",
+  "last_refreshed_at": "2026-12-25T17:10:00-08:00",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

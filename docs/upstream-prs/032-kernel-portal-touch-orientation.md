@@ -1,12 +1,7 @@
 # C032: Mainline Portal DT pre-rotates touch against the panel's native orientation
 
 Target: Linux Qualcomm device trees (`qcs8550-ayntec-odin2portal.dts`).
-Status: Draft. Not yet submitted upstream. Found 2026-11-07 on the first mainline
-boot (Linux v7.4-rc1, candidate A). Test change `a5df4e76a` on fork branch
-`portal/v7.4-rc1-clean`. Postable patch on fork `TechLuddite/linux` branch
-`upstream/portal-touch-orientation-v2`, head
-`0bb1ac263643977f59afbf264cf5984362cd7524`, one commit on Linux v7.4-rc1
-`6628e7d4c6b2`, prepared 2026-11-12. Author Perry Dale.
+Status: **Submitted** 2026-12-25 (`2026-12-26 01:07 UTC`) via `git send-email` to `linux-arm-msm`, `devicetree`, and `linux-kernel`. Live thread: <https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/>. Posted from `TechLuddite/linux` branch `upstream/portal-touch-orientation-v3-signed` (`95bed82c618c`, rebased onto Linux `v7.4` `bff023e2cc93`, with `Fixes: 0398b1a6d1fa` and `Cc: stable@vger.kernel.org`). Prior unsigned branches: `upstream/portal-touch-orientation-v3` (`74305cdf6e0e`) and `upstream/portal-touch-orientation-v2` (`0bb1ac263643`). Author Perry Dale.
 
 ## Problem
 
@@ -104,3 +99,41 @@ Hyprland touch calibration.
   and an unknown commit id for the Fixes tag, which the shallow clone causes.
 - Confirmed: the Portal still runs `7.4.0-rc1-ll-portal-clean+` and its live
   device tree has no touchscreen swap or invert property.
+
+## Refresh and v3 build check, 2026-12-25
+
+- Confirmed: `arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts` is
+  byte-identical across `v7.4-rc1`, `v7.4` (`bff023e2cc93`), `torvalds/linux`
+  `master` (`a79543c10b20`), `qcom/linux` `arm64-for-7.5` (`457855803966`), and
+  `qcom/linux` `for-next` (`fe13a9e3e62e`). No competing commit touches the
+  Portal DTS in any of those trees (lore web check still needs a browser due to
+  bot protection).
+- Confirmed: Linux `v7.4` released with `0398b1a6d1fa` intact, so
+  `upstream/portal-touch-orientation-v3` (`74305cdf6e0e`, pushed to
+  `TechLuddite/linux`, rebased onto `v7.4`) adds `Cc: stable@vger.kernel.org`
+  alongside `Fixes: 0398b1a6d1fa ("arm64: dts: qcom: Add AYN Odin 2 Portal")`.
+- Confirmed: `./scripts/checkpatch.pl --strict` reports `0 warnings, 0 checks`
+  and only `ERROR: Missing Signed-off-by: line(s)` (including clean validation
+  of `Fixes: 0398b1a6d1fa`).
+- Confirmed: preprocessed with `gcc -E` and compiled with `dtc` into a 177 KiB
+  `qcs8550-ayntec-odin2portal.dtb` with zero warnings in the Portal DTS;
+  decompiling with `dtc -I dtb -O dts` verified `touchscreen@38` keeps
+  `touchscreen-size-x = <0x438>` and `touchscreen-size-y = <0x780>` with both
+  pre-rotation properties removed.
+- Confirmed: `git send-email --dry-run` passed against `scripts/get_maintainer.pl`
+  recipients. Use `--suppress-cc=bodycc` with explicit `--cc` for Teguh Sobirin
+  and Aaron Kling so `stable@vger.kernel.org` stays in the patch tag without
+  being emailed directly before merge.
+
+## Submission, 2026-12-25
+
+- Confirmed on `lore.kernel.org/all/` (`q=qcs8550-ayntec-odin2portal` and
+  `q=odin2portal OR qcs8550-ayntec`) via Firefox before sending: zero competing
+  postings touch `qcs8550-ayntec-odin2portal.dts`.
+- Maintainer added `Signed-off-by: Perry Dale <techluddite@outlook.com>` on
+  `TechLuddite/linux` branch `upstream/portal-touch-orientation-v3-signed`
+  (`95bed82c618c`), verified self-test delivery in Outlook, and sent via
+  `git send-email --suppress-cc=bodycc` at `2026-12-26 01:07 UTC`.
+- Verified live on `linux-arm-msm` with literal tabs intact and `stable@vger.kernel.org` kept in the patch tag only:
+  <https://lore.kernel.org/linux-arm-msm/LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM/T/>.
+- Awaiting maintainer review.

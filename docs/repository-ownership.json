@@ -53,11 +53,6 @@
       "disposition": "retain-portal-integration"
     },
     {
-      "path": "native/controls/dictation.py",
-      "current_owner": "W4",
-      "disposition": "retain-portal-integration"
-    },
-    {
       "path": "native/controls/focus.py",
       "current_owner": "W4",
       "disposition": "retain-portal-integration"
@@ -148,22 +143,7 @@
       "disposition": "retain-portal-integration"
     },
     {
-      "path": "native/controls/test_voice.py",
-      "current_owner": "W4",
-      "disposition": "retain-portal-integration"
-    },
-    {
       "path": "native/controls/ui_bridge.py",
-      "current_owner": "W4",
-      "disposition": "retain-portal-integration"
-    },
-    {
-      "path": "native/controls/voice.py",
-      "current_owner": "W4",
-      "disposition": "retain-portal-integration"
-    },
-    {
-      "path": "native/controls/voxtype-local.toml",
       "current_owner": "W4",
       "disposition": "retain-portal-integration"
     },
@@ -709,11 +689,6 @@
     },
     {
       "path": "native/ui/Diagnostic.qml",
-      "current_owner": "W4",
-      "disposition": "retain-portal-integration"
-    },
-    {
-      "path": "native/ui/Dictation.qml",
       "current_owner": "W4",
       "disposition": "retain-portal-integration"
     },

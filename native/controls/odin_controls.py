@@ -93,8 +93,7 @@ def dispatch(name, argument):
 PHRASES = {
     "open terminal": "terminal", "open browser": "browser", "open files": "files",
     "open file manager": "files", "show keyboard": "keyboard-show", "hide keyboard": "keyboard-hide",
-    "show stock keyboard": "keyboard-stock",
-    "dictation mode": "voice-dictation", "command mode": "voice-commands", "voice mode": "voice-mode",
+    "omavoice": "voice-toggle", "toggle voice": "voice-toggle", "toggle dictation": "dictation-toggle",
     "open menu": "menu", "open launcher": "menu",
     "next workspace": "workspace-next", "previous workspace": "workspace-previous",
     "focus left": "focus-left", "focus right": "focus-right", "focus up": "focus-up", "focus down": "focus-down",

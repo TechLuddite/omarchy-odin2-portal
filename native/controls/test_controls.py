@@ -128,6 +128,7 @@ class BrokerBoundaries(unittest.TestCase):
 
     def test_native_owner_never_opens_main_pad_but_keeps_paddles(self):
         self.controls.native_mapper = Mock(enabled=True)
+        self.controls.native_mapper.state.return_value = {'mode': 'os'}
         self.controls.refresh_mapping = Mock()
         self.controls.read_paddles = Mock()
         self.controls.find_pad = Mock()
@@ -325,6 +326,16 @@ class BrokerBoundaries(unittest.TestCase):
         self.controls.action("keyboard-show")
         self.controls.launch.assert_not_called()
         self.assertEqual(run.call_args.args[0], ["omarchy-shell", "luddite-osk", "show"])
+
+    def test_voice_and_dictation_actions_route_to_omavoice_and_odin_dictation(self):
+        self.controls.action("voice-toggle")
+        self.controls.launch.assert_called_with(["omarchy-voice", "toggle"])
+        self.controls.action("dictation-toggle")
+        self.assertEqual(self.controls.launch.call_args.args[0][-1], "toggle")
+        self.assertTrue(self.controls.launch.call_args.args[0][0].endswith("/.local/bin/odin-dictation"))
+        for retired in ("voice-mode", "voice-dictation", "voice-commands"):
+            with self.assertRaises(ValueError):
+                self.controls.action(retired)
 
     def test_game_mode_back_button_toggles_osk_without_grab(self):
         from types import SimpleNamespace

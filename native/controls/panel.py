@@ -20,8 +20,8 @@ class Panel(Gio.Application):
             self.frontend.present()
             return
         actions = ('terminal', 'browser', 'files', 'keyboard-show', 'voice-toggle',
-                   'workspace-previous', 'workspace-next',
-                   'right-click', 'voice-mode', 'gamepad-mode-toggle')
+                   'dictation-toggle', 'workspace-previous', 'workspace-next',
+                   'right-click', 'gamepad-mode-toggle')
         self.frontend = View(self, 'controls', 'Odin Controls',
             {name: (lambda action=name: self.action(action)) for name in actions},
             metadata=lambda: self.state)

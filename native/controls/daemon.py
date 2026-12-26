@@ -321,16 +321,14 @@ class Controls:
         chord = decode_chord(action)
         if chord:
             return self.queue_input(dict(chord, expected_target=expected_target, origin=origin))
-        if action not in set(PHRASES.values()) | {"keyboard-toggle", "desktop-toggle", "voice-toggle", "gamepad-mode-toggle"}:
+        if action not in set(PHRASES.values()) | {"keyboard-toggle", "desktop-toggle", "voice-toggle", "dictation-toggle", "gamepad-mode-toggle"}:
             raise ValueError("Unknown control action")
         launches = {
             "terminal": ["omarchy", "launch", "terminal"],
             "browser": ["omarchy", "launch", "browser"],
             "files": ["nautilus"], "panel": ["odin-control-panel"],
-            "voice-toggle": ["odin-voice", "--toggle"],
-            "voice-mode": ["odin-voice", "--mode", "toggle"],
-            "voice-dictation": ["odin-voice", "--mode", "dictation"],
-            "voice-commands": ["odin-voice", "--mode", "commands"],
+            "voice-toggle": ["omarchy-voice", "toggle"],
+            "dictation-toggle": [str(Path.home() / ".local/bin/odin-dictation"), "toggle"],
         }
         if action == "menu":
             return self.queue_input({"key": "space", "modifiers": ["Super_L"], "expected_target": expected_target, "origin": origin})
@@ -454,7 +452,7 @@ class Controls:
             self.action("voice-toggle")
             return
         if code == E.BTN_THUMBR and value:
-            self.action("voice-mode")
+            self.action("dictation-toggle")
             return
         if code in MOUSE_BUTTONS:
             changed = self.click_buttons[code].event(value, True)

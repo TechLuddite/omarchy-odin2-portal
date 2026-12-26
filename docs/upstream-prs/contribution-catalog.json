@@ -878,10 +878,10 @@
         }
       ],
       "patch_exports": [],
-      "evidence": "Commit 901f3ffb03ec on TechLuddite/linux portal/v7.4-rc4-clean-q6apm-v8-fan verified via fastboot boot and installed on the Portal (7.4.0-rc4-npu-ll-portal-clean+). Allows odin2-portal-hardware max mode to hold PWM 255 (6370 to 6397 RPM) under sustained inference load without clamping at PWM 175.",
-      "freshness": "Rechecked 2026-12-23 against torvalds/linux master 86d355d34e65: ROCKNIX half resolved by PR #3708; mainline qcs8550-ayntec-common.dtsi lines 329-653 still attach pwm_fan to thermal zones.",
-      "next_action": "ROCKNIX side resolved by PR #3708. Keep mainline gpuss-0-thermal map0 split fix on portal/v7.4-rc4-clean-q6apm-v8-fan (901f3ffb03ec) for upstream Linux submission while keeping 44d4158f1758 pinned for rollback.",
-      "last_checked_on": "2026-12-23"
+      "evidence": "Mainline GPU cooling-map fix c5d3d3592101 on TechLuddite/linux upstream/ayntec-gpuss-cooling-map-v1 (v7.4, Fixes: 60df2a3676cd, Cc: stable) renames qcs8550-ayntec-common.dtsi gpuss-0-thermal fan maps to map-active0..7; verified by before/after dtc compile+decompile across all 5 boards (odin2mini, odin2portal, thor, retroidpocket-nova, retroidpocket-rp6: 8->9 maps, 0->1 <&gpu> binding in map0), checkpatch --strict (0 warnings, only missing Signed-off-by), and git send-email --dry-run. Portal carry patch 901f3ffb03ec on portal/v7.4-rc4-clean-q6apm-v8-fan remains installed on the Portal.",
+      "freshness": "Staged and verified 2026-12-25 on TechLuddite/linux upstream/ayntec-gpuss-cooling-map-v1 (c5d3d3592101 on v7.4); zero lore overlap and gpuss-0-thermal untouched in master and qcom/for-next.",
+      "next_action": "Maintainer adds Signed-off-by and sends c5d3d3592101 via git send-email --suppress-cc=bodycc to linux-arm-msm, devicetree, and linux-kernel. Keep pwm-fan detachment (901f3ffb03ec) as a local Portal carry patch.",
+      "last_checked_on": "2026-12-25"
     },
     {
       "id": "C039",
@@ -1231,7 +1231,7 @@
     "This catalog does not rerun application, hardware, live input, recording or device tests.",
     "Most candidate reproductions and broad overlap reviews date to October 13 through 18, 2026. Selected source and PR states were checked later, not all upstream issues and PRs."
   ],
-  "last_refreshed_at": "2026-12-25T19:42:00-08:00",
+  "last_refreshed_at": "2026-12-25T20:24:00-08:00",
   "readiness_refresh": {
     "checked_at": "2026-11-12T20:05:15Z",
     "status": "observed",

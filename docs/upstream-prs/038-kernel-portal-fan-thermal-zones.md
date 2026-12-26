@@ -1,11 +1,7 @@
 # C038: Portal device tree `pwm-fan` detachment from kernel thermal zones (`H8`)
 
-Target: Linux Qualcomm device trees (`arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts`).
-Status: `patch_on_fork_not_submitted`, commit `901f3ffb03ec` on
-`TechLuddite/linux` branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (reviewed in
-[fork PR #1](https://github.com/TechLuddite/linux/pull/1), closed without
-merging into `portal/v7.4-rc4-clean-q6apm-v8` so `44d4158f1758` stays preserved
-as the archived pre-H8 rollback pin).
+Target: Linux Qualcomm device trees (`arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi` upstream; `qcs8550-ayntec-odin2portal.dts` local carry).
+Status: Mainline GPU cooling-map fix staged and verified on 2026-12-25 as `TechLuddite/linux` branch `upstream/ayntec-gpuss-cooling-map-v1` (`c5d3d3592101` on `v7.4`, unsigned, ready for maintainer `Signed-off-by` and `git send-email`). Portal `pwm-fan` detachment (`901f3ffb03ec` on `portal/v7.4-rc4-clean-q6apm-v8-fan`, reviewed in closed [fork PR #1](https://github.com/TechLuddite/linux/pull/1) so `44d4158f1758` stays pinned for rollback) remains a local Portal carry patch; ROCKNIX half resolved by [PR #3708](https://github.com/ROCKNIX/distribution/pull/3708).
 
 ## Problem
 
@@ -35,10 +31,19 @@ full PWM `255` in `max` mode.
   PWM; the SoC critical trips (90, 95, and 110 C) remain active for hardware
   shutdown protection.
 
+## Mainline upstream patch, 2026-12-25 (`c5d3d3592101`)
+
+Split the genuine upstream bug out of the Portal carry patch onto `TechLuddite/linux` branch `upstream/ayntec-gpuss-cooling-map-v1` (`c5d3d3592101` on `v7.4`, `Fixes: 60df2a3676cd`, `Cc: stable@vger.kernel.org`):
+
+- `sm8550.dtsi` defines `gpuss-0-thermal/cooling-maps/map0` binding `gpu0_alert0` (85 C passive) to `<&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>`.
+- `qcs8550-ayntec-common.dtsi` also named its first `pwm_fan` cooling map `map0`, causing DTC to overwrite both `trip` and `cooling-device` and silently drop GPU passive frequency throttling on `gpuss-0` across all five mainline boards including `qcs8550-ayntec-common.dtsi` (`qcs8550-ayntec-odin2mini`, `qcs8550-ayntec-odin2portal`, `qcs8550-ayntec-thor`, `qcs8550-retroidpocket-nova`, and `qcs8550-retroidpocket-rp6`).
+- Renamed `gpuss-0-thermal`'s fan maps to `map-active0` through `map-active7` (matching `thermal-zones.yaml`'s `^map[-a-zA-Z0-9]*$` schema and `monaco-arduino-monza.dts`), preserving `sm8550.dtsi`'s `map0` alongside all eight fan steps.
+- Verification:
+  - Compiled and decompiled all five affected DTBs before and after with `gcc -E` + `dtc`: every board moved from `8` maps (`0` `<&gpu>` bindings) to `9` maps (`1` `<&gpu>` binding in `map0` plus `map-active0..7`), with zero `dtc` warnings in `qcs8550-ayntec-common.dtsi` or the board `.dts` files.
+  - `scripts/checkpatch.pl --strict`: `0 warnings, 0 checks`, only expected `Missing Signed-off-by`.
+  - Overlap check on `lore.kernel.org/all/` (`2026-12-25`), `master`, `qcom/arm64-for-7.5`, and `qcom/for-next`: zero competing patches, applies cleanly (`gpuss-0-thermal` untouched between `v7.4` and `qcom/for-next`).
+  - `git send-email --dry-run --suppress-cc=bodycc`: `Result: OK`.
+
 ## Next steps
 
-Decide whether detaching `pwm-fan` from thermal zones stays a Portal carry
-patch. Before any upstream submission of the `gpuss-0-thermal` `map0` fix,
-move that hunk into `qcs8550-ayntec-common.dtsi` (it affects Odin 2 Mini and
-Thor as well), strip the internal `H8` label from the comment, and run
-`make dtbs_check`.
+Maintainer adds `Signed-off-by` to a signed copy of `upstream/ayntec-gpuss-cooling-map-v1` (`c5d3d3592101`) and sends to `linux-arm-msm`, `devicetree`, and `linux-kernel` (with `To:` Bjorn Andersson and Konrad Dybcio, `Cc:` Abel Vesa, Rob Herring, Krzysztof Kozlowski, Conor Dooley, Teguh Sobirin, and Aaron Kling). Keep `pwm-fan` detachment as a Portal carry patch.

@@ -16,7 +16,7 @@ class PaddleCycle:
         self.down = set(down) & {LEFT_PADDLE, RIGHT_PADDLE}
         self.blocked = bool(self.down)
         self.anchor = None
-        self.solo_right = False
+        self.solo = None
 
     def event(self, code, value):
         if code not in (LEFT_PADDLE, RIGHT_PADDLE) or value not in (0, 1):
@@ -34,14 +34,18 @@ class PaddleCycle:
             return None
         if was_empty and value:
             self.anchor = code
-            self.solo_right = code == RIGHT_PADDLE
+            self.solo = code
             return None
-        if value and code == LEFT_PADDLE:
-            self.solo_right = False
+        if value and code != self.anchor:
+            self.solo = None
         if code == self.anchor and not value:
-            action = 'dictation' if code == RIGHT_PADDLE and self.solo_right and not self.down else None
+            action = None
+            if self.solo == RIGHT_PADDLE and not self.down:
+                action = 'dictation'
+            elif self.solo == LEFT_PADDLE and not self.down:
+                action = 'voice'
             self.anchor = None
-            self.solo_right = False
+            self.solo = None
             self.blocked = bool(self.down)
             return action
         if value and self.anchor in self.down:

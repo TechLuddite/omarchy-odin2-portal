@@ -307,6 +307,43 @@ class BrokerBoundaries(unittest.TestCase):
             if expected:
                 self.assertEqual(self.controls.launch.call_args.args[0][-1], 'toggle')
 
+    def test_solo_left_omavoice_is_os_only_and_chord_safe(self):
+        from modes import LEFT_PADDLE as L, RIGHT_PADDLE as R
+        for os_mode, sequence, expected in [
+            (True, [(L, 1), (L, 2), (L, 0)], 1),
+            (False, [(L, 1), (L, 0)], 0),
+            (True, [(L, 1), (R, 1), (R, 0), (L, 0)], 0),
+            (True, [(L, 1), (R, 1), (L, 0), (R, 0)], 0),
+        ]:
+            self.controls.os_mode = os_mode
+            self.controls.paddle_gesture.reset()
+            self.controls.launch.reset_mock()
+            self.controls.paddles = Mock()
+            self.controls.paddles.read.return_value = [
+                Mock(type=E.EV_KEY, code=code, value=value) for code, value in sequence]
+            with patch.object(self.controls, 'cycle_mode'):
+                self.controls.read_paddles()
+            self.assertEqual(self.controls.launch.call_count, expected)
+            if expected:
+                self.assertEqual(self.controls.launch.call_args.args[0], ['omarchy-voice', 'toggle'])
+
+    def test_solo_left_omavoice_checks_native_mapper_mode(self):
+        from modes import LEFT_PADDLE as L
+        self.controls.native_mapper = Mock(enabled=True)
+        for mode, expected in (('os', 1), ('game', 0)):
+            self.controls.native_mapper.state.return_value = {'mode': mode}
+            self.controls.paddle_gesture.reset()
+            self.controls.launch.reset_mock()
+            self.controls.paddles = Mock()
+            self.controls.paddles.read.return_value = [
+                Mock(type=E.EV_KEY, code=L, value=1),
+                Mock(type=E.EV_KEY, code=L, value=0),
+            ]
+            self.controls.read_paddles()
+            self.assertEqual(self.controls.launch.call_count, expected)
+            if expected:
+                self.assertEqual(self.controls.launch.call_args.args[0], ['omarchy-voice', 'toggle'])
+
     def test_pointer_transition_waits_for_physical_button_release(self):
         self.controls.down = {E.BTN_SOUTH}
         self.controls.set_mode('pointer')

@@ -55,6 +55,7 @@ Surface {
     width: parent.width
     font.pixelSize: Theme.Style.font.bodySmall
     text: "Hold left rear paddle, tap right: Game ↔ OS\n"
+      + "Left rear paddle (OS Mode): toggle Omavoice\n"
       + "Right rear paddle (OS Mode): toggle dictation\n"
       + "Back button (Game Mode): toggle on-screen keyboard\n"
       + "OS Mode combines saved mappings and pointer controls.\n"

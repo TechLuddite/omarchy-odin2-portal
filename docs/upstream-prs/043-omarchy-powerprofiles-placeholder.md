@@ -1,7 +1,7 @@
 # C043: Ignore placeholder-only `power-profiles-daemon` profiles
 
 Target: [omacom/omarchy](https://github.com/omacom/omarchy) (`quattro`)
-Status: Submitted 2026-12-25 as [omacom/omarchy#24739](https://github.com/omacom/omarchy/pull/24739) (`OPEN`, `MERGEABLE`, ready for review, before/after Portal Power panel screenshots attached) from `TechLuddite/omarchy` branch `fix/powerprofiles-ignore-placeholder` (head `b4bb939499da1344c78913c0a8963b8d46e975a1` over `ba37a01c0`, based on `quattro` `b3c771c0d`).
+Status: Submitted 2026-12-25 as [omacom/omarchy#24739](https://github.com/omacom/omarchy/pull/24739) (`OPEN`, `MERGEABLE`, `omarchybot` posted **Recommend: Merge** at `2026-12-26 04:04 UTC`, before/after Portal Power panel screenshots attached) from `TechLuddite/omarchy` branch `fix/powerprofiles-ignore-placeholder` (head `16d96dd31cf9a6723131a25382ffa4343814569c` after `omarchybot` polish commits `88076dcd7` and `16d96dd31` over `b4bb93949` and `ba37a01c0`, based on `quattro` `b3c771c0d`).
 
 ## Problem
 
@@ -46,3 +46,4 @@ Live hardware verification (2026-12-25):
 
 - Independent contributor verification (`a-polle` on `#24739`): tested `ba37a01c0` across five Intel machines (`Macmini5,2` and `Macmini6,1` placeholder-only filtered to empty, Huawei MateBook 14 and `Macmini8,1` mixed `intel_pstate` plus `placeholder` kept all three profiles, `MacBookAir5,1` with `power-profiles-daemon` masked returned empty output), plus `powerprofiles-set-test.sh`, `power-test.sh`, and `./test/headless` with no QML warnings or errors.
 - Greptile Review (`4/5`, 1 P2 finding): flagged that a failed `powerprofilesctl list` lookup during `omarchy-powerprofiles-monitor` startup returned `0` via `tac` and `mapfile`, preventing retries. Fixed in `b4bb93949` by setting `pipefail` and buffering `powerprofilesctl list` in `bin/omarchy-powerprofiles-list`, checking exit status in `bin/omarchy-powerprofiles-set`, gating `profilesLoaded = true` on `exitCode === 0` in `Panel.qml`, and adding failure-propagation checks in `powerprofiles-set-test.sh`. Re-verified on all 5 Omarchy test suites plus live desktop (`exit=0`, 3 profiles) and live Portal (`exit=0`, empty).
+- `omarchybot` review (`2026-12-26 04:04 UTC`): posted **Recommend: Merge** after reproducing on ISO workers with a simulated battery and native placeholder drivers, pushed polish commits `88076dcd7` (clear stale profile buttons after a successful empty lookup, keep them during an outage, focus charge limit on first arrow press) and `16d96dd31` (shared profile test fixture), and confirmed CLI, shell suite, and all 7 CI checks pass.

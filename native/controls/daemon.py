@@ -161,10 +161,15 @@ class Controls:
                 action = self.paddle_gesture.event(event.code, event.value)
                 if action == 'controller':
                     self.cycle_mode()
-                elif action == 'dictation' and self.os_mode and not self.mode_wait_release:
-                    # A right-only release cannot also fire the left+right mode chord.
-                    # The dictation helper retains frontend/processing/readiness gates.
-                    self.launch([str(Path.home() / '.local/bin/odin-dictation'), 'toggle'])
+                elif action in ('dictation', 'voice') and not self.mode_wait_release:
+                    in_os = (self.mode == 'os') if self.native_mapper.enabled else self.os_mode
+                    if in_os:
+                        # A solo paddle release cannot also fire the left+right mode chord.
+                        if action == 'dictation':
+                            # The dictation helper retains frontend/processing/readiness gates.
+                            self.launch([str(Path.home() / '.local/bin/odin-dictation'), 'toggle'])
+                        else:
+                            self.launch(['omarchy-voice', 'toggle'])
 
     def read_game_back_button(self):
         """Watch dedicated BTN_BACK non-exclusively in Game Mode to toggle Luddite-OSK."""

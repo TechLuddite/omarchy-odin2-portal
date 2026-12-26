@@ -27,12 +27,19 @@ class PaddleTests(unittest.TestCase):
 
     def test_right_only_release_dictates_once(self):
         gesture = PaddleCycle()
-        for code, value in ((L, 1), (L, 0), (R, 1), (R, 1), (R, 2)):
+        for code, value in ((R, 1), (R, 1), (R, 2)):
             self.assertFalse(gesture.event(code, value))
         self.assertEqual(gesture.event(R, 0), 'dictation')
         self.assertIsNone(gesture.event(R, 0))
 
-    def test_any_left_participation_cancels_dictation(self):
+    def test_left_only_release_toggles_voice_once(self):
+        gesture = PaddleCycle()
+        for code, value in ((L, 1), (L, 1), (L, 2)):
+            self.assertFalse(gesture.event(code, value))
+        self.assertEqual(gesture.event(L, 0), 'voice')
+        self.assertIsNone(gesture.event(L, 0))
+
+    def test_any_chord_participation_cancels_solo_actions(self):
         for sequence in [((L,1),(R,1),(L,0),(R,0)),
                          ((L,1),(R,1),(R,0),(L,0)),
                          ((R,1),(L,1),(L,0),(R,0)),
@@ -40,8 +47,11 @@ class PaddleTests(unittest.TestCase):
             gesture = PaddleCycle()
             actions = [gesture.event(*event) for event in sequence]
             self.assertNotIn('dictation', actions)
+            self.assertNotIn('voice', actions)
             gesture.event(R, 1)
             self.assertEqual(gesture.event(R, 0), 'dictation')
+            gesture.event(L, 1)
+            self.assertEqual(gesture.event(L, 0), 'voice')
 
     def test_anchor_release_cannot_reverse_direction_until_both_up(self):
         for first, second, action in ((L, R, 'controller'), (R, L, None)):

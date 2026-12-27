@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Prime the Odin 2 Portal voice router's shared system+tools KV cache at startup.
+
+Waits for http://127.0.0.1:8575/health and issues one 1-token chat/completions
+request using Omavoice's live ROUTER_SYSTEM_PROMPT and ROUTER_TOOLS so the
+first spoken command hits the warm KV prefix (~560 ms) instead of cold prefill.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+BASE_URL = os.environ.get("ODIN_VOICE_ROUTER_URL", "http://127.0.0.1:8575").rstrip("/")
+KEY_PATH = Path.home() / ".config" / "omarchy" / "agent-local" / "key"
+
+
+def _load_omavoice_schema() -> tuple[str, list[dict]] | None:
+    candidates = [
+        Path.home() / ".local" / "share" / "omarchy-voice-pr24949" / "default" / "voice",
+        Path(os.environ.get("OMARCHY_PATH", "/usr/share/omarchy")) / "default" / "voice",
+    ]
+    for path in candidates:
+        if (path / "omarchy_voice" / "brain.py").is_file():
+            sys.path.insert(0, str(path))
+            try:
+                from omarchy_voice import brain  # type: ignore
+
+                return brain.ROUTER_SYSTEM_PROMPT, brain.ROUTER_TOOLS
+            except Exception:
+                continue
+    return None
+
+
+def _wait_health(timeout_s: float = 30.0) -> bool:
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen(f"{BASE_URL}/health", timeout=2) as resp:
+                if resp.status == 200:
+                    return True
+        except Exception:
+            pass
+        time.sleep(0.25)
+    return False
+
+
+def main() -> int:
+    if not _wait_health():
+        print("odin-voice-router-warmup: server did not become healthy in time", file=sys.stderr)
+        return 0  # Do not fail unit startup if slow; first turn will still succeed.
+
+    loaded = _load_omavoice_schema()
+    if loaded is None:
+        return 0
+    sys_prompt, tools = loaded
+
+    api_key = KEY_PATH.read_text(encoding="utf-8").strip() if KEY_PATH.is_file() else ""
+    headers = {"Content-Type": "application/json"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+
+    payload = {
+        "model": "luddite-voice-router-granite-350m",
+        "messages": [
+            {"role": "system", "content": sys_prompt},
+            {"role": "user", "content": "hi"},
+        ],
+        "tools": tools,
+        "tool_choice": "required",
+        "temperature": 0.0,
+        "max_tokens": 1,
+        "cache_prompt": True,
+    }
+    req = urllib.request.Request(
+        f"{BASE_URL}/v1/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers=headers,
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            resp.read()
+    except Exception as exc:
+        print(f"odin-voice-router-warmup: warmup request skipped ({exc})", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

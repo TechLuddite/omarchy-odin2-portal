@@ -1,0 +1,19 @@
+[Unit]
+Description=Odin 2 Portal Kokoro-82M TTS server (Hexagon v73 HTP0 NPU)
+PartOf=graphical-session.target
+After=network.target
+
+[Service]
+Type=simple
+Environment="LD_LIBRARY_PATH=%h/.local/lib/odin-kokoro-hexagon:%h/.local/fastrpc/lib"
+Environment="ADSP_LIBRARY_PATH=%h/.local/lib/odin-kokoro-hexagon;%h/.local/fastrpc/lib"
+Environment="GGML_HEXAGON_HOSTBUF=0"
+ExecStart=%h/.local/lib/odin-kokoro-hexagon/llama-server --host 127.0.0.1 --port 8574 --no-webui --api-key-file %h/.config/omarchy/agent-local/key -m %h/.local/share/odin-kokoro-hexagon/models/Kokoro-82M-F32.gguf --mmproj %h/.local/share/odin-kokoro-hexagon/models/mmproj-Kokoro-82M-F16.gguf -ngl 99 -t 5 -np 1
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=graphical-session.target

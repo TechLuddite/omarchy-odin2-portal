@@ -46,3 +46,20 @@ python3 native/voice/install-voice-stt-proxy.py
 # Roll back from the printed backup directory
 python3 native/voice/install-voice-stt-proxy.py --rollback ~/.local/state/odin-voice-stt-proxy/<UTC stamp>
 ```
+
+## Tier-1 Local Voice Action Router (`odin-voice-router.service`)
+
+Runs our custom LoRA fine-tuned [`TechLuddite/Luddite-Voice-Router-Granite-350M`](https://huggingface.co/TechLuddite/Luddite-Voice-Router-Granite-350M) (`ibm-granite/granite-4.0-350m` `Q8_0`, 361 MB) on the Adreno 740 GPU via Turnip Vulkan (`-ngl 99 -fa on`), completing the Portal's 3-processor voice stack:
+
+- **Hexagon v73 NPU (`HTP0`):** Parakeet STT (`voxtype.service` on `127.0.0.1:8573`, 40x RT) + Kokoro-82M TTS (`odin-kokoro-hexagon.service` on `127.0.0.1:8574`, 0 splits, 2.57x RT).
+- **Adreno 740 GPU (`Vulkan0`):** `odin-voice-router.service` on `127.0.0.1:8575` (**584.7 ms p50**, **228 MiB RSS**, **95.14% exact accuracy** & **0.00% false-positive side effects** across 247 held-out unseen prompts). `odin-voice-router-warmup` runs via `ExecStartPost` to prime the shared ~1,480-token KV cache at startup so even the first voice turn after boot runs sub-second (~678 ms).
+- **Escalation Agent (Warm Session Claude Code):** Registered via `~/.local/state/omarchy/voice-router.json` with `"brain": "local"` in `~/.config/omarchy/voice.json`, escalating knowledge/coding/repo turns to a pre-warmed session-scoped Claude Code CLI (`TechLuddite/omarchy` branch `feat/voice-warm-claude-session`).
+
+```sh
+# Install model & systemd unit on the Portal
+mkdir -p ~/.local/share/odin-voice-router/models ~/.local/bin ~/.config/systemd/user ~/.local/state/omarchy
+# Place luddite-voice-router-granite-350m-Q8_0.gguf in ~/.local/share/odin-voice-router/models/
+install -m 755 native/voice/odin-voice-router-warmup ~/.local/bin/odin-voice-router-warmup
+install -m 644 native/voice/odin-voice-router.service ~/.config/systemd/user/odin-voice-router.service
+systemctl --user daemon-reload && systemctl --user enable --now odin-voice-router.service
+```

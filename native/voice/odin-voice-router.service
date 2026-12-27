@@ -1,0 +1,17 @@
+[Unit]
+Description=Odin 2 Portal Omavoice Tier-1 Action Router (Luddite Granite-4.0-350M Q8_0 on Adreno Vulkan)
+PartOf=graphical-session.target
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/Projects/llama.cpp/build-vk-kleidi/bin/llama-server --host 127.0.0.1 --port 8575 --jinja --no-webui --api-key-file %h/.config/omarchy/agent-local/key -m %h/.local/share/odin-voice-router/models/luddite-voice-router-granite-350m-Q8_0.gguf -ngl 99 -fa on -c 2560 -np 1 -t 4
+ExecStartPost=%h/.local/bin/odin-voice-router-warmup
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=graphical-session.target

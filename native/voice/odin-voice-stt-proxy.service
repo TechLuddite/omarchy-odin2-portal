@@ -1,7 +1,7 @@
 [Unit]
 Description=Odin 2 Portal Omavoice STT/TTS proxy (Hexagon NPU via Voxtype API + Kokoro HTP0 + voice-lite VAD/Turn)
 PartOf=graphical-session.target
-After=voxtype.service odin-kokoro-hexagon.service omarchy-agent-local-model-parakeet-kokoro-voice.service
+After=graphical-session.target network.target
 Wants=voxtype.service odin-kokoro-hexagon.service omarchy-agent-local-model-parakeet-kokoro-voice.service
 
 [Service]

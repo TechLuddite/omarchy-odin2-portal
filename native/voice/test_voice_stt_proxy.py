@@ -25,9 +25,10 @@ def sample_pcm(seconds: float = 0.25, rate: int = 16000) -> bytes:
 
 
 class _FakeVoiceLite:
-    def __init__(self, key: str, *, stt_masked: bool = False) -> None:
+    def __init__(self, key: str, *, stt_masked: bool = False, tts_masked: bool = False) -> None:
         self.key = key
         self.stt_masked = stt_masked
+        self.tts_masked = tts_masked
         self.requests: list[tuple[str, str, bytes]] = []
         parent = self
 
@@ -56,11 +57,20 @@ class _FakeVoiceLite:
                 if self.path == "/props":
                     models = {
                         "stt": [] if parent.stt_masked else ["stt/encoder.int8.onnx"],
-                        "tts": ["tts/model.onnx"],
+                        "tts": [] if parent.tts_masked else ["tts/model.onnx"],
                         "vad": ["silero.onnx"],
                         "turn": ["turn.onnx"],
                     }
-                    return self._send_json(200, {"models": models, "backend": "lite", "sample_rate": 24000})
+                    payload = {
+                        "models": models,
+                        "backend": "lite",
+                        "sample_rate": 24000,
+                        "tts_languages": [] if parent.tts_masked else ["en"],
+                        "voice_presets": [] if parent.tts_masked else ["woman", "man"],
+                    }
+                    if not parent.tts_masked:
+                        payload["voices"] = ["af_heart", "am_michael"]
+                    return self._send_json(200, payload)
                 return self._send_json(404, {"error": "not found"})
 
             def do_POST(self):
@@ -74,6 +84,8 @@ class _FakeVoiceLite:
                         return self._send_json(503, {"error": "stt model not loaded"})
                     return self._send_json(200, {"text": "cpu fallback transcript", "elapsed_ms": 120.0})
                 if self.path == "/v1/audio/speech":
+                    if parent.tts_masked:
+                        return self._send_json(503, {"error": "tts model not loaded"})
                     pcm = b"\x01\x02\x03\x04"
                     self.send_response(200)
                     self.send_header("Content-Type", "audio/pcm; rate=24000; channels=1")
@@ -154,6 +166,79 @@ class _FakeVoxtypeApi:
         self.server.server_close()
 
 
+class _FakeKokoroServer:
+    def __init__(self, key: str, *, status_code: int = 200, pcm: bytes = b"\x10\x20\x30\x40") -> None:
+        self.key = key
+        self.status_code = status_code
+        self.pcm = pcm
+        self.requests: list[dict] = []
+        parent = self
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def log_message(self, fmt, *args):
+                pass
+
+            def do_GET(self):
+                if parent.key and self.headers.get("Authorization") != f"Bearer {parent.key}":
+                    body = json.dumps({"error": "unauthorized"}).encode("utf-8")
+                    self.send_response(401)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                if self.path == "/props":
+                    body = json.dumps({"voices": ["af_heart", "am_michael", "bf_emma"]}).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                self.send_response(404)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+            def do_POST(self):
+                if parent.key and self.headers.get("Authorization") != f"Bearer {parent.key}":
+                    body = json.dumps({"error": "unauthorized"}).encode("utf-8")
+                    self.send_response(401)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                length = int(self.headers.get("Content-Length") or 0)
+                raw = self.rfile.read(length) if length else b""
+                payload = json.loads(raw.decode("utf-8"))
+                parent.requests.append(payload)
+                if parent.status_code != 200:
+                    body = json.dumps({"error": {"message": "tts busy"}}).encode("utf-8")
+                    self.send_response(parent.status_code)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                ctype = "audio/wav" if payload.get("response_format") == "wav" else "audio/pcm;rate=24000;encoding=signed-int;bits=16"
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(parent.pcm)))
+                self.end_headers()
+                self.wfile.write(parent.pcm)
+
+        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.port = self.server.server_address[1]
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
 class LoopbackGuardsTests(unittest.TestCase):
     def test_rejects_non_loopback_endpoints(self):
         self.assertTrue(proxy.is_loopback_host("127.0.0.1"))
@@ -178,6 +263,17 @@ class LoopbackGuardsTests(unittest.TestCase):
 
         dropin_masked = installer.render_quadlet_dropin(mask_cpu_stt=True)
         self.assertIn("Volume=%h/.local/share/odin-voice-stt-proxy/empty:/models/voice/stt:ro", dropin_masked)
+        self.assertNotIn("/models/voice/tts", dropin_masked)
+
+        dropin_both = installer.render_quadlet_dropin(mask_cpu_stt=True, mask_cpu_tts=True)
+        self.assertIn("Volume=%h/.local/share/odin-voice-stt-proxy/empty:/models/voice/tts:ro", dropin_both)
+
+        self.assertEqual(proxy.resolve_kokoro_voice("woman"), "af_heart")
+        self.assertEqual(proxy.resolve_kokoro_voice("man"), "am_michael")
+        self.assertEqual(proxy.resolve_kokoro_voice("alloy"), "af_heart")
+        self.assertEqual(proxy.resolve_kokoro_voice("onyx"), "am_michael")
+        self.assertEqual(proxy.resolve_kokoro_voice("bf_emma"), "bf_emma")
+        self.assertEqual(proxy.resolve_kokoro_voice(""), "af_heart")
 
 
 class ProxyIntegrationTests(unittest.TestCase):
@@ -300,6 +396,83 @@ class ProxyIntegrationTests(unittest.TestCase):
             self.assertEqual(proxy.run_health_check(f"http://127.0.0.1:{self.port}/health", str(key_path)), 0)
             key_path.write_text("bad-key", encoding="utf-8")
             self.assertEqual(proxy.run_health_check(f"http://127.0.0.1:{self.port}/health", str(key_path)), 1)
+
+
+class HexagonTtsProxyTests(unittest.TestCase):
+    def setUp(self):
+        self.voice_key = "test-voice-key-123"
+        self.voxtype_key = "test-voxtype-key-456"
+        self.voice_lite = _FakeVoiceLite(self.voice_key, stt_masked=True, tts_masked=True)
+        self.voxtype = _FakeVoxtypeApi(self.voxtype_key)
+        self.kokoro = _FakeKokoroServer(self.voice_key)
+        cfg = proxy.ProxyConfig(
+            voice_lite=("127.0.0.1", self.voice_lite.port, ""),
+            voxtype_api=("127.0.0.1", self.voxtype.port, ""),
+            voice_key=self.voice_key,
+            voxtype_key=self.voxtype_key,
+            tts_upstream=("127.0.0.1", self.kokoro.port, ""),
+            tts_key=self.voice_key,
+        )
+        self.server = proxy.ProxyHTTPServer(("127.0.0.1", 0), proxy.make_handler(cfg))
+        self.port = self.server.server_address[1]
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.kokoro.close()
+        self.voxtype.close()
+        self.voice_lite.close()
+
+    def _auth(self) -> dict[str, str]:
+        return {"Authorization": f"Bearer {self.voice_key}"}
+
+    def test_speech_routes_to_hexagon_kokoro_with_pcm16_and_preset_mapping(self):
+        status, headers, data = proxy.http_request(
+            "127.0.0.1",
+            self.port,
+            "POST",
+            "/v1/audio/speech",
+            body=json.dumps({"input": "Hello Portal", "voice": "woman", "speed": 1.08, "response_format": "pcm"}).encode("utf-8"),
+            headers={**self._auth(), "Content-Type": "application/json"},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(data, b"\x10\x20\x30\x40")
+        self.assertEqual(headers["x-sample-rate"], "24000")
+        self.assertEqual(headers["x-tts-backend"], "kokoro-hexagon")
+        self.assertEqual(headers["content-type"], "audio/pcm; rate=24000; channels=1")
+        self.assertEqual(len(self.kokoro.requests), 1)
+        self.assertEqual(
+            self.kokoro.requests[0],
+            {"input": "Hello Portal", "voice": "af_heart", "response_format": "pcm", "speed": 1.08},
+        )
+        self.assertEqual(self.voice_lite.requests, [])
+
+    def test_props_advertises_hexagon_tts_and_voices_when_cpu_tts_masked(self):
+        status, _, data = proxy.http_request("127.0.0.1", self.port, "GET", "/props", headers=self._auth())
+        self.assertEqual(status, 200)
+        props = json.loads(data)
+        self.assertEqual(props["models"]["tts"], ["kokoro-82m-hexagon"])
+        self.assertEqual(props["tts_proxy"], "kokoro-hexagon")
+        self.assertEqual(props["tts_languages"], ["en"])
+        self.assertEqual(props["voice_presets"], ["woman", "man"])
+        self.assertEqual(props["voices"], ["af_heart", "am_michael", "bf_emma"])
+
+    def test_tts_503_falls_back_to_voice_lite_when_cpu_tts_unmasked(self):
+        self.kokoro.status_code = 503
+        self.voice_lite.tts_masked = False
+        status, headers, data = proxy.http_request(
+            "127.0.0.1",
+            self.port,
+            "POST",
+            "/v1/audio/speech",
+            body=json.dumps({"input": "Fallback check", "voice": "man", "response_format": "pcm"}).encode("utf-8"),
+            headers={**self._auth(), "Content-Type": "application/json"},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(data, b"\x01\x02\x03\x04")
+        self.assertEqual(headers["x-sample-rate"], "24000")
 
 
 if __name__ == "__main__":

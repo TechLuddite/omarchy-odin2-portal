@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Loopback Omavoice proxy routing STT to Voxtype's Hexagon NPU [api].
+"""Loopback Omavoice proxy routing STT and optional TTS to Hexagon NPU workers.
 
 Sits on Omavoice's voice-lite port (127.0.0.1:11436) while a Quadlet drop-in
-moves voice-lite (Kokoro TTS + Silero VAD + Smart Turn) to 127.0.0.1:11438.
+moves voice-lite (Silero VAD + Smart Turn + optional CPU fallback) to
+127.0.0.1:11438.
 
 - POST /v1/audio/transcriptions -> wraps raw PCM as WAV multipart and forwards
   to Voxtype v1.4.1+ [api] (127.0.0.1:8573, backed by the resident 40x Hexagon
   HTP0 Parakeet worker). Falls back to voice-lite if Voxtype returns 503
   (active dictation/meeting) or is unreachable.
-- GET /props -> proxies voice-lite /props and advertises STT availability even
-  when voice-lite's duplicate CPU Parakeet is masked to save ~1 GiB RAM.
-- All other routes (/v1/audio/speech, /v1/audio/vad, /v1/audio/turn, /health,
-  /v1/models) -> direct keep-alive pass-through to voice-lite.
+- POST /v1/audio/speech -> when --tts-upstream is configured (default Portal:
+  127.0.0.1:8574 running Kokoro-82M on Hexagon HTP0 via llama-server), maps
+  Omarchy/OpenAI voice aliases and forwards /v1/audio/speech (s16le PCM or
+  WAV) with X-Sample-Rate and X-Elapsed-Ms headers. Falls back to voice-lite
+  on 5xx or connection failure.
+- GET /props -> proxies voice-lite /props and advertises STT and Hexagon TTS
+  availability even when voice-lite's duplicate CPU models are masked.
+- All other routes (/v1/audio/vad, /v1/audio/turn, /health, /v1/models) ->
+  direct keep-alive pass-through to voice-lite.
 """
 from __future__ import annotations
 
@@ -34,6 +40,8 @@ import uuid
 import wave
 
 DEFAULT_SAMPLE_RATE = 16000
+DEFAULT_TTS_SAMPLE_RATE = 24000
+DEFAULT_KOKORO_VOICE = "af_heart"
 MAX_AUDIO_BYTES = 16 << 20
 MAX_JSON_BYTES = 1 << 20
 MAX_CONNECTIONS = 32
@@ -41,6 +49,31 @@ HEADER_TIMEOUT_SECS = 5.0
 BODY_TIMEOUT_SECS = 30.0
 UPSTREAM_TIMEOUT_SECS = 30.0
 VAD_TIMEOUT_SECS = 5.0
+
+OMARCHY_VOICE_PRESETS: dict[str, str] = {
+    "woman": "af_heart",
+    "man": "am_michael",
+}
+
+OPENAI_VOICE_ALIASES: dict[str, str] = {
+    "alloy": "af_heart",
+    "ash": "am_adam",
+    "coral": "af_bella",
+    "echo": "am_echo",
+    "fable": "bf_emma",
+    "nova": "af_nova",
+    "onyx": "am_michael",
+    "sage": "af_sarah",
+    "shimmer": "af_sky",
+}
+
+
+def resolve_kokoro_voice(voice: str | None) -> str:
+    key = (voice or "").strip()
+    if not key:
+        return DEFAULT_KOKORO_VOICE
+    low = key.lower()
+    return OMARCHY_VOICE_PRESETS.get(low) or OPENAI_VOICE_ALIASES.get(low, key)
 
 
 def is_loopback_host(host: str) -> bool:
@@ -182,6 +215,8 @@ class ProxyConfig:
         voice_key: str,
         voxtype_key: str = "",
         voxtype_model: str = "whisper-1",
+        tts_upstream: tuple[str, int, str] | None = None,
+        tts_key: str = "",
     ) -> None:
         self.voice_lite = voice_lite
         self.voxtype_api = voxtype_api
@@ -189,6 +224,8 @@ class ProxyConfig:
         self.expected_auth = f"Bearer {voice_key}".encode("utf-8")
         self.voxtype_key = voxtype_key
         self.voxtype_model = voxtype_model
+        self.tts_upstream = tts_upstream
+        self.tts_key = tts_key or voice_key
 
 
 def make_handler(config: ProxyConfig):
@@ -308,6 +345,19 @@ def make_handler(config: ProxyConfig):
                             if isinstance(models, dict) and not models.get("stt"):
                                 models["stt"] = ["voxtype-hexagon-api"]
                             props["stt_proxy"] = "voxtype-api"
+                            if config.tts_upstream is not None:
+                                if isinstance(models, dict) and not models.get("tts"):
+                                    models["tts"] = ["kokoro-82m-hexagon"]
+                                props["tts_proxy"] = "kokoro-hexagon"
+                                props.setdefault("sample_rate", DEFAULT_TTS_SAMPLE_RATE)
+                                if not props.get("tts_languages"):
+                                    props["tts_languages"] = ["en"]
+                                if not props.get("voice_presets"):
+                                    props["voice_presets"] = list(OMARCHY_VOICE_PRESETS.keys())
+                                if not props.get("voices"):
+                                    tts_voices = self._fetch_tts_voices()
+                                    if tts_voices:
+                                        props["voices"] = tts_voices
                             return self._send_json(200, props)
                     except ValueError:
                         pass
@@ -327,6 +377,8 @@ def make_handler(config: ProxyConfig):
                 body = self._read_body(MAX_JSON_BYTES)
                 if body is None:
                     return self._send_json(400, {"error": "invalid body"})
+                if config.tts_upstream is not None:
+                    return self._handle_speech(body)
                 return self._proxy_passthrough("POST", body=body, timeout=UPSTREAM_TIMEOUT_SECS)
             if path in ("/v1/audio/vad", "/v1/audio/turn"):
                 body = self._read_body(MAX_AUDIO_BYTES)
@@ -413,6 +465,104 @@ def make_handler(config: ProxyConfig):
             # Propagate client validation errors (400/413/415) directly.
             return self._send(status, data, "application/json")
 
+        def _fetch_tts_voices(self) -> list[str]:
+            if config.tts_upstream is None:
+                return []
+            host, port, prefix = config.tts_upstream
+            headers = {"Authorization": f"Bearer {config.tts_key}"} if config.tts_key else {}
+            try:
+                status, _, data = http_request(host, port, "GET", f"{prefix}/props", headers=headers, timeout=1.5)
+                if status == 200:
+                    payload = json.loads(data.decode("utf-8", errors="replace"))
+                    voices = payload.get("voices") if isinstance(payload, dict) else None
+                    if isinstance(voices, list):
+                        return [str(v) for v in voices if isinstance(v, str)]
+            except (http.client.HTTPException, OSError, ValueError):
+                pass
+            return []
+
+        def _handle_speech(self, raw_body: bytes) -> None:
+            assert config.tts_upstream is not None
+            try:
+                payload = json.loads(raw_body.decode("utf-8"))
+            except (UnicodeDecodeError, ValueError):
+                return self._send_json(400, {"error": "invalid JSON body"})
+            if not isinstance(payload, dict):
+                return self._send_json(400, {"error": "JSON object required"})
+
+            text = payload.get("input")
+            if not isinstance(text, str) or not text.strip():
+                return self._send_json(400, {"error": "'input' must be a non-empty string"})
+
+            req_fmt = str(payload.get("response_format") or "pcm").strip().lower()
+            if req_fmt in ("pcm", "pcm16"):
+                upstream_fmt = "pcm"
+                out_ctype = f"audio/pcm; rate={DEFAULT_TTS_SAMPLE_RATE}; channels=1"
+            elif req_fmt == "wav":
+                upstream_fmt = "wav"
+                out_ctype = "audio/wav"
+            else:
+                return self._send_json(400, {"error": f"unsupported response_format {req_fmt!r}"})
+
+            upstream_payload: dict[str, object] = {
+                "input": text,
+                "voice": resolve_kokoro_voice(str(payload.get("voice") or "")),
+                "response_format": upstream_fmt,
+            }
+            if "speed" in payload and payload["speed"] is not None:
+                try:
+                    speed = float(payload["speed"])
+                except (TypeError, ValueError):
+                    return self._send_json(400, {"error": "invalid speed"})
+                if speed <= 0:
+                    return self._send_json(400, {"error": "speed must be positive"})
+                upstream_payload["speed"] = speed
+
+            tts_host, tts_port, tts_prefix = config.tts_upstream
+            tts_path = f"{tts_prefix}/v1/audio/speech" if not tts_prefix.endswith("/v1") else f"{tts_prefix}/audio/speech"
+            tts_headers = {"Content-Type": "application/json"}
+            if config.tts_key:
+                tts_headers["Authorization"] = f"Bearer {config.tts_key}"
+
+            t0 = time.monotonic()
+            try:
+                status, resp_headers, data = http_request(
+                    tts_host,
+                    tts_port,
+                    "POST",
+                    tts_path,
+                    body=json.dumps(upstream_payload).encode("utf-8"),
+                    headers=tts_headers,
+                    timeout=UPSTREAM_TIMEOUT_SECS,
+                )
+            except (http.client.HTTPException, OSError):
+                status, resp_headers, data = 503, {}, b""
+
+            if status == 200:
+                elapsed_ms = round((time.monotonic() - t0) * 1000.0, 2)
+                sample_rate = str(DEFAULT_TTS_SAMPLE_RATE)
+                ctype_in = resp_headers.get("content-type", "")
+                match = re.search(r"\brate=(\d+)", ctype_in)
+                if match:
+                    sample_rate = match.group(1)
+                    if req_fmt in ("pcm", "pcm16"):
+                        out_ctype = f"audio/pcm; rate={sample_rate}; channels=1"
+                return self._send(
+                    200,
+                    data,
+                    out_ctype,
+                    {
+                        "X-Sample-Rate": sample_rate,
+                        "X-Elapsed-Ms": f"{elapsed_ms:.2f}",
+                        "X-TTS-Backend": "kokoro-hexagon",
+                    },
+                )
+
+            if status in (429, 500, 502, 503, 504):
+                return self._proxy_passthrough("POST", body=raw_body, timeout=UPSTREAM_TIMEOUT_SECS)
+
+            return self._send(status, data, resp_headers.get("content-type", "application/json"))
+
     return Handler
 
 
@@ -459,8 +609,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--port", type=int, default=11436)
     parser.add_argument("--voice-lite", default="http://127.0.0.1:11438")
     parser.add_argument("--voxtype-api", default="http://127.0.0.1:8573")
+    parser.add_argument("--tts-upstream", default="", help="Optional loopback llama-server Kokoro TTS URL (e.g. http://127.0.0.1:8574)")
     parser.add_argument("--api-key-file", default=str(Path.home() / ".config/omarchy/agent-local/key"))
     parser.add_argument("--voxtype-key-file", default=str(Path.home() / ".config/voxtype/api-key"))
+    parser.add_argument("--tts-api-key-file", default="", help="Optional API key file for --tts-upstream (defaults to --api-key-file)")
     parser.add_argument("--voxtype-model", default="whisper-1")
     parser.add_argument("--health-check", nargs="?", const="http://127.0.0.1:11436/health", default=None)
     args = parser.parse_args(argv)
@@ -473,8 +625,10 @@ def main(argv: list[str] | None = None) -> int:
 
     voice_lite = parse_loopback_url(args.voice_lite, "--voice-lite")
     voxtype_api = parse_loopback_url(args.voxtype_api, "--voxtype-api")
+    tts_upstream = parse_loopback_url(args.tts_upstream, "--tts-upstream") if args.tts_upstream.strip() else None
     voice_key = read_key(args.api_key_file, required=True)
     voxtype_key = read_key(args.voxtype_key_file, required=False)
+    tts_key = read_key(args.tts_api_key_file, required=False) if args.tts_api_key_file else voice_key
 
     cfg = ProxyConfig(
         voice_lite=voice_lite,
@@ -482,6 +636,8 @@ def main(argv: list[str] | None = None) -> int:
         voice_key=voice_key,
         voxtype_key=voxtype_key,
         voxtype_model=args.voxtype_model,
+        tts_upstream=tts_upstream,
+        tts_key=tts_key,
     )
     server = ProxyHTTPServer((args.host, args.port), make_handler(cfg))
 
@@ -490,9 +646,10 @@ def main(argv: list[str] | None = None) -> int:
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
+    tts_note = f", tts=http://{tts_upstream[0]}:{tts_upstream[1]}" if tts_upstream else ""
     print(
         f"odin-voice-stt-proxy: listening on http://{args.host}:{args.port} "
-        f"(stt=http://{voxtype_api[0]}:{voxtype_api[1]}, voice-lite=http://{voice_lite[0]}:{voice_lite[1]})",
+        f"(stt=http://{voxtype_api[0]}:{voxtype_api[1]}{tts_note}, voice-lite=http://{voice_lite[0]}:{voice_lite[1]})",
         flush=True,
     )
     try:

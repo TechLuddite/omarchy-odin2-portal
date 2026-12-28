@@ -209,6 +209,7 @@ on the live device. They have not been run in order on a fresh install.
 | `native/install-primary-apps.sh` | The 20 primary desktop apps from signed ARM packages | desktop user |
 | `native/install-maintenance-ssh.sh` | Key-only SSH over Wi-Fi with mDNS | root |
 | `native/inference/install-llama-router.py` | Native `llama-server` OpenAI router (`odin-llama-router.service`, Turnip Vulkan + KleidiAI, pinned to `cpu3-7`), see [docs/inference.md](docs/inference.md) | desktop user |
+| `native/voice/install-voice-stt-proxy.py`, `native/voice/odin-kokoro-hexagon.service`, `native/voice/odin-voice-router.service` | 3-processor Omavoice stack: Hexagon v73 NPU Parakeet STT (`voxtype` API) + Kokoro-82M TTS (0 splits), Adreno 740 Vulkan Tier-1 action router (`Luddite-Voice-Router-Granite-350M`), and `voice-lite` VAD/Turn; see [native/voice/README.md](native/voice/README.md) | desktop user |
 
 `native/touch/` is the desktop touch-gesture plugin (edge swipes and keyboard
 dismissal), adapted from Simon Schubert's moarchy gestures. It is installed as
@@ -268,6 +269,7 @@ Before a public release:
 | `native/touch/` | Desktop touch-gesture plugin |
 | `native/skill/` | The `this-device` agent skill for agents running on the Portal, with its installer |
 | `native/inference/` | Native `llama-server` OpenAI router unit, preset generator and build notes |
+| `native/voice/` | 3-processor Omavoice integration: Hexagon STT/TTS proxy, Kokoro-82M `HTP0` service, Adreno Vulkan Tier-1 Granite-350M router service and boot warmup |
 | `plugins/controller-control/` | Pinned Controller Control fork (submodule) |
 | `docs/` | Current documentation |
 | `docs/upstream-prs/` | Upstream contribution catalog and patch exports |
@@ -302,6 +304,15 @@ for the Portal install and rollback record.
 
 The agent status and message overlay that ran on the Portal during this work
 is now the separate project [Bugs](https://github.com/TechLuddite/Bugs).
+
+## Voice action router
+
+The custom Apache-2.0 LoRA fine-tuned Tier-1 Omavoice action router running on
+the Portal's Adreno 740 GPU (`odin-voice-router.service`, derived from
+`ibm-granite/granite-4.0-350m`) lives in its own public repository
+[TechLuddite/Luddite-Voice-Router](https://github.com/TechLuddite/Luddite-Voice-Router)
+with weights and GGUF releases on Hugging Face at
+[TechLuddite/Luddite-Voice-Router-Granite-350M](https://huggingface.co/TechLuddite/Luddite-Voice-Router-Granite-350M).
 
 ## Reporting problems and contributing
 

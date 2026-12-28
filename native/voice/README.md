@@ -1,10 +1,26 @@
-# Portal Omavoice Hexagon STT proxy (Stage V1 + Option O1)
+# Portal Omavoice 3-Processor Voice Stack
 
-Routes Omavoice's speech-to-text requests (`/v1/audio/transcriptions`) through
-the Portal's resident **Voxtype `v1.4.1+` `[api]`** backed by our 40x RT
-Qualcomm Hexagon v73 `HTP0` Parakeet worker, while keeping Omarchy's stock
-`voice-lite` container responsible for Kokoro-82M TTS, Silero VAD v5, and
-Smart Turn v3.2.
+Routes Omavoice's voice pipeline across all three Snapdragon 8 Gen 2 compute
+engines on the AYN Odin 2 Portal without duplicating multi-gigabyte CPU models:
+
+- **Hexagon v73 NPU (`HTP0`) — STT & TTS:**
+  - Speech-to-text (`/v1/audio/transcriptions`) routes to the resident
+    **Voxtype `v1.4.1+` `[api]`** (`127.0.0.1:8573`, 40x RT Parakeet TDT).
+  - Text-to-speech (`/v1/audio/speech`) routes to `odin-kokoro-hexagon.service`
+    (`127.0.0.1:8574`, Kokoro-82M running with **0 graph splits**, **2.57x RT** /
+    ~467 ms per sentence, 6.2x faster than CPU).
+- **Adreno 740 GPU (`Vulkan0`) — Tier-1 Action Router:**
+  - `odin-voice-router.service` (`127.0.0.1:8575`) serves our custom LoRA
+    [`TechLuddite/Luddite-Voice-Router-Granite-350M`](https://huggingface.co/TechLuddite/Luddite-Voice-Router-Granite-350M)
+    (`Q8_0`, 361 MB, ~231 MiB RSS, `-ngl 99 -fa on`) for sub-second casual
+    desktop commands.
+- **CPU (`voice-lite` container) — Silero VAD v5 & Smart Turn v3.2 only:**
+  - With `--mask-cpu-stt`, `voice-lite` (`127.0.0.1:11438`) skips loading its
+    duplicate ~1 GiB CPU Parakeet model and stays around ~150 MiB RSS.
+- **Escalation Agent — Pre-Warmed Claude Code:**
+  - Complex coding, terminal, background-app, and general-knowledge turns
+    escalate to a session-scoped warm Claude Code process (`TechLuddite/omarchy`
+    branch `feat/voice-warm-claude-session`, `c937ca745`).
 
 ## Architecture
 
@@ -19,8 +35,10 @@ Smart Turn v3.2.
     `~/.config/voxtype/api-key`). If Voxtype returns `503` (hotkey dictation
     active) or is unreachable, falls back to `voice-lite` CPU STT when unmasked
     (or returns `503 {"error": "server busy"}` when masked).
-  - `POST /v1/audio/speech`, `/v1/audio/vad`, `/v1/audio/turn`, `GET /health`,
-    `GET /props`, `GET /v1/models` -> pass through to `voice-lite`.
+  - `POST /v1/audio/speech` -> forwards to `odin-kokoro-hexagon.service`
+    (`127.0.0.1:8574`, falling back to `voice-lite` if unavailable).
+  - `/v1/audio/vad`, `/v1/audio/turn`, `GET /health`, `GET /props`,
+    `GET /v1/models` -> pass through to `voice-lite`.
 - Passing `--mask-cpu-stt` to `install-voice-stt-proxy.py` bind-mounts an empty
   read-only directory (`~/.local/share/odin-voice-stt-proxy/empty`) over
   `/models/voice/stt` in the Quadlet drop-in so `voice-lite` skips loading its
@@ -49,11 +67,11 @@ python3 native/voice/install-voice-stt-proxy.py --rollback ~/.local/state/odin-v
 
 ## Tier-1 Local Voice Action Router (`odin-voice-router.service`)
 
-Runs our custom LoRA fine-tuned [`TechLuddite/Luddite-Voice-Router-Granite-350M`](https://huggingface.co/TechLuddite/Luddite-Voice-Router-Granite-350M) (`ibm-granite/granite-4.0-350m` `Q8_0`, 361 MB) on the Adreno 740 GPU via Turnip Vulkan (`-ngl 99 -fa on`), completing the Portal's 3-processor voice stack:
+Runs our custom LoRA fine-tuned [`TechLuddite/Luddite-Voice-Router-Granite-350M`](https://huggingface.co/TechLuddite/Luddite-Voice-Router-Granite-350M) (`ibm-granite/granite-4.0-350m` `Q8_0`, 361 MB; source & evals in [`TechLuddite/Luddite-Voice-Router`](https://github.com/TechLuddite/Luddite-Voice-Router)) on the Adreno 740 GPU via Turnip Vulkan (`-ngl 99 -fa on`):
 
-- **Hexagon v73 NPU (`HTP0`):** Parakeet STT (`voxtype.service` on `127.0.0.1:8573`, 40x RT) + Kokoro-82M TTS (`odin-kokoro-hexagon.service` on `127.0.0.1:8574`, 0 splits, 2.57x RT).
-- **Adreno 740 GPU (`Vulkan0`):** `odin-voice-router.service` on `127.0.0.1:8575` (**584.7 ms p50**, **228 MiB RSS**, **95.14% exact accuracy** & **0.00% false-positive side effects** across 247 held-out unseen prompts). `odin-voice-router-warmup` runs via `ExecStartPost` to prime the shared ~1,480-token KV cache at startup so even the first voice turn after boot runs sub-second (~678 ms).
-- **Escalation Agent (Warm Session Claude Code):** Registered via `~/.local/state/omarchy/voice-router.json` with `"brain": "local"` in `~/.config/omarchy/voice.json`, escalating knowledge/coding/repo turns to a pre-warmed session-scoped Claude Code CLI (`TechLuddite/omarchy` branch `feat/voice-warm-claude-session`).
+- **Accuracy (v3 `Q8_0`, `llama-server`):** **96.36% exact** (`95.55%` Omavoice E2E pass, **0.00%** false-positive side effects) on 247 strictly held-out unseen prompts, and **95.83% exact** on the 72-case anti-sticky multi-turn & out-of-scope stress suite (up from 22.22% in v2 and 29.15% zero-shot base).
+- **Portal performance:** **584.7 ms p50** (`609.3 ms` mean, `~231 MiB RSS`), with `odin-voice-router-warmup` running via `ExecStartPost` to prime the shared ~1,480-token KV cache at startup so even the first voice turn after boot runs sub-second (~678 ms).
+- **Wiring:** Registered via `~/.local/state/omarchy/voice-router.json` with `"brain": "local"` in `~/.config/omarchy/voice.json`, escalating knowledge, coding, terminal, and named-app-close turns to the pre-warmed Claude Code session.
 
 ```sh
 # Install model & systemd unit on the Portal

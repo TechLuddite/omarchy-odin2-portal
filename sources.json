@@ -920,6 +920,14 @@
       "inspected_on": "2026-12-08",
       "purpose": "Inspected for ARM64 Qualcomm Turnip GPU support; fork TechLuddite/omarchy-local-ai keeps master at upstream 7026cdfbdb21, integrates Stage 1 and Stage 2 on portal-integration (186af8d073f7 via fork PRs #1, #2, #3), and submits upstream PR #232 (feat/llamacpp-turnip-image a10556d, C040) plus companion Draft PR #233 (feat/qualcomm-turnip-runtime e59bee7, C037). No source is redistributed in this repository.",
       "license": "MIT"
+    },
+    {
+      "name": "granite-4.0-350m",
+      "repo": "ibm-granite/granite-4.0-350m",
+      "url": "https://huggingface.co/ibm-granite/granite-4.0-350m",
+      "inspected_on": "2026-12-27",
+      "purpose": "US-origin Apache-2.0 pure-attention 352M base model LoRA fine-tuned in TechLuddite/Luddite-Voice-Router (26c4dee) and published as TechLuddite/Luddite-Voice-Router-Granite-350M (Q8_0 GGUF deployed by native/voice/odin-voice-router.service on Adreno 740 Vulkan). No model weights are committed to this repository.",
+      "license": "Apache-2.0"
     }
   ]
 }

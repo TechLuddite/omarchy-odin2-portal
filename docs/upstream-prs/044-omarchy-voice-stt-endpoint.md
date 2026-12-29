@@ -1,7 +1,7 @@
 # C044: Allow Omavoice to route STT to a local OpenAI-compatible endpoint
 
 Target: [omacom/omarchy](https://github.com/omacom/omarchy) (`quattro`)
-Status: Submitted 2026-12-26 as [omacom/omarchy#24949](https://github.com/omacom/omarchy/pull/24949) (`OPEN`) from `TechLuddite/omarchy` branch `feat/voice-stt-endpoint` (head `fae12514e` over `cada2dd6c`, based on `quattro` `0449e1074`).
+Status: Submitted 2026-12-26 as [omacom/omarchy#24949](https://github.com/omacom/omarchy/pull/24949) (`OPEN`, `MERGEABLE`) from `TechLuddite/omarchy` branch `feat/voice-stt-endpoint` (rebased onto Omi `quattro` `004bdadef` on 2026-12-29, head `a2dcec0a9` addressing Greptile's post-rebase `hearing.ENDPOINT` doctor check).
 
 ## Problem
 

@@ -21,6 +21,7 @@ KEY_PATH = Path.home() / ".config" / "omarchy" / "agent-local" / "key"
 
 def _load_omavoice_schema() -> tuple[str, list[dict]] | None:
     candidates = [
+        Path.home() / ".local" / "share" / "omarchy-voice-omi" / "default" / "voice",
         Path.home() / ".local" / "share" / "omarchy-voice-pr24949" / "default" / "voice",
         Path(os.environ.get("OMARCHY_PATH", "/usr/share/omarchy")) / "default" / "voice",
     ]

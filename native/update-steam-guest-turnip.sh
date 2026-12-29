@@ -15,15 +15,15 @@ set -euo pipefail
 backup=$(realpath -m "$2")
 [[ ! -e $backup/usr ]] || { echo "$backup already holds a backup; give a new directory" >&2; exit 1; }
 source_directory=$(cd "$(dirname "$0")" && pwd)
-guest_mesa=26.3.2
+guest_mesa=26.3.3
 host_mesa=$(pacman -Q mesa | cut -d' ' -f2)
 host_mesa=${host_mesa#*:}
 host_mesa=${host_mesa%%-*}
 [[ $host_mesa == "$guest_mesa" ]] || { echo "Host Mesa is $host_mesa, this script pins guest Turnip $guest_mesa; update the pins first" >&2; exit 1; }
 cd "$1"
 sha256sum --check <<'HASHES'
-50828b9a1a0dd203c2623c3403f920210385a88dc82b2df31cbd3f3dff7792a6  vulkan-freedreno-1:26.3.2-2-x86_64.pkg.tar.zst
-5f5e19372e119794958960e74b24712a86760b21f0dd1ef960393f7562cf1c75  lib32-vulkan-freedreno-1:26.3.2-2-x86_64.pkg.tar.zst
+5cbd94cc16ef60169fd541f6ee9c99e88aa99468bf7c5d9ae039fdc66bb8bb48  vulkan-freedreno-1:26.3.3-1-x86_64.pkg.tar.zst
+b85e670a4e33450834043c554603279dab3e258cde6b928a445736fdd5ae8be2  lib32-vulkan-freedreno-1:26.3.3-1-x86_64.pkg.tar.zst
 86eb10a6f7bf32d7fdcf10cbb370402290478c21ff7773956790ce437ba98236  libdisplay-info-0.4.0-1-x86_64.pkg.tar.zst
 2a2ef8bdeafda0333adf590ff4172c41ebfb8cb2356befd3b6b0dbe4e382a923  lib32-libdisplay-info-0.4.0-3-x86_64.pkg.tar.zst
 HASHES
@@ -33,8 +33,8 @@ if pgrep -x steam >/dev/null; then echo 'Close Steam first' >&2; exit 1; fi
 
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
-tar --force-local --zstd -xf ./vulkan-freedreno-1:26.3.2-2-x86_64.pkg.tar.zst -C "$stage" usr/lib/libvulkan_freedreno.so usr/share/licenses
-tar --force-local --zstd -xf ./lib32-vulkan-freedreno-1:26.3.2-2-x86_64.pkg.tar.zst -C "$stage" usr/lib32/libvulkan_freedreno.so usr/share/licenses
+tar --force-local --zstd -xf ./vulkan-freedreno-1:26.3.3-1-x86_64.pkg.tar.zst -C "$stage" usr/lib/libvulkan_freedreno.so usr/share/licenses
+tar --force-local --zstd -xf ./lib32-vulkan-freedreno-1:26.3.3-1-x86_64.pkg.tar.zst -C "$stage" usr/lib32/libvulkan_freedreno.so usr/share/licenses
 tar --force-local --zstd -xf ./libdisplay-info-0.4.0-1-x86_64.pkg.tar.zst -C "$stage" usr/lib/libdisplay-info.so.0.4.0 usr/lib/libdisplay-info.so.4 usr/share/licenses
 tar --force-local --zstd -xf ./lib32-libdisplay-info-0.4.0-3-x86_64.pkg.tar.zst -C "$stage" usr/lib32/libdisplay-info.so.0.4.0 usr/lib32/libdisplay-info.so.4 usr/share/licenses
 

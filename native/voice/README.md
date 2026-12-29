@@ -1,26 +1,33 @@
-# Portal Omavoice 3-Processor Voice Stack
+# Portal Omi 3-Processor Voice Stack
 
-Routes Omavoice's voice pipeline across all three Snapdragon 8 Gen 2 compute
+Routes Omi's voice pipeline across all three Snapdragon 8 Gen 2 compute
 engines on the AYN Odin 2 Portal without duplicating multi-gigabyte CPU models:
 
-- **Hexagon v73 NPU (`HTP0`) — STT & TTS:**
+- **Hexagon v73 NPU (`HTP0`) — STT (and optional Kokoro TTS):**
   - Speech-to-text (`/v1/audio/transcriptions`) routes to the resident
     **Voxtype `v1.4.1+` `[api]`** (`127.0.0.1:8573`, 40x RT Parakeet TDT).
-  - Text-to-speech (`/v1/audio/speech`) routes to `odin-kokoro-hexagon.service`
-    (`127.0.0.1:8574`, Kokoro-82M running with **0 graph splits**, **2.57x RT** /
-    ~467 ms per sentence, 6.2x faster than CPU).
+  - Optional `odin-kokoro-hexagon.service` (`127.0.0.1:8574`, Kokoro-82M with
+    **0 graph splits**, ~4.0-4.3x RT, 0.18-0.28 host CPU cores) is kept on disk
+    as an optional fallback and disabled by default to reclaim ~529 MiB RAM now
+    that Omi's in-process `omarchy-omi-voice` (`gradium/phonon-31m-en`, 62 MB)
+    runs isolated on a single Prime core (`cpu7`, 20-26 ms TTFA, 7.1x RT, 0 MiB
+    idle) alongside real-time PipeWire (`SCHED_FIFO` 88; see
+    `native/audio/README.md`).
 - **Adreno 740 GPU (`Vulkan0`) — Tier-1 Action Router:**
   - `odin-voice-router.service` (`127.0.0.1:8575`) serves our custom LoRA
     [`TechLuddite/Luddite-Voice-Router-Granite-350M`](https://huggingface.co/TechLuddite/Luddite-Voice-Router-Granite-350M)
     (`Q8_0`, 361 MB, ~231 MiB RSS, `-ngl 99 -fa on`) for sub-second casual
     desktop commands.
-- **CPU (`voice-lite` container) — Silero VAD v5 & Smart Turn v3.2 only:**
+- **CPU (`voice-lite` container + isolated Omi Pocket-TTS) — VAD/Turn & Streaming TTS:**
   - With `--mask-cpu-stt`, `voice-lite` (`127.0.0.1:11438`) skips loading its
     duplicate ~1 GiB CPU Parakeet model and stays around ~150 MiB RSS.
+  - Omi's `omarchy-omi-voice` (`libptts.so`, 62 MB `model.q8.gguf`) runs on
+    Prime core `cpu7` (`RAYON_NUM_THREADS=1`, `nice +10`), delivering 20-26 ms
+    time-to-first-audio at 7.1x RT without preempting PipeWire.
 - **Escalation Agent — Pre-Warmed Claude Code:**
   - Complex coding, terminal, background-app, and general-knowledge turns
     escalate to a session-scoped warm Claude Code process (`TechLuddite/omarchy`
-    branch `feat/voice-warm-claude-session`, `c937ca745`).
+    branch `portal/omi-voice-stack` on top of Omi `004bdadef` + PR `#24949`).
 
 ## Architecture
 
@@ -71,7 +78,7 @@ Runs our custom LoRA fine-tuned [`TechLuddite/Luddite-Voice-Router-Granite-350M`
 
 - **Accuracy (v3 `Q8_0`, `llama-server`):** **96.36% exact** (`95.55%` Omavoice E2E pass, **0.00%** false-positive side effects) on 247 strictly held-out unseen prompts, and **95.83% exact** on the 72-case anti-sticky multi-turn & out-of-scope stress suite (up from 22.22% in v2 and 29.15% zero-shot base).
 - **Portal performance:** **584.7 ms p50** (`609.3 ms` mean, `~231 MiB RSS`), with `odin-voice-router-warmup` running via `ExecStartPost` to prime the shared ~1,480-token KV cache at startup so even the first voice turn after boot runs sub-second (~678 ms).
-- **Wiring:** Registered via `~/.local/state/omarchy/voice-router.json` with `"brain": "local"` in `~/.config/omarchy/voice.json`, escalating knowledge, coding, terminal, and named-app-close turns to the pre-warmed Claude Code session.
+- **Wiring:** Registered via `~/.local/state/omarchy/voice-router.json` with `"brain": "agent claude"` in `~/.config/omarchy/voice.json`, escalating knowledge, coding, terminal, and named-app-close turns to the pre-warmed Claude Code session.
 
 ```sh
 # Install model & systemd unit on the Portal

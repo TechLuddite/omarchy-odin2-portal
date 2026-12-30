@@ -4,10 +4,12 @@ This page records the mainline Linux 7.4-rc1 candidates for the Portal, their
 RAM boot tests on 2026-11-07 and the follow-up changes. Installation and
 rollback are in [boot-recovery.md](boot-recovery.md).
 
-## Current state (2026-12-07)
+## Current state (2026-12-30)
 
-The Portal runs `7.4.0-rc4-npu-ll-portal-clean+`, built from `TechLuddite/linux`
-branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`) with DMA-BUF heaps
+The Portal runs `7.4.0-rc4-npu-ll-portal-clean+` (`#2 SMP PREEMPT Wed Dec 30 12:26:11 PST 2026`, `/boot/KERNEL` `65c2e3e1…38cbd`), built from `TechLuddite/linux`
+branch `portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`) plus the 4-patch
+[C047](upstream-prs/047-kernel-input-async-rcu-detach.md) `linux-input` async
+RCU detach series, with DMA-BUF heaps
 (`CONFIG_DMABUF_HEAPS=y`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`,
 `CONFIG_DMABUF_HEAPS_CMA=y`) and 128 MiB CMA (`CONFIG_CMA_SIZE_MBYTES=128`) in
 [native/kernel/](../native/kernel/README.md), which also holds the build and
@@ -209,4 +211,29 @@ with the existing `Image.gz`, modules, ramdisk and command line. Both RAM boot
 and internal UFS boot passed 27 of 27 `portal-state` checks with 0 `pwm-fan`
 thermal bindings, `gpuss-0-thermal` bound to `devfreq-3d00000.gpu`, and helper
 Auto/Manual/Max control confirmed on hardware up to PWM 255 (~6367 RPM).
+Installation and rollback are in [boot-recovery.md](boot-recovery.md).
+
+## Linux input async RCU detach update, 2026-12-30 (C047)
+
+Profiling Windows game launches on the Portal showed that sequential
+`close(/dev/input/*)` calls during `SDL_Init(GAMECONTROLLER | HAPTIC)` and
+Wine's `winebus.sys` startup were blocking for 10-68 ms each (~875 ms total
+across 36 closes) due to back-to-back `synchronize_rcu()` calls in
+`evdev_detach_client()` / `joydev_detach_client()` and `input_close_device()`
+on `CONFIG_HZ=250` `PREEMPT_RCU`.
+
+The 4-patch [C047](upstream-prs/047-kernel-input-async-rcu-detach.md) series
+(submitted upstream to `linux-input` on 2026-12-30) removes both blocking grace
+periods by synchronizing `handle->open` under `dev->event_lock` in `input.c`
+and reclaiming detached clients asynchronously via `kvfree_rcu()` (`evdev.c`,
+with `client->evmasks[]` detached under `buffer_lock` and freed synchronously)
+and `kfree_rcu()` (`joydev.c`, `mousedev.c`).
+
+Built incrementally on the Portal (`W=1` clean, `Image` SHA256 `42b6e007…468b`)
+and repacked with the unchanged H8 DTB and Omaboot ramdisk (`65c2e3e1…38cbd`).
+On live Portal hardware, `strace` 36x `close(/dev/input/*)` dropped from
+`874.73 ms` to `0.57 ms` (`1,535x`), `SDL_Init(GAMECONTROLLER | HAPTIC)` median
+dropped from `973.72 ms` to `62.39 ms` (`15.6x`), cold `Proton Experimental
+(ARM64)` launch dropped by `-1.0 to -1.1 s`, and cold bare ARM64 Wine launch
+dropped by `-0.9 to -1.36 s`, with zero kernel warnings or failed units.
 Installation and rollback are in [boot-recovery.md](boot-recovery.md).

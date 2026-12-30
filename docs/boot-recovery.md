@@ -1,6 +1,6 @@
 # Boot recovery investigation, 2026-10-12
 
-## Current state (2026-12-15)
+## Current state (2026-12-30)
 
 This page is a dated record, oldest first. The state it ends in:
 
@@ -10,7 +10,7 @@ This page is a dated record, oldest first. The state it ends in:
 | `vbmeta_a` | Empty native image, flags 3. Slot B's AVB metadata is still stock |
 | ESP | `sda17`, FAT32 with 4096-byte sectors, mounted at `/boot` (`151 MiB` free) |
 | Root | `sda18` (`OMARCHY_ROOT`), Btrfs (`/@`, `/@home`, `/@pkg`, `/@log`, `@/.snapshots`, `compress=zstd:1`, Snapper `NUMBER_LIMIT=5`) |
-| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` with quiet auto-themed Omaboot initramfs (`quiet loglevel=0 logo.nologo systemd.show_status=false splash omaboot.timeout=3 omaboot.rotate=90`, bundled `overlay.ko`), SHA256 `674fff20…689d` |
+| `/boot/KERNEL` | Mainline `7.4.0-rc4-npu-ll-portal-clean+` (`#2 SMP PREEMPT Wed Dec 30 12:26:11 PST 2026`) with C047 async `linux-input` RCU detach patches (`kvfree_rcu()`/`kfree_rcu()` + `dev->event_lock`) and quiet auto-themed Omaboot initramfs (`quiet loglevel=0 logo.nologo systemd.show_status=false splash omaboot.timeout=3 omaboot.rotate=90`, bundled `overlay.ko`), SHA256 `65c2e3e1…38cbd` |
 | `/boot/KERNEL.v3` | ROCKNIX 7.2.0 with the microphone route, `3c6b2569…6763` |
 | `/boot/KERNEL.bak` | Earlier proven ROCKNIX 7.2.0 baseline, `e8b2e3cb…9f07` |
 | `/boot/RECOVERY.img` | RAM installer, `12912504…a259` |
@@ -561,3 +561,39 @@ read-only Snapper snapshots boot with a writable RAM `overlayfs` upper layer.
   over two consecutive internal reboots (`matte-black` to `ethereal`) that
   shutdown splash, Omaboot menu, Plymouth boot splash, and desktop transition
   all match the active theme with zero console lines.
+
+## Linux input async RCU detach kernel update, 2026-12-30 (C047)
+
+Done with the device owner's go-ahead.
+
+`/boot/KERNEL` is now `7.4.0-rc4-npu-ll-portal-clean+` (`#2 SMP PREEMPT Wed Dec 30 12:26:11 PST 2026`), SHA256
+`65c2e3e17216a84f30a376003819afae0f01bcb81261b4b33f1bc2ddaf338cbd`, carrying the
+exact 4-patch [C047](upstream-prs/047-kernel-input-async-rcu-detach.md)
+`linux-input` async RCU detach series (`input.c` `dev->event_lock`, `evdev.c`
+`kvfree_rcu()`, `joydev.c` `kfree_rcu()`, `mousedev.c` `kfree_rcu()`) on top of
+`portal/v7.4-rc4-clean-q6apm-v8-fan` (`901f3ffb03ec`).
+
+- Packing: incremental native `aarch64` build on the Portal (`W=1` zero
+  warnings on `input.o`, `evdev.o`, `joydev.o`; `Image` SHA256 `42b6e007…468b`),
+  `gzip -n -9` with the exact unchanged 138,862-byte H8 Portal DTB, unchanged
+  quiet auto-themed Omaboot ramdisk (`b83e9f25…e6be`), and unchanged header v0
+  command line. Byte-for-byte repack identity of the stock `674fff20…689d`
+  image was verified before packing. Off-device copies of the stock
+  (`674fff20…689d`), earlier v1 `call_rcu()` draft (`b0e6a32b…8a0a9`, RAM-boot
+  tested over USB earlier the same day), and final `kvfree_rcu()`
+  (`65c2e3e1…38cbd`) images are archived outside the repository.
+- Install and boot: staged as `/boot/KERNEL.new`, `sync` and `drop_caches`
+  readback SHA256 verified before atomic rename over `/boot/KERNEL` (manifest
+  recorded under `~/.local/state/kernel-input-rcu/20261230T203116Z/`). Normal
+  internal UFS reboot reached Wi-Fi SSH cleanly with `systemctl
+  is-system-running = running`, `0` failed system or user units, all Portal
+  services (`odin-controls`, `odin2-portal-hardware`, `voxtype`, `pipewire`,
+  `odin-zram-swap`) active, and zero kernel warnings or errors.
+- Live SM8550 hardware verification: `strace` 36x `close(/dev/input/*)` dropped
+  from `874.73 ms` (max `67.77 ms`) to `0.57 ms` (max `0.03 ms`),
+  `SDL_Init(GAMECONTROLLER | HAPTIC)` median dropped from `973.72 ms` to
+  `62.39 ms`, cold `Proton Experimental (ARM64)` launch improved by `-1.0 to
+  -1.1 s`, and cold bare ARM64 Wine launch improved by `-0.9 to -1.36 s`.
+- Rollback: write the off-device stock `OMABOOT.7.4-rc4-npu-ll-btrfs-themed.img`
+  (`674fff20…689d`) to `/boot/KERNEL.new`, verify after `drop_caches`, rename
+  over `/boot/KERNEL` and reboot (or `fastboot boot` over USB).

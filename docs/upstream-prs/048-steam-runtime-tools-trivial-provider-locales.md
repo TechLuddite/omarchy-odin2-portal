@@ -1,7 +1,7 @@
 # C048: Skip trivial C/POSIX-only graphics provider lib/locale directories in pressure-vessel
 
 Target: Valve / Collabora `steam-runtime-tools` (`ValveSoftware/steam-runtime` issue tracker + GitHub branch per `CONTRIBUTING.md`)
-Status: Staged for DCO `Signed-off-by:` and issue submission (2026-12-30). Local branch `fix/skip-trivial-provider-locales` (`ce2228d6` on `v0.20261208.0` `3d11181`), base `main` mirrored to `TechLuddite/steam-runtime-tools`. Not permanently installed over Steam's managed `SteamLinuxRuntime_4` on the Portal.
+Status: Submitted 2026-12-30 (`2026-12-31T04:29:17Z`) as [ValveSoftware/steam-runtime#889](https://github.com/ValveSoftware/steam-runtime/issues/889) (`OPEN`) linking DCO signed-off branch `fix/skip-trivial-provider-locales` (`4a48010a` on `v0.20261208.0` `3d11181`) on `TechLuddite/steam-runtime-tools`. Not permanently installed over Steam's managed `SteamLinuxRuntime_4` on the Portal.
 
 ## Problem
 
